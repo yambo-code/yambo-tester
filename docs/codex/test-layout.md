@@ -174,14 +174,24 @@ requires = "DFT"  # starts from the SAVE of <system>/DFT
 [yambo_versions]
 supported = ["5", "6"]
 
-[01_init]
-step_type = "init"
+[02_hf]
+exe = "yambo"
+dependencies = []
 ```
 
 - `requires` is workflow metadata (`WORKFLOW_METADATA_KEYS`); it can be
   overridden in a top-level `[versions."<major>"]` overlay.
 - A `requires` workflow has no `sha256`/`tarball_url` and no conversion step;
   the required workflow keeps the `p2y`/`a2y` step and its references.
+- Where the required workflow has a `01_init` step (Al_bulk, He, hBN_2D,
+  Nickel, PA_chain `DFT`), the dependent workflow has none: its steps start
+  from the copied SAVE, which already holds the init databases, and use
+  `dependencies = []`. AlAs, hBN and Iron_Without-SOC `DFT` have no init, so
+  their `GW` workflows keep `01_init`.
+- The DFT init of Al_bulk and PA_chain sets `MaxGvecs` (as their GW-OPTICS and
+  PA_chain workflows), so their `GW` steps inherit the reduced G-vector set.
+  Their Y5 GW references were regenerated for it; the Y6 ones still come from
+  the full set and need a Yambo 6 run.
 - `setup_rundir()` copies `<scratch>/<system>/<requires>/SAVE` into the run
   directory. If the required workflow has no `results.toml`, a step with a
   non-zero return code, or no `SAVE`, the dependent workflow is marked and

@@ -1,5 +1,5 @@
 # Monolayer hBN (15 A vacuum), ONCV PBE, 40 Ry, 6x6x1 k-grid (7 IBZ points), 40 bands: the same
-# QE run used by hBN_2D/GW (scf.in/nscf.in here). Conversion, setup and plain Hartree-Fock.
+# QE run used by hBN_2D/GW (scf.in/nscf.in here). Conversion and setup; Hartree-Fock runs in hBN_2D/GW.
 # At porting time Y6 agreed with Y5 to 1e-5 eV on Fock and 1.2e-3 eV on V_xc. VXCRLvcs is the full
 # set on purpose: with the GGA in the vacuum, V_xc truncated at 1000 RL is unconverged and the two
 # versions truncate it differently (13 meV apart there; 0.7 eV apart at 3461 RL).
@@ -13,3 +13,6 @@ supported = ["5", "6"]
 step_type = "p2y"
 input_dir = "hBN.save"
 
+
+[01_init]
+step_type = "init"

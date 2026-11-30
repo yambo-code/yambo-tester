@@ -6,33 +6,23 @@
 # The HF Fock term agrees to 1e-5 eV; the residual is V_xc, evaluated in the vacuum of the large
 # cell where Y5 and Y6 apply different density thresholds (same effect as in hBN_2D).
 
+#
+# No own init: the SAVE copied from PA_chain/DFT holds the init databases of its 01_init, which uses
+# MaxGvecs=5000 RL (as the PA_chain workflow), so these steps run on 4999 G-vectors instead of 20877.
+# The Y5 references were regenerated for this setup (Yambo 5.3.0, 1 MPI task, 1 thread); the Y6
+# references still come from the full G set and must be regenerated with Yambo 6.
+
 requires = "DFT"  # starts from the SAVE of PA_chain/DFT
 
 [yambo_versions]
 supported = ["5", "6"]
-
-[01_init]
-exe = "yambo"
-output = "01_init"
-runlevel = "init"
-dependencies = []
-
-# k-point index DBs only: the DFT init that produced these references used MaxGvecs, so ndb.gops/RL_shells differ
-[01_init.reference]
-"REFERENCE/Y6/o-01_init.ndb.KPT_indexes_fragment_1" = ["SAVE/ndb.KPT_indexes_fragment_1", "Qindx"]
-"REFERENCE/Y6/o-01_init.ndb.KPT_indexes_fragment_2" = ["SAVE/ndb.KPT_indexes_fragment_2", "Sindx"]
-"REFERENCE/Y6/r-01_init_setup" = ["Game Over & Game summary"]
-
-[01_init.versions."5".reference]
-"REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
-"REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
 
 [02_hf]
 exe = "yambo"
 input = "INPUTS/Y6/02_hf"
 output = "02_hf"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [02_hf.reference]
 "REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", tolerance = 0.001 }
@@ -51,7 +41,7 @@ exe = "yambo"
 input = "INPUTS/Y6/03_cohsex"
 output = "03_cohsex"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [03_cohsex.reference]
 "REFERENCE/Y6/o-03_cohsex.Fock-V_xc-CoHSeX_qp" = { path = "o-03_cohsex.Fock-V_xc-CoHSeX_qp", tolerance = 0.001 }
@@ -71,7 +61,7 @@ exe = "yambo"
 input = "INPUTS/Y6/04_ppa"
 output = "04_ppa"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [04_ppa.reference]
 "REFERENCE/Y6/o-04_ppa.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_ppa.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.001, skip_columns = [9, 11] }
@@ -93,7 +83,7 @@ exe = "yambo"
 input = "INPUTS/Y6/05_ff"
 output = "05_ff"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [05_ff.reference]
 "REFERENCE/Y6/o-05_ff.Fock-V_xc-Real-Axis_qp" = { path = "o-05_ff.Fock-V_xc-Real-Axis_qp", tolerance = 0.005, skip_columns = [9, 11] }
@@ -113,7 +103,7 @@ exe = "yambo"
 input = "INPUTS/Y6/06_ppa_ws"
 output = "06_ppa_ws"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [06_ppa_ws.reference]
 "REFERENCE/Y6/o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.01, skip_columns = [9, 11] }

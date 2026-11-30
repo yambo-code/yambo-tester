@@ -155,3 +155,35 @@ downloading their own tarball.
   step 4. All planned steps are complete; nothing committed yet.
 - Follow-ups outside this plan: AlAs a2y G-vector ordering (5.3 vs 5.4,
   reference whitelisted); next full runs with Yambo 5.3.0 on 4 MPI tasks.
+
+### 2026-11-30 (init back in DFT)
+
+- User request: run `01_init` in the DFT workflows again and drop it from the
+  dependent GW workflows.
+- DFT `01_init` restored from `79fb516^` (tests.toml block, `INPUTS/Y*/01_init*`
+  and init references) for Al_bulk, He, hBN_2D, Nickel, PA_chain and Si_bulk.
+  `02_HF` stays out of DFT. hBN_2D/DFT header comment no longer mentions HF.
+- GW of Al_bulk, He, hBN_2D, Nickel, PA_chain: `01_init` block and its
+  `REFERENCE/*/{o,r}-01_init*` files removed; later steps use
+  `dependencies = []` and start from the init databases in the copied SAVE.
+  AlAs, hBN and Iron_Without-SOC keep their GW `01_init` (their DFT has none);
+  Si_bulk/GW is independent and unchanged.
+- Al_bulk and PA_chain DFT init set `MaxGvecs` (244 and 5000 RL, as GW-OPTICS
+  and PA_chain/PA_chain), so their GW steps now use the reduced G set (Al_bulk
+  nG charge 941 -> 229, PA_chain 20877 -> 4999) and failed the old references
+  (Al_bulk COHSEX/PPA ~0.1 eV; PA_chain HF 0.2 %). Kept `MaxGvecs` as agreed
+  with the user and regenerated their Y5 GW references from a Yambo 5.3.0 run
+  with 1 MPI task and 1 thread (`OPENBLAS_CORETYPE=Haswell`, pinned cores):
+  text outputs copied, `ndb.QP` dumped with `tester-dump`. Y6 GW references of
+  these two systems still come from the full G set and need a Yambo 6 run.
+- Validation (Yambo 5.3.0, 1x1 unless noted): Al_bulk DFT 9/9, GW 19/19;
+  PA_chain DFT 9/9, GW 19/19; He DFT 9/9, GW 15/15; hBN_2D DFT 9/9, GW 13/14
+  (whitelisted RIM-W skip); Si_bulk/DFT 9/9; Nickel (4x1) DFT 9/9, GW 3/3.
+- `pytest tests`: only the known template failure.
+- Removed 12 restored init files that no step references (He/DFT and
+  Al_bulk/DFT `l-01_init_setup`; Y5 `o-01_init.ndb.KPT_indexes_fragment_1/2`
+  of He, PA_chain and Si_bulk DFT; Y6 `o-01_init.ndb.kindx` of PA_chain and
+  Si_bulk DFT). They were already unused before `79fb516`.
+- `test_packaged_templates_cover_conversion_and_local_init_overrides` updated
+  to the current `p2y`/`a2y` template references (it predated them); it also
+  checks the init template references now. `pytest tests`: 199 passed.

@@ -188,7 +188,10 @@ requires = "DFT"  # starts from the SAVE of <system>/DFT
   it is added automatically and the log says so. With `--runlevel`, the
   required workflow is run in full, because its SAVE is needed.
 - The required workflow's `SAVE` directory is copied (not linked) into the
-  dependent run directory, so later steps such as `init` can write into it.
+  dependent run directory, so its steps can write into it without touching the
+  required workflow. The copy includes the setup databases (`ndb.gops`,
+  `ndb.kindx`, ...) written by the required workflow's `init` step, so a
+  dependent workflow does not repeat `init` when the required one runs it.
 - If the required workflow fails (any step with a non-zero return code, or no
   `SAVE`), every step of the dependent workflow is reported as skipped with
   reason `required-workflow-failed`; the failure itself is reported by the
