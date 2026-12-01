@@ -187,3 +187,28 @@ downloading their own tarball.
 - `test_packaged_templates_cover_conversion_and_local_init_overrides` updated
   to the current `p2y`/`a2y` template references (it predated them); it also
   checks the init template references now. `pytest tests`: 199 passed.
+
+## 2026-12-01 (init in the ABINIT DFT workflows)
+
+- `01_init` (`step_type = "init"`, no input: default setup) added to AlAs,
+  hBN and Iron_Without-SOC `DFT`, after `00_a2y`; removed from their `GW`
+  (later steps `dependencies = []`). The GW init had no input, so the init
+  databases and the GW results are unchanged; the legacy
+  `REFERENCE/Y*/r-01_init_setup` reports moved from GW to DFT.
+- New Y5 (`ndb.gops`, `ndb.kindx`) and Y6 (`ndb.RL_shells`,
+  `KPT_indexes_fragment_1/2`) init references. Y5 vs Y6: same shells (energies
+  to 3e-7 relative) and k/q indexes; the umklapp G indexes differ only because
+  a2y 5.3 and 6.0 order G-vectors differently inside equal-|G| shells (they
+  point to the same G-vectors). AlAs Y5 `ndb.kindx` is whitelisted like its WF
+  reference (a2y 5.3 vs 5.4 ordering).
+- Iron_With-SOC/DFT keeps no init: with SOC + magnetization the a2y 5.3/6.0
+  databases fail the init symmetry check ("[SYMs] check the input
+  symmetries!"), also with the legacy `EvalMagn` input; the legacy a2y 5.2
+  SAVE passed it.
+- Validation, 1 MPI x 1 thread: Yambo 5.3.0 all pass (AlAs WF xfail as
+  before). Yambo 6.0.0 r23880 main needs `yambo_variant = "develop"` (HF_lXC /
+  gw / dyson runlevels); all pass except Iron_Without-SOC/GW `04_ppa` (one
+  near-zero E-Eo, -0.0604 vs -0.0590 eV, and its ndb.QP value): identical with
+  the old init-in-GW layout, so it comes from the Yambo 6 build, not from the
+  move.
+- H2/DFT (a2y + init) already followed this layout.

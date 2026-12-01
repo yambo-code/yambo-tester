@@ -19,3 +19,11 @@ input = "DB/AlAs_o_DS2_WFK.nc"
 "REFERENCE/Y5/o-00_a2y.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]
 "REFERENCE/Y5/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
 "REFERENCE/Y5/o-00_a2y.ns.wf_fragments_1_1" = { path = "SAVE/ns.wf_fragments_1_1", variables = ["WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"], whitelist = true }
+
+# Whitelisted for the same reason as the a2y WF reference: the umklapp G indexes in ndb.kindx follow
+# the a2y G-vector ordering (the k/q indexes and the G-vectors they point to are the same).
+[01_init]
+step_type = "init"
+
+[01_init.versions."5".reference]
+"REFERENCE/Y5/o-01_init.ndb.kindx" = { path = "SAVE/ndb.kindx", variables = ["Qindx", "Sindx"], whitelist = true }

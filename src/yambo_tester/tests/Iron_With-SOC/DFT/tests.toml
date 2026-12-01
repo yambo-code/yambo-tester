@@ -7,3 +7,7 @@ supported = ["5", "6"]
 [00_a2y]
 step_type = "a2y"
 input = "DB/Fe_o_DS2_WFK.nc"
+
+# No 01_init yet: with SOC + magnetization the a2y 5.3 and 6.0 databases (8 spatial symmetries + T-rev)
+# fail the init symmetry check ("[SYMs] check the input symmetries!"), also with the legacy EvalMagn
+# input; the legacy yambo-tests SAVE (a2y 5.2) passed it. Add the init once a2y is fixed.

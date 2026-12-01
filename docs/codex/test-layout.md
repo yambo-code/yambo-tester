@@ -183,11 +183,10 @@ dependencies = []
   overridden in a top-level `[versions."<major>"]` overlay.
 - A `requires` workflow has no `sha256`/`tarball_url` and no conversion step;
   the required workflow keeps the `p2y`/`a2y` step and its references.
-- Where the required workflow has a `01_init` step (Al_bulk, He, hBN_2D,
-  Nickel, PA_chain `DFT`), the dependent workflow has none: its steps start
-  from the copied SAVE, which already holds the init databases, and use
-  `dependencies = []`. AlAs, hBN and Iron_Without-SOC `DFT` have no init, so
-  their `GW` workflows keep `01_init`.
+- Every `DFT` workflow runs `01_init` after its conversion step (except
+  Iron_With-SOC, see its `tests.toml`), so the dependent workflows have none:
+  their steps start from the copied SAVE, which already holds the init
+  databases, and use `dependencies = []`.
 - The DFT init of Al_bulk and PA_chain sets `MaxGvecs` (as their GW-OPTICS and
   PA_chain workflows), so their `GW` steps inherit the reduced G-vector set.
   Their Y5 GW references were regenerated for it; the Y6 ones still come from
