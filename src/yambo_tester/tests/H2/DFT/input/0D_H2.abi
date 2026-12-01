@@ -1,0 +1,46 @@
+# H2 molecule in a 15 bohr cubic box, Gamma only: legacy yambo-tests H2/DFT (0D_H2.in, Abinit 7.4.1)
+# adapted to Abinit 10 (no .files file): NetCDF WFK (iomode 3) with KB form factors (prtkbff) for a2y,
+# as in AlAs and Iron; kssform/nbandkss (KSS file) are obsolete and dropped.
+# Run from the workflow directory: mpirun -np 1 abinit input/0D_H2.abi
+# The tarball H2_DFT.tar.gz holds DFT/DB/0D_H2_o_DS2_WFK.nc.
+
+pseudos "psp/1h.pspnc"
+output_file    "output/0D_H2.abo"
+indata_prefix  "DB/0D_H2_i"
+outdata_prefix "DB/0D_H2_o"
+tmpdata_prefix "DB/0D_H2"
+
+iomode 3
+
+ndtset 2   jdtset  1 2
+
+#Run 1 Groundstate calculation
+ nstep1      1000
+ toldfe1    1.0d-12
+ nband1     4
+ iscf1      3
+ prtden1    1
+
+#Definition of th k point grid
+acell  15 15 15
+ecut 14
+natom 2
+ntypat 1
+typat  1 1
+znucl 1 1
+
+xcart    6.5  7.5  7.5
+         5.5  7.5  7.5
+
+#Run 2  wf
+ iscf2     -2
+ getden2   1
+ getwfk2   1
+ nband2    50
+ nstep2     3000
+ tolwfr2     1.0d-10
+ occopt2 1
+ prtwf2    1
+ prtkbff2  1
+ symmorphi2 0
+ istwfk2 *1
