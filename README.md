@@ -77,6 +77,11 @@ declared in each workflow's `tests.toml` and intentionally skips unrelated
 steps during validation. The same selection can be configured with
 `runlevels = ["qp", "bse"]` under `[parameters]` in `config.toml`.
 
+A step can also be skipped by its workflow, for a feature that one Yambo version
+lacks: `skip = "<reason>"` in the step table (cleared with `skip = ""` in a
+version overlay) records the step, and every step that depends on it, as
+skipped with that reason.
+
 Conversion steps use dedicated runlevels, so use `--runlevel p2y` for
 Quantum ESPRESSO conversion steps and `--runlevel a2y` for ABINIT conversion
 steps.

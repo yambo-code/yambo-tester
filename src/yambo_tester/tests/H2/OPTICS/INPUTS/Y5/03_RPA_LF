@@ -1,0 +1,39 @@
+#                                                                     
+#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$               
+# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$              
+#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$              
+#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$              
+#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$              
+#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$              
+#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/              
+#     |__/   |__/  |__/|__/     |__/|_______/  \______/               
+#                                                                     
+#      Version 4.5.0 Revision 18086 Hash 7ddec4937                    
+#                Branch is devel-andreaM                              
+#                       MPI Build                                     
+#               http://www.yambo-code.org                             
+#
+optics                         # [R] Linear Response optical properties
+kernel                         # [R] Kernel
+chi                            # [R][CHI] Dyson equation for Chi.
+dipoles                        # [R] Oscillator strenghts (or dipoles)
+NonPDirs= "XYZ"                # [X/BSS] Non periodic chartesian directions (X,Y,Z,XY...)
+Chimod= "HARTREE"              # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+BSEprop= "abs jdos"
+NGsBlkXd= 123          RL      # [Xd] Response block size
+% QpntsRXd
+ 1 | 1 |                       # [Xd] Transferred momenta
+%
+% BndsRnXd
+   1 |  50 |                   # [Xd] Polarization function bands
+%
+% EnRngeXd
+  0.00000 | 15.00000 | eV      # [Xd] Energy range
+%
+% DmRngeXd
+ 0.100000 | 0.100000 | eV      # [Xd] Damping range
+%
+ETStpsXd= 200                  # [Xd] Total Energy steps
+% LongDrXd
+ 1.000000 | 0.000000 | 0.000000 |        # [Xd] [cc] Electric Field
+%

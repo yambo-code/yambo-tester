@@ -62,6 +62,12 @@ Important fields:
 - `flags`: optional suffix appended to the `-J` target.
 - `nprocs`: optional per-step MPI-rank override; otherwise the global configured `nprocs` is used.
 - `actions`: optional pre-run actions such as simple `mkdir` or `cp` steps.
+- `skip`: optional reason (non-empty string) to skip the step, usually for one
+  Yambo version: set it in the base step and clear it with `skip = ""` in a
+  version overlay. The runner records the step, and the steps that depend on
+  it, with return code `-9995` and `skip_reason = "step-skip"`; pytest reports
+  them as skipped. Such a step may have no `reference` table for that version.
+  Example: the BSE steps of H2/OPTICS, since Yambo 6 main has no BSE.
 - `reference`: maps explicit workflow-relative reference paths such as `REFERENCE/Y6/o-file` to generated output paths and, for NetCDF databases, selected variables. Legacy bare keys still resolve through `REFERENCE/<key>`.
 - `versions`: optional per-Yambo-major shallow overlays for a step.
 
@@ -201,7 +207,7 @@ dependencies = []
 - `--download_only` skips workflows with `requires`.
 
 Currently AlAs, Al_bulk, He, hBN, hBN_2D, Iron_Without-SOC, Nickel and
-PA_chain `GW` require `DFT`. Si_bulk `GW` and `GW-RUNTIME` keep their own
+PA_chain `GW`, and H2 `OPTICS`, require `DFT`. Si_bulk `GW` and `GW-RUNTIME` keep their own
 tarball because their SAVE comes from a different QE calculation than
 Si_bulk/DFT.
 

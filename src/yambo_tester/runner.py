@@ -30,9 +30,12 @@ from .selection import (
     MISSING_EXECUTABLE_RETURNCODE,
     RUNLEVEL_FILTER_REASON,
     RUNLEVEL_FILTER_RETURNCODE,
+    STEP_SKIP_REASON,
+    STEP_SKIP_RETURNCODE,
     UNSUPPORTED_VERSION_REASON,
     UNSUPPORTED_VERSION_RETURNCODE,
     selected_step_names,
+    step_skip_message,
 )
 
 
@@ -348,8 +351,23 @@ def run_test(test, parameters, logger, verbose=False):
     env = thread_env(parameters)  # OMP_NUM_THREADS always set (threaded BLAS/FFT libraries too)
 
     # Loop that launches the subtests
+    skipped = {}  # steps skipped by tests.toml (skip = "<reason>"), and their dependents
     for name, run in subtests:
-        if name not in selected_names:
+        skip_message = step_skip_message(name, run, skipped)
+        if skip_message:
+            skipped[name] = skip_message
+            results[name] = {
+                "returncode": STEP_SKIP_RETURNCODE,
+                "cmd": '',
+                "stdout": None,
+                "stderr": None,
+                "run_dir": str(test['run_dir']),
+                "skip_reason": STEP_SKIP_REASON,
+                "skip_message": skip_message,
+                "runlevel": run.get("runlevel", ""),
+            }
+            local_logger.info(f"{name} skipped: {skip_message}")
+        elif name not in selected_names:
             results[name] = {
                 "returncode": RUNLEVEL_FILTER_RETURNCODE,
                 "cmd": '',

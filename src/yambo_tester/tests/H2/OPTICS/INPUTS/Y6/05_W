@@ -1,0 +1,23 @@
+#
+# Yambo 6 (main) port of the legacy yambo-tests H2/OPTICS input: Xd variables -> OPT_*, Xs -> EM1S_*,
+# Chimod -> TDDFTKernel. Same bands, blocks, energy range, damping and steps as INPUTS/Y5.
+#
+screen                         # Inverse Dielectric/Response Matrix
+X_static                       # Statically Screened Interaction
+dipoles                        # Oscillator strenghts (or dipoles)
+kernel                         # Kernel
+TDDFTKernel= "HARTREE"         # TDDFT Kernel: IP/Hartree/ALDA/LRC/PF/BSfxc
+XTermKind= "none"              # Terminator ("none","BG" Bruneval-Gonze)
+% DipBands
+  1 | 50 |                     # Bands range for dipoles
+%
+% EM1S_BndsRn
+  1 | 50 |                     # Polarization function bands
+%
+EM1S_NGsBlk=  515      RL      # Response block size
+% EM1S_QpntsR
+ 1 | 1 |                       # Transferred momenta
+%
+% EM1S_LongDr
+ 1.000000 | 0.000000 | 0.000000 |        # [cc] Electric Field
+%

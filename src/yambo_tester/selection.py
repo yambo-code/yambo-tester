@@ -1,6 +1,7 @@
 # Copyright (c) 2025 Nicola Spallanzani
 # Licensed under the MIT License. See LICENSE file for details.
 
+STEP_SKIP_RETURNCODE = -9995
 DEPENDENCY_FAILED_RETURNCODE = -9996
 UNSUPPORTED_VERSION_RETURNCODE = -9997
 RUNLEVEL_FILTER_RETURNCODE = -9998
@@ -9,6 +10,25 @@ UNSUPPORTED_VERSION_REASON = "unsupported-yambo-version"
 RUNLEVEL_FILTER_REASON = "runlevel-filter"
 MISSING_EXECUTABLE_REASON = "missing-executable"
 DEPENDENCY_FAILED_REASON = "required-workflow-failed"
+STEP_SKIP_REASON = "step-skip"
+
+
+def step_skip_message(step_name, step, skipped):
+    """
+    Return why a step is skipped by tests.toml, or an empty string when it runs.
+
+    ``skip`` holds the reason as a non-empty string (usually for one Yambo version:
+    set it in the base step and clear it with ``skip = ""`` in a version overlay).
+    A step that depends on a skipped step is skipped too. ``skipped`` maps the
+    already skipped step names to their messages.
+    """
+    reason = step.get("skip", "")
+    if reason:
+        return str(reason)
+    for dependency in step_dependencies(step_name, step):
+        if dependency in skipped:
+            return f"depends on skipped step {dependency}"
+    return ""
 
 
 def normalize_runlevels(runlevels):

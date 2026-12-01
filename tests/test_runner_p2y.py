@@ -1,7 +1,10 @@
 import logging
 import os
+import subprocess
+import sys
 import tarfile
 import tomllib
+from pathlib import Path
 
 from yambo_tester import runner
 from yambo_tester.runner import build_run_command, command_reference_output, download_workflow_tarball, run_test, setup_rundir, stdout_filename
@@ -373,3 +376,82 @@ def test_order_steps_runs_dependencies_first():
     }
 
     assert [name for name, _ in runner.order_steps(config)] == ["00_a2y", "01_init", "02_hf"]
+
+
+def test_run_test_skips_steps_marked_in_tests_toml_and_their_dependents(tmp_path):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "tests.toml").write_text(
+        '[yambo_versions]\n'
+        'supported = ["5", "6"]\n'
+        '[01_bse]\n'
+        'exe = "missing_tool"\n'
+        'output = "01_bse"\n'
+        'dependencies = []\n'
+        'skip = "BSE not available in Yambo 6"\n'
+        '[01_bse.versions."5"]\n'
+        'skip = ""\n'
+        '[02_after]\n'
+        'exe = "missing_tool"\n'
+        'dependencies = ["01_bse"]\n'
+    )
+    parameters = {
+        "mpi": False,
+        "mpi_launcher": None,
+        "nprocs": 1,
+        "omp": False,
+        "thrs": 1,
+        "tollerance": 0.1,
+        "runlevels": [],
+        "yambo_version": "6",
+        "executables": {},
+    }
+    test = {"name": "Demo", "type": "OPTICS", "run_dir": run_dir}
+
+    run_test(test, parameters, logging.getLogger("test-runner-step-skip"))
+    with open(run_dir / "results.toml", "rb") as f:
+        results = tomllib.load(f)
+
+    assert results["01_bse"]["returncode"] == -9995
+    assert results["01_bse"]["skip_reason"] == "step-skip"
+    assert results["01_bse"]["skip_message"] == "BSE not available in Yambo 6"
+    assert results["02_after"]["returncode"] == -9995
+    assert results["02_after"]["skip_message"] == "depends on skipped step 01_bse"
+
+    parameters["yambo_version"] = "5"  # the overlay clears skip: the step runs (here: missing executable)
+    run_test(test, parameters, logging.getLogger("test-runner-step-skip"))
+    with open(run_dir / "results.toml", "rb") as f:
+        results = tomllib.load(f)
+
+    assert results["01_bse"]["returncode"] == -9999
+    assert results["02_after"]["returncode"] == -9999
+
+
+def test_validation_accepts_skipped_step_without_reference_table(tmp_path):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "tests.toml").write_text(
+        '[yambo_versions]\n'
+        'supported = ["5", "6"]\n'
+        '[01_bse]\n'
+        'exe = "yambo"\n'
+        'output = "01_bse"\n'
+        'dependencies = []\n'
+        'skip = "BSE not available in Yambo 6"\n'
+        '[01_bse.versions."5"]\n'
+        'skip = ""\n'
+        '[01_bse.versions."5".reference]\n'
+        '"REFERENCE/Y5/o-01_bse.alpha" = ["o-01_bse.alpha"]\n'
+    )
+    parameters = {"mpi": False, "mpi_launcher": None, "nprocs": 1, "omp": False, "thrs": 1,
+                  "tollerance": 0.1, "runlevels": [], "yambo_version": "6", "executables": {}}
+    run_test({"name": "Demo", "type": "OPTICS", "run_dir": run_dir}, parameters, logging.getLogger("test-runner-step-skip"))
+
+    validation = Path(runner.__file__).parent / "tests"
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--rundir={run_dir}", str(validation)],
+        capture_output=True, text=True,
+    )
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "skipped" in result.stdout and "error" not in result.stdout.lower()
