@@ -263,3 +263,11 @@ Validation exceptions belong in workflow configuration, not Python code. The val
   `ndb.RIM` (`RIM_qpg`).
 - Validation, 1 MPI task, 1 thread, `OPENBLAS_CORETYPE=Haswell`: Yambo 6 r23880 (develop)
   DFT 10/10, GW-OPTICS 11 passed + 8 skipped; Yambo 5.3.0 DFT 9/9, GW-OPTICS 48/48.
+
+## 2026-12-02: legacy suite import (first pass)
+
+- New workflows from the legacy yambo-tests suite: H2/RT, H2/SC, H_chain/2.05 and 2.5,
+  Al111/WORKFLOW, SiH4/WORKFLOW, five CH4 geometries, hBN/GW-OPTICS, with their `DFT` or
+  `DFT-<workflow>` workflows. Details, skipped tests and tarballs to upload:
+  `docs/ai-dev/legacy-import_progress.md`.
+- Final validation in parallel mode: Yambo 5.3.0 and Yambo 6 r23880, every workflow OK.
