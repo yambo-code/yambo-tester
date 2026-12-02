@@ -1,0 +1,68 @@
+# H chain (1D), H-H spacing variant 2.5: optical absorption with the legacy yambo-tests H_chain/2.5
+# inputs: TDDFT-ALDA in r-space through the BSE solver (causal, 3.5 eV scissor), BSE with the SEX
+# kernel with and without RIM, and TDDFT-LRC (alpha = -8) through the Dyson equation.
+# Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread). Legacy references kept where 5.3.0 passes
+# them (SEX BSE eps/eel, RIM, LRC); regenerated: the ALDA spectra (10-36% of the maximum
+# away from the legacy ones; the SEX BSE spectra with the same DFT agree, so the change is in the ALDA
+# kernel), the SEX BSE jdos and the em1s dumps (G-vector ordering of the legacy SAVE).
+# Yambo 5 only: Yambo 6 main has no BSE, and its input for 04_LRC has neither LRC_alpha nor the
+# XfnQP_E scissor of the legacy step.
+
+requires = "DFT-2.5"
+
+[yambo_versions]
+supported = ["5"]
+
+[02_alda_r_space]
+exe = "yambo"
+input = "INPUTS/Y5/02_alda_r_space"
+output = "02_alda_r_space"
+runlevel = "bse"
+dependencies = []
+
+[02_alda_r_space.reference]
+"REFERENCE/Y5/r-02_alda_r_space_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_alda_r_space.eel_q1_diago_alda_bse" = ["o-02_alda_r_space.eel_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_alda_r_space.eps_q1_diago_alda_bse" = ["o-02_alda_r_space.eps_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_alda_r_space.jdos_q1_diago_alda_bse" = ["o-02_alda_r_space.jdos_q1_diago_alda_bse"]
+
+[03_bse]
+exe = "yambo"
+input = "INPUTS/Y5/03_BSE"
+output = "03_BSE"
+runlevel = "bse"
+dependencies = []
+
+[03_bse.reference]
+"REFERENCE/Y5/r-03_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_BSE.eel_q1_diago_bse" = ["o-03_BSE.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE.eps_q1_diago_bse" = ["o-03_BSE.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE.jdos_q1_diago_bse" = ["o-03_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE.ndb.em1s_fragment_1" = ["03_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+
+[03_bse_rim]
+exe = "yambo"
+input = "INPUTS/Y5/03_BSE_RIM"
+output = "03_BSE_RIM"
+runlevel = "bse"
+dependencies = []
+
+[03_bse_rim.reference]
+"REFERENCE/Y5/r-03_BSE_RIM_rim_cut_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_BSE_RIM.eel_q1_diago_bse" = ["o-03_BSE_RIM.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE_RIM.eps_q1_diago_bse" = ["o-03_BSE_RIM.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE_RIM.jdos_q1_diago_bse" = ["o-03_BSE_RIM.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-03_BSE_RIM.ndb.RIM" = ["03_BSE_RIM/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/o-03_BSE_RIM.ndb.em1s_fragment_1" = ["03_BSE_RIM/ndb.em1s_fragment_1", "X_Q_1"]
+
+[04_lrc]
+exe = "yambo"
+input = "INPUTS/Y5/04_LRC"
+output = "04_LRC"
+runlevel = "optics"
+dependencies = []
+
+[04_lrc.reference]
+"REFERENCE/Y5/r-04_LRC_optics_chi_tddft" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_LRC.eel_q1_inv_LRC_dyson" = ["o-04_LRC.eel_q1_inv_LRC_dyson"]
+"REFERENCE/Y5/o-04_LRC.eps_q1_inv_LRC_dyson" = ["o-04_LRC.eps_q1_inv_LRC_dyson"]

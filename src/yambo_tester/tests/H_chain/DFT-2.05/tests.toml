@@ -1,0 +1,30 @@
+# H chain (1D, 2 H per cell, H-H spacing variant 2.05 of the legacy yambo-tests H_chain/2.05) in a
+# 25x25 bohr box, 80 k-points along the chain, 20 bands: ABINIT WFK conversion with a2y. The WFK comes
+# from input/h2_chain.abi (legacy h2_chain.in ported to Abinit 10.4.7; the legacy test has no DFT
+# output to compare with). 01_init is the default setup (the legacy 01_init input has no variables).
+# Y5 references from Yambo 5.3.0; ndb.kindx is the legacy reference, ndb.gops is regenerated (the legacy dump does not match the new shells).
+# Y6 references from Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same G shells (energies to
+# 4e-7 relative); the umklapp G indexes of Qindx/Sindx differ (122 vs 123): a2y 5.3 and 6.0 order the G-vectors differently inside shells of equal |G|. WF and KB references stay per version.
+
+sha256 = "c44c1c7d0c58616dfca9b9dac82c473bfefa62d055245d1a1aca51d20ee46758"
+tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_a2y]
+step_type = "a2y"
+input = "DB/h2_chain_o_DS2_WFK.nc"
+
+[00_a2y.reference]
+"REFERENCE/Y6/o-00_a2y.ns.electrons" = ["SAVE/ns.electrons", "EIGENVALUES"]
+"REFERENCE/Y6/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y6/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[00_a2y.versions."5".reference]
+"REFERENCE/Y5/o-00_a2y.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]
+"REFERENCE/Y5/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y5/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[01_init]
+step_type = "init"

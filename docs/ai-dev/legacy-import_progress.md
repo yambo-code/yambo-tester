@@ -9,9 +9,9 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   legacy executable markers), executable registry for `yambo_rt`/`yambo_sc`/`ypp_*`.
 - [x] H2/RT
 - [x] H2/SC
-- [ ] AlAs/RT
-- [ ] H_chain/2.05
-- [ ] H_chain/2.5
+- [x] AlAs/RT (skipped)
+- [x] H_chain/2.05
+- [x] H_chain/2.5
 - [ ] Al111/WORKFLOW
 - [ ] SiH4/WORKFLOW
 - [ ] Si_wire/OPTICS
@@ -72,3 +72,20 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   - SC: 3 kept, 3 regenerated, 2 dropped. Validation: 24 passed.
   - Duplicate init references (they all check the final SAVE) kept only for the last init.
 - `pytest`: 243 passed, 2 skipped.
+
+### 2026-12-02 (AlAs/RT, H_chain)
+
+- AlAs/RT skipped: its legacy DFT input is the one of the repo AlAs/DFT, but `yambo_rt`
+  stops on the full-symmetry SAVE ("Detected 40 wrong symmetries (out of 48)", "Use ypp -y to
+  repair the symmetry group"). The legacy workflow has no fixsyms step (its SAVE came
+  pre-reduced in the tarball), so the field and options of that step are unknown.
+- H_chain/2.05 and H_chain/2.5: `DFT-2.05` and `DFT-2.5` (ABINIT 10.4.7, legacy
+  `h2_chain.in` ported: `iomode 3`, `prtkbff2 1`, `istwfk2 *1`, KSS dropped; no legacy DFT output
+  to compare with), default init, Y5 and Y6. Tarballs `H_chain_DFT-2.05.tar.gz` (81 MB) and
+  `H_chain_DFT-2.5.tar.gz` (90 MB): WFK with 80 k-points in a 25x25 bohr box. Y5 vs Y6:
+  identical eigenvalues, same shells; for 2.05 the umklapp G indexes differ (a2y ordering).
+- Workflows `2.05` and `2.5` (`requires = "DFT-<v>"`): ALDA r-space BSE, SEX BSE with and
+  without RIM, LRC Dyson. Legacy SEX BSE, RIM and LRC references kept; ALDA spectra (10-36%
+  off), em1s dumps and, for 2.5, the SEX jdos regenerated. Yambo 5 only: Y6 has no BSE, and
+  its LRC input has no `LRC_alpha` nor `XfnQP_E`.
+- Validation: Yambo 5.3.0 DFT 9/9 and workflow 22/22 for both; Yambo 6 r23880 DFT 10/10.

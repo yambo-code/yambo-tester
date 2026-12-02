@@ -1,0 +1,50 @@
+# H chain (1D, two H per cell) along x, 2.5 bohr H-H spacing variant: legacy yambo-tests H_chain/2.5/DFT
+# (h2_chain.in) adapted to Abinit 10 (no .files file): NetCDF WFK (iomode 3, was accesswff 3) with KB
+# form factors (prtkbff) for a2y; kssform/nbandkss (KSS file) are obsolete and dropped; istwfk2 *1.
+# Run from the workflow directory: mpirun -np 1 abinit input/h2_chain.abi
+# The tarball H_chain_DFT-2.5.tar.gz holds DFT-2.5/DB/h2_chain_o_DS2_WFK.nc.
+
+pseudos "psp/1h.pspnc"
+output_file    "output/h2_chain.abo"
+indata_prefix  "DB/h2_chain_i"
+outdata_prefix "DB/h2_chain_o"
+tmpdata_prefix "DB/h2_chain"
+
+iomode 3
+
+ndtset 2   jdtset   1 2
+ nstep1      1000
+ toldfe1    1.0d-12
+ nband1     4
+ iscf1      3
+ prtden1    1
+ kptopt1 1
+ ngkpt1 20 1 1
+ nshiftk1 1
+ shiftk1 0.5 0. 0.
+ istwfk1 10*1
+
+acell  4.5 25 25
+ecut 14
+natom 2
+ntypat 1
+typat  1 1
+znucl 1 1
+
+xcart    1.25 12.5 12.5000
+         3.25  12.5  12.5000
+
+ iscf2     -2
+ getden2   1
+ nband2    20
+ nstep2     3000
+ tolwfr2     1.0d-10
+ occopt2 1
+ kptopt2 1
+ ngkpt2 80 1 1
+ nshiftk2 1
+ symmorphi2 0
+ shiftk2 0. 0.  0.
+ istwfk2 *1
+ prtwf2    1
+ prtkbff2  1
