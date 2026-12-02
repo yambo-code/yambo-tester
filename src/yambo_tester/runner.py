@@ -15,6 +15,7 @@ from .config import get_executable
 from .download import download_test, sha256sum
 from .benchmark import link_save, parallel_lines, patch_input  # benchmark mode: SAVE symlink, input patching
 from .variants import load_variant, rewrite_input  # development-branch input dialects
+from .launcher import binding_args, detect_mpi_flavour  # parallel mode: core binding
 from .template_expansion import expand_workflow_templates, workflow_uses_templates
 from .versioning import (
     DEFAULT_YAMBO_VERSION,
@@ -30,6 +31,8 @@ from .selection import (
     MISSING_EXECUTABLE_RETURNCODE,
     RUNLEVEL_FILTER_REASON,
     RUNLEVEL_FILTER_RETURNCODE,
+    SLOT_EXCEEDED_REASON,
+    SLOT_EXCEEDED_RETURNCODE,
     STEP_SKIP_REASON,
     STEP_SKIP_RETURNCODE,
     UNSUPPORTED_VERSION_REASON,
@@ -82,12 +85,29 @@ def stdout_filename(step_name):
     return f"{step_name}.stdout"
 
 
-def build_run_command(run, parameters):
+def step_cores(run, parameters):
+    """Cores a step uses: its MPI tasks (step nprocs, else the global one) x OpenMP threads."""
+    nprocs = run.get('nprocs', parameters['nprocs']) if parameters.get('mpi') and parameters.get('mpi_launcher') else 1
+    thrs = parameters['thrs'] if parameters.get('omp') else 1
+    return int(nprocs) * int(thrs)
+
+
+def build_run_command(run, parameters, cpus=None):
+    """Command line of a step; `cpus` (parallel mode) binds it to the CPUs of its workflow slot."""
     cmd = []
-    if parameters['mpi'] and parameters['mpi_launcher']:
+    use_mpi = bool(parameters['mpi'] and parameters['mpi_launcher'])
+    if cpus and parameters.get('bind', True):  # parallel mode: pin the step to its slot
+        flavour = detect_mpi_flavour(str(parameters['mpi_launcher'])) if use_mpi else None
+        thrs = parameters['thrs'] if parameters.get('omp') else 1  # cores per rank
+        prefix, mpi_args = binding_args(flavour, cpus, thrs)
+    else:
+        prefix, mpi_args = [], []
+    cmd.extend(prefix)  # taskset -c <cpus>, if any
+    if use_mpi:
         nprocs = run.get('nprocs', parameters['nprocs'])
         np_flag = '-n' if Path(str(parameters['mpi_launcher'])).name == 'srun' else '-np'  # srun takes -n, not -np
         cmd.extend([str(parameters['mpi_launcher']), np_flag, str(nprocs)])  # launcher and task count
+        cmd.extend(mpi_args)  # binding flags of the detected MPI
     executable = get_executable(parameters, run['exe'])
     if executable is None:
         raise FileNotFoundError(f"{run['exe']}: executable not available.")
@@ -278,7 +298,8 @@ def setup_rundir(test, parameters, logger):
     return test_dir, run_dir
 
 
-def run_test(test, parameters, logger, verbose=False):
+def run_test(test, parameters, logger, verbose=False, cpus=None):
+    """Run the steps of a workflow; `cpus` (parallel mode) is the core slot of the workflow."""
     this_test = f"[{test['name']}/{test['type']}]"
     local_logger = setup_test_logger(test['run_dir'])
 
@@ -378,6 +399,21 @@ def run_test(test, parameters, logger, verbose=False):
                 "runlevel": run.get("runlevel", ""),
             }
             local_logger.info(f"{name} skipped by runlevel selection")
+        elif cpus and step_cores(run, parameters) > len(cpus):  # parallel mode: does not fit the slot
+            message = f"needs {step_cores(run, parameters)} cores, workflow slot has {len(cpus)}"
+            skipped[name] = message  # its dependents are skipped too
+            results[name] = {
+                "returncode": SLOT_EXCEEDED_RETURNCODE,
+                "cmd": '',
+                "stdout": None,
+                "stderr": None,
+                "run_dir": str(test['run_dir']),
+                "skip_reason": SLOT_EXCEEDED_REASON,
+                "skip_message": message,
+                "runlevel": run.get("runlevel", ""),
+            }
+            local_logger.warning(f"{name} skipped: {message}")
+            logger.warning(f"{this_test} {name} skipped: {message}")
         elif get_executable(parameters, run['exe']):
             
             # Execution of any actions
@@ -400,7 +436,7 @@ def run_test(test, parameters, logger, verbose=False):
                             local_logger.warning(f"{this_test} action failed: {cmd}")
 
             # Generation of the command line for the test
-            cmd = build_run_command(run, parameters)
+            cmd = build_run_command(run, parameters, cpus)
 
             # Launching the test
             logger.info(f"{this_test} Launching {name}")

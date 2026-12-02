@@ -1,6 +1,7 @@
 # Copyright (c) 2025 Nicola Spallanzani
 # Licensed under the MIT License. See LICENSE file for details.
 
+SLOT_EXCEEDED_RETURNCODE = -9994  # parallel mode: step needs more cores than its workflow slot
 STEP_SKIP_RETURNCODE = -9995
 DEPENDENCY_FAILED_RETURNCODE = -9996
 UNSUPPORTED_VERSION_RETURNCODE = -9997
@@ -11,6 +12,7 @@ RUNLEVEL_FILTER_REASON = "runlevel-filter"
 MISSING_EXECUTABLE_REASON = "missing-executable"
 DEPENDENCY_FAILED_REASON = "required-workflow-failed"
 STEP_SKIP_REASON = "step-skip"
+SLOT_EXCEEDED_REASON = "parallel-slot-exceeded"
 
 
 def step_skip_message(step_name, step, skipped):

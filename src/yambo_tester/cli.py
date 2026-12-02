@@ -9,6 +9,7 @@ from .log import setup_logging
 from .config import load_config, check_parameters
 from .runner import download_workflow_tarball, setup_rundir, run_test, run_pytest, workflow_requires
 from .selection import expand_workflow_requirements
+from .parallel import download_tarballs, run_parallel  # --parallel
 from .benchmark import collect, prepare_jobs, submit  # benchmark mode
 
 
@@ -111,6 +112,12 @@ def set_cl_args(config):
     parser.add_argument('--nodes',  # set inside benchmark jobs
                         help='Node count of this benchmark run: patches the [benchmark] parallel strategy into the inputs.',
                         type=int, dest='nodes')
+    parallel_group = parser.add_argument_group('parallel mode', 'Run workflows at the same time on disjoint cores ([parallel] in config.toml).')
+    parallel_group.add_argument('--parallel', help='Run independent workflows in parallel.', dest='parallel', action='store_true')
+    parallel_group.add_argument('--max-cores', help='Core budget for all running workflows (0: every core in --cores).',
+                                type=int, dest='max_cores')
+    parallel_group.add_argument('--cores', help='"auto" or a CPU list such as "0-7" for the workflows.', type=str, dest='cores')
+    parallel_group.add_argument('--no-bind', help='Do not bind steps to their cores.', dest='bind', action='store_false', default=None)
     parser.add_argument('--exe',
                         help='Executable override in KEY=VALUE form. May be repeated.',
                         type=parse_executable_override,
@@ -118,6 +125,12 @@ def set_cl_args(config):
                         dest='executables')
     args = parser.parse_args()
 
+    config.setdefault('parallel', {})
+    for arg in ('max_cores', 'cores', 'bind'):  # [parallel] overrides
+        val = getattr(args, arg)
+        if val is not None:
+            config['parallel'][arg] = val
+        delattr(args, arg)
     for arg, val in args.__dict__.items():
         if arg == 'executables':
             continue
@@ -178,7 +191,9 @@ def main():
         if (test_name, test_type) not in selected:
             logger.info(f"[{test_name}/{test_type}] Added: required by another selected workflow")
 
-    if parameters['donly']:
+    if parameters['donly'] and parameters.get('parallel'):  # concurrent downloads
+        download_tarballs(workflows, {workflow: parameters for workflow in workflows}, logger)
+    elif parameters['donly']:
         for test_name, test_type in workflows:
             test = {'name': test_name, 'type': test_type}
             tar_file, process = download_workflow_tarball(test, parameters, logger)
@@ -187,13 +202,20 @@ def main():
                 if retcode != 0:
                     raise RuntimeError(f"Download of tarball {tar_file} failed.")
     else:
+        # Parameters of each workflow: a required workflow runs in full (its SAVE is needed)
+        workflow_parameters = {}
+        for test_name, test_type in workflows:
+            workflow_parameters[(test_name, test_type)] = parameters
+            if (test_name, test_type) in required and parameters.get('runlevels'):
+                workflow_parameters[(test_name, test_type)] = dict(parameters, runlevels=[])
+                logger.info(f"[{test_name}/{test_type}] Runlevel selection ignored: required by another workflow")
+        if parameters.get('parallel'):  # concurrent workflows on disjoint cores
+            run_parallel(workflows, requires_of, workflow_parameters, config['parallel'], parameters, logger)
+            return
         # Running the tests
         for test_name, test_type in workflows:
             test = {'name': test_name, 'type': test_type}
-            test_parameters = parameters
-            if (test_name, test_type) in required and parameters.get('runlevels'):
-                test_parameters = dict(parameters, runlevels=[])  # its SAVE is needed: run every step
-                logger.info(f"[{test_name}/{test_type}] Runlevel selection ignored: required by another workflow")
+            test_parameters = workflow_parameters[(test_name, test_type)]
             logger.info(f"[{test_name}/{test_type}] Starting test")
             test['test_dir'], test['run_dir']  = setup_rundir(test, test_parameters, logger)
             local_logger = run_test(test, test_parameters, logger, verbose=parameters['verbose'])

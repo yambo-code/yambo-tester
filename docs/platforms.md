@@ -34,6 +34,14 @@ Runs:
   `cache_dir = "<WORK>/cache"`. New `<system>_DFT.tar.gz` tarballs go in the
   cache; their DFT calculations are kept in `<WORK>/ABINIT/<system>` and
   `<WORK>/QE`.
+- Parallel mode (`--parallel`, see `README.md`): the pool is at most `0-15`
+  (one CPU per physical core; CPUs `N` and `N+16` are hyperthread siblings).
+  Use `mpi_launcher = "mpirun"`, not a binding wrapper such as `mpirun_cores`,
+  so that `yambo-tester` binds each workflow to its own cores; checked with
+  Open MPI 5.0.8 (gcc stack) and HPC-X 4.1.7 (nvhpc stack). A typical setting
+  is `nprocs = 2`, `thrs = 1`, `max_cores = 8` (four workflows at once), which
+  leaves the other cores to other users. `OPENBLAS_CORETYPE=Haswell` is still
+  needed and reaches every child process.
 
 Choosing the Yambo build:
 

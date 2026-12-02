@@ -202,6 +202,69 @@ requires = "DFT"  # starts from the SAVE of <system>/DFT
   reason `required-workflow-failed`; the failure itself is reported by the
   required workflow.
 
+### Parallel Execution
+
+On a machine with many cores, `--parallel` runs independent workflows at the
+same time, each on its own set of cores. It is off by default; without it the
+workflows run one after the other as before.
+
+```bash
+yambo-tester --parallel --max-cores 8
+```
+
+Each workflow gets a fixed slot of `nprocs x thrs` cores (`thrs` only when Yambo
+has OpenMP) and keeps it until it ends, so with `nprocs = 2`, `thrs = 1` and
+8 cores four workflows run at once. Options come from the `[parallel]` table of
+`config.toml`, and each can be overridden on the command line:
+
+```toml
+[parallel]          # used only with --parallel
+max_cores = 0       # core budget for all running workflows; 0 = every core in `cores`
+cores = "auto"      # "auto" or a CPU list such as "0-7" or "0-3,8-11"
+busy_threshold = 50 # auto: a core loaded above this percent (over ~1 s) is busy
+bind = true         # false: no binding flags (e.g. with a custom mpi_launcher wrapper)
+```
+
+| Option | Command line |
+| --- | --- |
+| enable | `--parallel` |
+| `max_cores` | `--max-cores N` |
+| `cores` | `--cores LIST` |
+| `bind = false` | `--no-bind` |
+
+- **Cores.** The pool holds one CPU per physical core (the first hyperthread).
+  `cores = "auto"` drops the cores that are busy when the run starts: loaded
+  above `busy_threshold`, or bound to a running process of any user. An
+  explicit list must be within the CPUs `yambo-tester` may use. `max_cores`
+  keeps the first cores of the pool. A slot larger than the pool stops the
+  run before any workflow starts.
+- **Binding.** Each step is pinned to the cores of its workflow, so concurrent
+  `mpirun` calls do not land on the same cores. The flags follow the MPI found
+  by `<mpi_launcher> --version`: Open MPI 5
+  (`--map-by pe-list=<cpus>:ordered --bind-to core`), Open MPI 4.1 / HPC-X
+  (`--cpu-list <cpus> --bind-to cpu-list:ordered`), otherwise
+  `taskset -c <cpus>` before the command (also without MPI). With more than one
+  thread per rank, every rank is bound to the whole slot. No flags are added
+  for `srun`, for a wrapper script used as `mpi_launcher` (a script not named
+  `mpirun`/`mpiexec`), or with `bind = false`; a warning says that concurrent
+  workflows may then share cores.
+- **Steps larger than the slot.** A step whose own `nprocs` (times `thrs`)
+  exceeds the slot is skipped, with its dependent steps, and reported as
+  skipped with reason `parallel-slot-exceeded`. For example the 4-task steps
+  of Si_bulk/GW-RUNTIME are skipped with a 2-core slot.
+- **Dependencies.** A workflow with `requires` starts when its required
+  workflow has finished; independent workflows start in the usual run order as
+  soon as a slot is free.
+- **Downloads.** Missing tarballs are downloaded first, up to four at a time
+  (also with `--download_only --parallel`). A failed download is removed from
+  the cache.
+- **Output.** Each workflow runs in its own process and writes its output to
+  `<scratch>/<label>/<system>_<workflow>.console.log`. The console shows one
+  line when a workflow starts and one when it ends (time, status, pytest
+  counts); the whole output of a workflow is printed as one block when it ends,
+  so workflows never interleave. A summary table closes the run, also after
+  Ctrl-C.
+
 ### Scratch and Cache Directories
 
 If the `scratch` and `cache` directories specified in the configuration do **not** already exist, they will be **automatically created** by `yambo-tester`.
@@ -363,7 +426,7 @@ The following features and improvements are planned for future releases of yambo
 - [x] Support for project-specific executables (e.g., yambo_rt, ypp_rt, etc.).
 - [ ] Publishing the package on PyPI, allowing installation via pip install yambo-tester and integration into CI pipelines without local cloning.
 - [x] Generation of a final test report suitable for upload to a web portal or dashboard, enabling remote monitoring of test outcomes.
-- [ ] Parallel execution of tests using the `concurrent.futures.ProcessPoolExecutor` module
+- [x] Parallel execution of tests (`--parallel`, one process per workflow on disjoint cores)
 - [x] Definition of keys in tests.toml files for specific selections of tests types
 - [x] Add support for different Yambo versions
 - [x] Add support for internal definition of OMP_NUM_THREADS variable

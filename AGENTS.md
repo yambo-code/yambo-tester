@@ -21,6 +21,9 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - `src/yambo_tester/log.py`: logging setup.
 - `src/yambo_tester/runner.py`: run-directory setup, Yambo command execution, and pytest launch.
 - `src/yambo_tester/selection.py`: runlevel filtering, dependency expansion, and intentional skip markers.
+- `src/yambo_tester/parallel.py`: `--parallel` mode: workflow scheduler on disjoint core slots, child process per workflow, concurrent downloads, summary.
+- `src/yambo_tester/resources.py`: CPU core pool (`auto` detection of free cores, one CPU per physical core).
+- `src/yambo_tester/launcher.py`: MPI flavour detection and per-step core-binding flags.
 - `src/yambo_tester/versioning.py`: Yambo major-version normalization plus workflow and step metadata overlays.
 - `src/yambo_tester/data/config.toml`: packaged default/template config.
 - `src/yambo_tester/reference_compare.py`: shared numeric reference-comparison helpers.

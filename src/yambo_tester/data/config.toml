@@ -35,6 +35,12 @@ threads = 0         # OpenMP threads per task (0: from the workflow [benchmark])
 nodes = []          # node counts to run (empty: from the workflow [benchmark])
 template = ""       # own sbatch template (empty: packaged data/slurm_job.sh)
 
+[parallel]          # used only with --parallel (options can be overridden on the command line)
+max_cores = 0       # core budget for all running workflows; 0 = every core in `cores`
+cores = "auto"      # "auto" (free cores, one CPU per physical core) or a CPU list such as "0-7"
+busy_threshold = 50 # auto: a core loaded above this percent (over ~1 s) is busy
+bind = true         # false: no binding flags (e.g. with a custom mpi_launcher wrapper)
+
 [tests]
 Al_bulk = ["DFT", "GW-OPTICS", "ELPH"]
 PA_chain = ["DFT", "PA_chain"]

@@ -26,6 +26,7 @@ from yambo_tester.selection import (
     DEPENDENCY_FAILED_RETURNCODE,
     MISSING_EXECUTABLE_RETURNCODE,
     RUNLEVEL_FILTER_RETURNCODE,
+    SLOT_EXCEEDED_RETURNCODE,
     STEP_SKIP_RETURNCODE,
     UNSUPPORTED_VERSION_RETURNCODE,
 )
@@ -195,6 +196,7 @@ def pytest_generate_tests(metafunc):
                 UNSUPPORTED_VERSION_RETURNCODE,
                 DEPENDENCY_FAILED_RETURNCODE,
                 STEP_SKIP_RETURNCODE,
+                SLOT_EXCEEDED_RETURNCODE,
             }
             for r, o in val.get('reference', {}).items():  # a step may have no references (e.g. skipped for this version)
                 ref_spec = normalize_reference(o)
@@ -235,6 +237,8 @@ def test_runs_ok(run_item):
         pytest.skip("Test skipped because the required workflow failed")
     elif info["returncode"] == STEP_SKIP_RETURNCODE:
         pytest.skip(f"Step skipped by tests.toml: {info.get('skip_message', '')}")
+    elif info["returncode"] == SLOT_EXCEEDED_RETURNCODE:
+        pytest.skip(f"Step skipped in parallel mode: {info.get('skip_message', '')}")
     else:
         assert info["returncode"] == 0, f"Subtest {name} failed: {info['stderr']}"
 
