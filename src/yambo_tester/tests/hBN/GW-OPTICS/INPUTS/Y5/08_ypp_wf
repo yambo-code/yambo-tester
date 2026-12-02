@@ -1,0 +1,23 @@
+#  __      __   ______   __       __  _______    ______     
+# |  \    /  \ /      \ |  \     /  \|       \  /      \    
+#  \$$\  /  $$|  $$$$$$\| $$\   /  $$| $$$$$$$\|  $$$$$$\   
+#   \$$\/  $$ | $$__| $$| $$$\ /  $$$| $$__/ $$| $$  | $$   
+#    \$$  $$  | $$    $$| $$$$\  $$$$| $$    $$| $$  | $$   
+#     \$$$$   | $$$$$$$$| $$\$$ $$ $$| $$$$$$$\| $$  | $$   
+#     | $$    | $$  | $$| $$ \$$$| $$| $$__/ $$| $$__/ $$   
+#     | $$    | $$  | $$| $$  \$ | $$| $$    $$ \$$    $$   
+#      \$$     \$$   \$$ \$$      \$$ \$$$$$$$   \$$$$$$    
+#                                                           
+#               Version 3.4.1 Revision 4102                 
+#                http://www.yambo-code.org                  
+#
+wavefunction                 # [R] Wavefunction
+electrons                    # [R] Electrons (and holes)
+Format= "g"                  # Output format [(c)ube/(g)nuplot/(x)crysden]
+Direction= "12"              # [rlu] [1/2/3] for 1d or [12/13/23] for 2d [123] for 3D
+FFTGvecs=  3473        RL    # [FFT] Plane-waves
+NormToOne                      # Normalize to one the maximum value of the plot
+Degen_Step=   0.0100   eV    # Maximum energy separation of two degenerate states
+%QPkrange                    #  generalized Kpoint/Band indices
+  1|  1|  1| 1|
+%

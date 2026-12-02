@@ -22,9 +22,9 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
 - [x] CH4/Distorted_B
 - [x] CH4/Symmetric
 - [x] CH4/Symmetric_b3lyp
-- [ ] Black-Phosphorus/RT
-- [ ] GaAs/NonUniformK
-- [ ] hBN/GW-OPTICS
+- [x] Black-Phosphorus/RT (skipped)
+- [x] GaAs/NonUniformK (skipped)
+- [x] hBN/GW-OPTICS (Y5; Y6 port pending)
 - [ ] GaAs001-c4x4/YAMBO
 - [ ] Final: docs, parallel run of all new workflows, skip report.
 
@@ -138,3 +138,20 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   the three affected CH4 workflows were rebuilt.
 - Validation (parallel mode, 1 core per workflow): Y5 all OK (DFT 9/9, workflows 40/66/40/59/50);
   Y6 DFT 10/10.
+
+### 2026-12-02 (Black-Phosphorus/RT, GaAs/NonUniformK, hBN/GW-OPTICS)
+
+- Black-Phosphorus/RT skipped: a `do_it.sh` builds part of the inputs (steps 10/11 templated on
+  `TIME`) and extra `eq`/`neq`/`dips` folders outside the step sequence; scf and nscf use
+  different `pseudo_dir` and k grids.
+- GaAs/NonUniformK skipped: scf and nscf have different QE prefixes (`gs_converged`,
+  `sampling_1k-maxfreq`), so the nscf needs an undocumented copy of the scf data.
+- hBN/GW-OPTICS: `DFT-GW-OPTICS` (legacy Abinit 5.6.4 input, etotal identical with Abinit
+  10.4.7; tarball 11 MB; Y5 and Y6 references, umklapp indexes differ by the a2y ordering) and
+  `GW-OPTICS` with 57 of the 63 legacy steps (39 yambo, 18 ypp). Not imported:
+  `04_BSE_restart` (restarts from a BSE database interrupted on purpose and shipped in the
+  legacy folder) and the four ypp exciton sort steps (the legacy driver ran `ypp -e s`; the input
+  alone does nothing in 5.3.0). Exciton wavefunction plots: reports only (1D/2D outputs are
+  empty with 5.3.0, xsf/cube are not columns). About 270 legacy references kept, 37
+  regenerated. Validation Y5: DFT 9/9, GW-OPTICS 363 passed; Y6 DFT 10/10. The Y6 port of the
+  GW and IP/RPA steps (about 7 inputs) is still to do.

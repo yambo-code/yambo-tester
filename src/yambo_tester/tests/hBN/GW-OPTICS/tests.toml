@@ -1,0 +1,879 @@
+# Bulk hBN, legacy yambo-tests hBN/GW-OPTICS: COHSEX, HF and GW-PPA, BSE (diagonalization, Haydock,
+# SLEPc with many coupling solvers, ALDA, Hartree, HF, e-h range, QP shifts, velocity gauge, at q = 0
+# and at all q), ypp post-processing (dipoles, exciton amplitudes, wavefunction plots, density, WF,
+# exciton interpolation). Starts from the SAVE of hBN/DFT-GW-OPTICS.
+# Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread); legacy references kept where 5.3.0 passes
+# them (about 270), the others regenerated (spectra within 10% of the legacy ones, database dumps
+# with the new G ordering); the ypp interpolation output is now excitons_interpolated.
+# Not imported: 04_BSE_restart (it restarts from a BSE database interrupted on purpose and shipped in
+# the legacy folder) and the ypp exciton sort steps (06_ypp_sort*, 14_ypp_sort*: the legacy driver
+# ran them as "ypp -e s"; with the input alone Yambo 5.3.0 does nothing). For the exciton
+# wavefunction plots only the reports are checked: the 1D/2D plots are empty with Yambo 5.3.0 and
+# xsf/cube files are not numeric columns.
+# Yambo 5 only for now: the GW and IP/RPA steps can be ported to Yambo 6 (the BSE and exciton ypp
+# steps would be skipped there).
+
+requires = "DFT-GW-OPTICS"
+
+[yambo_versions]
+supported = ["5"]
+
+[02_cohsex]
+exe = "yambo"
+input = "INPUTS/Y5/02_COHSEX"
+output = "02_COHSEX"
+runlevel = "qp"
+dependencies = []
+
+[02_cohsex.reference]
+"REFERENCE/Y5/r-02_COHSEX_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_COHSEX.ndb.HF_and_locXC" = ["02_COHSEX/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_COHSEX.ndb.QP" = ["02_COHSEX/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_COHSEX.ndb.em1s_fragment_1" = ["02_COHSEX/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-02_COHSEX.qp" = ["o-02_COHSEX.qp"]
+
+[02_cohsex_empty]
+exe = "yambo"
+input = "INPUTS/Y5/02_COHSEX_EMPTY"
+output = "02_COHSEX_EMPTY"
+flags = "02_COHSEX"
+runlevel = "qp"
+dependencies = ["02_cohsex"]
+
+[02_cohsex_empty.reference]
+"REFERENCE/Y5/r-02_COHSEX_EMPTY_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY.ndb.QP" = ["02_COHSEX_EMPTY/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY.qp" = ["o-02_COHSEX_EMPTY.qp"]
+
+[02_cohsex_empty_few]
+exe = "yambo"
+input = "INPUTS/Y5/02_COHSEX_EMPTY_FEW"
+output = "02_COHSEX_EMPTY_FEW"
+flags = "02_COHSEX"
+runlevel = "qp"
+dependencies = ["02_cohsex"]
+
+[02_cohsex_empty_few.reference]
+"REFERENCE/Y5/r-02_COHSEX_EMPTY_FEW_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.ndb.QP" = ["02_COHSEX_EMPTY_FEW/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.qp" = ["o-02_COHSEX_EMPTY_FEW.qp"]
+
+[02_hf]
+exe = "yambo"
+input = "INPUTS/Y5/02_HF"
+output = "02_HF"
+runlevel = "qp"
+dependencies = []
+
+[02_hf.reference]
+"REFERENCE/Y5/r-02_HF_HF_and_locXC" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_HF.hf" = ["o-02_HF.hf"]
+"REFERENCE/Y5/o-02_HF.ndb.HF_and_locXC" = ["02_HF/ndb.HF_and_locXC", "Sx", "Vxc"]
+
+[03_qp]
+exe = "yambo"
+input = "INPUTS/Y5/03_QP"
+output = "03_QP"
+runlevel = "qp"
+dependencies = []
+
+[03_qp.reference]
+"REFERENCE/Y5/r-03_QP_HF_and_locXC_gw0_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_QP.ndb.HF_and_locXC" = ["03_QP/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-03_QP.ndb.QP" = ["03_QP/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-03_QP.ndb.pp_fragment_1" = ["03_QP/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-03_QP.qp" = ["o-03_QP.qp"]
+
+[04_bse]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE"
+output = "04_BSE"
+runlevel = "bse"
+dependencies = []
+
+[04_bse.reference]
+"REFERENCE/Y5/r-04_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE.eel_q1_diago_bse" = ["o-04_BSE.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE.eps_q1_diago_bse" = ["o-04_BSE.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE.jdos_q1_diago_bse" = ["o-04_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE.ndb.em1s_fragment_1" = ["04_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+
+[04_bsepstretch]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE+stretch"
+output = "04_BSE+stretch"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bsepstretch.reference]
+"REFERENCE/Y5/r-04_BSE+stretch_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE+stretch.eel_q1_diago_bse" = ["o-04_BSE+stretch.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE+stretch.eps_q1_diago_bse" = ["o-04_BSE+stretch.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE+stretch.jdos_q1_diago_bse" = ["o-04_BSE+stretch.jdos_q1_diago_bse"]
+
+[04_bse_alda]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_ALDA"
+output = "04_BSE_ALDA"
+runlevel = "bse"
+dependencies = []
+
+[04_bse_alda.reference]
+"REFERENCE/Y5/r-04_BSE_ALDA_optics_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_ALDA.eel_q1_diago_alda_bse" = ["o-04_BSE_ALDA.eel_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_BSE_ALDA.eps_q1_diago_alda_bse" = ["o-04_BSE_ALDA.eps_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_BSE_ALDA.jdos_q1_diago_alda_bse" = ["o-04_BSE_ALDA.jdos_q1_diago_alda_bse"]
+
+[04_bse_cpl]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_CPL"
+output = "04_BSE_CPL"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_cpl.reference]
+"REFERENCE/Y5/r-04_BSE_CPL_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_CPL.eel_q1_diago_bse" = ["o-04_BSE_CPL.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_CPL.eps_q1_diago_bse" = ["o-04_BSE_CPL.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_CPL.jdos_q1_diago_bse" = ["o-04_BSE_CPL.jdos_q1_diago_bse"]
+
+[04_bse_eh_range]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_EH_range"
+output = "04_BSE_EH_range"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_eh_range.reference]
+"REFERENCE/Y5/r-04_BSE_EH_range_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_EH_range.eel_q1_diago_bse" = ["o-04_BSE_EH_range.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_EH_range.eps_q1_diago_bse" = ["o-04_BSE_EH_range.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_EH_range.jdos_q1_diago_bse" = ["o-04_BSE_EH_range.jdos_q1_diago_bse"]
+
+[04_bse_hf]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_HF"
+output = "04_BSE_HF"
+runlevel = "bse"
+dependencies = []
+
+[04_bse_hf.reference]
+"REFERENCE/Y5/r-04_BSE_HF_optics_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_HF.eel_q1_diago_bse" = ["o-04_BSE_HF.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_HF.eps_q1_diago_bse" = ["o-04_BSE_HF.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_HF.jdos_q1_diago_bse" = ["o-04_BSE_HF.jdos_q1_diago_bse"]
+
+[04_bse_hartree]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_Hartree"
+output = "04_BSE_Hartree"
+runlevel = "bse"
+dependencies = []
+
+[04_bse_hartree.reference]
+"REFERENCE/Y5/r-04_BSE_Hartree_optics_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_Hartree.eel_q1_diago_bse" = ["o-04_BSE_Hartree.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_Hartree.eps_q1_diago_bse" = ["o-04_BSE_Hartree.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_Hartree.jdos_q1_diago_bse" = ["o-04_BSE_Hartree.jdos_q1_diago_bse"]
+
+[04_bse_slepc]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_SLEPC"
+output = "04_BSE_SLEPC"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc.reference]
+"REFERENCE/Y5/r-04_BSE_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_SLEPC.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_target]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_SLEPC_TARGET"
+output = "04_BSE_SLEPC_TARGET"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_target.reference]
+"REFERENCE/Y5/r-04_BSE_SLEPC_TARGET_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_wrbswf]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_SLEPC_WRbsWF"
+output = "04_BSE_SLEPC_WRbsWF"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_wrbswf.reference]
+"REFERENCE/Y5/r-04_BSE_SLEPC_WRbsWF_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse"]
+
+[04_bse_io_all_steps]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_io_all_steps"
+output = "04_BSE_io_all_steps"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_io_all_steps.reference]
+"REFERENCE/Y5/r-04_BSE_io_all_steps_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_io_all_steps.eel_q1_diago_bse" = ["o-04_BSE_io_all_steps.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_io_all_steps.eps_q1_diago_bse" = ["o-04_BSE_io_all_steps.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_io_all_steps.jdos_q1_diago_bse" = ["o-04_BSE_io_all_steps.jdos_q1_diago_bse"]
+
+[04_bse_slepc_cpl_expl_gruning]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_expl_Gruning"
+output = "04_bse_slepc_cpl_expl_Gruning"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_expl_gruning.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Gruning_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_expl_projected]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_expl_Projected"
+output = "04_bse_slepc_cpl_expl_Projected"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_expl_projected.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Projected_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_expl_shao]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_expl_Shao"
+output = "04_bse_slepc_cpl_expl_Shao"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_expl_shao.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Shao_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_expl_shao_shiftinv]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_expl_Shao_ShiftInv"
+output = "04_bse_slepc_cpl_expl_Shao_ShiftInv"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_expl_shao_shiftinv.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Shao_ShiftInv_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_shell_gruning]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_shell_Gruning"
+output = "04_bse_slepc_cpl_shell_Gruning"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_shell_gruning.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Gruning_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_shell_projected]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_shell_Projected"
+output = "04_bse_slepc_cpl_shell_Projected"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_shell_projected.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Projected_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse"]
+
+[04_bse_slepc_cpl_shell_shao]
+exe = "yambo"
+input = "INPUTS/Y5/04_bse_slepc_cpl_shell_Shao"
+output = "04_bse_slepc_cpl_shell_Shao"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[04_bse_slepc_cpl_shell_shao.reference]
+"REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Shao_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse"]
+
+[05_bsepqp]
+exe = "yambo"
+input = "INPUTS/Y5/05_BSE+QP"
+output = "05_BSE+QP"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[05_bsepqp.reference]
+"REFERENCE/Y5/r-05_BSE+QP_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE+QP.03_QP.data" = ["o-05_BSE+QP.03_QP.data"]
+"REFERENCE/Y5/o-05_BSE+QP.03_QP.fit" = ["o-05_BSE+QP.03_QP.fit"]
+"REFERENCE/Y5/o-05_BSE+QP.eel_q1_diago_bse" = ["o-05_BSE+QP.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP.eps_q1_diago_bse" = ["o-05_BSE+QP.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP.jdos_q1_diago_bse" = ["o-05_BSE+QP.jdos_q1_diago_bse"]
+
+[05_bsepqp_vel]
+exe = "yambo"
+input = "INPUTS/Y5/05_BSE+QP_vel"
+output = "05_BSE+QP_vel"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[05_bsepqp_vel.reference]
+"REFERENCE/Y5/r-05_BSE+QP_vel_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.data" = ["o-05_BSE+QP_vel.03_QP.data"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.fit" = ["o-05_BSE+QP_vel.03_QP.fit"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.eel_q1_diago_bse" = ["o-05_BSE+QP_vel.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.eps_q1_diago_bse" = ["o-05_BSE+QP_vel.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.jdos_q1_diago_bse" = ["o-05_BSE+QP_vel.jdos_q1_diago_bse"]
+
+[05_bse_slepc_cpl]
+exe = "yambo"
+input = "INPUTS/Y5/05_BSE_SLEPC_cpl"
+output = "05_BSE_SLEPC_cpl"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[05_bse_slepc_cpl.reference]
+"REFERENCE/Y5/r-05_BSE_SLEPC_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse" = ["o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse"]
+
+[05_bse_cpl]
+exe = "yambo"
+input = "INPUTS/Y5/05_BSE_cpl"
+output = "05_BSE_cpl"
+flags = "04_BSE"
+runlevel = "bse"
+dependencies = ["04_bse"]
+
+[05_bse_cpl.reference]
+"REFERENCE/Y5/r-05_BSE_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE_cpl.eel_q1_diago_bse" = ["o-05_BSE_cpl.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE_cpl.eps_q1_diago_bse" = ["o-05_BSE_cpl.eps_q1_diago_bse"]
+
+[05_bse_pp_screen]
+exe = "yambo"
+input = "INPUTS/Y5/05_BSE_pp_screen"
+output = "05_BSE_pp_screen"
+flags = "03_QP"
+runlevel = "bse"
+dependencies = ["03_qp"]
+
+[05_bse_pp_screen.reference]
+"REFERENCE/Y5/r-05_BSE_pp_screen_optics_bss_bse_em1d_ppa" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE_pp_screen.eel_q1_diago_bse" = ["o-05_BSE_pp_screen.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE_pp_screen.eps_q1_diago_bse" = ["o-05_BSE_pp_screen.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE_pp_screen.jdos_q1_diago_bse" = ["o-05_BSE_pp_screen.jdos_q1_diago_bse"]
+
+[05_ypp_el_dipoles]
+exe = "ypp"
+input = "INPUTS/Y5/05_ypp_el_dipoles"
+output = "05_ypp_el_dipoles"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[05_ypp_el_dipoles.reference]
+"REFERENCE/Y5/r-05_ypp_el_dipoles_dipoles" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_ypp_el_dipoles.electronic_dipoles" = ["o-05_ypp_el_dipoles.electronic_dipoles"]
+
+[05_ypp_exc_dipoles]
+exe = "ypp"
+input = "INPUTS/Y5/05_ypp_exc_dipoles"
+output = "05_ypp_exc_dipoles"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[05_ypp_exc_dipoles.reference]
+"REFERENCE/Y5/r-05_ypp_exc_dipoles_dipoles" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_1" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_1"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_2" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_2"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_3" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_3"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_4" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_4"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4"]
+
+[06_ypp_exc_amplitude]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_amplitude"
+output = "06_ypp_exc_amplitude"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_amplitude.reference]
+"REFERENCE/Y5/r-06_ypp_exc_amplitude_excitons_amplitude" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_1" = ["o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2"]
+
+[06_ypp_exc_amplitude_slepc]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_amplitude_SLEPC"
+output = "06_ypp_exc_amplitude_SLEPC"
+flags = "04_BSE_SLEPC_WRbsWF"
+runlevel = "ypp"
+dependencies = ["04_bse_slepc_wrbswf"]
+
+[06_ypp_exc_amplitude_slepc.reference]
+"REFERENCE/Y5/r-06_ypp_exc_amplitude_SLEPC_excitons_amplitude" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_1" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2"]
+
+[06_ypp_exc_wfs_fh_plot_gnu1d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_fh_plot_gnu1D"
+output = "06_ypp_exc_wfs_fh_plot_gnu1D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_fh_plot_gnu1d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_fh_plot_gnu1D_excitons_freehole_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_cub3d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_cub3D"
+output = "06_ypp_exc_wfs_plot_cub3D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_cub3d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_cub3D_excitons_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_gnu1d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_gnu1D"
+output = "06_ypp_exc_wfs_plot_gnu1D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_gnu1d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_gnu1D_excitons_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_gnu2d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_gnu2D"
+output = "06_ypp_exc_wfs_plot_gnu2D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_gnu2d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_gnu2D_excitons_freehole_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_xcr2d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_xcr2D"
+output = "06_ypp_exc_wfs_plot_xcr2D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_xcr2d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_xcr2D_excitons_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_xcr3d]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_xcr3D"
+output = "06_ypp_exc_wfs_plot_xcr3D"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_xcr3d.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_xcr3D_excitons_freehole_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_xcr3d_slepc]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_xcr3D_SLEPC"
+output = "06_ypp_exc_wfs_plot_xcr3D_SLEPC"
+flags = "04_BSE_SLEPC_WRbsWF"
+runlevel = "ypp"
+dependencies = ["04_bse_slepc_wrbswf"]
+
+[06_ypp_exc_wfs_plot_xcr3d_slepc.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_xcr3D_SLEPC_excitons_freehole_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_plot_xcr3d_aveh]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_plot_xcr3D_aveh"
+output = "06_ypp_exc_wfs_plot_xcr3D_aveh"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_plot_xcr3d_aveh.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_plot_xcr3D_aveh_excitons_avehole_wavefunction" = ["Game Over & Game summary"]
+
+[06_ypp_exc_wfs_pp]
+exe = "ypp"
+input = "INPUTS/Y5/06_ypp_exc_wfs_pp"
+output = "06_ypp_exc_wfs_pp"
+flags = "04_BSE"
+runlevel = "ypp"
+dependencies = ["04_bse"]
+
+[06_ypp_exc_wfs_pp.reference]
+"REFERENCE/Y5/r-06_ypp_exc_wfs_pp_excitons_amplitude" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_1" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_3" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_3"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_4" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_4"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4"]
+
+[07_ypp_density]
+exe = "ypp"
+input = "INPUTS/Y5/07_ypp_density"
+output = "07_ypp_density"
+runlevel = "ypp"
+dependencies = []
+
+[07_ypp_density.reference]
+"REFERENCE/Y5/r-07_ypp_density_electrons_density" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-07_ypp_density.density_2d" = ["o-07_ypp_density.density_2d"]
+
+[08_ypp_wf]
+exe = "ypp"
+input = "INPUTS/Y5/08_ypp_wf"
+output = "08_ypp_wf"
+runlevel = "ypp"
+dependencies = []
+
+[08_ypp_wf.reference]
+"REFERENCE/Y5/r-08_ypp_wf_electrons_wavefunction" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-08_ypp_wf.sp_wf_k1_b1_2d" = ["o-08_ypp_wf.sp_wf_k1_b1_2d"]
+
+[11_ip_g_allq]
+exe = "yambo"
+input = "INPUTS/Y5/11_IP_G_allq"
+output = "11_IP_G_allq"
+runlevel = "optics"
+dependencies = []
+
+[11_ip_g_allq.reference]
+"REFERENCE/Y5/r-11_IP_G_allq_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q1_ip" = ["o-11_IP_G_allq.eel_q1_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q2_ip" = ["o-11_IP_G_allq.eel_q2_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q3_ip" = ["o-11_IP_G_allq.eel_q3_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q4_ip" = ["o-11_IP_G_allq.eel_q4_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q1_ip" = ["o-11_IP_G_allq.eps_q1_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q2_ip" = ["o-11_IP_G_allq.eps_q2_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q3_ip" = ["o-11_IP_G_allq.eps_q3_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q4_ip" = ["o-11_IP_G_allq.eps_q4_ip"]
+
+[11_ip_eh_allq]
+exe = "yambo"
+input = "INPUTS/Y5/11_IP_eh_allq"
+output = "11_IP_eh_allq"
+runlevel = "bse"
+dependencies = []
+
+[11_ip_eh_allq.reference]
+"REFERENCE/Y5/r-11_IP_eh_allq_optics_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q1_IP" = ["o-11_IP_eh_allq.eel_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q2_IP" = ["o-11_IP_eh_allq.eel_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q3_IP" = ["o-11_IP_eh_allq.eel_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q4_IP" = ["o-11_IP_eh_allq.eel_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q1_IP" = ["o-11_IP_eh_allq.eps_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q2_IP" = ["o-11_IP_eh_allq.eps_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q3_IP" = ["o-11_IP_eh_allq.eps_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q4_IP" = ["o-11_IP_eh_allq.eps_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q1_IP" = ["o-11_IP_eh_allq.jdos_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q2_IP" = ["o-11_IP_eh_allq.jdos_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q3_IP" = ["o-11_IP_eh_allq.jdos_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q4_IP" = ["o-11_IP_eh_allq.jdos_q4_IP"]
+
+[11_ip_eh_allq_ret]
+exe = "yambo"
+input = "INPUTS/Y5/11_IP_eh_allq_ret"
+output = "11_IP_eh_allq_ret"
+runlevel = "bse"
+dependencies = []
+
+[11_ip_eh_allq_ret.reference]
+"REFERENCE/Y5/r-11_IP_eh_allq_ret_optics_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q1_IP" = ["o-11_IP_eh_allq_ret.eel_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q2_IP" = ["o-11_IP_eh_allq_ret.eel_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q3_IP" = ["o-11_IP_eh_allq_ret.eel_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q4_IP" = ["o-11_IP_eh_allq_ret.eel_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q1_IP" = ["o-11_IP_eh_allq_ret.eps_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q2_IP" = ["o-11_IP_eh_allq_ret.eps_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q3_IP" = ["o-11_IP_eh_allq_ret.eps_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q4_IP" = ["o-11_IP_eh_allq_ret.eps_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q1_IP" = ["o-11_IP_eh_allq_ret.jdos_q1_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q2_IP" = ["o-11_IP_eh_allq_ret.jdos_q2_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q3_IP" = ["o-11_IP_eh_allq_ret.jdos_q3_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q4_IP" = ["o-11_IP_eh_allq_ret.jdos_q4_IP"]
+
+[12_rpa_g_allq]
+exe = "yambo"
+input = "INPUTS/Y5/12_RPA_G_allq"
+output = "12_RPA_G_allq"
+runlevel = "optics"
+dependencies = []
+
+[12_rpa_g_allq.reference]
+"REFERENCE/Y5/r-12_RPA_G_allq_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q1_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q1_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q2_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q2_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q3_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q3_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q4_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q4_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q1_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q1_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q2_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q2_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q3_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q3_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q4_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q4_inv_rpa_dyson"]
+
+[12_rpa_eh_allq]
+exe = "yambo"
+input = "INPUTS/Y5/12_RPA_eh_allq"
+output = "12_RPA_eh_allq"
+runlevel = "bse"
+dependencies = []
+
+[12_rpa_eh_allq.reference]
+"REFERENCE/Y5/r-12_RPA_eh_allq_optics_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_diago_bse" = ["o-12_RPA_eh_allq.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_inv_bse" = ["o-12_RPA_eh_allq.eel_q1_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_diago_bse" = ["o-12_RPA_eh_allq.eel_q2_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_inv_bse" = ["o-12_RPA_eh_allq.eel_q2_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_diago_bse" = ["o-12_RPA_eh_allq.eel_q3_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_inv_bse" = ["o-12_RPA_eh_allq.eel_q3_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_diago_bse" = ["o-12_RPA_eh_allq.eel_q4_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_inv_bse" = ["o-12_RPA_eh_allq.eel_q4_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_diago_bse" = ["o-12_RPA_eh_allq.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_inv_bse" = ["o-12_RPA_eh_allq.eps_q1_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_diago_bse" = ["o-12_RPA_eh_allq.eps_q2_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_inv_bse" = ["o-12_RPA_eh_allq.eps_q2_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_diago_bse" = ["o-12_RPA_eh_allq.eps_q3_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_inv_bse" = ["o-12_RPA_eh_allq.eps_q3_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_diago_bse" = ["o-12_RPA_eh_allq.eps_q4_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_inv_bse" = ["o-12_RPA_eh_allq.eps_q4_inv_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q1_diago_bse" = ["o-12_RPA_eh_allq.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q2_diago_bse" = ["o-12_RPA_eh_allq.jdos_q2_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q3_diago_bse" = ["o-12_RPA_eh_allq.jdos_q3_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q4_diago_bse" = ["o-12_RPA_eh_allq.jdos_q4_diago_bse"]
+
+[13_bse_allq]
+exe = "yambo"
+input = "INPUTS/Y5/13_BSE_allq"
+output = "13_BSE_allq"
+runlevel = "bse"
+dependencies = []
+
+[13_bse_allq.reference]
+"REFERENCE/Y5/r-13_BSE_allq_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q1_diago_bse" = ["o-13_BSE_allq.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q1_inv_bse" = ["o-13_BSE_allq.eel_q1_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q2_diago_bse" = ["o-13_BSE_allq.eel_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q2_inv_bse" = ["o-13_BSE_allq.eel_q2_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q3_diago_bse" = ["o-13_BSE_allq.eel_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q3_inv_bse" = ["o-13_BSE_allq.eel_q3_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q4_diago_bse" = ["o-13_BSE_allq.eel_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q4_inv_bse" = ["o-13_BSE_allq.eel_q4_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q1_diago_bse" = ["o-13_BSE_allq.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q1_inv_bse" = ["o-13_BSE_allq.eps_q1_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q2_diago_bse" = ["o-13_BSE_allq.eps_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q2_inv_bse" = ["o-13_BSE_allq.eps_q2_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q3_diago_bse" = ["o-13_BSE_allq.eps_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q3_inv_bse" = ["o-13_BSE_allq.eps_q3_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q4_diago_bse" = ["o-13_BSE_allq.eps_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.eps_q4_inv_bse" = ["o-13_BSE_allq.eps_q4_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q1_diago_bse" = ["o-13_BSE_allq.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q2_diago_bse" = ["o-13_BSE_allq.jdos_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q3_diago_bse" = ["o-13_BSE_allq.jdos_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q4_diago_bse" = ["o-13_BSE_allq.jdos_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq.ndb.em1s_fragment_1" = ["13_BSE_allq/ndb.em1s_fragment_1", "X_Q_1"]
+
+[13_bse_allq_slepc]
+exe = "yambo"
+input = "INPUTS/Y5/13_BSE_allq_SLEPC"
+output = "13_BSE_allq_SLEPC"
+flags = "13_BSE_allq"
+runlevel = "bse"
+dependencies = ["13_bse_allq"]
+
+[13_bse_allq_slepc.reference]
+"REFERENCE/Y5/r-13_BSE_allq_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q1_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q2_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q2_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q3_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q3_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q4_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q4_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse"]
+
+[13_bse_allq_fulll]
+exe = "yambo"
+input = "INPUTS/Y5/13_BSE_allq_fullL"
+output = "13_BSE_allq_fullL"
+runlevel = "bse"
+dependencies = []
+
+[13_bse_allq_fulll.reference]
+"REFERENCE/Y5/r-13_BSE_allq_fullL_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_diago_bse" = ["o-13_BSE_allq_fullL.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_inv_bse" = ["o-13_BSE_allq_fullL.eel_q1_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_diago_bse" = ["o-13_BSE_allq_fullL.eel_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_inv_bse" = ["o-13_BSE_allq_fullL.eel_q2_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_diago_bse" = ["o-13_BSE_allq_fullL.eel_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_inv_bse" = ["o-13_BSE_allq_fullL.eel_q3_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_diago_bse" = ["o-13_BSE_allq_fullL.eel_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_inv_bse" = ["o-13_BSE_allq_fullL.eel_q4_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_diago_bse" = ["o-13_BSE_allq_fullL.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_inv_bse" = ["o-13_BSE_allq_fullL.eps_q1_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_diago_bse" = ["o-13_BSE_allq_fullL.eps_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_inv_bse" = ["o-13_BSE_allq_fullL.eps_q2_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_diago_bse" = ["o-13_BSE_allq_fullL.eps_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_inv_bse" = ["o-13_BSE_allq_fullL.eps_q3_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_diago_bse" = ["o-13_BSE_allq_fullL.eps_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_inv_bse" = ["o-13_BSE_allq_fullL.eps_q4_inv_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q1_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q2_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q2_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q3_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q3_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q4_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q4_diago_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.ndb.em1s_fragment_1" = ["13_BSE_allq_fullL/ndb.em1s_fragment_1", "X_Q_1"]
+
+[13_bse_allq_fulll_slepc]
+exe = "yambo"
+input = "INPUTS/Y5/13_BSE_allq_fullL_SLEPC"
+output = "13_BSE_allq_fullL_SLEPC"
+flags = "13_BSE_allq_fullL"
+runlevel = "bse"
+dependencies = ["13_bse_allq_fulll"]
+
+[13_bse_allq_fulll_slepc.reference]
+"REFERENCE/Y5/r-13_BSE_allq_fullL_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse"]
+
+[15_bse_allq_wrbswf]
+exe = "yambo"
+input = "INPUTS/Y5/15_BSE_allq_WRbsWF"
+output = "15_BSE_allq_WRbsWF"
+flags = "13_BSE_allq"
+runlevel = "bse"
+dependencies = ["13_bse_allq"]
+
+[15_bse_allq_wrbswf.reference]
+"REFERENCE/Y5/r-15_BSE_allq_WRbsWF_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q2_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q3_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q4_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q2_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q3_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q4_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse"]
+
+[16_ypp_weight_bse_allq]
+exe = "ypp"
+input = "INPUTS/Y5/16_ypp_weight_BSE_allq"
+output = "16_ypp_weight_BSE_allq"
+flags = "15_BSE_allq_WRbsWF"
+runlevel = "ypp"
+dependencies = ["15_bse_allq_wrbswf"]
+
+[16_ypp_weight_bse_allq.reference]
+"REFERENCE/Y5/r-16_ypp_weight_BSE_allq_excitons_amplitude" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-16_ypp_weight_BSE_allq.exc_qpt2_amplitude_at_1" = ["o-16_ypp_weight_BSE_allq.exc_qpt2_amplitude_at_1"]
+"REFERENCE/Y5/o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1" = ["o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1"]
+
+[17_ypp_interp_bse_allq]
+exe = "ypp"
+input = "INPUTS/Y5/17_ypp_interp_BSE_allq"
+output = "17_ypp_interp_BSE_allq"
+flags = "15_BSE_allq_WRbsWF"
+runlevel = "ypp"
+dependencies = ["15_bse_allq_wrbswf"]
+
+[17_ypp_interp_bse_allq.reference]
+"REFERENCE/Y5/r-17_ypp_interp_BSE_allq_excitons_interpolate" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-17_ypp_interp_BSE_allq.excitons_interpolated" = ["o-17_ypp_interp_BSE_allq.excitons_interpolated"]
+
+[18_bse_allq_retarded]
+exe = "yambo"
+input = "INPUTS/Y5/18_BSE_allq_retarded"
+output = "18_BSE_allq_retarded"
+runlevel = "bse"
+dependencies = []
+
+[18_bse_allq_retarded.reference]
+"REFERENCE/Y5/r-18_BSE_allq_retarded_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q1_diago_bse" = ["o-18_BSE_allq_retarded.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q2_diago_bse" = ["o-18_BSE_allq_retarded.eel_q2_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q3_diago_bse" = ["o-18_BSE_allq_retarded.eel_q3_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q4_diago_bse" = ["o-18_BSE_allq_retarded.eel_q4_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q1_diago_bse" = ["o-18_BSE_allq_retarded.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q2_diago_bse" = ["o-18_BSE_allq_retarded.eps_q2_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q3_diago_bse" = ["o-18_BSE_allq_retarded.eps_q3_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q4_diago_bse" = ["o-18_BSE_allq_retarded.eps_q4_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q1_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q2_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q2_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q3_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q3_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q4_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q4_diago_bse"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.ndb.em1s_fragment_1" = ["18_BSE_allq_retarded/ndb.em1s_fragment_1", "X_Q_1"]
+
+[19_ypp_interp_bse_allq]
+exe = "ypp"
+input = "INPUTS/Y5/19_ypp_interp_BSE_allq"
+output = "19_ypp_interp_BSE_allq"
+flags = "18_BSE_allq_retarded"
+runlevel = "ypp"
+dependencies = ["18_bse_allq_retarded"]
+
+[19_ypp_interp_bse_allq.reference]
+"REFERENCE/Y5/r-19_ypp_interp_BSE_allq_excitons_interpolate" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-19_ypp_interp_BSE_allq.excitons_interpolated" = ["o-19_ypp_interp_BSE_allq.excitons_interpolated"]
+

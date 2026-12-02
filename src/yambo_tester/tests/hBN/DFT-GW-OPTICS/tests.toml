@@ -1,0 +1,30 @@
+# Bulk hBN (4 atoms), 2x2x2 k-grid, 60 bands: ABINIT WFK conversion with a2y, for the legacy
+# yambo-tests hBN/GW-OPTICS workflow (a different DFT from hBN/DFT). The WFK comes from input/hbn.abi
+# (legacy hBN/GW-OPTICS/DFT/in ported from Abinit 5.6.4 to Abinit 10.4.7; etotal matches
+# output/hbn.out_reference). 01_init is the default setup (the legacy 01_init input has no variables).
+# Y5 references from Yambo 5.3.0; ndb.gops is the legacy reference, ndb.kindx was regenerated. Y6
+# references from Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same 1181 G shells (energies to
+# 3e-7 relative); the umklapp G indexes differ (a2y G-vector ordering). WF and KB stay per version.
+
+sha256 = "028bb08b5b69b896dba3845328c5d782a8d5d5d17569337944f452ca4dbd30f4"
+tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_a2y]
+step_type = "a2y"
+input = "DB/hbn_o_DS2_WFK.nc"
+
+[00_a2y.reference]
+"REFERENCE/Y6/o-00_a2y.ns.electrons" = ["SAVE/ns.electrons", "EIGENVALUES"]
+"REFERENCE/Y6/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y6/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[00_a2y.versions."5".reference]
+"REFERENCE/Y5/o-00_a2y.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]
+"REFERENCE/Y5/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y5/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[01_init]
+step_type = "init"

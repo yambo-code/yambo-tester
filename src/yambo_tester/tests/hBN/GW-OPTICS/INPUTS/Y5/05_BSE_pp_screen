@@ -1,0 +1,51 @@
+#                                                           
+#  **    **    **     ****     ****  ******     *******     
+# //**  **    ****   /**/**   **/** /*////**   **/////**    
+#  //****    **//**  /**//** ** /** /*   /**  **     //**   
+#   //**    **  //** /** //***  /** /******  /**      /**   
+#    /**   **********/**  //*   /** /*//// **/**      /**   
+#    /**  /**//////**/**   /    /** /*    /**//**     **    
+#    /**  /**     /**/**        /** /*******  //*******     
+#    //   //      // //         //  ///////    ///////      
+#                                                           
+#               Version 4.0.0 Revision 4133                 
+#                        MPI Build                          
+#                http://www.yambo-code.org                  
+#
+optics                       # [R OPT] Optics
+bse                          # [R BSE] Bethe Salpeter Equation.
+bsk                          # [R BSK] Bethe Salpeter Equation kernel
+ppa                          # [R Xp] Plasmon Pole Approximation
+bss                          # [R BSS] Bethe Salpeter Equation solver
+em1d                         # [R Xd] Dynamical Inverse Dielectric Matrix
+Chimod= "Hartree"            # [X] IP/Hartree/ALDA/LRC/BSfxc
+BSEmod= "causal"             # [BSE] resonant/causal/x_coupling/xc_coupling
+BSKmod= "SEX"                # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+BSEprop= "abs jdos"
+BSSmod= "d"                  # [BSS] (h)aydock/(d)iagonalization/(i)nversion/(t)ddft`
+BSENGexx=  51          RL    # [BSK] Exchange components
+BSENGBlk=  51          RL    # [BSK] Screened interaction block size
+% KfnQP_E
+ 2.400000 | 1.000000 | 1.000000 |        # [EXTQP BSK BSS] E parameters  (c/v) eV|adim|adim
+%
+% BEnRange
+ 4.000000 | 8.000000 | eV    # [BSS] Energy range
+%
+% BDmRange
+  0.02500 |  0.02500 | eV    # [BSS] Damping range
+%
+BEnSteps=  400               # [BSS] Energy steps
+% BLongDir
+ 1.000000 | 1.000000 | 1.000000 |        # [BSS] [cc] Electric Field
+%
+% BSEBands
+  7 | 10 |                   # [BSK] Bands range
+%
+% BndsRnXp
+   1 |  60 |                 # [Xp] Polarization function bands
+%
+NGsBlkXp= 151          RL    # [Xp] Response block size
+% LongDrXp
+1.000 | 0.000    | 0.000    |        # [Xp] [cc] Electric Field
+%
+PPAPntXp= 27.21138 eV
