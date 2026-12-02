@@ -1,0 +1,319 @@
+                                                                          
+     ____  ____     _       ____    ____  ______      ___                 
+    |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.               
+      \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \              
+       \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |              
+       _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /              
+      |______||____| |____||_____||_____||_______/  `.___."               
+                                                                          
+                                                                          
+                                                                          
+    Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534              
+                         Branch is main                                   
+             MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                       
+                    http://www.yambo-code.eu                              
+ 
+ 12/02/2026 at 18:55 yambo @ corvina
+
+ [01] Units
+ ==========
+
+
+  [01.01] Constants (SI)
+  ======================
+
+  Planck constant             :  0.66261E-33 [J s]
+  Planck constant / 2 pi      :  0.10546E-33 [J s]
+  Speed of light              :  0.299792E+9 [m/s]
+  Speed of light              :  137.0360 [au]
+  Electron charge             :  0.16022E-18 [C]
+  Avogadro number             :  0.60221E+24 [none]
+  Boltzmann constant          :  0.13806E-22 [J/K]
+  Rydberg constant            :  0.109737E+8 [1/m]
+  Fine structure constant     :  0.007297 [none]
+  Atomic mass unit            :  0.16605E-26 [kg]
+  Atomic mass unit            :  0.16605E-26 [au]
+  Electron mass               :  0.91094E-30 [kg]
+  mu0                         :  0.125664E-5 [N/A^2]
+  epsilon0                    :  0.88542E-11 [C^2/N m^2]
+  E_hatree                    :  0.43597E-17 [J]
+  Bohr radius                 :  0.52918E-10 [m]
+  Bohr magneton               :  0.92740E-23 [J/T]
+
+  [01.02] Convertions
+  ===================
+
+  Length                      : 1 [au]=  1.000000 [Am - AU]
+  Frequency                   : 1 [au]=  0.41341E+17 [Hz - SI]
+  Temperature                 : 1 [au]=   315775.    [K - SI]
+  Energy                      : 1 [au]=  27.21139 [eV - INT]
+  Time                        : 1 [au]=  0.024189 [fs - SI]
+
+ [02] Setup
+ ==========
+
+ [RD@./SAVE//ns.electrons]----------------------------------------------
+  Number of bands                      :  20
+  Number of K-points                   :  1
+  Spinor components                    :  1
+  Spin polarizations                   :  1
+  Number of electrons                  :  8.000000
+  Exchange-correlation                 : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+  Exact exchange fraction              :  0.000000
+  Exact exchange screening             :  0.000000
+  Temperature                          :  300.0000 [K]
+ - S/N 002197 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.lattices]-----------------------------------------------
+  Reciprocal space vectors             :  28671
+  Symmetries                           :  2 spatial+T-reV
+  Max atoms/species                    :   4
+  Atomic species                       :  2
+  Magnetic symmetries                  : no
+  Lattice parameters                   :  9.448630  9.448630  9.448630 [Am]
+ - S/N 002197 ------------------------------------ v.06.00.00 r.23880 -
+  
+ Job string                  : 01_init
+ CORE databases              : .
+ Additional I/O              : .
+ Communications              : 01_init
+ Input file                  : (none)
+ Report file                 : 01_init/r-01_init_setup
+ Verbose log/report          : no
+ Log files                   : 01_init/LOG
+ Precision                             : SINGLE
+
+  [02.01] OpenMP environment
+  ==========================
+
+
+  [02.02] MPI environment
+  =======================
+
+  MPI cpu                               :  1
+  OPENMP threads                        :  1
+  Computing nodes                       :  1
+  IO nodes                              :  1
+
+  [02.03] Direct Lattice
+  ======================
+
+
+  Cell kind                             : CUB
+  Atoms in the cell                     : H C
+  number of H  atoms                    :   4
+  number of C  atoms                    :  1
+
+  List of atomic masses
+  H  mass:   1.007940 [Da]
+  C  mass:   12.01070 [Da]
+
+  List of atomic coordinates [cc]
+  H1:   1.148009  1.148009  1.148009 [Am]
+  H2:  -1.403122 -1.403122  1.403122 [Am]
+  H3:   1.530678 -1.530678 -1.530678 [Am]
+  H4:  -1.275565  1.275565 -1.275565 [Am]
+  C1:   0.000000  0.000000  0.000000 [Am]
+
+  Lattice constants:   9.448630  9.448630  9.448630 [Am]
+  Direct lattice volume:   843.5417 [Am^3]
+  Direct lattice vectors:   A[ 1 ]  A[ 2 ]  A[ 3 ]
+  A[ 1 ]:   1.000000  0.000000  0.000000 [iru]
+  A[ 2 ]:   0.000000  1.000000  0.000000 [iru]
+  A[ 3 ]:   0.000000  0.000000  1.000000 [iru]
+
+  A[ 1 ]:   9.448630  0.000000  0.000000 [Am]
+  A[ 2 ]:   0.000000  9.448630  0.000000 [Am]
+  A[ 3 ]:   0.000000  0.000000  9.448630 [Am]
+
+  [02.04] Symmetries
+  ==================
+
+  Symmetries system                     : Carthesian
+  Inversion symmetry                    : yes
+  Spatial inversion                     : no
+  Inversion index                       :  2
+  Time-reversal                         : yes
+  Time-reversal symmetries              :  2  2
+   
+   [S 1]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S*2]:  -1.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -0.000000 -0.000000 -1.000000
+
+ [03] Reciprocal Lattice
+ =======================
+
+
+ Reciprocal lattice volume             :  0.294058 [1/Am^3]
+ Reciprocal lattice vectors            :  B[ 1 ]  B[ 2 ]  B[ 3 ]
+ B[ 1 ]:   1.000000  0.000000  0.000000  [iku]
+ B[ 2 ]:   0.000000  1.000000  0.000000  [iku]
+ B[ 3 ]:   0.000000  0.000000  1.000000  [iku]
+
+ B[ 1 ]:   0.664984  0.000000  0.000000 [Am]
+ B[ 2 ]:   0.000000  0.664984  0.000000 [Am]
+ B[ 3 ]:   0.000000  0.000000  0.664984 [Am]
+
+  [03.01] Shells
+  ==============
+
+  Number of shells                      :  304
+  Reciprocal charge vectors             :  28671
+  G-vecs. in first 30 shells            :  [ Number ]
+     1    7   19   27   33   57   81   93  123
+    147   171   179   203   251   257   305   341   365
+    389   437   461   485   515   587   619   691   739
+    751   799   847
+  ...
+  Shell energy in first 30 shells       : [mHa]
+    0.000000  442.2033  663.3051  884.4066   1105.51   1326.61   1768.81   1989.91
+     2211.02   2653.22   2874.32   3095.42   3537.63   3758.73   3979.83   4200.93
+     4422.03   4864.24   5306.44   5527.54   5748.64   5969.74   6411.95   6633.05
+     7075.25   7517.46
+  ...
+   
+
+ [04] K-points
+ =============
+
+ Compatible Grid is                    : 0D
+ K lattice UC volume                   :  0.294058 [a.u.]
+
+ IBZ K-points                          :  1
+ BZ  K-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ K [1]:   0.000000  0.000000  0.000000 [rlu] [WF components 3695]
+
+ [05] Electrons
+ ==============
+
+
+  [05.01] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature            :  300.1000 [K]
+  [X] Bosonic Temperature               :  300.1000 [K]
+  [X] Finite Temperature mode           : yes
+  [X] El. density                       :  0.10254E+11 [C/m^3]
+  [X] Fermi Level                       : -2.122513 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min               :  1.351779 [eV]
+  [X] Valence Band Max                  : -4.720176 [eV]
+  [X] Filled Bands                      :   4
+  [X] Empty Bands                       :   5  20
+  [X] Direct Gap                        :  6.071955 [eV]
+  [X] Direct Gap localized at k         :  1
+   
+   
+  Non degenerated bands @ K [1]:   20
+    1   2   3   4   5   6   7   8
+   
+  Energies [eV] @ K [1]
+  -12.74296  -5.89746  -5.27029  -4.72018   1.35178   5.31950   5.89746   5.90307 [eV]
+   
+  Occupations @ K [1]
+   2.000000  2.000000  2.000000  2.000000  0.000000  0.000000  0.000000  0.000000
+   
+
+  [05.02] Exchange-correlation components
+  =======================================
+
+
+ [06] Transferred momenta grid and indexes
+ =========================================
+
+
+ IBZ Q-points                          :  1
+ BZ  Q-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]:   0.000000  0.000000  0.000000 [rlu]
+
+  [06.01] Response + Bethe-Salpter indexes
+  ========================================
+
+
+  [06.02] Self-Energy + Collisions indexes
+  ========================================
+
+  [WR@./SAVE//ndb.KPT_indexes]-------------------------------------------
+   Fragmentation                        : yes
+   Polarization last K ( bz)            :  1
+   Polarization last K (ibz)            :  1
+   QP states                            :  1  1
+   Q points computed                    :  1  1
+   X grid is uniform                    : yes
+   Grids (string)                       :  X B C S
+   Grids (int-vector)                   :  1  1  1  1
+  - S/N 002197 ------------------------------------ v.06.00.00 r.23880 -
+
+ [07] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:55 yambo @ corvina [start]
+ 12/02/2026 at 18:55                 [end]
+
+  [07.01] Timing Overview
+  =======================
+
+  Clock: global
+       IO_srv_Messaging_switch :      0.0000s CPU (3 calls,   0.004 msec avg)
+                    io_COL_CUT :      0.0000s CPU
+               io_PP_KB_abinit :      0.0000s CPU
+           io_DL_ATMPROJ_pwscf :      0.0000s CPU
+                     io_FineGd :      0.0001s CPU (2 calls,   0.057 msec avg)
+                          io_X :      0.0001s CPU (4 calls,   0.029 msec avg)
+                       io_COLL :      0.0001s CPU (5 calls,   0.028 msec avg)
+                         io_SE :      0.0001s CPU (5 calls,   0.028 msec avg)
+               IO_srv_fragment :      0.0020s CPU (4 calls,   0.494 msec avg)
+                  io_EL_shells :      0.0036s CPU (3 calls,   1.194 msec avg)
+                  io_RL_shells :      0.0053s CPU (3 calls,   1.752 msec avg)
+                         io_WF :      0.0061s CPU
+                io_PP_KB_pwscf :      0.0064s CPU
+                io_KPT_indexes :      0.0158s CPU (4 calls,   3.958 msec avg)
+                    KPT_driver :      0.0163s CPU
+
+  .-ACKNOWLEDGMENT
+  |
+  | The users of YAMBO have little formal obligations with respect to
+  | the YAMBO group (those specified in the GNU General Public
+  | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+  | common practice in the scientific literature, to acknowledge the
+  | efforts of people that have made the research possible. In this
+  | spirit, please find below the reference we kindly ask you to use
+  | in order to acknowledge YAMBO
+  |
+  | Many-body perturbation theory calculations using the yambo code
+  | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+  | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+  | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+  | J. Phys.: Condens. Matter 31, 325902 (2019).
+  |
+  | Yambo: An ab initio tool for excited state calculations
+  | A. Marini, C. Hogan, M. Grüning, D. Varsano
+  | Computer Physics Communications 180, 1392 (2009).
+  |
+   
+ .-Input file  (none)
+ | #
+ | # ==== MPI (V=parallel) ===
+ | KPT_CPU= ""                                 # CPUs for each role
+ | KPT_ROLEs= ""                               # CPUs roles (k)
+ | #
+ | # ==== Temperatures (V=el) ===
+ | ElecTemp= 300.1000                   [K]    # Electronic Temperature
+ | #
+ | # ==== Bosons (V=bosons) ===
+ | BoseTemp= 300.1000                   [K]    # Bosonic Temperature
+ | #
+ | # ==== Brillouin Zone (V=KPT) ===
+ | % IkSigLim
+ |  1 | 1 |                                    # QP K-points indices range
+ | %
+ | % IqXLim
+ |  1 | 1 |                                    # X transferred momenta range
+ | %
+ | K_grids= " X B C S"                         # Select the grids (X=response, S=sigma, C=collisions, B=bse) [default X S C B]

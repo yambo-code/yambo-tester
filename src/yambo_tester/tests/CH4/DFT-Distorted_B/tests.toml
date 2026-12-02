@@ -1,0 +1,19 @@
+# CH4 molecule, Distorted_B geometry of the legacy yambo-tests CH4/Distorted_B, Gamma only: QE conversion with p2y.
+# scf.in and nscf.in are the legacy CH4/Distorted_B/DFT inputs (pseudo_dir set to the local copies of CH4/psp) run with
+# QE 7.5: total energy within 4e-7 Ry and eigenvalues within 0.0038 eV of the legacy QE 6.5/6.6 outputs
+# (*_reference.out). 01_init is the default setup (the legacy 00_init input has no variables).
+# Y5 references from Yambo 5.3.0 with the legacy ndb.gops and ndb.kindx (reproduced); Y6 references
+# from Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same shells and k/q indexes.
+
+sha256 = "2c2b012af29860be75ae1ee7dbc1a2722f3049c8a686848f5a9f2ca5d13f874d"
+tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_p2y]
+step_type = "p2y"
+input_dir = "CH4_3dist.save"
+
+[01_init]
+step_type = "init"

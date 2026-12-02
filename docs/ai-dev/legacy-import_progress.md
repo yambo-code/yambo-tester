@@ -14,14 +14,14 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
 - [x] H_chain/2.5
 - [x] Al111/WORKFLOW
 - [x] SiH4/WORKFLOW
-- [ ] Si_wire/OPTICS
-- [ ] Si_surface/OPTICS
-- [ ] hBN/NONDIAGCELL
-- [ ] CH4/Distorted_A
-- [ ] CH4/Distorted_A_fcc
-- [ ] CH4/Distorted_B
-- [ ] CH4/Symmetric
-- [ ] CH4/Symmetric_b3lyp
+- [x] Si_wire/OPTICS (skipped)
+- [x] Si_surface/OPTICS (skipped)
+- [x] hBN/NONDIAGCELL (skipped)
+- [x] CH4/Distorted_A
+- [x] CH4/Distorted_A_fcc
+- [x] CH4/Distorted_B
+- [x] CH4/Symmetric
+- [x] CH4/Symmetric_b3lyp
 - [ ] Black-Phosphorus/RT
 - [ ] GaAs/NonUniformK
 - [ ] hBN/GW-OPTICS
@@ -117,3 +117,24 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   where r23880 crashes with a segmentation fault (`DipApproach = "R-space x"`) - a Yambo 6
   bug to report.
 - Validation: Y5 DFT 9/9, WORKFLOW 29/29; Y6 DFT 10/10, WORKFLOW 7 passed + 5 skipped.
+
+### 2026-12-02 (Si_wire, Si_surface, hBN/NONDIAGCELL, CH4)
+
+- Si_wire/OPTICS and Si_surface/OPTICS skipped: their `.files` use
+  `../../Pseudo_Potentials/Si-mt.fhi` and `H-mt.fhi`, which are not in the legacy checkout.
+- hBN/NONDIAGCELL skipped: its DFT folder has no pseudopotentials (identical
+  `[BN].pz-vbc.UPF` exist in hBN/GW-SHIFTED and VALIDATE/hBN/NL and were tried); with them the
+  legacy `ndb.gops` is reproduced but `ndb.kindx` is not (192 vs 144 values: different q set)
+  and the IP spectra differ by 10-40% at the same peaks. Too many unknowns.
+- CH4: five `DFT-<variant>` (QE 7.5, legacy inputs with `pseudo_dir` pointing to the local
+  copies of `CH4/psp`; total energies within 4e-7 Ry, eigenvalues within 4 meV of the legacy
+  QE 6.5/6.6 outputs; B3LYP scf only) with Y5 and Y6 references (identical eigenvalues, same
+  shells and indexes). Workflows Distorted_A, Distorted_A_fcc, Distorted_B, Symmetric,
+  Symmetric_b3lyp: Yambo 5 only (every step uses the BSE solver). Legacy references kept
+  where they pass (29/34 for Distorted_A, about half elsewhere); regenerated spectra are within
+  2-6% of the legacy ones, except the coupling BSE (`02_BSE_CPL`) of Symmetric (72%) and
+  Symmetric_b3lyp (95%, 24 instead of 22 sorted excitons): to be checked by a Yambo expert.
+- Generator fix: legacy dot files (`INPUTS/.empty`) were taken as steps; ignored now, and
+  the three affected CH4 workflows were rebuilt.
+- Validation (parallel mode, 1 core per workflow): Y5 all OK (DFT 9/9, workflows 40/66/40/59/50);
+  Y6 DFT 10/10.

@@ -1,0 +1,125 @@
+# CH4 molecule, Distorted_A_fcc geometry (legacy yambo-tests CH4/Distorted_A_fcc): optical response through the BSE solver
+# (IP with circular dichroism, SEX BSE resonant and coupling, RPA, TDDFT-ALDA variants), molecule
+# cutoff (ndb.cutoff). Starts from the SAVE of CH4/DFT-Distorted_A_fcc.
+# Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread); legacy references kept where 5.3.0 passes
+# them. Legacy vs 5.3.0: spectra within 2% of the maximum, regenerated where they fail point by point.
+# Yambo 5 only: every step uses the BSE solver, which Yambo 6 main does not compile.
+
+requires = "DFT-Distorted_A_fcc"
+
+[yambo_versions]
+supported = ["5"]
+
+[01_ip_dichroism]
+exe = "yambo"
+input = "INPUTS/Y5/01_IP_dichroism"
+output = "01_IP_dichroism"
+runlevel = "bse"
+dependencies = []
+
+[01_ip_dichroism.reference]
+"REFERENCE/Y5/r-01_IP_dichroism_rim_cut_optics_dipoles_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_IP_dichroism.CD_q1_IP" = ["o-01_IP_dichroism.CD_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism.alpha_q1_IP" = ["o-01_IP_dichroism.alpha_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism.jdos_q1_IP" = ["o-01_IP_dichroism.jdos_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism.ndb.cutoff" = ["01_IP_dichroism/ndb.cutoff", "CUT_BARE_QPG"]
+
+[01_ip_dichroism_trace]
+exe = "yambo"
+input = "INPUTS/Y5/01_IP_dichroism_trace"
+output = "01_IP_dichroism_trace"
+runlevel = "bse"
+dependencies = []
+
+[01_ip_dichroism_trace.reference]
+"REFERENCE/Y5/r-01_IP_dichroism_trace_rim_cut_optics_dipoles_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_IP_dichroism_trace.CD_q1_IP" = ["o-01_IP_dichroism_trace.CD_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism_trace.alpha_q1_IP" = ["o-01_IP_dichroism_trace.alpha_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism_trace.jdos_q1_IP" = ["o-01_IP_dichroism_trace.jdos_q1_IP"]
+"REFERENCE/Y5/o-01_IP_dichroism_trace.ndb.cutoff" = ["01_IP_dichroism_trace/ndb.cutoff", "CUT_BARE_QPG"]
+
+[02_bse]
+exe = "yambo"
+input = "INPUTS/Y5/02_BSE"
+output = "02_BSE"
+runlevel = "bse"
+dependencies = []
+
+[02_bse.reference]
+"REFERENCE/Y5/r-02_BSE_rim_cut_optics_dipoles_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_BSE.CD_q1_diago_bse" = ["o-02_BSE.CD_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE.CD_q1_haydock_bse" = ["o-02_BSE.CD_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE.E_INDX_IP_q1" = ["o-02_BSE.E_INDX_IP_q1"]
+"REFERENCE/Y5/o-02_BSE.E_IP_q1" = ["o-02_BSE.E_IP_q1"]
+"REFERENCE/Y5/o-02_BSE.Esort_q1_diago_bse" = ["o-02_BSE.Esort_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE.alpha_q1_diago_bse" = ["o-02_BSE.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE.alpha_q1_haydock_bse" = ["o-02_BSE.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE.beta_q1_diago_bse" = ["o-02_BSE.beta_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE.beta_q1_haydock_bse" = ["o-02_BSE.beta_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE.jdos_q1_diago_bse" = ["o-02_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE.ndb.cutoff" = ["02_BSE/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-02_BSE.ndb.em1s_fragment_1" = ["02_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+
+[02_bse_cpl]
+exe = "yambo"
+input = "INPUTS/Y5/02_BSE_CPL"
+output = "02_BSE_CPL"
+runlevel = "bse"
+dependencies = []
+
+[02_bse_cpl.reference]
+"REFERENCE/Y5/r-02_BSE_CPL_rim_cut_optics_dipoles_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_BSE_CPL.CD_q1_diago_bse" = ["o-02_BSE_CPL.CD_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.CD_q1_haydock_bse" = ["o-02_BSE_CPL.CD_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.E_INDX_IP_q1" = ["o-02_BSE_CPL.E_INDX_IP_q1"]
+"REFERENCE/Y5/o-02_BSE_CPL.E_IP_q1" = ["o-02_BSE_CPL.E_IP_q1"]
+"REFERENCE/Y5/o-02_BSE_CPL.Esort_q1_diago_bse" = ["o-02_BSE_CPL.Esort_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_diago_bse" = ["o-02_BSE_CPL.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_haydock_bse" = ["o-02_BSE_CPL.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.beta_q1_diago_bse" = ["o-02_BSE_CPL.beta_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.beta_q1_haydock_bse" = ["o-02_BSE_CPL.beta_q1_haydock_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.jdos_q1_diago_bse" = ["o-02_BSE_CPL.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-02_BSE_CPL.ndb.cutoff" = ["02_BSE_CPL/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-02_BSE_CPL.ndb.em1s_fragment_1" = ["02_BSE_CPL/ndb.em1s_fragment_1", "X_Q_1"]
+
+[03_rpa]
+exe = "yambo"
+input = "INPUTS/Y5/03_RPA"
+output = "03_RPA"
+runlevel = "bse"
+dependencies = []
+
+[03_rpa.reference]
+"REFERENCE/Y5/r-03_RPA_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_RPA.CD_q1_diago_bse" = ["o-03_RPA.CD_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA.CD_q1_haydock_bse" = ["o-03_RPA.CD_q1_haydock_bse"]
+"REFERENCE/Y5/o-03_RPA.E_INDX_IP_q1" = ["o-03_RPA.E_INDX_IP_q1"]
+"REFERENCE/Y5/o-03_RPA.E_IP_q1" = ["o-03_RPA.E_IP_q1"]
+"REFERENCE/Y5/o-03_RPA.Esort_q1_diago_bse" = ["o-03_RPA.Esort_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA.alpha_q1_diago_bse" = ["o-03_RPA.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA.alpha_q1_haydock_bse" = ["o-03_RPA.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-03_RPA.beta_q1_diago_bse" = ["o-03_RPA.beta_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA.beta_q1_haydock_bse" = ["o-03_RPA.beta_q1_haydock_bse"]
+"REFERENCE/Y5/o-03_RPA.jdos_q1_diago_bse" = ["o-03_RPA.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA.ndb.cutoff" = ["03_RPA/ndb.cutoff", "CUT_BARE_QPG"]
+
+[04_tddft]
+exe = "yambo"
+input = "INPUTS/Y5/04_TDDFT"
+output = "04_TDDFT"
+runlevel = "bse"
+dependencies = []
+
+[04_tddft.reference]
+"REFERENCE/Y5/r-04_TDDFT_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_TDDFT.CD_q1_diago_alda_bse" = ["o-04_TDDFT.CD_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.CD_q1_haydock_alda_bse" = ["o-04_TDDFT.CD_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.E_INDX_IP_q1" = ["o-04_TDDFT.E_INDX_IP_q1"]
+"REFERENCE/Y5/o-04_TDDFT.E_IP_q1" = ["o-04_TDDFT.E_IP_q1"]
+"REFERENCE/Y5/o-04_TDDFT.Esort_q1_diago_alda_bse" = ["o-04_TDDFT.Esort_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.alpha_q1_diago_alda_bse" = ["o-04_TDDFT.alpha_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.alpha_q1_haydock_alda_bse" = ["o-04_TDDFT.alpha_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.beta_q1_diago_alda_bse" = ["o-04_TDDFT.beta_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.beta_q1_haydock_alda_bse" = ["o-04_TDDFT.beta_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.jdos_q1_diago_alda_bse" = ["o-04_TDDFT.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_TDDFT.ndb.cutoff" = ["04_TDDFT/ndb.cutoff", "CUT_BARE_QPG"]

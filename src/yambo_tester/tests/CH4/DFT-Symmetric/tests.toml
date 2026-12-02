@@ -1,0 +1,19 @@
+# CH4 molecule, Symmetric geometry of the legacy yambo-tests CH4/Symmetric, Gamma only: QE conversion with p2y.
+# scf.in and nscf.in are the legacy CH4/Symmetric/DFT inputs (pseudo_dir set to the local copies of CH4/psp) run with
+# QE 7.5: total energy within 4e-7 Ry and eigenvalues within 0.0002 eV of the legacy QE 6.5/6.6 outputs
+# (*_reference.out). 01_init is the default setup (the legacy 00_init input has no variables).
+# Y5 references from Yambo 5.3.0 with the legacy ndb.gops and ndb.kindx (reproduced); Y6 references
+# from Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same shells and k/q indexes.
+
+sha256 = "b4f8792e303c9680dccca0a8aef692737db63ff21c573d382da11db30e86151c"
+tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_p2y]
+step_type = "p2y"
+input_dir = "CH4.save"
+
+[01_init]
+step_type = "init"
