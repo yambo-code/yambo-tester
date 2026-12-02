@@ -43,7 +43,7 @@ bind = true         # false: no binding flags (e.g. with a custom mpi_launcher w
 
 [tests]
 Al_bulk = ["DFT", "GW-OPTICS", "ELPH"]
-PA_chain = ["DFT", "PA_chain"]
+PA_chain = ["DFT", "GW-OPTICS"]
 Si_bulk = ["DFT"]
 He = ["DFT"]
 Nickel = ["DFT"]

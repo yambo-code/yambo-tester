@@ -8,7 +8,7 @@
 
 #
 # No own init: the SAVE copied from PA_chain/DFT holds the init databases of its 01_init, which uses
-# MaxGvecs=5000 RL (as the PA_chain workflow), so these steps run on 4999 G-vectors instead of 20877.
+# MaxGvecs=5000 RL (as the PA_chain/GW-OPTICS workflow), so these steps run on 4999 G-vectors instead of 20877.
 # The Y5 references were regenerated for this setup (Yambo 5.3.0, 1 MPI task, 1 thread); the Y6
 # references still come from the full G set and must be regenerated with Yambo 6.
 

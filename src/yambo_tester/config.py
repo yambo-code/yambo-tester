@@ -100,7 +100,7 @@ def load_config():
     if not "tests" in config:
         config['tests'] = {
             "Al_bulk": ["DFT", "GW-OPTICS", "ELPH"],
-            "PA_chain": ["DFT", "PA_chain"],
+            "PA_chain": ["DFT", "GW-OPTICS"],
             "He": ["DFT"],
             "Nickel": ["DFT"],
             "AlAs": ["DFT"],

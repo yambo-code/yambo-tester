@@ -230,3 +230,15 @@ Validation exceptions belong in workflow configuration, not Python code. The val
   shells).
 - Yambo 5.3.0, 1 MPI x 1 thread: DFT 9/9, OPTICS 48/48 (the whole run takes
   about 50 s). Yambo 6 not done yet (`supported = ["5"]`).
+
+## 2026-12-02: PA_chain/PA_chain renamed PA_chain/GW-OPTICS
+
+- Workflow naming convention (`ADDING_TESTS.md`): optics on top of GW is `GW-OPTICS`.
+  `PA_chain/PA_chain` (init, RIM, GW, GF and BSE steps) is now `PA_chain/GW-OPTICS`;
+  the default `[tests]` tables (`data/config.toml`, `config.py`) and the metadata test
+  follow.
+- Its tarball name follows the workflow name, so the legacy `PA_chain.tar.gz`
+  (`PA_chain/SAVE`, `PA_chain/SAVE_converted`) was repacked as
+  `PA_chain_GW-OPTICS.tar.gz` with `GW-OPTICS/` as top directory, same files; new
+  sha256 in `tests.toml`. It is in the local cache; uploading it to
+  `https://media.yambo-code.eu/robots/databases/tests` is a manual step.

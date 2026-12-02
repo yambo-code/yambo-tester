@@ -102,8 +102,8 @@ The tarball name is derived from the test name and workflow type:
 
 - Use `<system>_<workflow>.tar.gz` when the names differ, for example
   `Al_bulk_GW-OPTICS.tar.gz`.
-- Use `<system>.tar.gz` when the names are the same, for example
-  `PA_chain.tar.gz`.
+- Use `<system>.tar.gz` when the names are the same (no current workflow does
+  this; new workflows should use a type name such as `GW-OPTICS`).
 
 Create the archive from a directory that contains the test runtime data with the
 same workflow layout expected after extraction. The runner extracts the archive

@@ -17,7 +17,7 @@ Imported tests live under `src/yambo_tester/tests/` and intentionally resemble t
     optional extra data directories
 ```
 
-Examples currently include `Al_bulk/GW-OPTICS`, `Al_bulk/ELPH`, and `PA_chain/PA_chain`.
+Examples currently include `Al_bulk/GW-OPTICS`, `Al_bulk/ELPH`, and `PA_chain/GW-OPTICS`.
 
 ## Runtime Flow
 
@@ -193,8 +193,8 @@ dependencies = []
   Iron_With-SOC, see its `tests.toml`), so the dependent workflows have none:
   their steps start from the copied SAVE, which already holds the init
   databases, and use `dependencies = []`.
-- The DFT init of Al_bulk and PA_chain sets `MaxGvecs` (as their GW-OPTICS and
-  PA_chain workflows), so their `GW` steps inherit the reduced G-vector set.
+- The DFT init of Al_bulk and PA_chain sets `MaxGvecs` (as their GW-OPTICS
+  workflows), so their `GW` steps inherit the reduced G-vector set.
   Their Y5 GW references were regenerated for it; the Y6 ones still come from
   the full set and need a Yambo 6 run.
 - `setup_rundir()` copies `<scratch>/<system>/<requires>/SAVE` into the run

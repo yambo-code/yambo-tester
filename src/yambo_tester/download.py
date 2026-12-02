@@ -81,7 +81,7 @@ if __name__ == '__main__':
 
     tests = {
 	"Al_bulk": ["GW-OPTICS", "ELPH"],
-	"PA_chain": ["PA_chain"],
+	"PA_chain": ["GW-OPTICS"],
     }
 
     for name, runs in tests.items():

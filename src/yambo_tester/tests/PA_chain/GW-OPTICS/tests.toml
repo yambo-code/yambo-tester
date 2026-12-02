@@ -1,4 +1,6 @@
-sha256 = "d43f2e7865da516d3d6ee939bd5a1e5674b346575711eded48c5f60ac310d573"
+# Formerly PA_chain/PA_chain. Tarball PA_chain_GW-OPTICS.tar.gz: the legacy PA_chain.tar.gz repacked
+# with GW-OPTICS/ as top directory (same files).
+sha256 = "30885afc205aef54b7984a8ddbccaadf400f265f64cb8b65b9ac02f3cc3e23e2"
 tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
 
 [yambo_versions]
