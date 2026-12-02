@@ -191,3 +191,20 @@ Recommended workflow:
 ## Design Choice
 
 Validation exceptions belong in workflow configuration, not Python code. The validator should provide generic mechanics; each `tests.toml` should describe test-specific behavior.
+
+## 2026-12-01: H2 (ABINIT) DFT and OPTICS
+
+- H2/DFT: a2y conversion of an Abinit 10.4.7 WFK (legacy input ported, same
+  etotal/eigenvalues as Abinit 7.4.1) plus `01_init` (MaxGvecs=4945 RL).
+- H2/OPTICS (`requires = "DFT"`): the nine legacy steps (IP, RPA with local
+  fields, the RPA through the BSE solvers, TDDFT-ALDA, static W, BSE with SEX,
+  coupling). Yambo 5.3.0: 35/35; spectra and jdos within 1% of the legacy
+  Yambo 4 references.
+- Yambo 6.0.0 r23880 main has no BSE (`APP_BSE` never defined): the six
+  BSE-solver steps use the new step field `skip` for Yambo 6. The IP, RPA and W
+  steps have Y6 inputs (OPT_*/EM1S_* names, "develop" variant). Y6 writes
+  eps/eel instead of the 0D alpha; Im eps / Im alpha = 4pi/Omega within 2e-3.
+  Yambo 6: 11 passed, 6 skipped.
+- New generic mechanics: `skip = "<reason>"` on a step (cleared per version),
+  return code `-9995` / `step-skip`, dependents skipped too; validation accepts
+  steps without a `reference` table.

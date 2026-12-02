@@ -1,0 +1,55 @@
+#                                                                     
+# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
+#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
+#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
+#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
+#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
+#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
+#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                         Branch is                                   
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
+#
+# Vxc  =Slater exchange(X)+Perdew & Zunger(C)
+# Vnlxc=Hartree-Fock
+#
+#    K-point            Band               Eo [eV]            Ehf [eV]           Vxc [eV]           Vnlxc [eV]
+#
+        3                   7                -1.644142          -2.079700          -24.53181          -24.96737
+        3                   8                -1.549984          -1.692206          -24.30873          -24.45095
+        3                   9                -1.455543          -0.889498          -23.42394          -22.85790
+        3                  10                -1.202571          -1.641550          -25.76390          -26.20288
+        3                  11                -0.597263           1.442013          -24.21396          -22.17468
+        3                  12                -0.198202           2.969699          -24.42291          -21.25501
+        3                  13                 13.27574           21.35666          -15.44705          -7.366131
+         4                  7                -1.697091          -1.792855          -20.66946          -20.76523
+         4                  8                -1.633990          -1.443541          -20.82244          -20.63200
+         4                  9                -1.136659          -1.233591          -26.05868          -26.15561
+         4                 10                -0.559636           0.193783          -23.76242          -23.00900
+         4                 11                -0.072703           4.474717          -24.62618          -20.07876
+         4                 12                 0.382635           6.711226          -23.74117          -17.41258
+         4                 13                 7.760296           15.23366          -17.07082          -9.597456
+# 
+# 12/02/2026 at 11:38 yambo @ corvina [start]
+# 12/02/2026 at 11:47                 [end]
+#  
+# Timing   [Min/Max/Average]: 09m-20s/09m-20s/09m-20s
+#
+# .-Input file  02_hf/02_hf
+# | HF_and_locXC                     # [R] Hartree-Fock
+# | ElecTemp= 0.025861         eV    # Electronic Temperature
+# | BoseTemp= 0.025861         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs= 1591             RL    # [FFT] Plane-waves
+# | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
+# | EXXRLvcs= 229              RL    # [XX] Exchange    RL components
+# | VXCRLvcs=  8441            RL    # [XC] XCpotential RL components
+# | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
+# | 3|4|7|13|
+# | %
+# | %QPerange                        # [GW] QP generalized Kpoint/Energy indices
+# | 1|144| 0.000000|-1.000000|
+# | %

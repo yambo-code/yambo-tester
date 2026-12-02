@@ -1,0 +1,36 @@
+# H2 molecule (0D) in a 15 bohr cubic box, Gamma only, 50 bands: ABINIT WFK conversion with a2y.
+# The WFK comes from input/0D_H2.abi (legacy yambo-tests H2/DFT ported to Abinit 10.4.7; etotal and
+# eigenvalues match the Abinit 7.4.1 output in output/0D_H2.out_reference).
+# 01_init uses the legacy H2/OPTICS init input (MaxGvecs=4945 RL).
+# Y5 references from Yambo 5.3.0, Y6 references from Yambo 6.0.0 r23880. Y5 vs Y6: eigenvalues, KB form
+# factors, k/S indexes and the first 95 G shells agree (shell energies to 2e-7 relative); the wave
+# functions are identical once matched by G-vector, but a2y 5.3 and 6.0 order the G-vectors
+# differently inside shells of equal |G|, so each version has its own WF reference. Yambo 6 has no
+# MaxGvecs and keeps all 532 shells in ndb.RL_shells (95 in Y5 ndb.gops).
+
+sha256 = "9de55b113793cd55fe2b14b48bfead6ac68ca0d59c581d45ecb280163fcadfa1"
+tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_a2y]
+step_type = "a2y"
+input = "DB/0D_H2_o_DS2_WFK.nc"
+
+[00_a2y.reference]
+"REFERENCE/Y6/o-00_a2y.ns.electrons" = ["SAVE/ns.electrons", "EIGENVALUES"]
+"REFERENCE/Y6/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y6/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[00_a2y.versions."5".reference]
+"REFERENCE/Y5/o-00_a2y.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]
+"REFERENCE/Y5/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y5/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+
+[01_init]
+step_type = "init"
+input = "INPUTS/Y6/01_init"
+
+[01_init.versions."5"]
+input = "INPUTS/Y5/01_init"

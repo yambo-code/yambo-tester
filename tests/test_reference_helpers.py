@@ -27,7 +27,7 @@ from yambo_tester.tests.test_reference import (
     test_runs_ok as reference_test_runs_ok,
 )
 from yambo_tester.log import setup_test_logger
-from yambo_tester.selection import RUNLEVEL_FILTER_RETURNCODE, UNSUPPORTED_VERSION_RETURNCODE
+from yambo_tester.selection import RUNLEVEL_FILTER_RETURNCODE, STEP_SKIP_RETURNCODE, UNSUPPORTED_VERSION_RETURNCODE
 
 
 def test_comparison_result_reports_mismatch_details():
@@ -499,3 +499,8 @@ def test_runs_ok_skips_runlevel_filtered_steps():
 def test_runs_ok_skips_unsupported_version_steps():
     with pytest.raises(pytest.skip.Exception):
         reference_test_runs_ok(("02_qp", {"returncode": UNSUPPORTED_VERSION_RETURNCODE}))
+
+
+def test_runs_ok_skips_steps_marked_in_tests_toml():
+    with pytest.raises(pytest.skip.Exception, match="BSE not available"):
+        reference_test_runs_ok(("06_bse", {"returncode": STEP_SKIP_RETURNCODE, "skip_message": "BSE not available"}))

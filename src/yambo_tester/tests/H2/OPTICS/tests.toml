@@ -1,0 +1,173 @@
+# H2 molecule in a 15 bohr box (Gamma only, 50 bands): optical absorption of a 0D system with the
+# legacy yambo-tests H2/OPTICS inputs: IP and RPA (local fields in G space) polarizability, the same RPA
+# through the BSE solvers (diagonalization, Haydock, coupling, QP shift), TDDFT-ALDA, static W and
+# BSE with the SEX kernel reading W from 05_W.
+# Y5 references from Yambo 5.3.0: spectra and jdos agree with the legacy Yambo 4 references to 1%
+# (legacy em1s uses another G ordering; its head agrees to 3e-5).
+# Yambo 6 main has no BSE (APP_BSE is not compiled): the BSE-solver steps are skipped there (skip),
+# and Y6 runs only the IP, RPA and W steps (inputs ported to OPT_*/EM1S_* names; needs the "develop"
+# variant with Yambo 6.0.0 r23880 main), without MaxGvecs (Yambo 6 keeps all G-vectors).
+# Y6 vs Y5: Y6 main writes eps/eel instead of the 0D polarizability alpha (the alpha switch is a
+# MODULARIZATION TODO); Im eps(Y6) / Im alpha(Y5) = 4pi/Omega within 2e-3 for IP and RPA, same
+# peaks. Static X: same G set; real part within 6e-4 of its maximum (median 0.2% on elements
+# above 1% of the maximum).
+
+requires = "DFT"  # starts from the SAVE of H2/DFT (a2y + init, MaxGvecs=4945 RL in Yambo 5)
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[02_rpa_no_lf]
+exe = "yambo"
+input = "INPUTS/Y6/02_RPA_no_LF"
+output = "02_RPA_no_LF"
+runlevel = "optics"
+dependencies = []
+
+[02_rpa_no_lf.reference]
+"REFERENCE/Y6/o-02_RPA_no_LF.eps_q1_inv_IP_dyson" = ["o-02_RPA_no_LF.eps_q1_inv_IP_dyson"]
+"REFERENCE/Y6/o-02_RPA_no_LF.eel_q1_inv_IP_dyson" = ["o-02_RPA_no_LF.eel_q1_inv_IP_dyson"]
+"REFERENCE/Y6/r-02_RPA_no_LF_dipoles_optics_Dyson_response" = ["Game Over & Game summary"]
+
+[02_rpa_no_lf.versions."5"]
+input = "INPUTS/Y5/02_RPA_no_LF"
+
+[02_rpa_no_lf.versions."5".reference]
+"REFERENCE/Y5/o-02_RPA_no_LF.alpha_q1_ip" = ["o-02_RPA_no_LF.alpha_q1_ip"]
+"REFERENCE/Y5/r-02_RPA_no_LF_optics_dipoles_chi" = ["Game Over & Game summary"]
+
+[03_rpa_lf]
+exe = "yambo"
+input = "INPUTS/Y6/03_RPA_LF"
+output = "03_RPA_LF"
+runlevel = "optics"
+dependencies = []
+
+[03_rpa_lf.reference]
+"REFERENCE/Y6/o-03_RPA_LF.eps_q1_inv_HARTREE_dyson" = ["o-03_RPA_LF.eps_q1_inv_HARTREE_dyson"]
+"REFERENCE/Y6/o-03_RPA_LF.eel_q1_inv_HARTREE_dyson" = ["o-03_RPA_LF.eel_q1_inv_HARTREE_dyson"]
+"REFERENCE/Y6/r-03_RPA_LF_dipoles_optics_kernel_Dyson_response" = ["Game Over & Game summary"]
+
+[03_rpa_lf.versions."5"]
+input = "INPUTS/Y5/03_RPA_LF"
+
+[03_rpa_lf.versions."5".reference]
+"REFERENCE/Y5/o-03_RPA_LF.alpha_q1_inv_rpa_dyson" = ["o-03_RPA_LF.alpha_q1_inv_rpa_dyson"]
+"REFERENCE/Y5/r-03_RPA_LF_optics_dipoles_kernel_chi" = ["Game Over & Game summary"]
+
+[03_rpa_lf_qp]
+exe = "yambo"
+output = "03_RPA_LF_QP"
+runlevel = "optics"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_rpa_lf_qp.versions."5"]
+input = "INPUTS/Y5/03_RPA_LF_QP"
+skip = ""
+
+[03_rpa_lf_qp.versions."5".reference]
+"REFERENCE/Y5/o-03_RPA_LF_QP.alpha_q1_diago_bse" = ["o-03_RPA_LF_QP.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA_LF_QP.jdos_q1_diago_bse" = ["o-03_RPA_LF_QP.jdos_q1_diago_bse"]
+"REFERENCE/Y5/r-03_RPA_LF_QP_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+
+[03_rpa_lf_r_space]
+exe = "yambo"
+output = "03_RPA_LF_r_space"
+runlevel = "optics"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_rpa_lf_r_space.versions."5"]
+input = "INPUTS/Y5/03_RPA_LF_r_space"
+skip = ""
+
+[03_rpa_lf_r_space.versions."5".reference]
+"REFERENCE/Y5/o-03_RPA_LF_r_space.alpha_q1_diago_bse" = ["o-03_RPA_LF_r_space.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA_LF_r_space.jdos_q1_diago_bse" = ["o-03_RPA_LF_r_space.jdos_q1_diago_bse"]
+"REFERENCE/Y5/r-03_RPA_LF_r_space_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+
+[03_rpa_lf_xl]
+exe = "yambo"
+output = "03_RPA_LF_xl"
+runlevel = "optics"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_rpa_lf_xl.versions."5"]
+input = "INPUTS/Y5/03_RPA_LF_xl"
+skip = ""
+
+[03_rpa_lf_xl.versions."5".reference]
+"REFERENCE/Y5/o-03_RPA_LF_xl.alpha_q1_diago_bse" = ["o-03_RPA_LF_xl.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-03_RPA_LF_xl.alpha_q1_haydock_bse" = ["o-03_RPA_LF_xl.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-03_RPA_LF_xl.jdos_q1_diago_bse" = ["o-03_RPA_LF_xl.jdos_q1_diago_bse"]
+"REFERENCE/Y5/r-03_RPA_LF_xl_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+
+[04_alda_r_space]
+exe = "yambo"
+output = "04_alda_r_space"
+runlevel = "optics"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[04_alda_r_space.versions."5"]
+input = "INPUTS/Y5/04_alda_r_space"
+skip = ""
+
+[04_alda_r_space.versions."5".reference]
+"REFERENCE/Y5/o-04_alda_r_space.alpha_q1_diago_alda_bse" = ["o-04_alda_r_space.alpha_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_alda_r_space.jdos_q1_diago_alda_bse" = ["o-04_alda_r_space.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/r-04_alda_r_space_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+
+[05_w]
+exe = "yambo"
+input = "INPUTS/Y6/05_W"
+output = "05_W"
+runlevel = "bse"
+dependencies = []
+
+[05_w.reference]
+"REFERENCE/Y6/o-05_W.ndb.static_dielectric_matrix" = ["05_W/ndb.static_dielectric_matrix", "EM1S_X_at_Q_1"]
+"REFERENCE/Y6/r-05_W_dipoles_screen_kernel_X_static" = ["Game Over & Game summary"]
+
+[05_w.versions."5"]
+input = "INPUTS/Y5/05_W"
+
+[05_w.versions."5".reference]
+"REFERENCE/Y5/o-05_W.ndb.em1s_fragment_1" = ["05_W/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-05_W_screen_dipoles_kernel_em1s" = ["Game Over & Game summary"]
+
+[06_bse]
+exe = "yambo"
+output = "06_BSE"
+runlevel = "bse"
+dependencies = ["05_w"]
+flags = "05_W"
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[06_bse.versions."5"]
+input = "INPUTS/Y5/06_BSE"
+skip = ""
+
+[06_bse.versions."5".reference]
+"REFERENCE/Y5/o-06_BSE.alpha_q1_diago_bse" = ["o-06_BSE.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE.jdos_q1_diago_bse" = ["o-06_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/r-06_BSE_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
+
+[07_rpa_lf_r_space_cpl]
+exe = "yambo"
+output = "07_RPA_LF_r_space_cpl"
+runlevel = "optics"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[07_rpa_lf_r_space_cpl.versions."5"]
+input = "INPUTS/Y5/07_RPA_LF_r_space_cpl"
+skip = ""
+
+[07_rpa_lf_r_space_cpl.versions."5".reference]
+"REFERENCE/Y5/o-07_RPA_LF_r_space_cpl.alpha_q1_diago_bse" = ["o-07_RPA_LF_r_space_cpl.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-07_RPA_LF_r_space_cpl.alpha_q1_haydock_bse" = ["o-07_RPA_LF_r_space_cpl.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-07_RPA_LF_r_space_cpl.jdos_q1_diago_bse" = ["o-07_RPA_LF_r_space_cpl.jdos_q1_diago_bse"]
+"REFERENCE/Y5/r-07_RPA_LF_r_space_cpl_optics_dipoles_bss_bse" = ["Game Over & Game summary"]

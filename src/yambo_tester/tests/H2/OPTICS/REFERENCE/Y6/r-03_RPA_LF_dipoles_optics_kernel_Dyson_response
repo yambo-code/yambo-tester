@@ -1,0 +1,444 @@
+     __      __   ______   __       __  _______    ______                 
+    |  \    /  \ /      \ |  \     /  \|       \  /      \                
+     \$$\  /  $$|  $$$$$$\| $$\   /  $$| $$$$$$$\|  $$$$$$\               
+      \$$\/  $$ | $$__| $$| $$$\ /  $$$| $$__/ $$| $$  | $$               
+       \$$  $$  | $$    $$| $$$$\  $$$$| $$    $$| $$  | $$               
+        \$$$$   | $$$$$$$$| $$\$$ $$ $$| $$$$$$$\| $$  | $$               
+        | $$    | $$  | $$| $$ \$$$| $$| $$__/ $$| $$__/ $$               
+        | $$    | $$  | $$| $$  \$ | $$| $$    $$ \$$    $$               
+         \$$     \$$   \$$ \$$      \$$ \$$$$$$$   \$$$$$$                
+                                                                          
+    Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534              
+                        Branch is main                                    
+            MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                        
+                   http://www.yambo-code.eu                               
+ 
+ 12/01/2026 at 12:26 yambo @ corvina
+
+ [01] Units
+ ==========
+
+
+  [01.01] Constants (SI)
+  ======================
+
+  Planck constant             :  0.66261E-33 [J s]
+  Planck constant / 2 pi      :  0.10546E-33 [J s]
+  Speed of light              :  0.299792E+9 [m/s]
+  Speed of light              :  137.0360 [au]
+  Electron charge             :  0.16022E-18 [C]
+  Avogadro number             :  0.60221E+24 [none]
+  Boltzmann constant          :  0.13806E-22 [J/K]
+  Rydberg constant            :  0.109737E+8 [1/m]
+  Fine structure constant     :  0.007297 [none]
+  Atomic mass unit            :  0.16605E-26 [kg]
+  Atomic mass unit            :  0.16605E-26 [au]
+  Electron mass               :  0.91094E-30 [kg]
+  mu0                         :  0.125664E-5 [N/A^2]
+  epsilon0                    :  0.88542E-11 [C^2/N m^2]
+  E_hatree                    :  0.43597E-17 [J]
+  Bohr radius                 :  0.52918E-10 [m]
+  Bohr magneton               :  0.92740E-23 [J/T]
+
+  [01.02] Convertions
+  ===================
+
+  Length                      : 1 [au]=  1.000000 [Am - AU]
+  Frequency                   : 1 [au]=  0.41341E+17 [Hz - SI]
+  Temperature                 : 1 [au]=   315775.    [K - SI]
+  Energy                      : 1 [au]=  27.21139 [eV - INT]
+  Time                        : 1 [au]=  0.024189 [fs - SI]
+
+ [02] Setup
+ ==========
+
+ [RD@./SAVE//ns.electrons]----------------------------------------------
+  Number of bands                      :   50
+  Number of K-points                   :  1
+  Spinor components                    :  1
+  Spin polarizations                   :  1
+  Number of electrons                  :  2.000000
+  Exchange-correlation                 : Teter 93(XC)
+  Exact exchange fraction              :  0.000000
+  Exact exchange screening             :  0.000000
+  Temperature                          :  0.000000 [K]
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.lattices]-----------------------------------------------
+  Reciprocal space vectors             :   67283
+  Symmetries                           :  16 spatial+T-reV
+  Max atoms/species                    :  2
+  Atomic species                       :  1
+  Magnetic symmetries                  : no
+  Lattice parameters                   :  15.00000  15.00000  15.00000 [Am]
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+  
+ Job string                  : 03_RPA_LF
+ CORE databases              : .
+ Additional I/O              : .
+ Communications              : 03_RPA_LF
+ Input file                  : 03_RPA_LF/03_RPA_LF
+ Report file                 : 03_RPA_LF/r-03_RPA_LF_dipoles_optics_kernel_Dyson_response
+ Verbose log/report          : no
+ Log files                   : 03_RPA_LF/LOG
+ Precision                             : SINGLE
+
+  [02.01] OpenMP environment
+  ==========================
+
+
+  [02.02] MPI environment
+  =======================
+
+  MPI cpu                               :  1
+  OPENMP threads                        :  1
+  Computing nodes                       :  1
+  IO nodes                              :  1
+
+  [02.03] Direct Lattice
+  ======================
+
+
+  Cell kind                             : CUB
+  Atoms in the cell                     : H
+  number of H  atoms                    :  2
+
+  List of atomic masses
+  H  mass:   1.007940 [Da]
+
+  List of atomic coordinates [cc]
+  H1:   6.500000  7.500000  7.500000 [Am]
+  H2:   5.500000  7.500000  7.500000 [Am]
+
+  Lattice constants:   15.00000  15.00000  15.00000 [Am]
+  Direct lattice volume:    3375.00    [Am^3]
+  Direct lattice vectors:   A[ 1 ]  A[ 2 ]  A[ 3 ]
+  A[ 1 ]:   1.000000  0.000000  0.000000 [iru]
+  A[ 2 ]:   0.000000  1.000000  0.000000 [iru]
+  A[ 3 ]:   0.000000  0.000000  1.000000 [iru]
+
+  [02.04] Non periodic geometry
+  =============================
+
+  Non-periodic chartesian directions    : XYZ
+
+  [02.05] Symmetries
+  ==================
+
+  Symmetries system                     : Carthesian
+  Inversion symmetry                    : yes
+  Spatial inversion                     : no
+  Inversion index                       :   9
+  Time-reversal                         : yes
+  Time-reversal symmetries              :   9  16
+   
+   [S  1]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  2]:   1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  3]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  4]:   1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  5]:   1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S  6]:   1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+   [S  7]:   1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S  8]:   1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+   [S* 9]:  -1.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -0.000000 -0.000000 -1.000000
+   [S*10]:  -1.000000 -0.000000 -0.000000 -0.000000  1.000000 -0.000000 -0.000000 -0.000000 -1.000000
+   [S*11]:  -1.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -0.000000 -0.000000  1.000000
+   [S*12]:  -1.000000 -0.000000 -0.000000 -0.000000  1.000000 -0.000000 -0.000000 -0.000000  1.000000
+   [S*13]:  -1.000000 -0.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -1.000000 -0.000000
+   [S*14]:  -1.000000 -0.000000 -0.000000 -0.000000 -0.000000  1.000000 -0.000000 -1.000000 -0.000000
+   [S*15]:  -1.000000 -0.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000  1.000000 -0.000000
+   [S*16]:  -1.000000 -0.000000 -0.000000 -0.000000 -0.000000  1.000000 -0.000000  1.000000 -0.000000
+
+ [03] Reciprocal Lattice
+ =======================
+
+
+ Reciprocal lattice volume             :  0.073496 [1/Am^3]
+ Reciprocal lattice vectors            :  B[ 1 ]  B[ 2 ]  B[ 3 ]
+ B[ 1 ]:   1.000000  0.000000  0.000000  [iku]
+ B[ 2 ]:   0.000000  1.000000  0.000000  [iku]
+ B[ 3 ]:   0.000000  0.000000  1.000000  [iku]
+
+  [03.01] Shells
+  ==============
+
+  Number of shells                      :   532
+  Reciprocal charge vectors             :   67283
+  G-vecs. in first 53 shells            :  [ Number ]
+     1    7   19   27   33   57   81   93  123
+    147   171   179   203   251   257   305   341   365
+    389   437   461   485   515   587   619   691   739
+    751   799   847   895   925   949  1021  1045  1141
+   1189  1213  1237  1309  1357  1365  1419  1503  1551
+   1575  1647  1743  1791  1839  1863  1935  2007
+  ...
+  Shell energy in first 53 shells       : [mHa]
+    0.000000  175.4596  263.1894  350.9193  438.6490  526.3788  701.8386  789.5682
+    877.2980   1052.76   1140.49   1228.22   1403.68   1491.41   1579.14   1666.87
+     1754.60   1930.06   2105.52   2193.24   2280.97   2368.70   2544.16   2631.89
+     2807.35   2982.81   3070.54   3158.27   3246.00   3333.73   3509.19   3596.92
+     3684.65   3860.11   3947.84   4035.57   4211.03   4298.76   4386.49   4474.22
+     4561.95   4737.41   4912.87   5000.60   5088.33   5176.06   5351.52
+  ...
+   
+
+ [04] K-points
+ =============
+
+ Compatible Grid is                    : 0D
+ K lattice UC volume                   :  0.073496 [a.u.]
+
+ IBZ K-points                          :  1
+ BZ  K-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ K [1]:   0.000000  0.000000  0.000000 [rlu] [WF components 8385]
+
+ [05] Electrons
+ ==============
+
+
+  [05.01] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature            :  0.000000 [K]
+  [X] Bosonic Temperature               :  0.000000 [K]
+  [X] Finite Temperature mode           : no
+  [X] El. density                       :  0.640713E+9 [C/m^3]
+  [X] Fermi Level                       : -11.50650 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min               :  11.31762 [eV]
+  [X] Valence Band Max                  :  0.000000 [eV]
+  [X] Filled Bands                      :  1
+  [X] Empty Bands                       :    2   50
+  [X] Direct Gap                        :  11.31762 [eV]
+  [X] Direct Gap localized at k         :  1
+   
+   
+  Non degenerated bands @ K [1]:    39
+   1  2
+   
+  Energies [eV] @ K [1]
+    0.00000  11.31762 [eV]
+   
+  Occupations @ K [1]
+   2.000000  0.000000
+   
+
+  [05.02] Exchange-correlation components
+  =======================================
+
+
+ [06] Transferred momenta grid and indexes
+ =========================================
+
+ [RD@./SAVE//ndb.KPT_indexes]-------------------------------------------
+  Fragmentation                        : yes
+  Polarization last K ( bz)            :  1
+  Polarization last K (ibz)            :  1
+  QP states                            :  1  1
+  Q points computed                    :  1  1
+  X grid is uniform                    : yes
+  Grids (string)                       :  X B C S
+  Grids (int-vector)                   :  1  1  1  1
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+
+ IBZ Q-points                          :  1
+ BZ  Q-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]:   0.000000  0.000000  0.000000 [rlu]
+
+ [07] Dipoles
+ ============
+
+ [WR@./03_RPA_LF//ndb.dipoles_iR]---------------------------------------
+  Total number of states               :   49
+  Bands range                          :    1   50
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   8385
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Teter 93(XC)
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+ [WR@./03_RPA_LF//ndb.dipoles_V]----------------------------------------
+  Total number of states               :   49
+  Bands range                          :    1   50
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   8385
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Teter 93(XC)
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+ [WR@./03_RPA_LF//ndb.dipoles_P]----------------------------------------
+  Total number of states               :   49
+  Bands range                          :    1   50
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   8385
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Teter 93(XC)
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.kb_pp]--------------------------------------------------
+  Fragmentation                        : yes
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.wf]-----------------------------------------------------
+  Fragmentation                        : yes
+  Bands in each block                  :   50
+  Blocks                               :  1
+  Reciprocal lattice vectors           :   8385
+  Components                           :   8385
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+
+ [WARNING] In case H contains other non local terms, these are neglected
+
+ [08] Macroscopic optical properties
+ ===================================
+
+ FFT id                                :  1
+ Dimension                             :  30  30  30
+ N of RL vectors                       :   8385
+ RL shift                              :  1
+
+ Minimal (aliased) dimension           :   7   7   7
+
+
+ [WARNING] [FFT] Alias-free box 30x30x30 (minimal 7x7x7, memory x78.7). FFTAliased for the minimal box
+ [RD@./SAVE//ns.wf]-----------------------------------------------------
+  Fragmentation                        : yes
+  Bands in each block                  :   50
+  Blocks                               :  1
+  Reciprocal lattice vectors           :   8385
+  Components                           :   8385
+ - S/N 006227 ------------------------------------ v.06.00.00 r.23880 -
+
+ [09] Game Over & Game summary
+ =============================
+
+ 12/01/2026 at 12:26 yambo @ corvina [start]
+ 12/01/2026 at 12:26                 [end]
+
+  [09.01] Timing Overview
+  =======================
+
+  Clock: global
+                                       Xo (REDUX) :      0.0000s CPU
+                          IO_srv_Messaging_switch :      0.0000s CPU (  6 calls,   0.003 msec avg)
+                                       io_COL_CUT :      0.0000s CPU
+                              io_DL_ATMPROJ_pwscf :      0.0000s CPU
+                                   io_PP_KB_pwscf :      0.0000s CPU (  2 calls,   0.023 msec avg)
+                                        io_FineGd :      0.0001s CPU (  2 calls,   0.052 msec avg)
+                                            io_SE :      0.0001s CPU (  5 calls,   0.023 msec avg)
+                                     PP_uspp_init :      0.0001s CPU (  2 calls,   0.059 msec avg)
+                                             io_X :      0.0002s CPU (  5 calls,   0.030 msec avg)
+                              DIPOLE_get_database :      0.0061s CPU
+                                     io_EL_shells :      0.0094s CPU (  2 calls,   4.723 msec avg)
+                                        FFT_setup :      0.0147s CPU (  2 calls,   7.360 msec avg)
+                                  io_PP_KB_abinit :      0.0191s CPU (  3 calls,   6.382 msec avg)
+                                   io_KPT_indexes :      0.0201s CPU (  3 calls,   6.689 msec avg)
+                                  IO_srv_fragment :      0.0226s CPU (  4 calls,   5.655 msec avg)
+                                     io_RL_shells :      0.0282s CPU (  2 calls,  14.114 msec avg)
+                                            io_WF :      0.0346s CPU (  5 calls,   6.912 msec avg)
+                                   DIPOLE_g_space :      0.0450s CPU
+                                          io_COLL :      0.0536s CPU ( 16 calls,   3.349 msec avg)
+                                          WF_load :      0.0590s CPU (  2 calls,  29.485 msec avg)
+                                          Dipoles :      0.0865s CPU
+                                SERIAL_lin_system :      0.1463s CPU (200 calls,   0.731 msec avg)
+                                   LINEAR ALGEBRA :      0.1465s CPU (200 calls,   0.733 msec avg)
+                                   Xo (procedure) :      0.2072s CPU
+       Macroscopic optical properties (procedure) :      0.2205s CPU
+
+  .-ACKNOWLEDGMENT
+  |
+  | The users of YAMBO have little formal obligations with respect to
+  | the YAMBO group (those specified in the GNU General Public
+  | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+  | common practice in the scientific literature, to acknowledge the
+  | efforts of people that have made the research possible. In this
+  | spirit, please find below the reference we kindly ask you to use
+  | in order to acknowledge YAMBO
+  |
+  | Many-body perturbation theory calculations using the yambo code
+  | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+  | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+  | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+  | J. Phys.: Condens. Matter 31, 325902 (2019).
+  |
+  | Yambo: An ab initio tool for excited state calculations
+  | A. Marini, C. Hogan, M. Grüning, D. Varsano
+  | Computer Physics Communications 180, 1392 (2009).
+  |
+   
+ .-Input file  03_RPA_LF/03_RPA_LF
+ | #
+ | # ==== Runlevels ===
+ | dipoles                                     # Oscillator strenghts (or dipoles)
+ | optics                                      # Linear Response optical properties
+ | kernel                                      # Kernel
+ | Dyson_response                              # Dyson equatin for the response function
+ | #
+ | # ==== OpenMP ===
+ | DIP_Threads= 1                              # [DIP] Number of threads
+ | #
+ | # ==== MPI (V=parallel) ===
+ | DIP_CPU= ""                                 # CPUs for each role
+ | DIP_ROLEs= ""                               # CPUs roles (k,c,v)
+ | OPT_CPU= ""                                 # CPUs for each role
+ | OPT_ROLEs= ""                               # CPUs roles (q,g,k,c,v)
+ | OPT_nCPU_LinAlg_INV=-1                      # CPUs for Linear Algebra (if -1 it is automatically set)
+ | #
+ | # ==== Bosons (V=bosons) ===
+ | BoseTemp= 0.000000                   [K]    # Bosonic Temperature
+ | #
+ | # ==== Fields (V=fields) ===
+ | EF_interaction= "r.E"                       # Interaction kind (r.E|p.A)
+ | #
+ | # ==== Dipoles (V=dipoles) ===
+ | % DipBands
+ |    1 |  50 |                                # Bands range for dipoles
+ | %
+ | DipComputed= " R V P [G-space]"             # [default R P V; extra P2 Spin Orb]
+ | #
+ | # ==== Optical Properties (V=X) ===
+ | OPT_NGsBlk= 123                      [RL]   # Response block size
+ | % OPT_QpntsR
+ |  1 | 1 |                                    # Transferred momenta
+ | %
+ | % OPT_BndsRn
+ |    1 |  50 |                                # Polarization function bands
+ | %
+ | OPT_DrudeW= (-0.75748E+15 , 0.11734E-38 )  [eV]   # Drude plasma frequency
+ | % OPT_LongDr
+ |  1.000000 | 0.000000 | 0.000000 |           # [cc] Electric Field
+ | %
+ | OPT_CGrdSp= 100.0000                        # [o/o] Poles coarse grid controller
+ | % OPT_EhEngy
+ |   8.59648 | 25.85999 |               [eV]   # Electron-hole energy range
+ | %
+ | #
+ | # ==== Frequency sampling ===
+ | % OPT_EnRnge
+ |   0.00000 | 15.00000 |               [eV]   # Real frequency range
+ | %
+ | % OPT_DmRnge
+ |  0.100000 | 0.100000 |               [eV]   # Frequency damping range
+ | %
+ | OPT_ETStps= 200                             # Frequency steps
+ | #
+ | # ==== Response Function (V=X) ===
+ | X_Threads= 1                                # [X] Number of threads for response functions
+ | #
+ | # ==== TDDFT ===
+ | TDDFTKernel= "HARTREE"                      # TDDFT Kernel: IP/Hartree/ALDA/LRC/PF/BSfxc

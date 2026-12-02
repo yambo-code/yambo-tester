@@ -111,13 +111,18 @@ def test_packaged_templates_cover_conversion_and_local_init_overrides():
     expanded = expand_workflow_templates(workflow, templates=load_workflow_templates())
 
     assert expanded["00_p2y"]["runlevel"] == "p2y"
-    assert expanded["00_p2y"]["reference"] == {"STDOUT": ["Game Over"]}
-    assert expanded["00_p2y"]["versions"]["5"]["reference"] == {"STDOUT": ["== P2Y completed =="]}
+    assert expanded["00_p2y"]["reference"]["STDOUT"] == ["Game Over"]
+    assert expanded["00_p2y"]["reference"]["REFERENCE/Y6/o-00_p2y.ns.electrons"] == ["SAVE/ns.electrons", "EIGENVALUES"]
+    assert expanded["00_p2y"]["versions"]["5"]["reference"]["STDOUT"] == ["== P2Y completed =="]
+    assert expanded["00_p2y"]["versions"]["5"]["reference"]["REFERENCE/Y5/o-00_p2y.ns.db1"] == ["SAVE/ns.db1", "EIGENVALUES"]
     assert expanded["01_init"]["input"] == "INPUTS/Y6/01_init"
     assert expanded["01_init"]["dependencies"] == ["00_p2y"]
     assert expanded["01_init"]["versions"]["5"]["input"] == "INPUTS/Y5/01_init"
+    assert "REFERENCE/Y6/o-01_init.ndb.RL_shells" in expanded["01_init"]["reference"]
+    assert "REFERENCE/Y5/o-01_init.ndb.gops" in expanded["01_init"]["versions"]["5"]["reference"]
     assert expanded["02_a2y"]["runlevel"] == "a2y"
-    assert expanded["02_a2y"]["reference"] == {"STDOUT": ["== Writing DB2 (wavefunctions) + nlPP ..."]}
+    assert expanded["02_a2y"]["reference"] == {"STDOUT": ["Game Over"]}
+    assert expanded["02_a2y"]["versions"]["5"]["reference"] == {"STDOUT": ["== Writing DB2 (wavefunctions) + nlPP ..."]}
 
 
 
@@ -182,3 +187,9 @@ def test_setup_rundir_rewrites_scratch_tests_toml_when_templates_are_used(monkey
         config = tomllib.load(f)
     assert config["01_demo"]["input"] == "INPUTS/Y6/01_demo"
     assert "step_type" not in config["01_demo"]
+
+
+def test_first_templated_step_has_no_empty_previous_step_dependency():
+    expanded = expand_workflow_templates({"requires": "DFT", "01_init": {"step_type": "init"}})
+
+    assert expanded["01_init"]["dependencies"] == []

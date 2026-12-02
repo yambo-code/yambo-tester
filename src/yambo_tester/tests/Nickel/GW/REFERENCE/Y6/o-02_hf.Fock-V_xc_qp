@@ -1,0 +1,94 @@
+#                                                                     
+#  __  __   ________   ___ __ __    _______   ______                  
+# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
+# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
+#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
+#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
+#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
+#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
+#                                                                     
+#                                                                     
+# Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534            
+#                     Branch is main                                  
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
+#
+#
+#  Dyson solver                      : o
+#  Number of states                  :  14
+#  Number of bands                   :  13
+#  Number of k-points                :   4
+#  [Fock] Kind                       : Self-Energy
+#  [Fock] Approximation              : Fock
+#  [Fock] Number of states           :  14
+#  [Fock] Bands mixing               :   0.00000000   
+#  [Fock] Number of frequencies      :  1
+#  [Fock] Total self-energy weight   :   1.00000000   
+#  [Fock] Reciprocal lattice vectors :  229
+#  [V_xc] Density grid RL vectors    :   8441
+#  [V_xc] Kind                       : V_xc
+#  [V_xc] Approximation              : Slater exchange(X)+Perdew & Zunger(C)
+#  [V_xc] Number of states           :  14
+#  [V_xc] Bands mixing               :   0.00000000   
+#  [V_xc] Number of frequencies      :  1
+#  [V_xc] Total self-energy weight   :  -1.00000000   
+#  [V_xc] Reciprocal lattice vectors :   8441
+#                                                                                                                                                                                                                                                                                                           
+#  QP @ state[ 1 ] K range           :   3   4
+#  QP @ state[ 1 ] b range           :   7  13
+#
+#
+#    K-point            Band               Spin               Eo [eV]            E [eV]             E-Eo [eV]          Fock(Eo) [eV]      V_xc(Eo) [eV]
+#
+        3                   7                 1                 -1.644142          -2.080111          -0.435969          -24.96737          -24.53140
+        3                   8                 1                 -1.549984          -1.691244          -0.141260          -24.45096          -24.30970
+        3                   9                 1                 -1.455543          -0.890369           0.565174          -22.85790          -23.42308
+        3                  10                 1                 -1.202571          -1.641742          -0.439172          -26.20289          -25.76372
+        3                  11                 1                 -0.597263           1.443089           2.040352          -22.17469          -24.21504
+        3                  12                 1                 -0.198202           2.969187           3.167389          -21.25502          -24.42241
+        3                  13                 1                  13.27574           21.35683           8.081084          -7.366134          -15.44722
+         4                  7                 1                 -1.697091          -1.793656          -0.096565          -20.76523          -20.66867
+         4                  8                 1                 -1.633990          -1.443358           0.190631          -20.63200          -20.82263
+         4                  9                 1                 -1.136659          -1.233437          -0.096779          -26.15562          -26.05884
+         4                 10                 1                 -0.559636           0.193850           0.753486          -23.00901          -23.76249
+         4                 11                 1                 -0.072703           4.475794           4.548497          -20.07876          -24.62726
+         4                 12                 1                  0.382635           6.710682           6.328047          -17.41259          -23.74063
+         4                 13                 1                  7.760296           15.23385           7.473553          -9.597458          -17.07101
+# 
+# 12/02/2026 at 11:50 yambo @ corvina [start]
+# 12/02/2026 at 11:56                 [end]
+#  
+# Timing   [Min/Max/Average]: 05m-31s/05m-31s/05m-31s
+#
+# .-Input file  02_hf/02_hf
+# | #
+# | # ==== Runlevels ===
+# | HF_lXC                                      # Hartree-Fock
+# | dyson                                       # Solver
+# | #
+# | # ==== OpenMP ===
+# | HF_lXC_Threads= 1                           # [HF_lXC] Number of threads
+# | #
+# | # ==== MPI (V=parallel) ===
+# | HFlXC_CPU= ""                               # CPUs for each role
+# | HFlXC_ROLEs= ""                             # CPUs roles (qp,g,q,b)
+# | #
+# | # ==== Temperatures (V=el) ===
+# | ElecTemp= 300.1000                   [K]    # Electronic Temperature
+# | #
+# | # ==== Bosons (V=bosons) ===
+# | BoseTemp= 300.1000                   [K]    # Bosonic Temperature
+# | #
+# | # ==== FFT ===
+# | #FFTAliased                     # [FFT] Minimal boxes, pair densities alias (Yambo 5, less memory)
+# | #
+# | # ==== Hartree-Fock (V=hf) ===
+# | EXXRLvcs= 229                        [RL]   # Exchange    RL components
+# | VXCRLvcs=  8441                      [RL]   # XCpotential RL components
+# | #
+# | # ==== Dyson solver (V=qp) ===
+# | DysSolver= "o"                              # Dyson Equation solver ("o","n","s","g")
+# | # ==== Hartree-Fock (V=hf) ===
+# | %HF_lXC_krange                   # Generalized Kpoint/Band indices
+# | 1|2|1|5|
+# | %
