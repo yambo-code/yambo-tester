@@ -211,6 +211,11 @@ PA_chain `GW`, and H2 `OPTICS`, require `DFT`. Si_bulk `GW` and `GW-RUNTIME` kee
 tarball because their SAVE comes from a different QE calculation than
 Si_bulk/DFT.
 
+The procedure for importing a legacy system as a `DFT` workflow plus
+`requires = "DFT"` workflows (DFT inputs, conversion tarball, Y5/Y6 reference
+policy, Yambo 5 -> 6 renames) is in `ADDING_TESTS.md`, section "Importing A
+Legacy System".
+
 ## Workflow Step Templates
 
 Reusable step metadata lives in

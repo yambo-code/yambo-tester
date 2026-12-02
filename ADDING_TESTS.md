@@ -125,6 +125,21 @@ cd Al_bulk
 tar -czf ../Al_bulk_GW-OPTICS.tar.gz GW-OPTICS/SAVE
 ```
 
+### Conversion-Workflow Tarball
+
+A `DFT` workflow that runs a conversion step (`p2y` or `a2y`) does not ship a
+`SAVE/` directory: its tarball `<system>_DFT.tar.gz` holds the raw DFT output
+the conversion step reads, and the step builds `SAVE/` at runtime. For
+example:
+
+```text
+DFT/DB/0D_H2_o_DS2_WFK.nc     # H2_DFT.tar.gz, read by a2y (input = "DB/0D_H2_o_DS2_WFK.nc")
+DFT/Si.save/...               # Si_bulk_DFT.tar.gz, read by p2y (input_dir = "Si.save")
+```
+
+Workflows with `requires = "DFT"` have no tarball at all; see
+[Importing A Legacy System](#importing-a-legacy-system).
+
 Place the tarball in the configured cache directory. The default cache directory
 is `cache/`, and it can be changed in `config.toml` or on the command line:
 
@@ -292,6 +307,128 @@ yambo-tester --runlevel qp
 Steps whose `runlevel` does not match and are not dependencies are marked as
 intentional skips in `results.toml`, so their references are skipped during
 pytest validation.
+
+## Importing A Legacy System
+
+This is the procedure used to import a system of the legacy `yambo-tests`
+suite (`TESTS/MAIN/<system>`) as new workflows. `H2/DFT` and `H2/OPTICS`
+are the worked example (commits `c6b5961`, `20cef67`, `38728a0`, `4dc933c`).
+Port the behaviour, not the legacy scripts.
+
+### Sources
+
+- DFT inputs, pseudopotentials and reference outputs: the legacy
+  `<system>/DFT` directory (e.g. `H2/DFT/0D_H2.in`, `0D_H2.out_REFERENCE`).
+- Yambo inputs and references: the legacy dependent workflow, e.g.
+  `H2/OPTICS/INPUTS/` and `H2/OPTICS/REFERENCE/`. Its `01_init` input becomes
+  the init input of the new `DFT` workflow (`H2/DFT/INPUTS/Y5/01_init`).
+
+### Workflow Layout
+
+- `<system>/DFT` runs the conversion step (`00_a2y` or `00_p2y`) followed by
+  `01_init`, and owns the tarball (`sha256`, `tarball_url`).
+- Each dependent workflow (`<system>/OPTICS`, `<system>/GW`, ...) sets
+  `requires = "DFT"`, has no tarball and no init step, and its steps use
+  `dependencies = []` (or only dependencies between its own steps). It starts
+  from a copy of the DFT `SAVE/`, which already holds the init databases.
+- Keep the DFT inputs in the `DFT` workflow so the tarball can be regenerated:
+  - Abinit: `input/<name>.abi` (or the older `input/<name>.in` plus
+    `scf.files`), `psp/`, and `output/` with the new output and the legacy
+    reference outputs (`H2/DFT/output/0D_H2.abo`, `0D_H2.out_reference`,
+    `0D_H2.log_reference`);
+  - QE: `scf.in`, `nscf.in`, their outputs when available, and the
+    pseudopotentials.
+- Check that the new DFT run reproduces the legacy one (total energy and
+  eigenvalues) and say so in the `tests.toml` header comment.
+
+### Porting A Legacy Abinit Input To Abinit 10
+
+The legacy Abinit inputs (Abinit 7) need these changes for `a2y` (see
+`H2/DFT/input/0D_H2.abi`; AlAs, hBN and Iron use the same WFK settings with
+a `scf.files` file):
+
+- Abinit 10 reads no `.files` file: set `pseudos`, `output_file` and
+  `indata_prefix`/`outdata_prefix`/`tmpdata_prefix` in the `.abi`, and run
+  from the workflow directory:
+
+  ```bash
+  mpirun -np 1 abinit input/0D_H2.abi
+  ```
+
+- write a NetCDF WFK (`iomode 3`) with KB form factors (`prtkbff 1`),
+  `istwfk *1` and `symmorphi 0` in the WFK dataset;
+- drop `kssform`/`nbandkss` (the KSS file is obsolete).
+
+Then pack the WFK as described in
+[Conversion-Workflow Tarball](#conversion-workflow-tarball), put it in the
+cache directory, and write its `sha256` and
+`tarball_url = "https://media.yambo-code.eu/robots/databases/y6"` in
+`tests.toml`. Uploading the tarball to
+`https://media.yambo-code.eu/robots/databases/y6` is a manual step.
+
+### Order Of Work And Reference Policy
+
+1. **Yambo 5 first** (`supported = ["5"]`). Generate references with a tagged
+   release (Yambo 5.3.0) on 1 MPI task and 1 OpenMP thread. Copy text outputs
+   (`o-*`, `r-*`) verbatim into `REFERENCE/Y5/`; dump NetCDF databases with
+   `tester-dump`. Compare with the legacy references and record the agreement
+   in the `tests.toml` header comment.
+2. **Then Yambo 6.** Before creating Y6 references, check that Y6 and Y5
+   results agree and write what was compared and how well in the header
+   comment (e.g. `H2/OPTICS`: Im eps(Y6) / Im alpha(Y5) = 4pi/Omega within
+   2e-3; `Nickel/GW`: Fock within 1e-5 eV). Then add `INPUTS/Y6` and
+   `REFERENCE/Y6` and set `supported = ["5", "6"]`. Base step fields describe
+   Yambo 6; `versions."5"` overlays carry the Y5 input and references.
+3. **Missing features.** When a version lacks a feature (Yambo 6 main has no
+   BSE), set `skip = "<reason>"` on the step and clear it with `skip = ""` in
+   the overlay of the version that runs it (see the BSE steps of
+   `H2/OPTICS`). Use `whitelist = true` only for reference mismatches that are
+   understood and harmless, such as the a2y G-vector ordering below.
+
+### Yambo 5 To Yambo 6 Renames
+
+| Kind | Yambo 5 | Yambo 6 |
+| --- | --- | --- |
+| Database | `ns.db1` | `ns.electrons` (G-vectors in `ns.lattices`) |
+| Database | `ndb.gops` | `ndb.RL_shells` |
+| Database | `ndb.kindx` (`Qindx`, `Sindx`) | `ndb.KPT_indexes_fragment_1` (`Qindx`), `_fragment_2` (`Sindx`) |
+| Database | `ndb.em1s_fragment_1` / `X_Q_1` | `ndb.static_dielectric_matrix` / `EM1S_X_at_Q_1` |
+| HF output | `o-*.hf` | `o-*.Fock-V_xc_qp` |
+| HF database | `ndb.QP` | `ndb.QP_Fock-V_xc` (variable `QP energies`) |
+| Input variables | `*Xd` (e.g. `NGsBlkXd`) | `OPT_*` (e.g. `OPT_NGsBlk`) |
+| Input variables | `*Xs` (e.g. `BndsRnXs`) | `EM1S_*` (e.g. `EM1S_BndsRn`) |
+| Input variables | `Chimod` | `TDDFTKernel` |
+| Runlevels | `chi`, `em1s` | `Dyson_response`, `X_static` |
+
+Other Yambo 6 differences met so far:
+
+- Yambo 6 ignores `MaxGvecs`: init keeps all G shells (H2: 532 shells in
+  `ndb.RL_shells`, 95 in the Y5 `ndb.gops`).
+- The Yambo 6 build used for the references (6.0.0 r23880) reads the
+  `develop` input dialect (`HF_lXC`/`gw`/`dyson` runlevels): run it with
+  `--variant develop` or `yambo_variant = "develop"` (see `README.md`).
+- It has no BSE (`APP_BSE` is not compiled) and, for 0D systems, writes
+  `eps`/`eel` spectra instead of the polarizability `alpha`.
+
+### Known Pitfall: a2y G-Vector Ordering
+
+`a2y` from Yambo 5.3, 5.4 and 6.0 orders the G-vectors differently inside
+shells of equal |G|. Wave functions and k/q indexes agree once matched by
+G-vector, but direct comparisons of a2y-derived data (WF coefficients,
+umklapp indexes in `ndb.kindx`) fail across versions. Keep one reference per
+Yambo major version, and whitelist the affected references when the release
+that generated them differs from the one under test (AlAs/DFT: Y5 references
+follow a2y 5.4). `p2y` is not affected.
+
+### Final Checklist
+
+- Update the list of workflows that require `DFT` in
+  `docs/codex/test-layout.md` (Workflow Dependencies).
+- Add a dated entry to `docs/codex/imported-test-validation-progress.md`.
+- Update `src/yambo_tester/data/workflow_keywords.toml` if new executables or
+  runlevels appear.
+- Run `pytest`.
+- Run the new workflows with Yambo 5 and Yambo 6.
 
 ## Executable Registry
 
