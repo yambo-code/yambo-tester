@@ -2,9 +2,9 @@
 
 The Python validator is in `src/yambo_tester/tests/test_reference.py`. The legacy behavior is mainly in:
 
-- `~/src/yambo-tests/scripts/find_the_diff/`
-- `~/src/yambo-tests/config/RULES.h`
-- `~/src/yambo-tests/config/WHITELIST.h`
+- `<YAMBO_TESTS>/scripts/find_the_diff/`
+- `<YAMBO_TESTS>/config/RULES.h`
+- `<YAMBO_TESTS>/config/WHITELIST.h`
 
 Use those files to understand behavior, not as implementation templates.
 

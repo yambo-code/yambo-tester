@@ -4,7 +4,7 @@
 
 Add per-step workflow metadata in `tests.toml` so `yambo-tester` can run only steps matching selected Yambo runlevels, plus their declared dependencies, while pytest intentionally skips unrelated references.
 
-Maintain task progress in `docs/codex/runlevel-selection_progress.md`.
+Maintain task progress in `docs/ai-dev/runlevel-selection_progress.md`.
 
 ## Key Changes
 

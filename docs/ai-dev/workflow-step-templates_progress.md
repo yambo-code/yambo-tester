@@ -30,7 +30,7 @@ Implemented for the first-pass DFT template scope.
   `input` overrides.
 - Kept DFT workflows on the Yambo 6 tarball repository for both Yambo 5 and
   Yambo 6 execution.
-- Updated `docs/codex/test-layout.md`, `README.md`, and `AGENTS.md`.
+- Updated `docs/test-layout.md`, `README.md`, and `AGENTS.md`.
 
 ## Remaining Work
 

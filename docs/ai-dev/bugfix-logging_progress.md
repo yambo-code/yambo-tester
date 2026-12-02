@@ -2,7 +2,7 @@
 
 ## 2026-05-29
 
-- Created the implementation plan in `docs/codex/bugfix-logging_plan.md`.
+- Created the implementation plan in `docs/ai-dev/bugfix-logging_plan.md`.
 - Confirmed the bug source in `src/yambo_tester/log.py`: the helper configures
   the root logger and clears global handlers on every call.
 - Confirmed `run_test()` currently calls the same helper for each test run

@@ -2,7 +2,7 @@
 
 ## 2026-05-29
 
-- Read `README.md`, `docs/codex/test-layout.md`, `runner.py`, and
+- Read `README.md`, `docs/test-layout.md`, `runner.py`, and
   `test_reference.py`.
 - Confirmed current runner assumptions that every step has `input` and `output`
   for sorting and command construction.
@@ -13,7 +13,7 @@
   - `input_dir = "..."`;
   - no `input` or `output`;
   - `STDOUT = ["== P2Y completed =="]`.
-- Plan written in `docs/codex/p2y-tests_plan.md`.
+- Plan written in `docs/ai-dev/p2y-tests_plan.md`.
 - Updated the runner to:
   - sort steps without requiring `input`;
   - add `-I <input_dir>` when present;
@@ -28,7 +28,7 @@
 - Added focused unit tests for `p2y` command construction, `input_dir`, stdout
   reference files, `STDOUT` stdout-or-log checks, and `r-*` string checks.
 - Added `Al_bulk/DFT` and `He/DFT` to the packaged default test config.
-- Updated `docs/codex/test-layout.md` with the new `input_dir`, `STDOUT`, and
+- Updated `docs/test-layout.md` with the new `input_dir`, `STDOUT`, and
   report-string behavior.
 - Updated imported `tests.toml` files so `r-*` references use the explicit
   `Game Over & Game summary` marker instead of empty placeholder strings.

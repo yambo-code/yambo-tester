@@ -147,7 +147,7 @@ workflows remain valid so migration can stay gradual.
 
 Update:
 
-- `docs/codex/test-layout.md`: detailed template format, placeholders,
+- `docs/test-layout.md`: detailed template format, placeholders,
   precedence, version interactions, and scratch expansion behavior.
 - `README.md`: concise user-facing guide for `step_type`.
 - `AGENTS.md`: note that reusable workflow behavior belongs in

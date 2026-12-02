@@ -6,7 +6,7 @@ downloading their own tarball.
 
 ## Checklist
 
-- [x] 1. Plan and progress documents in `docs/codex`.
+- [x] 1. Plan and progress documents in `docs/ai-dev`.
 - [x] 2. Python support:
   - [x] `requires` in `WORKFLOW_METADATA_KEYS` (`versioning.py`);
   - [x] `expand_workflow_requirements` (`selection.py`) and CLI run loop;
@@ -148,7 +148,7 @@ downloading their own tarball.
 - `README.md`: new "Workflow Dependencies" subsection under Usage (before
   "Scratch and Cache Directories").
 - `AGENTS.md`: rule for `requires` workflows next to the tarball-source rule.
-- `docs/codex/test-layout.md`: runtime flow updated, new "Workflow
+- `docs/test-layout.md`: runtime flow updated, new "Workflow
   Dependencies" section, `{previous_step}` empty-dependency note, `requires`
   listed among preserved metadata.
 - Metadata tests were already updated in step 3; full validation run done in

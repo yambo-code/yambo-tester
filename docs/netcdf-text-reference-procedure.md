@@ -30,9 +30,9 @@ cache tarballs, or logs.
 Create an isolated work directory for each debugging target, for example:
 
 ```bash
-mkdir -p /tmp/yambo-tester-<system>-<workflow>-y5
-cd /tmp/yambo-tester-<system>-<workflow>-y5
-/home/nicola/src/yambo-tester/.env/bin/yambo-tester -i
+mkdir -p <WORK>/config/<system>-<workflow>-y5
+cd <WORK>/config/<system>-<workflow>-y5
+<VENV>/bin/yambo-tester -i
 ```
 
 Edit only that temporary `config.toml`:
@@ -40,21 +40,15 @@ Edit only that temporary `config.toml`:
 - Select the target workflow under `[tests]` and comment out unrelated tests.
 - Set `yambo_version = "5"` or `yambo_version = "6"` explicitly.
 - For Yambo 6 builds outside `PATH`, set `yambo_bin` to the build `bin`
-  directory, such as `/home/nicola/src/nicspalla/yambo6/bin`.
+  directory, `<YAMBO_BIN>`.
 - If `mpirun` is not discoverable after loading modules, set `mpi_launcher` to
   the known OpenMPI path from a successful run.
 
 Run one Yambo major version at a time. Typical commands are:
 
 ```bash
-module load spack/1.0
-module load yambo/5.3.0--gcc-14.3.0--openmpi-5.0.8-projects-omp-pario-slk-slepc-27vuyas
-/home/nicola/src/yambo-tester/.env/bin/yambo-tester
-```
-
-```bash
-module load profile/gcc-14.3.0
-/home/nicola/src/yambo-tester/.env/bin/yambo-tester
+module load <modules of the Yambo build>   # see docs/platforms.md
+<VENV>/bin/yambo-tester
 ```
 
 The first run may fail in pytest with missing-reference assertions. That is
@@ -95,18 +89,18 @@ Generate committed references with `tester-dump` from the successful scratch
 run. Repeat `-v` in the same order listed by `tests.toml` or the template:
 
 ```bash
-/home/nicola/src/yambo-tester/.env/bin/tester-dump \
-  -i /tmp/yambo-tester-nickel-y5/scratch/<run>/Nickel/DFT/SAVE/ns.db1 \
+<VENV>/bin/tester-dump \
+  -i <WORK>/<run>/Nickel/DFT/SAVE/ns.db1 \
   -v EIGENVALUES \
-  -o /home/nicola/src/yambo-tester/src/yambo_tester/tests/Nickel/DFT/REFERENCE/Y5/o-00_p2y.ns.db1
+  -o <YAMBO_TESTER>/src/yambo_tester/tests/Nickel/DFT/REFERENCE/Y5/o-00_p2y.ns.db1
 ```
 
 ```bash
-/home/nicola/src/yambo-tester/.env/bin/tester-dump \
-  -i /tmp/yambo-tester-nickel-y5/scratch/<run>/Nickel/DFT/SAVE/ndb.gops \
+<VENV>/bin/tester-dump \
+  -i <WORK>/<run>/Nickel/DFT/SAVE/ndb.gops \
   -v ng_in_shell -v E_of_shell \
   --max-values 250 \
-  -o /home/nicola/src/yambo-tester/src/yambo_tester/tests/Nickel/DFT/REFERENCE/Y5/o-01_init.ndb.gops
+  -o <YAMBO_TESTER>/src/yambo_tester/tests/Nickel/DFT/REFERENCE/Y5/o-01_init.ndb.gops
 ```
 
 `tester-dump` writes only numeric values, one per line. It flattens each

@@ -17,7 +17,7 @@ Decisions taken with the user:
   - Al_bulk, PA_chain: only the k-point index DBs, because the DFT init used `MaxGvecs` and `ndb.gops` differs.
 - **Si_bulk:** out of scope for the dependency, since its GW SAVE is a different QE calculation. Si_bulk/GW and GW-RUNTIME keep their tarballs, but Si_bulk/DFT is still reduced to p2y only.
 - **GW selected without its DFT:** the runner adds the DFT automatically, runs and validates it first, and logs this.
-- **Plan/progress files:** use the existing suffix naming, `docs/codex/workflow-dependencies_plan.md` and `docs/codex/workflow-dependencies_progress.md`, written in English.
+- **Plan/progress files:** use the existing suffix naming, `docs/ai-dev/workflow-dependencies_plan.md` and `docs/ai-dev/workflow-dependencies_progress.md`, written in English.
 
 ## Design
 
@@ -81,15 +81,15 @@ requires = "DFT"   # workflow type of the same system; its SAVE is copied into t
 
 ## Docs
 
-- **`docs/codex/workflow-dependencies_plan.md`:** this plan, in English, written as the first implementation step.
-- **`docs/codex/workflow-dependencies_progress.md`:** a progress log in English, with a checklist of the steps below and a dated log section, updated after each step.
+- **`docs/ai-dev/workflow-dependencies_plan.md`:** this plan, in English, written as the first implementation step.
+- **`docs/ai-dev/workflow-dependencies_progress.md`:** a progress log in English, with a checklist of the steps below and a dated log section, updated after each step.
 - **`README.md`:** a short "Workflow dependencies" subsection under Usage, near "Scratch and Cache Directories", covering `requires`, auto-inclusion and SAVE copying.
 - **`AGENTS.md`:** extend the tarball-source rule. A workflow with `requires` has no tarball and starts from the required workflow's SAVE.
-- **`docs/codex/test-layout.md`:** document the `requires` key.
+- **`docs/test-layout.md`:** document the `requires` key.
 
 ## Implementation order
 
-1. Write the plan and progress docs in `docs/codex`.
+1. Write the plan and progress docs in `docs/ai-dev`.
 2. Python: the `requires` metadata key, `expand_workflow_requirements`, the `setup_rundir` copy, the skip code, the CLI loop and `--donly`, with unit tests.
 3. Migrate He/DFT and He/GW first as the pilot, and run it end-to-end.
 4. Migrate the other 7 systems and trim Si_bulk/DFT.

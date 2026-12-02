@@ -433,8 +433,8 @@ follow a2y 5.4). `p2y` is not affected.
 ### Final Checklist
 
 - Update the list of workflows that require `DFT` in
-  `docs/codex/test-layout.md` (Workflow Dependencies).
-- Add a dated entry to `docs/codex/imported-test-validation-progress.md`.
+  `docs/test-layout.md` (Workflow Dependencies).
+- Add a dated entry to `docs/ai-dev/imported-test-validation-progress.md`.
 - Update `src/yambo_tester/data/workflow_keywords.toml` if new executables or
   runlevels appear.
 - Run `pytest`.

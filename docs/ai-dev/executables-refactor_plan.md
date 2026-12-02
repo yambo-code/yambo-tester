@@ -6,14 +6,14 @@ Refactor executable handling so startup validation and workflow execution use a 
 
 The new model keeps `yambo`, `p2y`, and `a2y` always required, makes `ypp` optional, removes `c2y`, and allows any additional optional executable to be configured without changing the core schema again.
 
-Track implementation progress in `docs/codex/executables-refactor_progress.md`.
+Track implementation progress in `docs/ai-dev/executables-refactor_progress.md`.
 
 ## Current State
 
 - `src/yambo_tester/config.py` uses a registry-oriented executable model and resolves required tools automatically while only checking optional tools when they are explicitly registered.
 - `src/yambo_tester/cli.py` accepts generic `--exe KEY=VALUE` overrides instead of one flag per executable.
 - `src/yambo_tester/runner.py` resolves each step's `exe` through the executable registry.
-- `src/yambo_tester/data/config.toml`, `README.md`, `ADDING_TESTS.md`, and `docs/codex/test-layout.md` document the registry model.
+- `src/yambo_tester/data/config.toml`, `README.md`, `ADDING_TESTS.md`, and `docs/test-layout.md` document the registry model.
 - Missing optional executables are handled as step-level skips instead of startup failures.
 
 ## Proposed Design

@@ -33,7 +33,7 @@
   (sources, DFT/`requires` layout, Abinit 10 port, Y5-then-Y6 reference
   policy, `skip` vs `whitelist`, Yambo 5 -> 6 renames, a2y G-vector ordering,
   final checklist), with H2/DFT and H2/OPTICS as the worked example.
-- `docs/codex/test-layout.md`: cross-reference from Workflow Dependencies.
+- `docs/test-layout.md`: cross-reference from Workflow Dependencies.
 - Checked against the H2, Nickel and AlAs `tests.toml` files, the H2 Abinit
   input, the cached `H2_DFT.tar.gz`, the legacy `TESTS/MAIN/H2` tree and
   commits `c6b5961`, `38728a0`, `20cef67`, `4dc933c`.

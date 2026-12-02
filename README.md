@@ -123,7 +123,7 @@ When testing a build
 outside `PATH`, combine version detection or override with `--bin`:
 
 ```bash
-yambo-tester --bin /home/nicola/src/yambo-6.0/bin
+yambo-tester --bin <YAMBO_BIN>
 ```
 
 ### Development-branch variants
@@ -135,7 +135,7 @@ self-energy with the `HF_lXC`, `gw` and `dyson` runlevels instead of
 with `yambo_variant` in `[parameters]`:
 
 ```bash
-yambo-tester --bin ~/codes/6.0-develop/bin --variant develop
+yambo-tester --bin <YAMBO_BIN> --variant develop
 ```
 
 The variant is never guessed from the binary, because revision numbers and
@@ -278,6 +278,7 @@ To refresh after the tarball changes, run `chmod -R u+w <cache>/extracted/<tarba
 ### Documentation
 
 - [Adding new tests](ADDING_TESTS.md): how to organize input and reference files, prepare the SAVE tarball, place it in the cache, and write `tests.toml`.
+- [Platforms](docs/platforms.md): per-machine paths, module stacks of the Yambo builds, and the placeholders (`<VENV>`, `<WORK>`, `<YAMBO_BIN>`, ...) used in the docs.
 
 Workflow steps may also use packaged reusable metadata templates with
 `step_type`. A compact step such as:
