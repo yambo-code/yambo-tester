@@ -1,0 +1,29 @@
+# Yambo 6 (main) port of the legacy yambo-tests SiH4 02_IP-RPA_v_Gspace input: chi -> Dyson_response,
+# Xd variables -> OPT_*, Chimod -> TDDFTKernel. Same bands, block, ranges and dipole approach as INPUTS/Y5.
+#
+optics                         # Linear Response optical properties
+Dyson_response                 # Dyson equation for the response function
+dipoles                        # Oscillator strenghts (or dipoles)
+kernel                         # Kernel
+TDDFTKernel= "IP"              # TDDFT Kernel
+DipApproach= "G-space v"            # Dipole approach
+OPT_NGsBlk= 1          RL      # Response block size
+% DipBands
+  1 | 40 |                     # Bands range for dipoles
+%
+% OPT_QpntsR
+ 1 | 1 |                       # Transferred momenta
+%
+% OPT_BndsRn
+  1 | 40 |                     # Polarization function bands
+%
+% OPT_EnRnge
+  0.00000 | 10.00000 | eV      # Real frequency range
+%
+% OPT_DmRnge
+  0.10000 |  0.10000 | eV      # Frequency damping range
+%
+OPT_ETStps= 400                # Frequency steps
+% OPT_LongDr
+ 1.000000 | 0.000000 | 0.000000 |   # [cc] Electric Field
+%

@@ -13,7 +13,7 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
 - [x] H_chain/2.05
 - [x] H_chain/2.5
 - [x] Al111/WORKFLOW
-- [ ] SiH4/WORKFLOW
+- [x] SiH4/WORKFLOW
 - [ ] Si_wire/OPTICS
 - [ ] Si_surface/OPTICS
 - [ ] hBN/NONDIAGCELL
@@ -102,3 +102,18 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   5e-5 of the maximum and 1e-5 eV). Drude step skipped in Y6: r23880 does not read
   `OPT_DrudeW` (report shows ~0 eV with both `eV` and `[eV]`).
 - Validation: Y5 DFT 9/9, WORKFLOW 12/12; Y6 DFT 10/10, WORKFLOW 8 passed + 1 skipped.
+
+### 2026-12-02 (SiH4)
+
+- SiH4/DFT: legacy `pw_scf.inp`/`pw_nscf.inp` run with QE 7.5 (`spack/1.1` modules): total
+  energy within 1e-7 Ry and the 40 eigenvalues within 3 meV of the legacy QE 5.0.2 outputs
+  (kept as `scf_reference.out`, `nscf_reference.out`). Init from the legacy `01_init`
+  (`MaxGvecs = 50447`). Tarball `SiH4_DFT.tar.gz` (62 MB, 35 bohr box). Legacy `ndb.gops`
+  and `ndb.kindx` reproduced by Yambo 5.3.0.
+- SiH4/WORKFLOW (placeholder name): all legacy spectra (IP, ALDA, SEX BSE) reproduced by
+  Yambo 5.3.0; em1s dumps regenerated (G ordering). `BROKEN_inputs` not imported.
+- Yambo 6: IP (G-space dipoles) and static W ported; Y6 vs Y5: IP eps within 0.4% of the
+  maximum, static X within 0.2%. Skipped in Y6: the BSE steps and `02_IP-RPA_x_Rspace`,
+  where r23880 crashes with a segmentation fault (`DipApproach = "R-space x"`) - a Yambo 6
+  bug to report.
+- Validation: Y5 DFT 9/9, WORKFLOW 29/29; Y6 DFT 10/10, WORKFLOW 7 passed + 5 skipped.

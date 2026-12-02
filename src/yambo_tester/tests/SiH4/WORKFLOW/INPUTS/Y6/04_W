@@ -1,0 +1,19 @@
+# Yambo 6 (main) port of the legacy yambo-tests SiH4 04_W input: em1s -> screen + X_static, Xs variables
+# -> EM1S_*. Same bands and block as INPUTS/Y5.
+#
+screen                         # Inverse Dielectric/Response Matrix
+X_static                       # Statically Screened Interaction
+dipoles                        # Oscillator strenghts (or dipoles)
+% DipBands
+  1 | 40 |                     # Bands range for dipoles
+%
+% EM1S_QpntsR
+ 1 | 1 |                       # Transferred momenta
+%
+% EM1S_BndsRn
+  1 | 40 |                     # Polarization function bands
+%
+EM1S_NGsBlk=  400      RL      # Response block size
+% EM1S_LongDr
+ 1.000000 | 0.000000 | 0.000000 |   # [cc] Electric Field
+%

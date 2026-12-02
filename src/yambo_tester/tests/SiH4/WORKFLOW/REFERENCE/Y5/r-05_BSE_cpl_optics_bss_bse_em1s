@@ -1,0 +1,576 @@
+                                                                          
+     ____  ____     _       ____    ____  ______      ___                 
+    |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.               
+      \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \              
+       \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |              
+       _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /              
+      |______||____| |____||_____||_____||_______/  `.___."               
+                                                                          
+                                                                          
+                                                                          
+    Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea             
+                           Branch is                                      
+             MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                       
+                    http://www.yambo-code.eu                              
+ 
+ 12/02/2026 at 18:48 yambo @ corvina
+ ==================================================
+
+ Cores               :  1
+ Threads per core    :  1
+ Threads total       :  1
+ Nodes Computing     :  1
+ Nodes IO            :  1
+
+ Fragmented WFs      : yes
+ CORE databases      : .
+ Additional I/O      : .
+ Communications      : 05_BSE_cpl
+ Input file          : 05_BSE_cpl/05_BSE_cpl
+ Report file         : 05_BSE_cpl/r-05_BSE_cpl_optics_bss_bse_em1s
+ Verbose log/report  : no
+ Log files           : 05_BSE_cpl/LOG
+
+ Job   string        : 05_BSE_cpl
+
+ Precision           : SINGLE
+  
+ [RD./SAVE//ns.db1]--------------------------------------------------------------
+  Bands                                            :   40
+  K-points                                         :  1
+  G-vectors                                        :   724295 [RL space]
+  Components                                       :   90447 [wavefunctions]
+  Symmetries                                       :  2 [spatial+T-reV]
+  Spinor components                                :  1
+  Spin polarizations                               :  1
+  Temperature                                      :  0.000000 [eV]
+  Electrons                                        :  8.000000
+  WF G-vectors                                     :   90447
+  Max atoms/species                                :   4
+  No. of atom species                              :  2
+  Exact exchange fraction in XC                    :  0.000000
+  Exact exchange screening in XC                   :  0.000000
+  Magnetic symmetries                              : no
+ - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ [02] CORE Variables Setup
+ =========================
+
+
+  [02.01] Unit cells
+  ==================
+
+  Cell kind             :  CUB
+  Atoms in the cell     :  Si  H
+  number of Si atoms    :  1
+  number of H  atoms    :   4
+
+  List of atomic masses
+  Mass of Si    :  28.08000
+  Mass of H     :  1.008000
+
+  List of atomic coordinates    : [cc]
+  Si1       :  0.000000  0.000000  0.000000  order 1
+  H1       :  0.000000  2.813802  0.000000  order 2
+  H2       :  0.000000 -0.937991 -2.652858  order 3
+  H3       : -2.297443 -0.937991  1.326429  order 4
+  H4       :  2.297443 -0.937991  1.326429  order 5
+
+  Alat factors          :  35.00000  35.00000  35.00000 [a.u.]
+  Direct lattice volume :   42875.0    [a.u.]
+  Direct lattice vectors:  A[ 1 ]  A[ 2 ]  A[ 3 ]
+   A[ 1 ]:  1.000000  0.000000  0.000000  [iru]
+   A[ 2 ]:  0.000000  1.000000  0.000000  [iru]
+   A[ 3 ]:  0.000000  0.000000  1.000000  [iru]
+
+  Recip. lattice volume :  0.005785 [a.u.]
+  Recip. lattice vectors:  B[ 1 ]  B[ 2 ]  B[ 3 ]
+   B[ 1 ]:  1.000000  0.000000  0.000000  [iku]
+   B[ 2 ]:  0.000000  1.000000  0.000000  [iku]
+   B[ 3 ]:  0.000000  0.000000  1.000000  [iku]
+   
+
+  [02.02] Symmetries
+  ==================
+
+  Inversion symmetry    : yes
+  Spatial inversion     : no
+  Inversion index       :  2
+  K-space Time-reversal : yes
+  Magnetic symmetries   : no
+  Time-reversal derived K-space symmetries:  2  2
+  Group table correct   : yes
+  Symmetries units      :  [cc]
+
+   [S 1]:  1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S*2]: -1.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -0.000000 -0.000000 -1.000000
+
+  [02.03] Reciprocal space
+  ========================
+
+  nG shells         :   439
+  nG charge         :   50301
+  nG WFs            :   90447
+  nC WFs            :   90447
+  G-vecs. in first 43 shells:  [ Number ]
+     1    7   19   27   33   57   81   93  123
+    147   171   179   203   251   257   305   341   365
+    389   437   461   485   515   587   619   691   739
+    751   799   847   895   925   949  1021  1045  1141
+   1189  1213  1237  1309  1357  1365  1419
+  ...
+  Shell energy in first 43 shells:  [ mHa ]
+     0.0000   16.1136   32.2273   48.3409   64.4546   80.5682   96.6819  128.9092  145.0228
+   161.1364  177.2501  193.3637  209.4774  225.5910  257.8183  273.9319  290.0456  306.1592
+   322.2729  338.3865  354.5001  386.7275  402.8411  418.9547  435.0683  467.2957  483.4093
+   515.6367  531.7502  547.8638  563.9775  580.0911  596.2048  612.3184  644.5457  660.6594
+   676.7730  692.8865  709.0003  725.1139  741.2275  773.4549  789.5684
+  ...
+
+  [02.04] K-grid lattice
+  ======================
+
+  Compatible Grid is   : 0D
+  K lattice UC volume  :  0.005785 [a.u.]
+
+  [02.05] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Bosonic    Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Finite Temperature mode                       : no
+  [X] El. density                                   :  0.12592E+22 [cm-3]
+  [X] Fermi Level                                   : -8.413384 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min                           :  7.914869 [eV]
+  [X] Valence Band Max                              :  0.000000 [eV]
+  [X] Filled Bands                                  :   4
+  [X] Empty Bands                                   :    5   40
+  [X] Direct Gap                                    :  7.914869 [eV]
+  [X] Direct Gap localized at k                     :  1
+   
+   
+
+ [03] Transferred momenta grid and indexing
+ ==========================================
+
+ [RD./SAVE//ndb.kindx]-----------------------------------------------------------
+  Fragmentation                                    : no
+  Polarization last K ( bz)                        :  1
+  Polarization last K (ibz)                        :  1
+  QP states                                        :  1  1
+  X grid is uniform                                : yes
+  Grids (string)                                   :  X B S
+  Grids (int-vector)                               :  1  1  0  1
+ - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ IBZ Q-points                                      :  1
+ BZ  Q-points                                      :  1
+
+ K/Q-points units:
+ rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]          [rlu]:  0.000000  0.000000  0.000000
+
+ [04] External/Internal QP corrections
+ =====================================
+
+ [QP_apply] Action to be applied: USER defined scissor
+
+  [04.01]  QP corrections report
+  ==============================
+
+  [K+QP] === General ===
+  [K+QP] Electronic Temperature                     :  0.000000  0.000000 [eV K]
+  [K+QP] Bosonic    Temperature                     :  0.000000  0.000000 [eV K]
+  [K+QP] Finite Temperature mode                    : no
+  [K+QP] El. density                                :  0.12592E+22 [cm-3]
+  [K+QP] Fermi Level                                :  0.000000 [eV]
+
+  [K+QP] === Gaps and Widths ===
+  [K+QP] Conduction Band Min                        :  13.01487 [eV]
+  [K+QP] Valence Band Max                           :  0.000000 [eV]
+  [K+QP] Filled Bands                               :   4
+  [K+QP] Empty Bands                                :    5   40
+  [K+QP] Direct Gap                                 :  13.01487 [eV]
+  [K+QP] Direct Gap localized at k                  :  1
+   
+   
+  [coarse-grid] Minimum Bare Gap        [ev]:  7.914869
+  [coarse-grid] Minimum Gap Correction  [ev]:  5.100000
+   
+  Eqp @ K [1]
+   -5.02536    -0.326007E-3 -0.126510E-3   0.00000      13.0149      13.3887      13.3897      13.3917   
+
+ [05] Dipoles
+ ============
+
+
+  [05.01] Setup: observables and procedures
+  =========================================
+
+  [RD./SAVE//ns.kb_pp_pwscf]------------------------------------------------------
+   Fragmentation                                    : yes
+  - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+  [WF-Oscillators/G space/Transverse up loader] Normalization (few states)  min/max  :  0.664205E-8  0.999992   
+
+  [WR./05_BSE_cpl//ndb.dipoles]---------------------------------------------------
+   Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+   RL vectors                                       :   50301 [WF]
+   Fragmentation                                    : yes
+   Electronic Temperature                           :  0.000000 [K]
+   Bosonic    Temperature                           :  0.000000 [K]
+   DIP band range                                   :    1   40
+   DIP band range limits                            :   4   5
+   DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+   RL vectors in the sum                            :   50301
+   [r,Vnl] included                                 : yes
+   Bands ordered                                    : yes
+   Direct v evaluation                              : no
+   Approach used                                    : G-space v
+   Dipoles computed                                 : R V P [G-space]
+   Wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+  - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+  [WARNING] [r,Vnl^pseudo] included in position and velocity dipoles.
+
+  [WARNING] In case H contains other non local terms, these are neglected
+
+ [06] Static Dielectric Matrix
+ =============================
+
+ [WR./05_BSE_cpl//ndb.em1s]------------------------------------------------------
+  Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+  RL vectors                                       :   50301 [WF]
+  Coulomb cutoff potential                         : none
+  Fragmentation                                    : yes
+  Electronic Temperature                           :  0.000000 [K]
+  Bosonic    Temperature                           :  0.000000 [K]
+  Static diel. fun.  energies                      : Slater exchange(X)+Perdew & Zunger(C)
+  wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+  Global Gauge                                     : length
+  X matrix size                                    :   437
+  X band range                                     :    1   40
+  X e/h energy range                               : -1.000000 -1.000000 [eV]
+  X Time ordering                                  : T
+  X Hxc Kernel                                     : HARTREE
+  X Drude frequency                                :  0.000000  0.000000
+  X poles                                          :  100.0000 [o/o]
+  RL vectors in the sum                            :   50301
+  [r,Vnl] included                                 : yes
+  Field direction                                  :  0.100000E-4   0.00000      0.00000   
+  BZ energy Double Grid                            : no
+  BZ energy DbGd points                            : 0
+  BZ Q point size factor                           : -1.000000
+  X Optical Averaged directions                    : none
+ - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+ [RD./05_BSE_cpl//ndb.dipoles]---------------------------------------------------
+  Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+  RL vectors                                       :   50301 [WF]
+  Fragmentation                                    : yes
+  Electronic Temperature                           :  0.000000 [K]
+  Bosonic    Temperature                           :  0.000000 [K]
+  DIP band range                                   :    1   40
+  DIP band range limits                            :   4   5
+  DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+  RL vectors in the sum                            :   50301
+  [r,Vnl] included                                 : yes
+  Bands ordered                                    : yes
+  Direct v evaluation                              : no
+  Approach used                                    : G-space v
+  Dipoles computed                                 : R V P [G-space]
+  Wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+ - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+ [X-CG] R(p) Tot o/o(of R):  107  144  100
+ [WR./05_BSE_cpl//ndb.em1s_fragment_1]-------------------------------------------
+  Current Q-pt index                               :  1
+  X energy range                                   :  0.000000  0.000000 eV
+  X damping range                                  :  0.100000  0.100000 eV
+  Number of frequencies                            :  1
+ - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ [07] Bethe Salpeter Equation driver
+ ===================================
+
+
+ [WARNING] BSE calculation with minimal memory utilization
+
+  [07.01] Bethe Salpeter Equation @q1
+  ===================================
+
+
+   [07.01.01] Transition pre-analysis @q1
+   ======================================
+
+
+   [07.01.02] Transition Groups build-up @q1
+   =========================================
+
+   [BSK] Transition groups (total):  1
+   [BSK] Size (resonant):  136
+   [BSK]         (total):  272
+   [BSK] N. of matrices :  1
+
+   [07.01.03] Loading Dipoles @q1
+   ==============================
+
+   [RD./05_BSE_cpl//ndb.dipoles]---------------------------------------------------
+    Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+    RL vectors                                       :   50301 [WF]
+    Fragmentation                                    : yes
+    Electronic Temperature                           :  0.000000 [K]
+    Bosonic    Temperature                           :  0.000000 [K]
+    DIP band range                                   :    1   40
+    DIP band range limits                            :   4   5
+    DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+    RL vectors in the sum                            :   50301
+    [r,Vnl] included                                 : yes
+    Bands ordered                                    : yes
+    Direct v evaluation                              : no
+    Approach used                                    : G-space v
+    Dipoles computed                                 : R V P [G-space]
+    Wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+   - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+   [07.01.04] Independent Particles properties @q1
+   ===============================================
+
+
+   [07.01.05] BSE Kernel @q1 (Resonant CORRRELATION EXCHANGE) (Coupling EXCHANGE)
+   ==============================================================================
+
+   [BSE] Exchange components :  20005
+   [BSE] Correlation components :   437   437
+
+    [07.01.05.01] Screened interaction header I/O
+    =============================================
+
+    [RD./05_BSE_cpl//ndb.em1s]------------------------------------------------------
+     Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+     RL vectors                                       :   50301 [WF]
+     Coulomb cutoff potential                         : none
+     Fragmentation                                    : yes
+     Electronic Temperature                           :  0.000000 [K]
+     Bosonic    Temperature                           :  0.000000 [K]
+     Static diel. fun.  energies                      : Slater exchange(X)+Perdew & Zunger(C)
+     wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+     Global Gauge                                     : length
+     X matrix size                                    :   437
+     X band range                                     :    1   40
+     X e/h energy range                               : -1.000000 -1.000000 [eV]
+     X Time ordering                                  : T
+     X Hxc Kernel                                     : HARTREE
+     X Drude frequency                                :  0.000000  0.000000
+     X poles                                          :  100.0000 [o/o]
+     RL vectors in the sum                            :   50301
+     [r,Vnl] included                                 : yes
+     Field direction                                  :  0.100000E-4   0.00000      0.00000   
+     BZ energy Double Grid                            : no
+     BZ energy DbGd points                            : 0
+     BZ Q point size factor                           : -1.000000
+     X Optical Averaged directions                    : none
+    [RD./05_BSE_cpl//ndb.em1s_fragment_1]-------------------------------------------
+     Current Q-pt index                               :  1
+     X energy range                                   :  0.000000  0.000000 eV
+     X damping range                                  :  0.100000  0.100000 eV
+     Number of frequencies                            :  1
+    - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+
+    [07.01.05.02] Main kernel loop
+    ==============================
+
+    [WR./05_BSE_cpl//ndb.BS_head_Q1]------------------------------------------------
+     Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+     RL vectors                                       :   50301 [WF]
+     Coulomb cutoff potential                         : none
+     Fragmentation                                    : no
+     BS kernel          wavefunctions                 : Slater exchange(X)+Perdew & Zunger(C)
+     Static diel. fun.  energies                      : Slater exchange(X)+Perdew & Zunger(C)
+     wavefunctions                                    : Slater exchange(X)+Perdew & Zunger(C)
+     [K] Identifier                                   :   4777
+     [K] Dimension                                    :  136
+     [K] Bands                                        :    1   38
+     [K] Exchange res                                 : yes
+     [K] Correlation res                              : yes
+     [K] Kernel`s coupling                            : yes
+     [K] Exchange cpl                                 : yes
+     [K] Correlation cpl                              : no
+     [K] W interaction is bare                        : no
+     [K] ALDA kernel in R-space                       : no
+     [K] RL vectors exchange                          :  20005
+     [K] RL vectors correlation                       :   437
+     [K] E/h energy range                             : -1.000000 -1.000000 [eV]
+     [K] Coupling range                               :  100.0000  100.0000 [o/o]
+     [W] Interaction is diagonal                      : no
+     [W] Matrix size                                  :   437
+     [W] Bands                                        :    1   40
+     [W] e/h energy range                             : -1.000000 -1.000000 [eV]
+     [W] Poles                                        :  100.0000 [o/o]
+     [W] RL vectors in the sum                        :   50301
+     [W] [r,Vnl] included                             : yes
+     [W] Field direction                              :  0.100000E-4   0.00000      0.00000   
+     [W] Coulomb Cutoff                               : none
+     [W] Hxc Kernel                                   : HARTREE
+     [RIM] RL components col                          : 0
+     [RIM] Random points col                          : 0
+     [SOC] Perturbative SOC                           : no
+     [IO] Kernel IO mode                              : 2D_standard
+     [X] Response Kind                                : BAR
+    - S/N 003990 ---------------------------------------------- v.05.03.00 r.23927 -
+     Kernel complete                                  : no
+
+    [07.01.05.03] Wave-Function Phases
+    ==================================
+
+    [BSE] WF phases found       :  100.0000 [o/o]
+     Kernel maxval                                    :  0.000000
+     Kernel complete                                  : yes
+
+   [07.01.06] BSE solver(s) @q1
+   ============================
+
+
+   [07.01.07] Haydock Solver in the optics basis @q1 using the pseudo-herm scheme
+   ==============================================================================
+
+   Accuracy (requested)      :  0.500000E-3 [o/o]
+   Accuracy (reached)        :  0.250472E-3 [o/o]
+   Iterations                :  246
+
+ Timing [Min/Max/Average]: 06s/06s/06s
+
+ [08] Timing Overview
+ ====================
+
+ Clock: global
+                                      Xo (REDUX) :      0.0000s CPU
+                                io_ATMPROJ_pwscf :      0.0000s CPU
+                                      io_COL_CUT :      0.0000s CPU
+                                    io_KB_abinit :      0.0000s CPU
+                                           io_HF :      0.0000s CPU
+                         IO_and_Messaging_switch :      0.0001s CPU (20 calls,   0.003 msec avg)
+                                  io_Double_Grid :      0.0001s CPU ( 2 calls,   0.035 msec avg)
+      MATRIX transfer (X_G_finite_q_X_redux_1_1) :      0.0002s CPU
+                                    PP_uspp_init :      0.0002s CPU ( 5 calls,   0.042 msec avg)
+      MATRIX transfer (X_G_finite_q_X_redux_2_1) :      0.0002s CPU
+                                       X (REDUX) :      0.0002s CPU
+                                           io_BS :      0.0006s CPU ( 2 calls,   0.314 msec avg)
+                                    scatter_Gamp :      0.0019s CPU
+                                         io_GROT :      0.0123s CPU ( 2 calls,   6.147 msec avg)
+                                     BSE dipoles :      0.0136s CPU
+                                        io_QINDX :      0.0175s CPU ( 3 calls,   5.821 msec avg)
+                               SERIAL_lin_system :      0.0186s CPU
+                                  LINEAR ALGEBRA :      0.0187s CPU
+                                     K_WF_phases :      0.0196s CPU
+                                   X (procedure) :      0.0228s CPU
+                                  io_BSS_Haydock :      0.0228s CPU ( 4 calls,   5.711 msec avg)
+                                     io_KB_pwscf :      0.0303s CPU ( 3 calls,  10.091 msec avg)
+                                      io_DIPOLES :      0.0381s CPU (14 calls,   2.723 msec avg)
+                                            io_X :      0.0419s CPU (11 calls,   3.813 msec avg)
+                                  eval_G_minus_G :      0.0424s CPU
+                                      T_space IP :      0.0456s CPU
+                                     io_fragment :      0.0681s CPU ( 9 calls,   7.564 msec avg)
+                                       FFT_setup :      0.0975s CPU ( 5 calls,  19.502 msec avg)
+                                           io_WF :      0.2005s CPU (16 calls,  12.533 msec avg)
+                                  Xo (procedure) :      0.3682s CPU
+                                     WF_load_FFT :      0.5071s CPU ( 5 calls, 101.418 msec avg)
+                                  DIPOLE_g_space :      0.5772s CPU
+                                T_space EXX Osc. :      0.8356s CPU ( 2 calls, 417.811 msec avg)
+                            X T_space Kernel sum :      1.4520s CPU ( 3 calls,   0.484 sec avg)
+                                         Dipoles :      1.5937s CPU
+                               T_space CORR Osc. :      2.1278s CPU
+                                  Haydock Solver :      2.2296s CPU
+                                X T_space Kernel :      4.6139s CPU
+
+ [09] Memory Overview
+ ====================
+
+ Memory Usage: global (Only MASTER cpu here). [O] stands for group 'O'
+ Memory treshold are: 51.20000 [Mb] (basic treshold)  512.0000 [Mb] (SAVEs treshold)
+
+
+         Max memory used   :  94.19300 [Mb]
+
+ [10] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:48 yambo @ corvina [start]
+ 12/02/2026 at 18:48                 [end]
+
+ Timing   [Min/Max/Average]: 09s/09s/09s
+             [Time-Profile]:      9.6785s
+
+ .-ACKNOWLEDGMENT
+ |
+ | The users of YAMBO have little formal obligations with respect to
+ | the YAMBO group (those specified in the GNU General Public
+ | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+ | common practice in the scientific literature, to acknowledge the
+ | efforts of people that have made the research possible. In this
+ | spirit, please find below the reference we kindly ask you to use
+ | in order to acknowledge YAMBO
+ |
+ | Many-body perturbation theory calculations using the yambo code
+ | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+ | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+ | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+ | J. Phys.: Condens. Matter 31, 325902 (2019).
+ |
+ | Yambo: An ab initio tool for excited state calculations
+ | A. Marini, C. Hogan, M. Grüning, D. Varsano
+ | Computer Physics Communications 180, 1392 (2009).
+ |
+  
+ .-Input file  05_BSE_cpl/05_BSE_cpl
+ | optics                           # [R] Linear Response optical properties
+ | bss                              # [R] BSE solver
+ | bse                              # [R][BSE] Bethe Salpeter Equation.
+ | em1s                             # [R][Xs] Statically Screened Interaction
+ | BoseTemp= 0.000000         eV    # Bosonic Temperature
+ | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+ | FFTGvecs=  50301           RL    # [FFT] Plane-waves
+ | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+ | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
+ | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
+ | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+ | BSKmod= "SEX"                    # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+ | BSEmod= "coupling"               # [BSE] resonant/retarded/coupling
+ | BSSmod= "h"                      # [BSS] (h)aydock/(d)iagonalization/(s)lepc/(i)nversion/(t)ddft`
+ | DipComputed= "R V P [G-space]"   # [DIP] [default R P V; extra P2 Spin Orb]
+ | BSENGexx= 20005            RL    # [BSK] Exchange components
+ | BSENGBlk=  437             RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
+ | #WehCpl                        # [BSK] eh interaction included also in coupling
+ | % KfnQP_E
+ |  5.100000 | 1.000000 | 1.000000 |        # [EXTQP BSK BSS] E parameters  (c/v) eV|adim|adim
+ | %
+ | % BSEQptR
+ |  1 | 1 |                             # [BSK] Transferred momenta range
+ | %
+ | % BSEBands
+ |    1 |  38 |                         # [BSK] Bands range
+ | %
+ | % BEnRange
+ |   6.00000 | 16.00000 |         eV    # [BSS] Energy range
+ | %
+ | % BDmRange
+ |  0.100000 | 0.100000 |         eV    # [BSS] Damping range
+ | %
+ | BEnSteps=  500                   # [BSS] Energy steps
+ | % BLongDir
+ |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
+ | %
+ | BSEprop= " abs"                  # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+ | BSEdips= "none"                  # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
+ | BSHayTrs= 0.500000E-3            # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)
+ | % BndsRnXs
+ |    1 |  40 |                         # [Xs] Polarization function bands
+ | %
+ | NGsBlkXs=  437             RL    # [Xs] Response block size
+ | % DmRngeXs
+ |  0.100000 | 0.100000 |         eV    # [Xs] Damping range
+ | %
+ | % LongDrXs
+ |  0.100000E-4 |  0.00000    |  0.00000    # [Xs] [cc] Electric Field
+ | %

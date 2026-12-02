@@ -1,0 +1,134 @@
+# SiH4 molecule (0D) in a 35 bohr box (legacy yambo-tests SiH4, a system folder without workflows:
+# WORKFLOW is a placeholder name). IP optics with G-space (v) and R-space (x) dipoles, TDDFT-ALDA in
+# r-space through the BSE solver (resonant and coupling), static W, and BSE with the SEX kernel
+# (resonant and coupling).
+# Y5 references: the legacy ones, which Yambo 5.3.0 reproduces (spectra, BSE included); the em1s dumps
+# were regenerated (G-vector ordering of the legacy SAVE). Y6 references from Yambo 6.0.0 r23880,
+# inputs ported to Dyson_response/OPT_*/TDDFTKernel and screen/X_static/EM1S_*. Y6 vs Y5: IP eps
+# within 0.4% of the maximum (same peak, 8.296 eV), static X within 0.2%. In Y6 the BSE steps are
+# skipped (no APP_BSE) and so is the R-space dipole step: r23880 crashes there (segmentation fault).
+
+requires = "DFT"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[02_ip_rpa_v_gspace]
+exe = "yambo"
+input = "INPUTS/Y6/02_IP-RPA_v_Gspace"
+output = "02_IP-RPA_v_Gspace"
+runlevel = "optics"
+dependencies = []
+
+[02_ip_rpa_v_gspace.reference]
+"REFERENCE/Y6/o-02_IP-RPA_v_Gspace.eps_q1_inv_IP_dyson" = ["o-02_IP-RPA_v_Gspace.eps_q1_inv_IP_dyson"]
+"REFERENCE/Y6/o-02_IP-RPA_v_Gspace.eel_q1_inv_IP_dyson" = ["o-02_IP-RPA_v_Gspace.eel_q1_inv_IP_dyson"]
+"REFERENCE/Y6/r-02_IP-RPA_v_Gspace_dipoles_optics_kernel_Dyson_response" = ["Game Over & Game summary"]
+
+[02_ip_rpa_v_gspace.versions."5"]
+input = "INPUTS/Y5/02_IP-RPA_v_Gspace"
+
+[02_ip_rpa_v_gspace.versions."5".reference]
+"REFERENCE/Y5/r-02_IP-RPA_v_Gspace_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_IP-RPA_v_Gspace.eel_q1_ip" = ["o-02_IP-RPA_v_Gspace.eel_q1_ip"]
+"REFERENCE/Y5/o-02_IP-RPA_v_Gspace.eps_q1_ip" = ["o-02_IP-RPA_v_Gspace.eps_q1_ip"]
+
+[02_ip_rpa_x_rspace]
+exe = "yambo"
+output = "02_IP-RPA_x_Rspace"
+runlevel = "optics"
+dependencies = []
+skip = "Yambo 6.0.0 r23880 crashes (segmentation fault) with DipApproach = \"R-space x\" in this step"
+
+[02_ip_rpa_x_rspace.versions."5"]
+input = "INPUTS/Y5/02_IP-RPA_x_Rspace"
+skip = ""
+
+[02_ip_rpa_x_rspace.versions."5".reference]
+"REFERENCE/Y5/r-02_IP-RPA_x_Rspace_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_IP-RPA_x_Rspace.eel_q1_ip" = ["o-02_IP-RPA_x_Rspace.eel_q1_ip"]
+"REFERENCE/Y5/o-02_IP-RPA_x_Rspace.eps_q1_ip" = ["o-02_IP-RPA_x_Rspace.eps_q1_ip"]
+
+[03_alda_rspace]
+exe = "yambo"
+output = "03_alda_rspace"
+runlevel = "bse"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_alda_rspace.versions."5"]
+input = "INPUTS/Y5/03_alda_rspace"
+skip = ""
+
+[03_alda_rspace.versions."5".reference]
+"REFERENCE/Y5/r-03_alda_rspace_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_alda_rspace.eel_q1_haydock_alda_bse" = ["o-03_alda_rspace.eel_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-03_alda_rspace.eps_q1_haydock_alda_bse" = ["o-03_alda_rspace.eps_q1_haydock_alda_bse"]
+
+[03_alda_rspace_cpl]
+exe = "yambo"
+output = "03_alda_rspace_cpl"
+runlevel = "bse"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_alda_rspace_cpl.versions."5"]
+input = "INPUTS/Y5/03_alda_rspace_cpl"
+skip = ""
+
+[03_alda_rspace_cpl.versions."5".reference]
+"REFERENCE/Y5/r-03_alda_rspace_cpl_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_alda_rspace_cpl.eel_q1_haydock_alda_bse" = ["o-03_alda_rspace_cpl.eel_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-03_alda_rspace_cpl.eps_q1_haydock_alda_bse" = ["o-03_alda_rspace_cpl.eps_q1_haydock_alda_bse"]
+
+[04_w]
+exe = "yambo"
+input = "INPUTS/Y6/04_W"
+output = "04_W"
+runlevel = "em1s"
+dependencies = []
+
+[04_w.reference]
+"REFERENCE/Y6/o-04_W.ndb.static_dielectric_matrix" = ["04_W/ndb.static_dielectric_matrix", "EM1S_X_at_Q_1"]
+"REFERENCE/Y6/r-04_W_dipoles_screen_X_static" = ["Game Over & Game summary"]
+
+[04_w.versions."5"]
+input = "INPUTS/Y5/04_W"
+
+[04_w.versions."5".reference]
+"REFERENCE/Y5/r-04_W_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_W.ndb.em1s_fragment_1" = ["04_W/ndb.em1s_fragment_1", "X_Q_1"]
+
+[05_bse]
+exe = "yambo"
+output = "05_BSE"
+runlevel = "bse"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[05_bse.versions."5"]
+input = "INPUTS/Y5/05_BSE"
+skip = ""
+
+[05_bse.versions."5".reference]
+"REFERENCE/Y5/r-05_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE.eel_q1_haydock_bse" = ["o-05_BSE.eel_q1_haydock_bse"]
+"REFERENCE/Y5/o-05_BSE.eps_q1_haydock_bse" = ["o-05_BSE.eps_q1_haydock_bse"]
+"REFERENCE/Y5/o-05_BSE.ndb.em1s_fragment_1" = ["05_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+
+[05_bse_cpl]
+exe = "yambo"
+output = "05_BSE_cpl"
+runlevel = "bse"
+dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[05_bse_cpl.versions."5"]
+input = "INPUTS/Y5/05_BSE_cpl"
+skip = ""
+
+[05_bse_cpl.versions."5".reference]
+"REFERENCE/Y5/r-05_BSE_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_BSE_cpl.eel_q1_haydock_bse" = ["o-05_BSE_cpl.eel_q1_haydock_bse"]
+"REFERENCE/Y5/o-05_BSE_cpl.eps_q1_haydock_bse" = ["o-05_BSE_cpl.eps_q1_haydock_bse"]
+"REFERENCE/Y5/o-05_BSE_cpl.ndb.em1s_fragment_1" = ["05_BSE_cpl/ndb.em1s_fragment_1", "X_Q_1"]

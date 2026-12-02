@@ -1,0 +1,450 @@
+                                                                          
+      __   __     _        __  __       ____      U  ___  u               
+      \ \ / / U  /"\  U u |" \/ "| u U | __") u    \/"_ \/                
+       \ V /   \/ _ \/   \| |\/| |/   \|  _ \/     | | | |                
+      U_|"|_u  / ___ \    | |  | |     | |_) | .-,_| |_| |                
+        |_|   /_/   \_\   |_|  |_|     |____/   \_)-\___/                 
+    .-,//|(_   \\    >>  <<,-,,-.     _|| \\_        \\                   
+     \_) (__) (__)  (__)  (./  \.)   (__) (__)      (__)                  
+                                                                          
+                                                                          
+    Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534              
+                        Branch is main                                    
+            MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                        
+                   http://www.yambo-code.eu                               
+ 
+ 12/02/2026 at 18:48 yambo @ corvina
+
+ [01] Units
+ ==========
+
+
+  [01.01] Constants (SI)
+  ======================
+
+  Planck constant             :  0.66261E-33 [J s]
+  Planck constant / 2 pi      :  0.10546E-33 [J s]
+  Speed of light              :  0.299792E+9 [m/s]
+  Speed of light              :  137.0360 [au]
+  Electron charge             :  0.16022E-18 [C]
+  Avogadro number             :  0.60221E+24 [none]
+  Boltzmann constant          :  0.13806E-22 [J/K]
+  Rydberg constant            :  0.109737E+8 [1/m]
+  Fine structure constant     :  0.007297 [none]
+  Atomic mass unit            :  0.16605E-26 [kg]
+  Atomic mass unit            :  0.16605E-26 [au]
+  Electron mass               :  0.91094E-30 [kg]
+  mu0                         :  0.125664E-5 [N/A^2]
+  epsilon0                    :  0.88542E-11 [C^2/N m^2]
+  E_hatree                    :  0.43597E-17 [J]
+  Bohr radius                 :  0.52918E-10 [m]
+  Bohr magneton               :  0.92740E-23 [J/T]
+
+  [01.02] Convertions
+  ===================
+
+  Length                      : 1 [au]=  1.000000 [Am - AU]
+  Frequency                   : 1 [au]=  0.41341E+17 [Hz - SI]
+  Temperature                 : 1 [au]=   315775.    [K - SI]
+  Energy                      : 1 [au]=  27.21139 [eV - INT]
+  Time                        : 1 [au]=  0.024189 [fs - SI]
+
+ [02] Setup
+ ==========
+
+ [RD@./SAVE//ns.electrons]----------------------------------------------
+  Number of bands                      :   40
+  Number of K-points                   :  1
+  Spinor components                    :  1
+  Spin polarizations                   :  1
+  Number of electrons                  :  8.000000
+  Exchange-correlation                 : Slater exchange(X)+Perdew & Zunger(C)
+  Exact exchange fraction              :  0.000000
+  Exact exchange screening             :  0.000000
+  Temperature                          :  0.000000 [K]
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.lattices]-----------------------------------------------
+  Reciprocal space vectors             :   724295
+  Symmetries                           :  2 spatial+T-reV
+  Max atoms/species                    :   4
+  Atomic species                       :  2
+  Magnetic symmetries                  : no
+  Lattice parameters                   :  35.00000  35.00000  35.00000 [Am]
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+  
+ Job string                  : 04_W
+ CORE databases              : .
+ Additional I/O              : .
+ Communications              : 04_W
+ Input file                  : 04_W/04_W
+ Report file                 : 04_W/r-04_W_dipoles_screen_X_static
+ Verbose log/report          : no
+ Log files                   : 04_W/LOG
+ Precision                             : SINGLE
+
+  [02.01] OpenMP environment
+  ==========================
+
+
+  [02.02] MPI environment
+  =======================
+
+  MPI cpu                               :  1
+  OPENMP threads                        :  1
+  Computing nodes                       :  1
+  IO nodes                              :  1
+
+  [02.03] Direct Lattice
+  ======================
+
+
+  Cell kind                             : CUB
+  Atoms in the cell                     : Si H
+  number of Si atoms                    :  1
+  number of H  atoms                    :   4
+
+  List of atomic masses
+  Si mass:   28.08000 [Da]
+  H  mass:   1.008000 [Da]
+
+  List of atomic coordinates [cc]
+  Si1:   0.000000  0.000000  0.000000 [Am]
+  H1:   0.000000  2.813802  0.000000 [Am]
+  H2:   0.000000 -0.937991 -2.652858 [Am]
+  H3:  -2.297443 -0.937991  1.326429 [Am]
+  H4:   2.297443 -0.937991  1.326429 [Am]
+
+  Lattice constants:   35.00000  35.00000  35.00000 [Am]
+  Direct lattice volume:    42875.0    [Am^3]
+  Direct lattice vectors:   A[ 1 ]  A[ 2 ]  A[ 3 ]
+  A[ 1 ]:   1.000000  0.000000  0.000000 [iru]
+  A[ 2 ]:   0.000000  1.000000  0.000000 [iru]
+  A[ 3 ]:   0.000000  0.000000  1.000000 [iru]
+
+  [02.04] Symmetries
+  ==================
+
+  Symmetries system                     : Carthesian
+  Inversion symmetry                    : yes
+  Spatial inversion                     : no
+  Inversion index                       :  2
+  Time-reversal                         : yes
+  Time-reversal symmetries              :  2  2
+   
+   [S 1]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S*2]:  -1.000000 -0.000000 -0.000000 -0.000000 -1.000000 -0.000000 -0.000000 -0.000000 -1.000000
+
+ [03] Reciprocal Lattice
+ =======================
+
+
+ Reciprocal lattice volume             :  0.005785 [1/Am^3]
+ Reciprocal lattice vectors            :  B[ 1 ]  B[ 2 ]  B[ 3 ]
+ B[ 1 ]:   1.000000  0.000000  0.000000  [iku]
+ B[ 2 ]:   0.000000  1.000000  0.000000  [iku]
+ B[ 3 ]:   0.000000  0.000000  1.000000  [iku]
+
+  [03.01] Shells
+  ==============
+
+  Number of shells                      :  2588
+  Reciprocal charge vectors             :   724295
+  G-vecs. in first 80 shells            :  [ Number ]
+     1    7   19   27   33   57   81   93  123
+    147   171   179   203   251   257   305   341   365
+    389   437   461   485   515   587   619   691   739
+    751   799   847   895   925   949  1021  1045  1141
+   1189  1213  1237  1309  1357  1365  1419  1503  1551
+   1575  1647  1743  1791  1839  1863  1935  2007  2103
+   2109  2205  2301  2325  2373  2469  2517  2553  2601
+    2721   2777   2801   2897   2945   2969   3071   3119   3191
+    3239   3287   3407   3431   3575   3695   3743   3791
+  ...
+  Shell energy in first 80 shells       : [mHa]
+    0.000000  32.22729  48.34093  64.45457  80.56823  96.68186  128.9092  145.0228
+    161.1364  193.3637  209.4774  225.5910  257.8183  273.9319  290.0456  306.1592
+    322.2729  354.5001  386.7274  402.8411  418.9547  435.0683  467.2957  483.4093
+    515.6367  547.8638  563.9775  580.0911  596.2048  612.3184  644.5457  660.6594
+    676.7730  709.0003  725.1139  741.2275  773.4549  789.5684  805.6821  821.7957
+    837.9094  870.1367  902.3640  918.4775  934.5912  950.7049  982.9321  999.0457
+     1031.27   1063.50   1079.61   1095.73   1111.84   1127.95   1160.18   1176.30
+     1192.41   1224.64   1240.75   1256.86   1289.09   1305.20   1321.32   1337.43
+     1353.55   1385.77   1418.00   1434.11   1450.23   1466.34   1498.57
+  ...
+   
+
+ [04] K-points
+ =============
+
+ Compatible Grid is                    : 0D
+ K lattice UC volume                   :  0.005785 [a.u.]
+
+ IBZ K-points                          :  1
+ BZ  K-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ K [1]:   0.000000  0.000000  0.000000 [rlu] [WF components 90447]
+
+ [05] Electrons
+ ==============
+
+
+  [05.01] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature            :  0.000000 [K]
+  [X] Bosonic Temperature               :  0.000000 [K]
+  [X] Finite Temperature mode           : no
+  [X] El. density                       :  0.201740E+9 [C/m^3]
+  [X] Fermi Level                       : -8.413385 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min               :  7.914870 [eV]
+  [X] Valence Band Max                  :  0.000000 [eV]
+  [X] Filled Bands                      :   4
+  [X] Empty Bands                       :    5   40
+  [X] Direct Gap                        :  7.914870 [eV]
+  [X] Direct Gap localized at k         :  1
+   
+   
+  Non degenerated bands @ K [1]:    40
+    1   2   3   4   5   6   7   8
+   
+  Energies [eV] @ K [1]
+   -5.02536    -0.326007E-3 -0.126510E-3   0.00000      7.91487      8.28870      8.28972      8.29171    [eV]
+   
+  Occupations @ K [1]
+   2.000000  2.000000  2.000000  2.000000  0.000000  0.000000  0.000000  0.000000
+   
+
+  [05.02] Exchange-correlation components
+  =======================================
+
+
+ [06] Transferred momenta grid and indexes
+ =========================================
+
+ [RD@./SAVE//ndb.KPT_indexes]-------------------------------------------
+  Fragmentation                        : yes
+  Polarization last K ( bz)            :  1
+  Polarization last K (ibz)            :  1
+  QP states                            :  1  1
+  Q points computed                    :  1  1
+  X grid is uniform                    : yes
+  Grids (string)                       :  X B C S
+  Grids (int-vector)                   :  1  1  1  1
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+
+ IBZ Q-points                          :  1
+ BZ  Q-points                          :  1
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]:   0.000000  0.000000  0.000000 [rlu]
+
+ [07] Dipoles
+ ============
+
+ [WR@./04_W//ndb.dipoles_iR]--------------------------------------------
+  Total number of states               :  144
+  Bands range                          :    1   40
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   90447
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Slater exchange(X)+Perdew & Zunger(C)
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ [WR@./04_W//ndb.dipoles_V]---------------------------------------------
+  Total number of states               :  144
+  Bands range                          :    1   40
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   90447
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Slater exchange(X)+Perdew & Zunger(C)
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ [WR@./04_W//ndb.dipoles_P]---------------------------------------------
+  Total number of states               :  144
+  Bands range                          :    1   40
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   90447
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Slater exchange(X)+Perdew & Zunger(C)
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.kb_pp_pwscf]--------------------------------------------
+  Fragmentation                        : yes
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.wf]-----------------------------------------------------
+  Fragmentation                        : yes
+  Bands in each block                  :   40
+  Blocks                               :  1
+  Reciprocal lattice vectors           :   90447
+  Components                           :   90447
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+
+ [WARNING] In case H contains other non local terms, these are neglected
+
+ [08] Static dielectric matrix
+ =============================
+
+ [WR@./04_W//ndb.static_dielectric_matrix_header]-----------------------
+  Total number of states               :  144
+  Bands range                          :    1   40
+  Electron-hole energy range           : -27.21139 -27.21139 [eV]
+  RL vectors                           :   90447
+  [r,Vnl] included                     : yes
+  Electron-Hole pairs locked           : yes
+  Direct v evaluation                  : no
+  Approach used                        : G-space v
+  Observables                          :  R V P [G-space]
+  Wavefunctions                        : Slater exchange(X)+Perdew & Zunger(C)
+  Bands range                          :    1   40
+  Time-ordering                        : T-ordered
+  Electron-Field interaction           : r.E
+  [r,Vnl] included                     : no
+  Response function size               :   437
+  Dyson equation Kernel                : HARTREE
+  Reduction fraction                   :  100.0000 [%]
+  Number of frequencies                :  1
+  Frequencies range                    :  0.000000  0.000000 [eV]
+  Damping range                        :  0.100000E-2  0.100000E-2 [eV]
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+ FFT id                                :  1
+ Dimension                             :   60   60   60
+ N of RL vectors                       :   90447
+ RL shift                              :  1
+
+ Minimal (aliased) dimension           :   9   9   9
+
+
+ [WARNING] [FFT] Alias-free box 60x60x60 (minimal 9x9x9, memory x296.3). FFTAliased for the minimal box
+ [RD@./SAVE//ns.wf]-----------------------------------------------------
+  Fragmentation                        : yes
+  Bands in each block                  :   40
+  Blocks                               :  1
+  Reciprocal lattice vectors           :   90447
+  Components                           :   90447
+ - S/N 004583 ------------------------------------ v.06.00.00 r.23880 -
+
+ [09] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:48 yambo @ corvina [start]
+ 12/02/2026 at 18:49                 [end]
+ Timing   [Min/Max/Average]: 03s/03s/03s
+             [Time-Profile]: 03s
+
+
+  [09.01] Timing Overview
+  =======================
+
+  Clock: global
+                                 Xo (REDUX) :      0.0000s CPU
+                    IO_srv_Messaging_switch :      0.0000s CPU ( 7 calls,   0.003 msec avg)
+                                 io_COL_CUT :      0.0000s CPU
+                            io_PP_KB_abinit :      0.0000s CPU
+                        io_DL_ATMPROJ_pwscf :      0.0000s CPU
+                                  io_FineGd :      0.0001s CPU ( 2 calls,   0.046 msec avg)
+                                      io_SE :      0.0001s CPU ( 5 calls,   0.025 msec avg)
+                               PP_uspp_init :      0.0002s CPU ( 2 calls,   0.103 msec avg)
+                        DIPOLE_get_database :      0.0092s CPU
+                               io_EL_shells :      0.0094s CPU ( 2 calls,   4.704 msec avg)
+                                       io_X :      0.0125s CPU ( 8 calls,   1.562 msec avg)
+                          SERIAL_lin_system :      0.0174s CPU
+                             LINEAR ALGEBRA :      0.0174s CPU
+                             io_KPT_indexes :      0.0209s CPU ( 3 calls,   6.977 msec avg)
+       Static dielectric matrix (procedure) :      0.0225s CPU
+                             io_PP_KB_pwscf :      0.0253s CPU ( 3 calls,   8.434 msec avg)
+                            IO_srv_fragment :      0.0261s CPU ( 4 calls,   6.527 msec avg)
+                                  FFT_setup :      0.0385s CPU ( 2 calls,  19.230 msec avg)
+                               io_RL_shells :      0.0385s CPU ( 2 calls,  19.248 msec avg)
+                                    io_COLL :      0.0687s CPU (16 calls,   4.295 msec avg)
+                                      io_WF :      0.0802s CPU ( 5 calls,  16.031 msec avg)
+                                    WF_load :      0.4424s CPU ( 2 calls, 221.220 msec avg)
+                             DIPOLE_g_space :      0.7276s CPU
+                                    Dipoles :      0.7813s CPU
+                             Xo (procedure) :      1.7911s CPU
+
+  .-ACKNOWLEDGMENT
+  |
+  | The users of YAMBO have little formal obligations with respect to
+  | the YAMBO group (those specified in the GNU General Public
+  | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+  | common practice in the scientific literature, to acknowledge the
+  | efforts of people that have made the research possible. In this
+  | spirit, please find below the reference we kindly ask you to use
+  | in order to acknowledge YAMBO
+  |
+  | Many-body perturbation theory calculations using the yambo code
+  | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+  | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+  | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+  | J. Phys.: Condens. Matter 31, 325902 (2019).
+  |
+  | Yambo: An ab initio tool for excited state calculations
+  | A. Marini, C. Hogan, M. Grüning, D. Varsano
+  | Computer Physics Communications 180, 1392 (2009).
+  |
+   
+ .-Input file  04_W/04_W
+ | #
+ | # ==== Runlevels ===
+ | dipoles                                     # Oscillator strenghts (or dipoles)
+ | screen                                      # Inverse Dielectric/Response Matrix
+ | X_static                                    # Statically Screened Interaction
+ | #
+ | # ==== OpenMP ===
+ | DIP_Threads= 1                              # [DIP] Number of threads
+ | #
+ | # ==== MPI (V=parallel) ===
+ | DIP_CPU= ""                                 # CPUs for each role
+ | DIP_ROLEs= ""                               # CPUs roles (k,c,v)
+ | EM1S_CPU= ""                                # CPUs for each role
+ | EM1S_ROLEs= ""                              # CPUs roles (q,g,k,c,v)
+ | EM1S_nCPU_LinAlg_INV=-1                     # CPUs for Linear Algebra (if -1 it is automatically set)
+ | #
+ | # ==== Bosons (V=bosons) ===
+ | BoseTemp= 0.000000                   [K]    # Bosonic Temperature
+ | #
+ | # ==== FFT ===
+ | #FFTAliased                     # [FFT] Minimal boxes, pair densities alias (Yambo 5, less memory)
+ | #
+ | # ==== Fields (V=fields) ===
+ | EF_interaction= "r.E"                       # Interaction kind (r.E|p.A)
+ | #
+ | # ==== Dipoles (V=dipoles) ===
+ | % DipBands
+ |    1 |  40 |                                # Bands range for dipoles
+ | %
+ | DipComputed= " R V P [G-space]"             # [default R P V; extra P2 Spin Orb]
+ | #
+ | # ==== Response Function (V=X) ===
+ | X_Threads= 1                                # [X] Number of threads for response functions
+ | #
+ | # ==== Static dielectric matrix (V=X) ===
+ | EM1S_NGsBlk=  437                    [RL]   # Response block size
+ | % EM1S_QpntsR
+ |  1 | 1 |                                    # Transferred momenta
+ | %
+ | % EM1S_BndsRn
+ |    1 |  40 |                                # Polarization function bands
+ | %
+ | % EM1S_LongDr
+ |  1.000000 | 0.000000 | 0.000000 |           # [cc] Electric Field
+ | %
+ | EM1S_CGrdSp= 100.0000                       # [o/o] Poles coarse grid controller
+ | #
+ | # ==== TDDFT ===
+ | TDDFTKernel= "HARTREE"                      # TDDFT Kernel: IP/Hartree/ALDA/LRC/PF/BSfxc
