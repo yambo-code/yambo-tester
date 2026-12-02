@@ -4,17 +4,25 @@
 # The Abinit 5.8 log is not kept (1.1 MB); xangst is replaced by xcart in Angstrom.
 # 01_init is the default setup (the legacy C6H3Cl3 01_init input has no variables).
 # Y5 a2y references from Yambo 5.3.0; the init ndb.gops and ndb.kindx references are the legacy
-# yambo-tests ones (Yambo 5.3.0 reproduces them).
+# yambo-tests ones (Yambo 5.3.0 reproduces them). Y6 references from Yambo 6.0.0 r23880. Y5 vs Y6:
+# the 50 eigenvalues are identical, the 4079 G shells agree (same sizes, energies to 3e-7 relative),
+# the k/q and symmetry indexes are the same; each version keeps its own WF and KB reference because
+# a2y 5.3 and 6.0 order the G-vectors differently inside shells of equal |G|.
 
 sha256 = "9365dc71175b4aa4207306148b84892e32e3e39f67739cb6694c20d8b4f9a249"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
 
 [yambo_versions]
-supported = ["5"]
+supported = ["5", "6"]
 
 [00_a2y]
 step_type = "a2y"
 input = "DB/C6H3Cl3_o_DS2_WFK.nc"
+
+[00_a2y.reference]
+"REFERENCE/Y6/o-00_a2y.ns.electrons" = ["SAVE/ns.electrons", "EIGENVALUES"]
+"REFERENCE/Y6/o-00_a2y.ns.kb_pp_fragment_1" = ["SAVE/ns.kb_pp_fragment_1", "PP_KB_IK1_SP_POL1"]
+"REFERENCE/Y6/o-00_a2y.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
 
 [00_a2y.versions."5".reference]
 "REFERENCE/Y5/o-00_a2y.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]

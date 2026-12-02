@@ -1,0 +1,183 @@
+#                                                                     
+#  __  __   ________   ___ __ __    _______   ______                  
+# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
+# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
+#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
+#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
+#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
+#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
+#                                                                     
+#                                                                     
+# Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534            
+#                     Branch is main                                  
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
+#
+#
+#  Dyson solver                                   : n
+#  Number of states                               :  21
+#  Number of bands                                :   34
+#  Number of k-points                             :  1
+#  [Fock] Kind                                    : Self-Energy
+#  [Fock] Approximation                           : Fock
+#  [Fock] Number of states                        :  21
+#  [Fock] Bands mixing                            :   0.00000000   
+#  [Fock] Number of frequencies                   :  1
+#  [Fock] Total self-energy weight                :   1.00000000   
+#  [Fock] Reciprocal lattice vectors              :  17279
+#  [V_xc] Density grid RL vectors                 :  138349
+#  [V_xc] Kind                                    : V_xc
+#  [V_xc] Approximation                           : Teter 93(XC)
+#  [V_xc] Number of states                        :  21
+#  [V_xc] Bands mixing                            :   0.00000000   
+#  [V_xc] Number of frequencies                   :  1
+#  [V_xc] Total self-energy weight                :  -1.00000000   
+#  [V_xc] Reciprocal lattice vectors              :  138349
+#  [Plasmon-Pole] Kind                            : Self-Energy
+#  [Plasmon-Pole] Approximation                   : Plasmon-Pole
+#  [Plasmon-Pole] Number of states                :  21
+#  [Plasmon-Pole] Bands mixing                    :   0.00000000   
+#  [Plasmon-Pole] Number of frequencies           :  2
+#  [Plasmon-Pole] Total self-energy weig          :   1.00000000   
+#  [Plasmon-Pole] Reciprocal lattice vec          :   367
+#  [Plasmon-Pole] G[W] bands range                :   10   40
+#  [Plasmon-Pole] Energy step                     :  0.100000001    [eV]
+#  [Plasmon-Pole] Damping                         :  0.100000001    [eV]
+#  [Plasmon-Pole] PPA imaginary energy            :   27.2113800    [eV]
+#  [Plasmon-Pole] [X] Bands range                 :    1   50
+#  [Plasmon-Pole] [X] Time-ordering               : Retarded
+#  [Plasmon-Pole] [X] Electron-Field int          : r.E
+#  [Plasmon-Pole] [X] [r,Vnl] included            : no
+#  [Plasmon-Pole] [X] Response function           :   367
+#  [Plasmon-Pole] [X] Dyson equation Ker          : HARTREE
+#  [Plasmon-Pole] [X] Reduction fraction          :   100.000000    [%]
+#  [Plasmon-Pole] [X] Number of frequenc          :  2
+#  [Plasmon-Pole] [X] Frequencies range           :   0.00000000      10.0000010    [eV]
+#  [Plasmon-Pole] [X] Damping range               :  0.999999940E-1  0.999999940E-1 [eV]
+#  [Plasmon-Pole] [Xs] Bands range                :    1   50
+#  [Plasmon-Pole] [Xs] Time-ordering              : Retarded
+#  [Plasmon-Pole] [Xs] Electron-Field in          : r.E
+#  [Plasmon-Pole] [Xs] [r,Vnl] included           : no
+#  [Plasmon-Pole] [Xs] Response function          :   367
+#  [Plasmon-Pole] [Xs] Dyson equation Ke          : HARTREE
+#  [Plasmon-Pole] [Xs] Reduction fractio          :   100.000000    [%]
+#  [Plasmon-Pole] [Xs] Number of frequen          :  2
+#  [Plasmon-Pole] [Xs] Frequencies range          :   0.00000000      10.0000010    [eV]
+#  [Plasmon-Pole] [Xs] Damping range              :  0.999999940E-1  0.999999940E-1 [eV]
+#                                                                                                                                                                                                                                                                                                           
+#  QP @ state[ 1 ] K range                        :  1  1
+#  QP @ state[ 1 ] b range                        :   14   34
+#
+#
+#    K-point                  Band                     Eo [eV]                  E [eV]                   E-Eo [eV]                Fock(Eo) [eV]            V_xc(Eo) [eV]            Plasmon-Pole(Eo) [eV]    Re(Z)
+#
+        1                        14                      -4.306384                -5.475494                -1.169111                -17.79619                -13.11481                 3.088098                 0.734226
+        1                        15                      -3.167668                -5.277871                -2.110203                -19.76574                -15.16942                 2.143964                 0.860490
+        1                        16                      -3.161623                -5.265648                -2.104026                -19.77479                -15.18429                 2.148077                 0.861458
+        1                        17                      -2.882154                -4.728414                -1.846259                -17.85028                -13.36284                 2.258770                 0.828438
+        1                        18                      -2.867216                -4.632720                -1.765503                -17.91086                -13.42480                 2.324202                 0.816661
+        1                        19                      -1.559609                -3.807928                -2.248318                -18.73352                -14.02131                 2.103428                 0.861837
+        1                        20                      -1.555589                -3.867333                -2.311744                -18.70862                -14.00325                 2.035866                 0.865990
+        1                        21                      -1.224838                -3.297395                -2.072558                -18.58953                -14.07125                 2.108416                 0.860046
+        1                        22                      -1.215309                -3.148749                -1.933441                -18.31082                -13.91139                 2.132003                 0.852714
+        1                        23                      -0.009604                -0.994067                -0.984463                -16.32255                -13.61660                 1.545437                 0.848312
+        1                        24                       0.000000                -0.953039                -0.953039                -16.36774                -13.64419                 1.597731                 0.846548
+        1                        25                       4.366614                 7.887351                 3.520736                -7.983402                -12.80279                -0.724516                 0.859793
+        1                        26                       4.431247                 7.991958                 3.560710                -8.195914                -13.11113                -0.761234                 0.857183
+        1                        27                       5.002892                 8.339623                 3.336732                -6.682492                -11.74222                -1.309869                 0.889833
+        1                        28                       5.325933                 6.929317                 1.603384                -1.325104                -3.904216                -0.862373                 0.933974
+        1                        29                       5.869457                 8.866133                 2.996676                -4.682224                -9.174206                -1.149345                 0.896505
+        1                        30                       6.336015                 10.12865                 3.792632                -6.541038                -12.17958                -1.314806                 0.877169
+        1                        31                       6.697699                 8.527688                 1.829990                -1.228024                -3.956100                -0.773575                 0.936298
+        1                         32                      6.837136                 8.490953                 1.653817                -1.339540                -3.915054                -0.804579                 0.933870
+        1                         33                      6.922617                 8.841387                 1.918770                -1.465485                -4.334882                -0.811592                 0.932436
+        1                         34                      7.232046                 9.162667                 1.930621                -2.569515                -5.598375                -0.923675                 0.917089
+# 
+# 12/02/2026 at 17:21 yambo @ corvina [start]
+# 12/02/2026 at 17:21                 [end]
+#  
+# Timing   [Min/Max/Average]: 08s/08s/08s
+#
+# .-Input file  04_QP/04_QP
+# | #
+# | # ==== Runlevels ===
+# | HF_lXC                                      # Hartree-Fock
+# | gw                                          # GW self-energy, needs a screening -X
+# | dyson                                       # Solver
+# | dipoles                                     # Oscillator strenghts (or dipoles)
+# | X_PPA                                       # Plasmon Pole Approximation for the Screened Interaction
+# | #
+# | # ==== OpenMP ===
+# | HF_lXC_Threads= 1                           # [HF_lXC] Number of threads
+# | DIP_Threads= 1                              # [DIP] Number of threads
+# | GW_Threads= 1                               # [GW] Number of threads
+# | #
+# | # ==== MPI (V=parallel) ===
+# | HFlXC_CPU= ""                               # CPUs for each role
+# | HFlXC_ROLEs= ""                             # CPUs roles (qp,g,q,b)
+# | DIP_CPU= ""                                 # CPUs for each role
+# | DIP_ROLEs= ""                               # CPUs roles (k,c,v)
+# | PPA_CPU= ""                                 # CPUs for each role
+# | PPA_ROLEs= ""                               # CPUs roles (q,g,k,c,v)
+# | PPA_nCPU_LinAlg_INV=-1                      # CPUs for Linear Algebra (if -1 it is automatically set)
+# | GW_CPU= ""                                  # CPUs for each role
+# | GW_ROLEs= ""                                # CPUs roles (qp,g,q,b)
+# | #
+# | # ==== Bosons (V=bosons) ===
+# | BoseTemp= 0.000000                   [K]    # Bosonic Temperature
+# | #
+# | # ==== FFT ===
+# | #FFTAliased                     # [FFT] Minimal boxes, pair densities alias (Yambo 5, less memory)
+# | #
+# | # ==== Fields (V=fields) ===
+# | EF_interaction= "r.E"                       # Interaction kind (r.E|p.A)
+# | #
+# | # ==== Dipoles (V=dipoles) ===
+# | % DipBands
+# |    1 |  50 |                                # Bands range for dipoles
+# | %
+# | DipComputed= " R V P [G-space]"             # [default R P V; extra P2 Spin Orb]
+# | #
+# | # ==== Hartree-Fock (V=hf) ===
+# | EXXRLvcs= 17279                      [RL]   # Exchange    RL components
+# | VXCRLvcs= 138349                     [RL]   # XCpotential RL components
+# | #
+# | # ==== Response Function (V=X) ===
+# | X_Threads= 1                                # [X] Number of threads for response functions
+# | #
+# | # ==== Plasmon-Pole dielectric matrix (V=X) ===
+# | PPA_GrFnTp= "R"                             # Time-order: T R r Ta Ra. (T)ordered,(R)etarded,(r)sonant,(a)nti-resonant
+# | PPA_NGsBlk= 1535                     [mHa]  # Response block size
+# | % PPA_QpntsR
+# |  1 | 1 |                                    # Transferred momenta
+# | %
+# | % PPA_BndsRn
+# |    1 |  50 |                                # Polarization function bands
+# | %
+# | % PPA_LongDr
+# |  1.000000 | 0.000000 | 0.000000 |           # [cc] Electric Field
+# | %
+# | PPA_CGrdSp= 100.0000                        # [o/o] Poles coarse grid controller
+# | #
+# | # ==== Plasmon-Pole ===
+# | PPA_PPAPnt= 27.21138                 [eV]   # PPA imaginary energy
+# | #
+# | # ==== TDDFT ===
+# | TDDFTKernel= "HARTREE"                      # TDDFT Kernel: IP/Hartree/ALDA/LRC/PF/BSfxc
+# | #
+# | # ==== GW (V=gw) ===
+# | % GbndRnge
+# |   10 |  40 |                                # G[W] bands range
+# | %
+# | #
+# | # ==== Dyson solver (V=qp) ===
+# | DysSolver= "n"                              # Dyson Equation solver ("o","n","s","g")
+# | GDamping= 0.100000                   [eV]   # G[W] damping
+# | # ==== Hartree-Fock (V=hf) ===
+# | %HF_lXC_krange                   # Generalized Kpoint/Band indices
+# | 1|1|1|24|
+# | %
+# | # ==== GW (V=gw) ===
+# | %GW_krange                       # Generalized Kpoint/Band indices
+# | 1|1|1|24|
+# | %

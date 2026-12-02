@@ -242,3 +242,24 @@ Validation exceptions belong in workflow configuration, not Python code. The val
   `PA_chain_GW-OPTICS.tar.gz` with `GW-OPTICS/` as top directory, same files; new
   sha256 in `tests.toml`. It is in the local cache; uploading it to
   `https://media.yambo-code.eu/robots/databases/tests` is a manual step.
+
+## 2026-12-02: C6H3Cl3 ported to Yambo 6
+
+- C6H3Cl3/DFT and C6H3Cl3/GW-OPTICS now declare `supported = ["5", "6"]`; base step
+  fields describe Yambo 6, `versions."5"` carries the Yambo 5 inputs and references.
+- DFT: Y6 a2y (`ns.electrons`, `ns.kb_pp_fragment_1`, `ns.wf_fragments_1_1`) and init
+  (`ndb.RL_shells`, `KPT_indexes_fragment_1/2`, from the `init` template) references from
+  Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same 4079 G shells (energies to
+  3e-7 relative), same k/q and symmetry indexes; WF and KB stay per version (a2y G-vector
+  ordering).
+- GW-OPTICS: Yambo 6 main has no BSE, so the eight ALDA/BSE steps use `skip` for Y6. The
+  GW steps `04_QP` and `05_QP_RIM` have Y6 inputs (`self_energy` + `X_PPA`,
+  `SEApprox = "PPA"`, `PPA_*`, `TDDFTKernel`, `QP_krange`; `QPerange` dropped, the k/band
+  range gives the same 21 states) and need the `develop` variant with r23880. Y6 vs Y5:
+  Fock within 7e-6 eV, correlation within 4e-6 eV, Z within 1.4e-5, E-Eo within 3.3e-4 eV,
+  all from V_xc (3.9e-4 eV) in the vacuum of the large cell, as in PA_chain/GW and
+  hBN_2D/GW. References: `.Fock-V_xc-Plasmon-Pole_qp`, `ndb.QP_Fock-V_xc-Plasmon-Pole`
+  (`QP energies`, `Ren Factors`), `ndb.plasmon-pole_dielectric_matrix` (`PPA_X_at_Q_1`),
+  `ndb.RIM` (`RIM_qpg`).
+- Validation, 1 MPI task, 1 thread, `OPENBLAS_CORETYPE=Haswell`: Yambo 6 r23880 (develop)
+  DFT 10/10, GW-OPTICS 11 passed + 8 skipped; Yambo 5.3.0 DFT 9/9, GW-OPTICS 48/48.

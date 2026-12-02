@@ -9,32 +9,48 @@
 # maximum, same peaks, but fail point by point near the zeros of Re(alpha). The ndb.pp/ndb.em1s
 # references are tester-dump outputs of Yambo 5.3.0: the legacy dumps hold the same X matrix with
 # the G-vectors permuted inside equal-|G| shells (legacy a2y/Abinit ordering).
+# Yambo 6 main has no BSE (APP_BSE is not compiled): the ALDA and BSE steps are skipped there (skip),
+# and Y6 runs only the GW steps 04_QP and 05_QP_RIM (inputs ported to self_energy/X_PPA/PPA_* names;
+# needs the "develop" variant with Yambo 6.0.0 r23880 main). Y6 references from Yambo 6.0.0 r23880,
+# 1 MPI task, 1 thread. Y6 vs Y5 (5.3.0), 21 states: Eo identical, Fock within 7e-6 eV, correlation
+# within 4e-6 eV, Z within 1.4e-5; E-Eo within 3.3e-4 eV, all from V_xc (3.9e-4 eV), evaluated in the
+# vacuum of the large cell where Y5 and Y6 apply different density thresholds (as in PA_chain/GW).
+# Y6 05_QP_RIM recomputes the screening instead of reading 04_QP's (Y5 copies ndb.pp), with the
+# same result. The PPA matrices are compared only within a version (a2y G-vector ordering differs).
 
 requires = "DFT"  # starts from the SAVE of C6H3Cl3/DFT (a2y + init)
 
 [yambo_versions]
-supported = ["5"]
+supported = ["5", "6"]
 
 [02_alda_diago]
 exe = "yambo"
-input = "INPUTS/Y5/02_ALDA_diago"
 output = "02_ALDA_diago"
 runlevel = "optics"
 dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[02_alda_diago.reference]
+[02_alda_diago.versions."5"]
+input = "INPUTS/Y5/02_ALDA_diago"
+skip = ""
+
+[02_alda_diago.versions."5".reference]
 "REFERENCE/Y5/o-02_ALDA_diago.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago.alpha_q1_diago_alda_bse"]
 "REFERENCE/Y5/o-02_ALDA_diago.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago.jdos_q1_diago_alda_bse"]
 "REFERENCE/Y5/r-02_ALDA_diago_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [02_alda_diago_ws]
 exe = "yambo"
-input = "INPUTS/Y5/02_ALDA_diago_ws"
 output = "02_ALDA_diago_ws"
 runlevel = "optics"
 dependencies = []
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[02_alda_diago_ws.reference]
+[02_alda_diago_ws.versions."5"]
+input = "INPUTS/Y5/02_ALDA_diago_ws"
+skip = ""
+
+[02_alda_diago_ws.versions."5".reference]
 "REFERENCE/Y5/o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse"]
 "REFERENCE/Y5/o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse"]
 "REFERENCE/Y5/o-02_ALDA_diago_ws.ndb.cutoff" = ["02_ALDA_diago_ws/ndb.cutoff", "CUT_BARE_QPG"]
@@ -42,38 +58,55 @@ dependencies = []
 
 [02_alda_slepc_ws]
 exe = "yambo"
-input = "INPUTS/Y5/02_ALDA_slepc_ws"
 output = "02_ALDA_slepc_ws"
 flags = "02_ALDA_diago_ws"
 runlevel = "optics"
 dependencies = ["02_alda_diago_ws"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[02_alda_slepc_ws.reference]
+[02_alda_slepc_ws.versions."5"]
+input = "INPUTS/Y5/02_ALDA_slepc_ws"
+skip = ""
+
+[02_alda_slepc_ws.versions."5".reference]
 "REFERENCE/Y5/o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse"]
 "REFERENCE/Y5/o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse"]
 "REFERENCE/Y5/r-02_ALDA_slepc_ws_rim_cut_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [03_alda_haydo]
 exe = "yambo"
-input = "INPUTS/Y5/03_ALDA_haydo"
 output = "03_ALDA_haydo"
 flags = "02_ALDA_diago"
 runlevel = "optics"
 dependencies = ["02_alda_diago"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[03_alda_haydo.versions."5"]
+input = "INPUTS/Y5/03_ALDA_haydo"
+skip = ""
 actions = ["mkdir 03_ALDA_haydo", "cp 02_ALDA_diago/ndb.dip* 03_ALDA_haydo/"]
 
-[03_alda_haydo.reference]
+[03_alda_haydo.versions."5".reference]
 "REFERENCE/Y5/o-03_ALDA_haydo.alpha_q1_haydock_alda_bse" = ["o-03_ALDA_haydo.alpha_q1_haydock_alda_bse"]
 "REFERENCE/Y5/r-03_ALDA_haydo_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [04_qp]
 exe = "yambo"
-input = "INPUTS/Y5/04_QP"
+input = "INPUTS/Y6/04_QP"
 output = "04_QP"
 runlevel = "qp"
 dependencies = []
 
 [04_qp.reference]
+"REFERENCE/Y6/o-04_QP.Fock-V_xc-Plasmon-Pole_qp" = ["o-04_QP.Fock-V_xc-Plasmon-Pole_qp"]
+"REFERENCE/Y6/o-04_QP.ndb.QP_Fock-V_xc-Plasmon-Pole" = ["04_QP/ndb.QP_Fock-V_xc-Plasmon-Pole", "QP energies", "Ren Factors"]
+"REFERENCE/Y6/o-04_QP.ndb.plasmon-pole_dielectric_matrix" = ["04_QP/ndb.plasmon-pole_dielectric_matrix", "PPA_X_at_Q_1"]
+"REFERENCE/Y6/r-04_QP_HF_lXC_gw_dyson_dipoles_X_PPA" = ["Game Over & Game summary"]
+
+[04_qp.versions."5"]
+input = "INPUTS/Y5/04_QP"
+
+[04_qp.versions."5".reference]
 "REFERENCE/Y5/o-04_QP.qp" = ["o-04_QP.qp"]
 "REFERENCE/Y5/o-04_QP.ndb.QP" = ["04_QP/ndb.QP", "QP_Z"]
 "REFERENCE/Y5/o-04_QP.ndb.HF_and_locXC" = ["04_QP/ndb.HF_and_locXC", "Sx", "Vxc"]
@@ -82,13 +115,23 @@ dependencies = []
 
 [05_qp_rim]
 exe = "yambo"
-input = "INPUTS/Y5/05_QP_RIM"
+input = "INPUTS/Y6/05_QP_RIM"
 output = "05_QP_RIM"
 runlevel = "qp"
 dependencies = ["04_qp"]
-actions = ["mkdir 05_QP_RIM", "cp 04_QP/ndb.dip* 05_QP_RIM/", "cp 04_QP/ndb.pp* 05_QP_RIM/"]
 
 [05_qp_rim.reference]
+"REFERENCE/Y6/o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp" = ["o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp"]
+"REFERENCE/Y6/o-05_QP_RIM.ndb.QP_Fock-V_xc-Plasmon-Pole" = ["05_QP_RIM/ndb.QP_Fock-V_xc-Plasmon-Pole", "QP energies", "Ren Factors"]
+"REFERENCE/Y6/o-05_QP_RIM.ndb.plasmon-pole_dielectric_matrix" = ["05_QP_RIM/ndb.plasmon-pole_dielectric_matrix", "PPA_X_at_Q_1"]
+"REFERENCE/Y6/o-05_QP_RIM.ndb.RIM" = ["05_QP_RIM/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y6/r-05_QP_RIM_rim_cut_HF_lXC_gw_dyson_dipoles_X_PPA" = ["Game Over & Game summary"]
+
+[05_qp_rim.versions."5"]
+input = "INPUTS/Y5/05_QP_RIM"
+actions = ["mkdir 05_QP_RIM", "cp 04_QP/ndb.dip* 05_QP_RIM/", "cp 04_QP/ndb.pp* 05_QP_RIM/"]
+
+[05_qp_rim.versions."5".reference]
 "REFERENCE/Y5/o-05_QP_RIM.qp" = ["o-05_QP_RIM.qp"]
 "REFERENCE/Y5/o-05_QP_RIM.ndb.QP" = ["05_QP_RIM/ndb.QP", "QP_Z"]
 "REFERENCE/Y5/o-05_QP_RIM.ndb.HF_and_locXC" = ["05_QP_RIM/ndb.HF_and_locXC", "Sx", "Vxc"]
@@ -98,13 +141,17 @@ actions = ["mkdir 05_QP_RIM", "cp 04_QP/ndb.dip* 05_QP_RIM/", "cp 04_QP/ndb.pp* 
 
 [06_bse]
 exe = "yambo"
-input = "INPUTS/Y5/06_BSE"
 output = "06_BSE"
 runlevel = "bse"
 dependencies = ["04_qp", "05_qp_rim"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
+
+[06_bse.versions."5"]
+input = "INPUTS/Y5/06_BSE"
+skip = ""
 actions = ["mkdir 06_BSE", "cp 05_QP_RIM/ndb.dip* 06_BSE/"]
 
-[06_bse.reference]
+[06_bse.versions."5".reference]
 "REFERENCE/Y5/o-06_BSE.alpha_q1_diago_bse" = ["o-06_BSE.alpha_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE.jdos_q1_diago_bse" = ["o-06_BSE.jdos_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE.ndb.em1s_fragment_1" = ["06_BSE/ndb.em1s_fragment_1", "X_Q_1"]
@@ -112,12 +159,16 @@ actions = ["mkdir 06_BSE", "cp 05_QP_RIM/ndb.dip* 06_BSE/"]
 
 [06_bse_cpl]
 exe = "yambo"
-input = "INPUTS/Y5/06_BSE_cpl"
 output = "06_BSE_cpl"
 runlevel = "bse"
 dependencies = ["04_qp"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[06_bse_cpl.reference]
+[06_bse_cpl.versions."5"]
+input = "INPUTS/Y5/06_BSE_cpl"
+skip = ""
+
+[06_bse_cpl.versions."5".reference]
 "REFERENCE/Y5/o-06_BSE_cpl.alpha_q1_diago_bse" = ["o-06_BSE_cpl.alpha_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE_cpl.jdos_q1_diago_bse" = ["o-06_BSE_cpl.jdos_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE_cpl.ndb.em1s_fragment_1" = ["06_BSE_cpl/ndb.em1s_fragment_1", "X_Q_1"]
@@ -125,12 +176,16 @@ dependencies = ["04_qp"]
 
 [06_bse_cpl_exx_only]
 exe = "yambo"
-input = "INPUTS/Y5/06_BSE_cpl_Exx_only"
 output = "06_BSE_cpl_Exx_only"
 runlevel = "bse"
 dependencies = ["04_qp"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[06_bse_cpl_exx_only.reference]
+[06_bse_cpl_exx_only.versions."5"]
+input = "INPUTS/Y5/06_BSE_cpl_Exx_only"
+skip = ""
+
+[06_bse_cpl_exx_only.versions."5".reference]
 "REFERENCE/Y5/o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse"]
 "REFERENCE/Y5/o-06_BSE_cpl_Exx_only.ndb.em1s_fragment_1" = ["06_BSE_cpl_Exx_only/ndb.em1s_fragment_1", "X_Q_1"]
@@ -138,13 +193,17 @@ dependencies = ["04_qp"]
 
 [06_bse_cpl_slepc1]
 exe = "yambo"
-input = "INPUTS/Y5/06_BSE_cpl_slepc1"
 output = "06_BSE_cpl_slepc1"
 flags = "06_BSE_cpl"
 runlevel = "bse"
 dependencies = ["04_qp", "06_bse_cpl"]
+skip = "BSE is not compiled in Yambo 6 main (no APP_BSE)"
 
-[06_bse_cpl_slepc1.reference]
+[06_bse_cpl_slepc1.versions."5"]
+input = "INPUTS/Y5/06_BSE_cpl_slepc1"
+skip = ""
+
+[06_bse_cpl_slepc1.versions."5".reference]
 "REFERENCE/Y5/o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse"]
 "REFERENCE/Y5/o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse"]
 "REFERENCE/Y5/r-06_BSE_cpl_slepc1_optics_bss_bse_em1s" = ["Game Over & Game summary"]
