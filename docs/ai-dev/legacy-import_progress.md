@@ -12,7 +12,7 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
 - [x] AlAs/RT (skipped)
 - [x] H_chain/2.05
 - [x] H_chain/2.5
-- [ ] Al111/WORKFLOW
+- [x] Al111/WORKFLOW
 - [ ] SiH4/WORKFLOW
 - [ ] Si_wire/OPTICS
 - [ ] Si_surface/OPTICS
@@ -89,3 +89,16 @@ Plan: `docs/ai-dev/legacy-import_plan.md`.
   off), em1s dumps and, for 2.5, the SEX jdos regenerated. Yambo 5 only: Y6 has no BSE, and
   its LRC input has no `LRC_alpha` nor `XfnQP_E`.
 - Validation: Yambo 5.3.0 DFT 9/9 and workflow 22/22 for both; Yambo 6 r23880 DFT 10/10.
+
+### 2026-12-02 (Al111)
+
+- Al111/DFT: legacy Abinit 6.0.2 input ported (`abinit_port.py`: no `.files`, `iomode 3`, KSS
+  dropped, `prtwf2`/`prtkbff2`, `istwfk2 *1`, `nshift` -> `nshiftk`, an old abbreviation
+  Abinit 10 rejects); etotal identical to the legacy output. Tarball `Al111_DFT.tar.gz` (13 MB).
+  Legacy `ndb.gops` kept, `ndb.kindx` regenerated (k ordering). Y5/Y6: identical eigenvalues,
+  same shells, umklapp G indexes differ (a2y ordering).
+- Al111/WORKFLOW (placeholder name): RPA EELS at q2, RPA eps with Drude term, HF. Legacy
+  spectra and `.hf` kept; HF dump regenerated. Y6 inputs for EELS and HF (agree with Y5 within
+  5e-5 of the maximum and 1e-5 eV). Drude step skipped in Y6: r23880 does not read
+  `OPT_DrudeW` (report shows ~0 eV with both `eV` and `[eV]`).
+- Validation: Y5 DFT 9/9, WORKFLOW 12/12; Y6 DFT 10/10, WORKFLOW 8 passed + 1 skipped.

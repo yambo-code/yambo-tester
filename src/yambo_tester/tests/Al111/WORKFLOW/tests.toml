@@ -1,0 +1,69 @@
+# Al(111) slab (legacy yambo-tests Al111, a system folder without workflows: WORKFLOW is a
+# placeholder name). RPA (Hartree kernel) EELS at finite q (q2), RPA eps with a Drude term at q1, and
+# HF + V_xc for k 1, bands 10-17.
+# Y5 references: the legacy ones (Yambo 5.3.0 reproduces the spectra and o-04_HF.hf); the HF database
+# dump was regenerated. Y6 references from Yambo 6.0.0 r23880 (develop variant), inputs ported to
+# Dyson_response/OPT_*/TDDFTKernel and self_energy + SEApprox="HF". Y6 vs Y5: EELS eps/eel within 5e-5
+# of the maximum, HF energies within 1e-5 eV. The Drude step is skipped in Y6: r23880 does not read
+# OPT_DrudeW (its report shows ~0 instead of 25 eV, with either unit syntax).
+
+requires = "DFT"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[02_eels]
+exe = "yambo"
+input = "INPUTS/Y6/02_eels"
+output = "02_eels"
+runlevel = "optics"
+dependencies = []
+
+[02_eels.reference]
+"REFERENCE/Y6/o-02_eels.eps_q2_inv_HARTREE_dyson" = ["o-02_eels.eps_q2_inv_HARTREE_dyson"]
+"REFERENCE/Y6/o-02_eels.eel_q2_inv_HARTREE_dyson" = ["o-02_eels.eel_q2_inv_HARTREE_dyson"]
+"REFERENCE/Y6/r-02_eels_dipoles_optics_kernel_Dyson_response" = ["Game Over & Game summary"]
+
+[02_eels.versions."5"]
+input = "INPUTS/Y5/02_eels"
+
+[02_eels.versions."5".reference]
+"REFERENCE/Y5/r-02_eels_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_eels.eel_q2_inv_rpa_dyson" = ["o-02_eels.eel_q2_inv_rpa_dyson"]
+"REFERENCE/Y5/o-02_eels.eps_q2_inv_rpa_dyson" = ["o-02_eels.eps_q2_inv_rpa_dyson"]
+
+[03_eps_drude]
+exe = "yambo"
+output = "03_EPS_DRUDE"
+runlevel = "optics"
+dependencies = []
+skip = "Yambo 6.0.0 r23880 does not read OPT_DrudeW (the report shows ~0 instead of 25 eV)"
+
+[03_eps_drude.versions."5"]
+input = "INPUTS/Y5/03_EPS_DRUDE"
+skip = ""
+
+[03_eps_drude.versions."5".reference]
+"REFERENCE/Y5/r-03_EPS_DRUDE_optics_chi" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson" = ["o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson"]
+"REFERENCE/Y5/o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson" = ["o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson"]
+
+[04_hf]
+exe = "yambo"
+input = "INPUTS/Y6/04_HF"
+output = "04_HF"
+runlevel = "qp"
+dependencies = []
+
+[04_hf.reference]
+"REFERENCE/Y6/o-04_HF.Fock-V_xc_qp" = ["o-04_HF.Fock-V_xc_qp"]
+"REFERENCE/Y6/o-04_HF.ndb.QP_Fock-V_xc" = ["04_HF/ndb.QP_Fock-V_xc", "QP energies"]
+"REFERENCE/Y6/r-04_HF_HF_lXC_dyson" = ["Game Over & Game summary"]
+
+[04_hf.versions."5"]
+input = "INPUTS/Y5/04_HF"
+
+[04_hf.versions."5".reference]
+"REFERENCE/Y5/r-04_HF_HF_and_locXC" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_HF.hf" = ["o-04_HF.hf"]
+"REFERENCE/Y5/o-04_HF.ndb.HF_and_locXC" = ["04_HF/ndb.HF_and_locXC", "Sx", "Vxc"]

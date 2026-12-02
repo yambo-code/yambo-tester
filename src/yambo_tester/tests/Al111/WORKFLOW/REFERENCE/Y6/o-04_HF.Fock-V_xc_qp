@@ -1,0 +1,91 @@
+#  __      __   ______   __       __  _______    ______               
+# |  \    /  \ /      \ |  \     /  \|       \  /      \              
+#  \$$\  /  $$|  $$$$$$\| $$\   /  $$| $$$$$$$\|  $$$$$$\             
+#   \$$\/  $$ | $$__| $$| $$$\ /  $$$| $$__/ $$| $$  | $$             
+#    \$$  $$  | $$    $$| $$$$\  $$$$| $$    $$| $$  | $$             
+#     \$$$$   | $$$$$$$$| $$\$$ $$ $$| $$$$$$$\| $$  | $$             
+#     | $$    | $$  | $$| $$ \$$$| $$| $$__/ $$| $$__/ $$             
+#     | $$    | $$  | $$| $$  \$ | $$| $$    $$ \$$    $$             
+#      \$$     \$$   \$$ \$$      \$$ \$$$$$$$   \$$$$$$              
+#                                                                     
+# Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534            
+#                     Branch is main                                  
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
+#
+#
+#  Dyson solver                      : o
+#  Number of states                  :   8
+#  Number of bands                   :  17
+#  Number of k-points                :  1
+#  [Fock] Kind                       : Self-Energy
+#  [Fock] Approximation              : Fock
+#  [Fock] Number of states           :   8
+#  [Fock] Bands mixing               :   0.00000000   
+#  [Fock] Number of frequencies      :  1
+#  [Fock] Total self-energy weight   :   1.00000000   
+#  [Fock] Reciprocal lattice vectors :  2927
+#  [V_xc] Density grid RL vectors    :  15497
+#  [V_xc] Kind                       : V_xc
+#  [V_xc] Approximation              : Slater exchange(X)+Perdew & Wang(C)
+#  [V_xc] Number of states           :   8
+#  [V_xc] Bands mixing               :   0.00000000   
+#  [V_xc] Number of frequencies      :  1
+#  [V_xc] Total self-energy weight   :  -1.00000000   
+#  [V_xc] Reciprocal lattice vectors :  15497
+#                                                                                                                                                                                                                                                                                                           
+#  QP @ state[ 1 ] K range           :  1  1
+#  QP @ state[ 1 ] b range           :  10  17
+#
+#
+#    K-point            Band               Eo [eV]            E [eV]             E-Eo [eV]          Fock(Eo) [eV]      V_xc(Eo) [eV]
+#
+        1                  10                -6.179309          -10.42048          -4.241172          -13.66734          -9.426172
+        1                  11                -5.072235          -8.647614          -3.575380          -12.91115          -9.335769
+        1                  12                -4.158390          -7.167023          -3.008633          -12.24847          -9.239833
+        1                  13                -2.867112          -4.886671          -2.019559          -11.24874          -9.229177
+        1                  14                -1.615696          -2.573485          -0.957789          -10.06188          -9.104094
+        1                  15                -0.322500           0.436094           0.758594          -8.139930          -8.898523
+        1                  16                 0.968457           3.791252           2.822795          -5.727945          -8.550740
+        1                  17                 2.207816           5.629155           3.421339          -4.379949          -7.801288
+# 
+# 12/02/2026 at 18:44 yambo @ corvina [start]
+# 12/02/2026 at 18:44                 [end]
+#  
+# Timing   [Min/Max/Average]: 07s/07s/07s
+#
+# .-Input file  04_HF/04_HF
+# | #
+# | # ==== Runlevels ===
+# | HF_lXC                                      # Hartree-Fock
+# | dyson                                       # Solver
+# | #
+# | # ==== OpenMP ===
+# | HF_lXC_Threads= 1                           # [HF_lXC] Number of threads
+# | #
+# | # ==== MPI (V=parallel) ===
+# | HFlXC_CPU= ""                               # CPUs for each role
+# | HFlXC_ROLEs= ""                             # CPUs roles (qp,g,q,b)
+# | #
+# | # ==== WF (V=wf) ===
+# | FFTGvecs= 1011                       [RL]   # [FFT] Plane-waves (WF G-vectors, below the full set truncates the WFs)
+# | #
+# | # ==== Temperatures (V=el) ===
+# | ElecTemp= 0.100000                   [K]    # Electronic Temperature
+# | #
+# | # ==== Bosons (V=bosons) ===
+# | BoseTemp= 0.100000                   [K]    # Bosonic Temperature
+# | #
+# | # ==== FFT ===
+# | #FFTAliased                     # [FFT] Minimal boxes, pair densities alias (Yambo 5, less memory)
+# | #
+# | # ==== Hartree-Fock (V=hf) ===
+# | EXXRLvcs= 2927                       [RL]   # Exchange    RL components
+# | VXCRLvcs= 15497                      [RL]   # XCpotential RL components
+# | #
+# | # ==== Dyson solver (V=qp) ===
+# | DysSolver= "o"                              # Dyson Equation solver ("o","n","s","g")
+# | # ==== Hartree-Fock (V=hf) ===
+# | %HF_lXC_krange                   # Generalized Kpoint/Band indices
+# | 1|2|1|16|
+# | %
