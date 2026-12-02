@@ -1,6 +1,7 @@
 # Bulk fcc Ni, non-collinear magnetic (spinor, magnetic symmetries) HF only. 16x16x16 k-grid
 # (144 IBZ points, 205 IBZ q-points: too many for a screening test), 20 bands, EXXRLvcs=200 RL,
-# QP k 1-4 bands 5-14. Y6 vs Y5 agree to 1.4e-5 eV at porting time.
+# QP k 3-4 bands 7-13 (reduced from k 1-4 bands 5-14 to cut the run time: 02_hf takes ~9 min
+# on 1 MPI task with Yambo 5.3.0). Y6 (r23880) vs Y5 (5.3.0): Fock within 1e-5 eV, Vxc and E within 1.1e-3 eV.
 
 requires = "DFT"  # starts from the SAVE of Nickel/DFT
 
