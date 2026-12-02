@@ -1,0 +1,330 @@
+# H2 molecule in a 15 bohr box (Gamma only): real-time dynamics with yambo_rt/ypp_rt, legacy
+# yambo-tests H2/RT inputs. ypp_rt fixsyms (field along x, no time reversal) gives the SAVE with
+# reduced symmetries used by the RT steps: IP (length and velocity gauge, delta and QSSIN probes),
+# TD-Hartree and TD-LDA with and without precomputed collisions, ypp_rt RT_X spectra; then, on
+# the full-symmetry SAVE again (04_init), BSE with ALDA and Hartree kernels.
+# The legacy SAVE_backup is rebuilt from the H2/DFT SAVE (ns.* files only) by the first actions.
+# Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread). Legacy references kept where 5.3.0 passes
+# them (external fields, QSSIN carriers/current/polarization, ypp E_frequency, BSE eps/eel and the
+# Hartree BSE jdos); the others were regenerated: Yambo 5.3.0 writes one more time row (t = 19.9 fs,
+# 201 rows instead of 200), the x polarization agrees with the legacy one to 2e-5 relative and the
+# y/z components are numerical noise; the ypp_rt spectra agree within 2-4% of their maximum. The
+# legacy COLLISIONS_HXC_fragment_2 databases are not written by Yambo 5.3.0 (references dropped).
+# The init references check the final SAVE (after 04_init). Yambo 5 only (yambo_rt).
+
+requires = "DFT"
+
+[yambo_versions]
+supported = ["5"]
+
+[00_init]
+exe = "yambo_rt"
+input = "INPUTS/Y5/00_init"
+output = "00_init"
+runlevel = "init"
+dependencies = []
+actions = ["mkdir SAVE_backup", "cp SAVE/ns.* SAVE_backup", "rm -fr SAVE", "cp -r SAVE_backup SAVE"]
+
+[00_init.reference]
+"REFERENCE/Y5/r-00_init_setup" = ["Game Over & Game summary"]
+
+[00_ypp]
+exe = "ypp_rt"
+input = "INPUTS/Y5/00_ypp"
+output = "00_ypp"
+runlevel = "ypp"
+dependencies = ["00_init"]
+
+[00_ypp.reference]
+"REFERENCE/Y5/r-00_ypp_fixsyms" = ["Game Over & Game summary"]
+
+[01_init]
+exe = "yambo_rt"
+input = "INPUTS/Y5/01_init"
+output = "01_init"
+runlevel = "init"
+dependencies = ["00_ypp"]
+actions = ["rm -fr SAVE", "mv FixSymm/SAVE ./", "rmdir FixSymm"]
+
+[01_init.reference]
+"REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
+
+[01_ip]
+exe = "yambo_rt"
+input = "INPUTS/Y5/01_ip"
+output = "01_ip"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[01_ip.reference]
+"REFERENCE/Y5/r-01_ip_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_ip.carriers" = ["o-01_ip.carriers"]
+"REFERENCE/Y5/o-01_ip.current" = ["o-01_ip.current"]
+"REFERENCE/Y5/o-01_ip.energy" = ["o-01_ip.energy"]
+"REFERENCE/Y5/o-01_ip.external_field" = ["o-01_ip.external_field"]
+"REFERENCE/Y5/o-01_ip.polarization" = ["o-01_ip.polarization"]
+"REFERENCE/Y5/o-01_ip.thermodynamics" = ["o-01_ip.thermodynamics"]
+
+[01_ip_vel]
+exe = "yambo_rt"
+input = "INPUTS/Y5/01_ip_vel"
+output = "01_ip_vel"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[01_ip_vel.reference]
+"REFERENCE/Y5/r-01_ip_vel_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_ip_vel.carriers" = ["o-01_ip_vel.carriers"]
+"REFERENCE/Y5/o-01_ip_vel.current" = ["o-01_ip_vel.current"]
+"REFERENCE/Y5/o-01_ip_vel.external_field" = ["o-01_ip_vel.external_field"]
+"REFERENCE/Y5/o-01_ip_vel.polarization" = ["o-01_ip_vel.polarization"]
+
+[01_td_ip_qssin]
+exe = "yambo_rt"
+input = "INPUTS/Y5/01_td_ip_qssin"
+output = "01_td_ip_qssin"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[01_td_ip_qssin.reference]
+"REFERENCE/Y5/r-01_td_ip_qssin_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_td_ip_qssin.carriers" = ["o-01_td_ip_qssin.carriers"]
+"REFERENCE/Y5/o-01_td_ip_qssin.current" = ["o-01_td_ip_qssin.current"]
+"REFERENCE/Y5/o-01_td_ip_qssin.external_field" = ["o-01_td_ip_qssin.external_field"]
+"REFERENCE/Y5/o-01_td_ip_qssin.polarization" = ["o-01_td_ip_qssin.polarization"]
+
+[01_td_ip_qssin_vel]
+exe = "yambo_rt"
+input = "INPUTS/Y5/01_td_ip_qssin_vel"
+output = "01_td_ip_qssin_vel"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[01_td_ip_qssin_vel.reference]
+"REFERENCE/Y5/r-01_td_ip_qssin_vel_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.carriers" = ["o-01_td_ip_qssin_vel.carriers"]
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.current" = ["o-01_td_ip_qssin_vel.current"]
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.external_field" = ["o-01_td_ip_qssin_vel.external_field"]
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.polarization" = ["o-01_td_ip_qssin_vel.polarization"]
+
+[01_ypp]
+exe = "ypp_rt"
+input = "INPUTS/Y5/01_ypp"
+output = "01_ypp"
+flags = "01_ip"
+runlevel = "ypp"
+dependencies = ["01_init", "01_ip"]
+
+[01_ypp.reference]
+"REFERENCE/Y5/r-01_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_ypp.YPP-E_frequency" = ["o-01_ypp.YPP-E_frequency"]
+"REFERENCE/Y5/o-01_ypp.YPP-eels_along_E" = ["o-01_ypp.YPP-eels_along_E"]
+"REFERENCE/Y5/o-01_ypp.YPP-eps_along_E" = ["o-01_ypp.YPP-eps_along_E"]
+
+[01_ypp_vel]
+exe = "ypp_rt"
+input = "INPUTS/Y5/01_ypp_vel"
+output = "01_ypp_vel"
+flags = "01_ip_vel"
+runlevel = "ypp"
+dependencies = ["01_init", "01_ip_vel"]
+
+[01_ypp_vel.reference]
+"REFERENCE/Y5/r-01_ypp_vel_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_ypp_vel.YPP-E_frequency" = ["o-01_ypp_vel.YPP-E_frequency"]
+"REFERENCE/Y5/o-01_ypp_vel.YPP-eels_along_E" = ["o-01_ypp_vel.YPP-eels_along_E"]
+"REFERENCE/Y5/o-01_ypp_vel.YPP-eps_along_E" = ["o-01_ypp_vel.YPP-eps_along_E"]
+
+[02_coll_fock]
+exe = "yambo_rt"
+input = "INPUTS/Y5/02_coll_FOCK"
+output = "02_coll_FOCK"
+runlevel = "collisions"
+dependencies = ["01_init"]
+
+[02_coll_fock.reference]
+"REFERENCE/Y5/r-02_coll_FOCK_collisions" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_coll_FOCK.ndb.COLLISIONS_HXC" = ["02_coll_FOCK/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+
+[02_coll_hartree]
+exe = "yambo_rt"
+input = "INPUTS/Y5/02_coll_HARTREE"
+output = "02_coll_HARTREE"
+runlevel = "collisions"
+dependencies = ["01_init"]
+
+[02_coll_hartree.reference]
+"REFERENCE/Y5/r-02_coll_HARTREE_collisions" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_coll_HARTREE.ndb.COLLISIONS_HXC" = ["02_coll_HARTREE/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+
+[02_tdh]
+exe = "yambo_rt"
+input = "INPUTS/Y5/02_tdh"
+output = "02_tdh"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[02_tdh.reference]
+"REFERENCE/Y5/r-02_tdh_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_tdh.carriers" = ["o-02_tdh.carriers"]
+"REFERENCE/Y5/o-02_tdh.current" = ["o-02_tdh.current"]
+"REFERENCE/Y5/o-02_tdh.energy" = ["o-02_tdh.energy"]
+"REFERENCE/Y5/o-02_tdh.external_field" = ["o-02_tdh.external_field"]
+"REFERENCE/Y5/o-02_tdh.polarization" = ["o-02_tdh.polarization"]
+"REFERENCE/Y5/o-02_tdh.thermodynamics" = ["o-02_tdh.thermodynamics"]
+
+[02_tdh_coll]
+exe = "yambo_rt"
+input = "INPUTS/Y5/02_tdh_coll"
+output = "02_tdh_coll"
+flags = "02_coll_HARTREE"
+runlevel = "rt"
+dependencies = ["01_init", "02_coll_hartree"]
+
+[02_tdh_coll.reference]
+"REFERENCE/Y5/r-02_tdh_coll_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_tdh_coll.carriers" = ["o-02_tdh_coll.carriers"]
+"REFERENCE/Y5/o-02_tdh_coll.current" = ["o-02_tdh_coll.current"]
+"REFERENCE/Y5/o-02_tdh_coll.energy" = ["o-02_tdh_coll.energy"]
+"REFERENCE/Y5/o-02_tdh_coll.external_field" = ["o-02_tdh_coll.external_field"]
+"REFERENCE/Y5/o-02_tdh_coll.polarization" = ["o-02_tdh_coll.polarization"]
+"REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = ["o-02_tdh_coll.thermodynamics"]
+
+[02_ypp]
+exe = "ypp_rt"
+input = "INPUTS/Y5/02_ypp"
+output = "02_ypp"
+flags = "02_tdh"
+runlevel = "ypp"
+dependencies = ["01_init", "02_tdh"]
+
+[02_ypp.reference]
+"REFERENCE/Y5/r-02_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_ypp.YPP-E_frequency" = ["o-02_ypp.YPP-E_frequency"]
+"REFERENCE/Y5/o-02_ypp.YPP-eels_along_E" = ["o-02_ypp.YPP-eels_along_E"]
+"REFERENCE/Y5/o-02_ypp.YPP-eps_along_E" = ["o-02_ypp.YPP-eps_along_E"]
+
+[02_ypp_coll]
+exe = "ypp_rt"
+input = "INPUTS/Y5/02_ypp_coll"
+output = "02_ypp_coll"
+flags = "02_tdh_coll"
+runlevel = "ypp"
+dependencies = ["01_init", "02_tdh_coll"]
+
+[02_ypp_coll.reference]
+"REFERENCE/Y5/r-02_ypp_coll_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-02_ypp_coll.YPP-E_frequency" = ["o-02_ypp_coll.YPP-E_frequency"]
+"REFERENCE/Y5/o-02_ypp_coll.YPP-eels_along_E" = ["o-02_ypp_coll.YPP-eels_along_E"]
+"REFERENCE/Y5/o-02_ypp_coll.YPP-eps_along_E" = ["o-02_ypp_coll.YPP-eps_along_E"]
+
+[03_coll_tdlda]
+exe = "yambo_rt"
+input = "INPUTS/Y5/03_coll_tdlda"
+output = "03_coll_tdlda"
+runlevel = "collisions"
+dependencies = ["01_init"]
+
+[03_coll_tdlda.reference]
+"REFERENCE/Y5/r-03_coll_tdlda_collisions" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_coll_tdlda.ndb.COLLISIONS_HXC" = ["03_coll_tdlda/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+
+[03_tdlda]
+exe = "yambo_rt"
+input = "INPUTS/Y5/03_tdlda"
+output = "03_tdlda"
+runlevel = "rt"
+dependencies = ["01_init"]
+
+[03_tdlda.reference]
+"REFERENCE/Y5/r-03_tdlda_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_tdlda.carriers" = ["o-03_tdlda.carriers"]
+"REFERENCE/Y5/o-03_tdlda.current" = ["o-03_tdlda.current"]
+"REFERENCE/Y5/o-03_tdlda.energy" = ["o-03_tdlda.energy"]
+"REFERENCE/Y5/o-03_tdlda.external_field" = ["o-03_tdlda.external_field"]
+"REFERENCE/Y5/o-03_tdlda.polarization" = ["o-03_tdlda.polarization"]
+"REFERENCE/Y5/o-03_tdlda.thermodynamics" = ["o-03_tdlda.thermodynamics"]
+
+[03_tdlda_coll]
+exe = "yambo_rt"
+input = "INPUTS/Y5/03_tdlda_coll"
+output = "03_tdlda_coll"
+flags = "03_coll_tdlda"
+runlevel = "rt"
+dependencies = ["01_init", "03_coll_tdlda"]
+
+[03_tdlda_coll.reference]
+"REFERENCE/Y5/r-03_tdlda_coll_negf" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_tdlda_coll.carriers" = ["o-03_tdlda_coll.carriers"]
+"REFERENCE/Y5/o-03_tdlda_coll.current" = ["o-03_tdlda_coll.current"]
+"REFERENCE/Y5/o-03_tdlda_coll.energy" = ["o-03_tdlda_coll.energy"]
+"REFERENCE/Y5/o-03_tdlda_coll.external_field" = ["o-03_tdlda_coll.external_field"]
+"REFERENCE/Y5/o-03_tdlda_coll.polarization" = ["o-03_tdlda_coll.polarization"]
+"REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = ["o-03_tdlda_coll.thermodynamics"]
+
+[03_ypp]
+exe = "ypp_rt"
+input = "INPUTS/Y5/03_ypp"
+output = "03_ypp"
+flags = "03_tdlda"
+runlevel = "ypp"
+dependencies = ["01_init", "03_tdlda"]
+
+[03_ypp.reference]
+"REFERENCE/Y5/r-03_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_ypp.YPP-E_frequency" = ["o-03_ypp.YPP-E_frequency"]
+"REFERENCE/Y5/o-03_ypp.YPP-eels_along_E" = ["o-03_ypp.YPP-eels_along_E"]
+"REFERENCE/Y5/o-03_ypp.YPP-eps_along_E" = ["o-03_ypp.YPP-eps_along_E"]
+
+[03_ypp_coll]
+exe = "ypp_rt"
+input = "INPUTS/Y5/03_ypp_coll"
+output = "03_ypp_coll"
+flags = "03_tdlda_coll"
+runlevel = "ypp"
+dependencies = ["01_init", "03_tdlda_coll"]
+
+[03_ypp_coll.reference]
+"REFERENCE/Y5/r-03_ypp_coll_RealTime_RT_X" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_ypp_coll.YPP-E_frequency" = ["o-03_ypp_coll.YPP-E_frequency"]
+"REFERENCE/Y5/o-03_ypp_coll.YPP-eels_along_E" = ["o-03_ypp_coll.YPP-eels_along_E"]
+"REFERENCE/Y5/o-03_ypp_coll.YPP-eps_along_E" = ["o-03_ypp_coll.YPP-eps_along_E"]
+
+[04_init]
+exe = "yambo_rt"
+input = "INPUTS/Y5/04_init"
+output = "04_init"
+runlevel = "init"
+dependencies = ["01_init"]
+actions = ["rm -fr SAVE_rt", "mv    SAVE SAVE_rt", "cp -r SAVE_backup SAVE"]
+
+[04_init.reference]
+"REFERENCE/Y5/r-04_init_setup" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
+"REFERENCE/Y5/o-04_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
+
+[05_alda]
+exe = "yambo_rt"
+input = "INPUTS/Y5/05_alda"
+output = "05_alda"
+runlevel = "bse"
+dependencies = ["04_init"]
+
+[05_alda.reference]
+"REFERENCE/Y5/r-05_alda_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-05_alda.eel_q1_diago_alda_bse" = ["o-05_alda.eel_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-05_alda.eps_q1_diago_alda_bse" = ["o-05_alda.eps_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-05_alda.jdos_q1_diago_alda_bse" = ["o-05_alda.jdos_q1_diago_alda_bse"]
+
+[06_h]
+exe = "yambo_rt"
+input = "INPUTS/Y5/06_h"
+output = "06_h"
+runlevel = "bse"
+dependencies = ["04_init"]
+
+[06_h.reference]
+"REFERENCE/Y5/r-06_h_optics_bss_bse" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-06_h.eel_q1_diago_bse" = ["o-06_h.eel_q1_diago_bse"]
+"REFERENCE/Y5/o-06_h.eps_q1_diago_bse" = ["o-06_h.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-06_h.jdos_q1_diago_bse" = ["o-06_h.jdos_q1_diago_bse"]

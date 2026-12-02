@@ -455,3 +455,22 @@ def test_validation_accepts_skipped_step_without_reference_table(tmp_path):
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "skipped" in result.stdout and "error" not in result.stdout.lower()
+
+
+def test_actions_support_recursive_copy_and_mkdir_p(tmp_path):
+    run_dir = tmp_path / "run"
+    (run_dir / "SAVE").mkdir(parents=True)
+    (run_dir / "SAVE" / "ns.db1").write_text("db")
+    (run_dir / "tests.toml").write_text(
+        '[00_init]\nexe = "missing_tool"\ndependencies = []\n'
+        'actions = ["mkdir -p deep/dir", "cp -r SAVE SAVE_backup", "rm -fr SAVE", "cp -r SAVE_backup SAVE", '
+        '"mkdir keep", "cp -r SAVE keep"]\n'
+    )
+    parameters = {"mpi": False, "mpi_launcher": None, "nprocs": 1, "omp": False, "thrs": 1,
+                  "tollerance": 0.1, "runlevels": [], "yambo_version": "5", "executables": {"missing_tool": "/bin/true"}}
+    run_test({"name": "Demo", "type": "RT", "run_dir": run_dir}, parameters, logging.getLogger("test-actions"))
+
+    assert (run_dir / "deep" / "dir").is_dir()
+    assert (run_dir / "SAVE_backup" / "ns.db1").read_text() == "db"
+    assert (run_dir / "SAVE" / "ns.db1").read_text() == "db"
+    assert (run_dir / "keep" / "SAVE" / "ns.db1").read_text() == "db"  # into an existing directory

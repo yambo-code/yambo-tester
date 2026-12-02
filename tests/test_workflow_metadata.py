@@ -34,6 +34,11 @@ def load_workflow_file(path):
     return config
 
 
+def is_dft_workflow(path):
+    """DFT workflows: <system>/DFT, or <system>/DFT-<workflow> for a DFT used by one workflow."""
+    return path.parent.name == "DFT" or path.parent.name.startswith("DFT-")
+
+
 # A newly imported system starts with Yambo 5 only and gains Yambo 6 once its Y6 references exist
 # (ADDING_TESTS.md, "Order Of Work And Reference Policy").
 IMPORT_SUPPORT = (["5"], ["5", "6"])
@@ -51,7 +56,7 @@ def test_imported_workflows_declare_version_support_and_tarball_url():
 
         # DFT workflows and workflows written for Yambo 6 (e.g. Si_bulk/GW, hBN_2D/GW) run on both
         # majors from the Yambo 6 repository; legacy imported workflows are Yambo 5 only.
-        if path.parent.name == "DFT" or config["tarball_url"] == DFT_URL:
+        if is_dft_workflow(path) or config["tarball_url"] == DFT_URL:
             assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
             assert config["tarball_url"] == DFT_URL, path
         else:
@@ -118,7 +123,7 @@ def test_imported_fixture_inputs_and_references_are_versioned_by_support():
 
 def test_dft_workflows_use_yambo6_tarballs_and_yambo5_step_overlays():
     for path in workflow_files():
-        if path.parent.name != "DFT":
+        if not is_dft_workflow(path):
             continue
         config = load_workflow_file(path)
 

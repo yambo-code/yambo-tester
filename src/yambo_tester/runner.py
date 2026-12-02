@@ -421,9 +421,17 @@ def run_test(test, parameters, logger, verbose=False, cpus=None):
                 for action in run["actions"]:
                     cmd = action.strip().split()
                     if cmd[0] == "mkdir":
-                        assert len(cmd) == 2, f"Action 'mkdir' require 2 elements, {len(cmd)} provided."
-                        ret_action = test['run_dir'].joinpath(cmd[1])
-                        ret_action.mkdir(exist_ok=True)
+                        args = [a for a in cmd[1:] if a != "-p"]  # legacy "mkdir -p DIR"
+                        assert len(args) == 1, f"Action 'mkdir' requires one directory, {len(args)} provided."
+                        test['run_dir'].joinpath(args[0]).mkdir(parents=True, exist_ok=True)
+                    elif cmd[0] == "cp" and len(cmd) == 4 and cmd[1] in ("-r", "-R"):  # legacy "cp -r SRC DST"
+                        src, dst = test['run_dir'] / cmd[2], test['run_dir'] / cmd[3]
+                        if dst.is_dir():  # as cp: copy into an existing directory
+                            dst = dst / src.name
+                        if src.is_dir():
+                            shutil.copytree(src, dst, symlinks=True)
+                        else:
+                            shutil.copy(src, dst)
                     elif cmd[0] == "cp":
                         assert len(cmd) == 3, f"Action 'cp' require 3 elements, {len(cmd)} provided."
                         if not test['run_dir'].glob(cmd[1]): local_logger.warning(f"No files found for action: {action}")

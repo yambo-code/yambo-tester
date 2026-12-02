@@ -1,0 +1,102 @@
+# H2 molecule in a 15 bohr box (Gamma only): self-consistent HF with yambo_sc/ypp_sc, legacy
+# yambo-tests H2/SC inputs. ypp_sc fixsyms gives the SAVE with reduced symmetries; then H+DFT and HF
+# collisions, the HF QP correction and SC-HF with and without precomputed collisions.
+# The legacy SAVE_backup is rebuilt from the H2/DFT SAVE (ns.* files only) by the first actions.
+# Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread). Legacy references kept where 5.3.0 passes
+# them (o-03_QP-HF.hf, SC_E_History); the init and HF_and_locXC dumps were regenerated, and the
+# legacy COLLISIONS_HXC_fragment_2 databases are not written by Yambo 5.3.0 (references dropped).
+# The init references check the final SAVE (after 01_init). Yambo 5 only (yambo_sc).
+
+requires = "DFT"
+
+[yambo_versions]
+supported = ["5"]
+
+[00_init]
+exe = "yambo_sc"
+input = "INPUTS/Y5/00_init"
+output = "00_init"
+runlevel = "init"
+dependencies = []
+actions = ["mkdir SAVE_backup", "cp SAVE/ns.* SAVE_backup", "rm -fr SAVE", "cp -r SAVE_backup SAVE"]
+
+[00_init.reference]
+"REFERENCE/Y5/r-00_init_setup" = ["Game Over & Game summary"]
+
+[00_ypp]
+exe = "ypp_sc"
+input = "INPUTS/Y5/00_ypp"
+output = "00_ypp"
+runlevel = "ypp"
+dependencies = ["00_init"]
+
+[00_ypp.reference]
+"REFERENCE/Y5/r-00_ypp_fixsyms" = ["Game Over & Game summary"]
+
+[01_init]
+exe = "yambo_sc"
+input = "INPUTS/Y5/01_init"
+output = "01_init"
+runlevel = "init"
+dependencies = ["00_ypp"]
+actions = ["rm -fr SAVE", "mv FixSymm/SAVE ./", "rmdir FixSymm"]
+
+[01_init.reference]
+"REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-01_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
+"REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
+
+[02_hpdft_coll]
+exe = "yambo_sc"
+input = "INPUTS/Y5/02_H+DFT_coll"
+output = "02_H+DFT_coll"
+runlevel = "collisions"
+dependencies = ["01_init"]
+
+[02_hpdft_coll.reference]
+"REFERENCE/Y5/r-02_H+DFT_coll_collisions" = ["Game Over & Game summary"]
+
+[02_hf_coll]
+exe = "yambo_sc"
+input = "INPUTS/Y5/02_HF_coll"
+output = "02_HF_coll"
+runlevel = "collisions"
+dependencies = ["01_init"]
+
+[02_hf_coll.reference]
+"REFERENCE/Y5/r-02_HF_coll_collisions" = ["Game Over & Game summary"]
+
+[03_qp_hf]
+exe = "yambo_sc"
+input = "INPUTS/Y5/03_QP-HF"
+output = "03_QP-HF"
+runlevel = "qp"
+dependencies = ["01_init"]
+
+[03_qp_hf.reference]
+"REFERENCE/Y5/r-03_QP-HF_HF_and_locXC" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-03_QP-HF.hf" = ["o-03_QP-HF.hf"]
+"REFERENCE/Y5/o-03_QP-HF.ndb.HF_and_locXC" = ["03_QP-HF/ndb.HF_and_locXC", "Sx", "Vxc"]
+
+[04_sc_hf]
+exe = "yambo_sc"
+input = "INPUTS/Y5/04_SC-HF"
+output = "04_SC-HF"
+runlevel = "sc"
+dependencies = ["01_init"]
+
+[04_sc_hf.reference]
+"REFERENCE/Y5/r-04_SC-HF_scrun" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_SC-HF.SC_E_History" = ["o-04_SC-HF.SC_E_History"]
+
+[04_sc_hf_coll]
+exe = "yambo_sc"
+input = "INPUTS/Y5/04_SC-HF_coll"
+output = "04_SC-HF_coll"
+flags = "02_HF_coll"
+runlevel = "sc"
+dependencies = ["01_init", "02_hf_coll"]
+
+[04_sc_hf_coll.reference]
+"REFERENCE/Y5/r-04_SC-HF_coll_scrun" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_SC-HF_coll.SC_E_History" = ["o-04_SC-HF_coll.SC_E_History"]

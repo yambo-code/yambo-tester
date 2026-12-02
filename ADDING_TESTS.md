@@ -238,8 +238,9 @@ Optional step fields:
   as `p2y`.
 - `flags`: suffix appended to the `-J` output target after a comma.
 - `nprocs`: per-step MPI rank count, overriding the global `nprocs`.
-- `actions`: pre-run shell-style actions. The runner supports simple `mkdir`
-  and `cp` actions directly, and attempts other commands with `subprocess`.
+- `actions`: pre-run shell-style actions. The runner supports `mkdir [-p]`,
+  `cp` (files, globs allowed) and `cp -r` (directories) directly, and runs other
+  commands (e.g. `rm -fr`, `mv`) with `subprocess`.
 - `versions`: per-Yambo-major step overlay. The overlay is shallow; if it
   declares `reference`, that table replaces the base step `reference` table for
   that major version.
@@ -350,6 +351,34 @@ Port the behaviour, not the legacy scripts.
     pseudopotentials.
 - Check that the new DFT run reproduces the legacy one (total energy and
   eigenvalues) and say so in the `tests.toml` header comment.
+- Names that depend on the legacy layout:
+  - a legacy system folder that is itself a workflow (it has `INPUTS/`
+    directly) becomes `<system>/DFT` plus `<system>/WORKFLOW`, a placeholder
+    name to be replaced by a descriptive one;
+  - a legacy workflow with its own DFT folder (e.g.
+    `Black-Phosphorus/RT/DFT`) becomes `<system>/DFT-<workflow>` plus
+    `<system>/<workflow>` with `requires = "DFT-<workflow>"`. Several
+    workflows of one system can then use different DFT runs without clashing
+    with `<system>/DFT`. `DFT-*` workflows follow the same rules as `DFT`.
+
+### Executables Of Legacy Workflows
+
+The legacy driver picks the executable from a marker file in the workflow
+folder (`libs/RUN_executables.pm`) and the ypp variant from the input
+runlevels (`libs/RUN_get_runlevels.pm`). Use the same executable as `exe`:
+
+| Legacy marker | yambo steps | ypp steps |
+| --- | --- | --- |
+| none | `yambo` | `ypp` |
+| `RT`, `PL` | `yambo_rt` | `ypp_rt` |
+| `SC`, `MAGNETIC` | `yambo_sc` | `ypp_sc` |
+| `NL` | `yambo_nl` | `ypp_nl` |
+| `ELPH` | `yambo_ph` | `ypp_ph` |
+| `QED` | `yambo_qed` (not in Yambo 5.3.0) | — |
+
+These project executables are optional: register them under `[executables]`
+(e.g. `yambo_rt = "yambo_rt"`) or the steps are skipped. Workflows that need
+them declare `supported = ["5"]` until they are ported to Yambo 6.
 
 ### Porting A Legacy Abinit Input To Abinit 10
 

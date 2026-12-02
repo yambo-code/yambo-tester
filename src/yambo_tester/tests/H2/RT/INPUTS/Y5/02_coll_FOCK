@@ -1,0 +1,20 @@
+#                                                           
+#  **    **    **     ****     ****  ******     *******     
+# //**  **    ****   /**/**   **/** /*////**   **/////**    
+#  //****    **//**  /**//** ** /** /*   /**  **     //**   
+#   //**    **  //** /** //***  /** /******  /**      /**   
+#    /**   **********/**  //*   /** /*//// **/**      /**   
+#    /**  /**//////**/**   /    /** /*    /**//**     **    
+#    /**  /**     /**/**        /** /*******  //*******     
+#    //   //      // //         //  ///////    ///////      
+#                                                           
+#               Version 4.0.2 Revision 5656                 
+#                        MPI Build                          
+#                http://www.yambo-code.org                  
+#
+collisions                   # [R] Eval the extended Collisions
+HXC_Potential= "FOCK"        # [SC] SC HXC Potential
+% COLLBands
+ 1 |  9 |                       # [COLL] Bands for the collisions
+%
+EXXRLvcs=  4945       RL    # [XX] Exchange RL components

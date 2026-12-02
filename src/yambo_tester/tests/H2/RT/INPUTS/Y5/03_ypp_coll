@@ -1,0 +1,26 @@
+#  __  __   ________   ___ __ __    _______   ______        
+# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\       
+# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \      
+#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \     
+#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \    
+#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \   
+#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/   
+#                                                           
+#               Version 3.4.0 Revision 2934                 
+#                http://www.yambo-code.org                  
+#
+RT_X                         # [R] Response functions Post-Processing
+RealTime                     # [R] Real-Time Post-Processing
+Xorder= 1                    # Max order of the response functions
+ProbeKey= "none"             # Keyword to select groups of PROBE databases
+PumpKey= "none"              # Keyword to select groups of PUMP databases
+% EnRngeRt
+  9.00000 | 15.00000 | eV    # Energy range
+%
+ETStpsRt=  601               # Total Energy steps
+% TmRngeRt
+-1.000000 |-1.000000 | fs    # Time-window where processing is done
+%
+DampMode= "LORENTZIAN"       # Damping type ( NONE | LORENTZIAN | GAUSSIAN )
+DampFactor=  0.10000   eV    # Damping parameter
+SkipOBS_IO                    # Do not write P(t) and J(t)
