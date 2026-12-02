@@ -207,7 +207,7 @@ dependencies = []
 - `--download_only` skips workflows with `requires`.
 
 Currently AlAs, Al_bulk, He, hBN, hBN_2D, Iron_Without-SOC, Nickel and
-PA_chain `GW`, and H2 `OPTICS`, require `DFT`. Si_bulk `GW` and `GW-RUNTIME` keep their own
+PA_chain `GW`, H2 `OPTICS` and C6H3Cl3 `GW-OPTICS`, require `DFT`. Si_bulk `GW` and `GW-RUNTIME` keep their own
 tarball because their SAVE comes from a different QE calculation than
 Si_bulk/DFT.
 

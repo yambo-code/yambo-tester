@@ -34,6 +34,11 @@ def load_workflow_file(path):
     return config
 
 
+# A newly imported system starts with Yambo 5 only and gains Yambo 6 once its Y6 references exist
+# (ADDING_TESTS.md, "Order Of Work And Reference Policy").
+IMPORT_SUPPORT = (["5"], ["5", "6"])
+
+
 def test_imported_workflows_declare_version_support_and_tarball_url():
     assert workflow_files()
     for path in workflow_files():
@@ -41,13 +46,13 @@ def test_imported_workflows_declare_version_support_and_tarball_url():
 
         if "requires" in config:  # starts from the SAVE of a sibling workflow: no tarball of its own
             assert "tarball_url" not in config and "sha256" not in config, path
-            assert config["yambo_versions"]["supported"] == ["5", "6"], path
+            assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
             continue
 
         # DFT workflows and workflows written for Yambo 6 (e.g. Si_bulk/GW, hBN_2D/GW) run on both
         # majors from the Yambo 6 repository; legacy imported workflows are Yambo 5 only.
         if path.parent.name == "DFT" or config["tarball_url"] == DFT_URL:
-            assert config["yambo_versions"]["supported"] == ["5", "6"], path
+            assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
             assert config["tarball_url"] == DFT_URL, path
         else:
             assert config["yambo_versions"]["supported"] == ["5"], path

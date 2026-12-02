@@ -32,6 +32,16 @@ Al_bulk/
     tests.toml
 ```
 
+Workflow names follow the physics of their steps:
+
+- `DFT`: the conversion step (`p2y`/`a2y`) and `01_init`.
+- `GW`: quasi-particle calculations only.
+- `GW-OPTICS`: optics built on top of GW, e.g. BSE on GW energies
+  (`C6H3Cl3/GW-OPTICS`, `Al_bulk/GW-OPTICS`).
+- `OPTICS`: optics that does not use GW, e.g. IP/RPA/TDDFT spectra or BSE
+  on Kohn-Sham energies (`H2/OPTICS`). Other non-GW workflows take the name
+  of their method, such as `RT`, `PL` or `ELPH`.
+
 The directory is copied to the scratch area before running. The tarball is then
 extracted in the scratch test directory, so the extracted data must match the
 same layout and provide the runtime `SAVE/` directory expected by Yambo.

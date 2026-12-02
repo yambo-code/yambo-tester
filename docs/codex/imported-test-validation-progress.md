@@ -208,3 +208,25 @@ Validation exceptions belong in workflow configuration, not Python code. The val
 - New generic mechanics: `skip = "<reason>"` on a step (cleared per version),
   return code `-9995` / `step-skip`, dependents skipped too; validation accepts
   steps without a `reference` table.
+
+## 2026-12-02: C6H3Cl3 (ABINIT) DFT and GW-OPTICS, Yambo 5
+
+- C6H3Cl3/DFT: a2y conversion of an Abinit 10.4.7 WFK (legacy Abinit 5.8.0
+  input ported: no `.files`, `iomode 3`, `prtkbff 1`, `istwfk *1`,
+  `symmorphi 0`, `xangst` -> `xcart ... Angstrom` because Abinit 10 rejected
+  `xangst`; etotal and the 50 eigenvalues identical to the legacy output) plus
+  the default `01_init`. Tarball `C6H3Cl3_DFT.tar.gz` holds
+  `DFT/DB/C6H3Cl3_o_DS2_WFK.nc`; it still has to be uploaded to the y6
+  database repository.
+- C6H3Cl3/GW-OPTICS (`requires = "DFT"`): the ten legacy steps (TDDFT-ALDA through
+  BSE diagonalization, WS cutoff, SLEPc, Haydock; GW-PPA with and without RIM;
+  BSE-SEX resonant, coupling, coupling without e-h in coupling, SLEPc coupling).
+- Legacy references reused for Y5 where Yambo 5.3.0 passes them: the init
+  `ndb.gops`/`ndb.kindx`, both `.qp`, `ndb.QP` (variable `QP_Z`),
+  `ndb.HF_and_locXC`, `ndb.RIM`, `ndb.cutoff`, and the `02_ALDA_slepc_ws`
+  spectra. Replaced by Yambo 5.3.0 outputs: the other spectra (within 1-2% of
+  the maximum, same peaks, failing only near zeros of Re(alpha)) and the
+  `ndb.pp`/`ndb.em1s` dumps (same matrix, G-vectors permuted inside equal-|G|
+  shells).
+- Yambo 5.3.0, 1 MPI x 1 thread: DFT 9/9, OPTICS 48/48 (the whole run takes
+  about 50 s). Yambo 6 not done yet (`supported = ["5"]`).

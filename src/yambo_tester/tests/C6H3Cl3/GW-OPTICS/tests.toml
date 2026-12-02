@@ -1,0 +1,150 @@
+# C6H3Cl3 molecule (0D) in a 10x6x10 Angstrom box, Gamma only, 50 bands: legacy yambo-tests C6H3Cl3
+# inputs. TDDFT-ALDA through the BSE solvers (diagonalization, with the Wigner-Seitz cutoff, SLEPc,
+# Haydock), GW-PPA with and without RIM, and BSE with the SEX kernel on the GW energies (resonant,
+# coupling with and without the e-h interaction in coupling, SLEPc coupling).
+# Y5 references: the legacy yambo-tests references (Yambo 3.3-4.1 on an Abinit 5.8 WFK) are kept where
+# Yambo 5.3.0 reproduces them within the default tolerance: o-04_QP.qp, o-05_QP_RIM.qp, the ndb.QP (QP_Z),
+# ndb.HF_and_locXC, ndb.RIM and ndb.cutoff dumps, and the 02_ALDA_slepc_ws spectra. The other spectra
+# come from Yambo 5.3.0 (1 MPI task, 1 thread): they agree with the legacy ones within 1-2% of the
+# maximum, same peaks, but fail point by point near the zeros of Re(alpha). The ndb.pp/ndb.em1s
+# references are tester-dump outputs of Yambo 5.3.0: the legacy dumps hold the same X matrix with
+# the G-vectors permuted inside equal-|G| shells (legacy a2y/Abinit ordering).
+
+requires = "DFT"  # starts from the SAVE of C6H3Cl3/DFT (a2y + init)
+
+[yambo_versions]
+supported = ["5"]
+
+[02_alda_diago]
+exe = "yambo"
+input = "INPUTS/Y5/02_ALDA_diago"
+output = "02_ALDA_diago"
+runlevel = "optics"
+dependencies = []
+
+[02_alda_diago.reference]
+"REFERENCE/Y5/o-02_ALDA_diago.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago.alpha_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_diago.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/r-02_ALDA_diago_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+
+[02_alda_diago_ws]
+exe = "yambo"
+input = "INPUTS/Y5/02_ALDA_diago_ws"
+output = "02_ALDA_diago_ws"
+runlevel = "optics"
+dependencies = []
+
+[02_alda_diago_ws.reference]
+"REFERENCE/Y5/o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_diago_ws.ndb.cutoff" = ["02_ALDA_diago_ws/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/r-02_ALDA_diago_ws_rim_cut_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+
+[02_alda_slepc_ws]
+exe = "yambo"
+input = "INPUTS/Y5/02_ALDA_slepc_ws"
+output = "02_ALDA_slepc_ws"
+flags = "02_ALDA_diago_ws"
+runlevel = "optics"
+dependencies = ["02_alda_diago_ws"]
+
+[02_alda_slepc_ws.reference]
+"REFERENCE/Y5/o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse"]
+"REFERENCE/Y5/r-02_ALDA_slepc_ws_rim_cut_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+
+[03_alda_haydo]
+exe = "yambo"
+input = "INPUTS/Y5/03_ALDA_haydo"
+output = "03_ALDA_haydo"
+flags = "02_ALDA_diago"
+runlevel = "optics"
+dependencies = ["02_alda_diago"]
+actions = ["mkdir 03_ALDA_haydo", "cp 02_ALDA_diago/ndb.dip* 03_ALDA_haydo/"]
+
+[03_alda_haydo.reference]
+"REFERENCE/Y5/o-03_ALDA_haydo.alpha_q1_haydock_alda_bse" = ["o-03_ALDA_haydo.alpha_q1_haydock_alda_bse"]
+"REFERENCE/Y5/r-03_ALDA_haydo_optics_bss_bse_tddft" = ["Game Over & Game summary"]
+
+[04_qp]
+exe = "yambo"
+input = "INPUTS/Y5/04_QP"
+output = "04_QP"
+runlevel = "qp"
+dependencies = []
+
+[04_qp.reference]
+"REFERENCE/Y5/o-04_QP.qp" = ["o-04_QP.qp"]
+"REFERENCE/Y5/o-04_QP.ndb.QP" = ["04_QP/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-04_QP.ndb.HF_and_locXC" = ["04_QP/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-04_QP.ndb.pp_fragment_1" = ["04_QP/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-04_QP_HF_and_locXC_gw0_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
+
+[05_qp_rim]
+exe = "yambo"
+input = "INPUTS/Y5/05_QP_RIM"
+output = "05_QP_RIM"
+runlevel = "qp"
+dependencies = ["04_qp"]
+actions = ["mkdir 05_QP_RIM", "cp 04_QP/ndb.dip* 05_QP_RIM/", "cp 04_QP/ndb.pp* 05_QP_RIM/"]
+
+[05_qp_rim.reference]
+"REFERENCE/Y5/o-05_QP_RIM.qp" = ["o-05_QP_RIM.qp"]
+"REFERENCE/Y5/o-05_QP_RIM.ndb.QP" = ["05_QP_RIM/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-05_QP_RIM.ndb.HF_and_locXC" = ["05_QP_RIM/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-05_QP_RIM.ndb.pp_fragment_1" = ["05_QP_RIM/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-05_QP_RIM.ndb.RIM" = ["05_QP_RIM/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/r-05_QP_RIM_HF_and_locXC_gw0_rim_cut_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
+
+[06_bse]
+exe = "yambo"
+input = "INPUTS/Y5/06_BSE"
+output = "06_BSE"
+runlevel = "bse"
+dependencies = ["04_qp", "05_qp_rim"]
+actions = ["mkdir 06_BSE", "cp 05_QP_RIM/ndb.dip* 06_BSE/"]
+
+[06_bse.reference]
+"REFERENCE/Y5/o-06_BSE.alpha_q1_diago_bse" = ["o-06_BSE.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE.jdos_q1_diago_bse" = ["o-06_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE.ndb.em1s_fragment_1" = ["06_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-06_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+
+[06_bse_cpl]
+exe = "yambo"
+input = "INPUTS/Y5/06_BSE_cpl"
+output = "06_BSE_cpl"
+runlevel = "bse"
+dependencies = ["04_qp"]
+
+[06_bse_cpl.reference]
+"REFERENCE/Y5/o-06_BSE_cpl.alpha_q1_diago_bse" = ["o-06_BSE_cpl.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl.jdos_q1_diago_bse" = ["o-06_BSE_cpl.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl.ndb.em1s_fragment_1" = ["06_BSE_cpl/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-06_BSE_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+
+[06_bse_cpl_exx_only]
+exe = "yambo"
+input = "INPUTS/Y5/06_BSE_cpl_Exx_only"
+output = "06_BSE_cpl_Exx_only"
+runlevel = "bse"
+dependencies = ["04_qp"]
+
+[06_bse_cpl_exx_only.reference]
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.ndb.em1s_fragment_1" = ["06_BSE_cpl_Exx_only/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-06_BSE_cpl_Exx_only_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+
+[06_bse_cpl_slepc1]
+exe = "yambo"
+input = "INPUTS/Y5/06_BSE_cpl_slepc1"
+output = "06_BSE_cpl_slepc1"
+flags = "06_BSE_cpl"
+runlevel = "bse"
+dependencies = ["04_qp", "06_bse_cpl"]
+
+[06_bse_cpl_slepc1.reference]
+"REFERENCE/Y5/o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/r-06_BSE_cpl_slepc1_optics_bss_bse_em1s" = ["Game Over & Game summary"]
