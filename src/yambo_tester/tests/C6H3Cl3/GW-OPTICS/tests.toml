@@ -19,6 +19,7 @@
 # same result. The PPA matrices are compared only within a version (a2y G-vector ordering differs).
 
 requires = "DFT"  # starts from the SAVE of C6H3Cl3/DFT (a2y + init)
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

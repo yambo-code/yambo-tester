@@ -9,6 +9,7 @@
 # XfnQP_E scissor of the legacy step.
 
 requires = "DFT-2.5"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]

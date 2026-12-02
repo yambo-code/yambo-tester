@@ -4,6 +4,7 @@
 #   HF 1e-5 eV | COHSEX 9e-6 eV | PPA 1.9e-5 eV
 
 requires = "DFT"  # starts from the SAVE of hBN/DFT
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

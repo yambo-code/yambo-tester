@@ -206,3 +206,13 @@ Tarballs to upload to `https://media.yambo-code.eu/robots/databases/y6` (in the 
 `H_chain_DFT-2.05.tar.gz` (81 MB), `H_chain_DFT-2.5.tar.gz` (90 MB), `Al111_DFT.tar.gz`
 (13 MB), `SiH4_DFT.tar.gz` (62 MB), `CH4_DFT-<variant>.tar.gz` (five, under 1.4 MB each),
 `hBN_DFT-GW-OPTICS.tar.gz` (11 MB).
+
+## 2026-12-02 — project executable keys
+
+Steps name project executables by key, not by binary: `rt`/`rt_pp`, `sc`/`sc_pp`,
+`nl`/`nl_pp`, `elph`/`elph_pp`, mapped in `[executables]` (`rt = "yambo_rt"`,
+`rt_pp = "ypp_rt"`, `elph = "yambo_ph"`, ...). H2/RT and H2/SC used the binary names as
+keys; they now use `rt`/`rt_pp` and `sc`/`sc_pp`. ADDING_TESTS.md, README.md,
+docs/test-layout.md, the packaged `config.toml` comments and `workflow_keywords.toml`
+follow the convention. Check with Yambo 5.3.0 1x1: H2/RT 117, H2/SC 22, Al_bulk/ELPH 14
+passed (ELPH had all steps skipped before, since `elph` was not registered).

@@ -1,6 +1,11 @@
 # Copyright (c) 2025 Nicola Spallanzani
 # Licensed under the MIT License. See LICENSE file for details.
 
+import tomllib
+from pathlib import Path
+
+from .versioning import resolve_workflow_metadata, workflow_supports_version
+
 SLOT_EXCEEDED_RETURNCODE = -9994  # parallel mode: step needs more cores than its workflow slot
 STEP_SKIP_RETURNCODE = -9995
 DEPENDENCY_FAILED_RETURNCODE = -9996
@@ -136,3 +141,50 @@ def expand_workflow_requirements(tests, requires_of):
         for workflow_type in workflow_types:
             visit(name, workflow_type, [])
     return ordered
+
+
+# Test sets (`set` key in tests.toml), from the smallest. They are cumulative: --medium runs
+# the small and the medium workflows, --large every stable one. A workflow without `set` is not
+# stable and runs only when listed in [tests].
+TEST_SETS = ("small", "medium", "large")
+
+
+def workflow_sets(tests_dir, yambo_version=None):
+    """
+    Return ``{(system, type): set}`` for the workflows of ``tests_dir`` with a ``set`` key.
+
+    With ``yambo_version`` the ``set`` is read after the version overlay and the workflows
+    that do not support that version are left out; without it every workflow is kept.
+    """
+    found = {}
+    for path in sorted(Path(str(tests_dir)).glob("*/*/tests.toml")):
+        with open(path, "rb") as f:
+            workflow_config = tomllib.load(f)
+        if yambo_version is None:
+            test_set = workflow_config.get("set")
+        else:
+            if not workflow_supports_version(workflow_config, yambo_version):
+                continue
+            test_set = resolve_workflow_metadata(workflow_config, yambo_version).get("set")
+        if not test_set:
+            continue
+        if test_set not in TEST_SETS:
+            raise ValueError(f"{path}: unknown set {test_set!r} (expected one of {', '.join(TEST_SETS)}).")
+        found[(path.parent.parent.name, path.parent.name)] = test_set
+    return found
+
+
+def workflow_set_tests(tests_dir, test_set, yambo_version=None):
+    """
+    Return a ``[tests]``-like table ``{system: [types]}`` of the workflows in ``test_set``
+    and in the smaller sets, sorted by system and type. Required workflows (``requires``)
+    are not listed: they are added at run time.
+    """
+    if test_set not in TEST_SETS:
+        raise ValueError(f"Unknown test set {test_set!r} (expected one of {', '.join(TEST_SETS)}).")
+    levels = TEST_SETS[:TEST_SETS.index(test_set) + 1]
+    tests = {}
+    for (system, workflow_type), level in workflow_sets(tests_dir, yambo_version).items():
+        if level in levels:
+            tests.setdefault(system, []).append(workflow_type)
+    return {system: sorted(types) for system, types in sorted(tests.items())}

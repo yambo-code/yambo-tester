@@ -20,6 +20,16 @@ yambo = "yambo"
 p2y = "p2y"
 a2y = "a2y"
 # Optional executables are registered explicitly in a local config.toml or with --exe KEY=VALUE.
+# Steps name project executables by key (<project> for yambo, <project>_pp for ypp), e.g.:
+# ypp = "ypp"
+# rt = "yambo_rt"
+# rt_pp = "ypp_rt"
+# sc = "yambo_sc"
+# sc_pp = "ypp_sc"
+# nl = "yambo_nl"
+# nl_pp = "ypp_nl"
+# elph = "yambo_ph"
+# elph_pp = "ypp_ph"
 
 [cluster]
 # SLURM settings used by --submit (benchmark mode)
@@ -42,12 +52,11 @@ busy_threshold = 50 # auto: a core loaded above this percent (over ~1 s) is busy
 bind = true         # false: no binding flags (e.g. with a custom mpi_launcher wrapper)
 
 [tests]
-Al_bulk = ["DFT", "GW-OPTICS", "ELPH"]
-PA_chain = ["DFT", "GW-OPTICS"]
-Si_bulk = ["DFT"]
-He = ["DFT"]
-Nickel = ["DFT"]
-AlAs = ["DFT"]
-hBN = ["DFT"]
-Iron_With-SOC = ["DFT"]
-Iron_Without-SOC = ["DFT"]
+# The small test set (`yambo-tester --list-sets`); --small, --medium or --large replace this table.
+# Required workflows (e.g. <system>/DFT) are added automatically.
+AlAs = ["GW"]
+Al_bulk = ["ELPH", "GW-OPTICS"]
+H2 = ["OPTICS", "RT", "SC"]
+He = ["GW"]
+PA_chain = ["GW", "GW-OPTICS"]
+hBN = ["GW"]

@@ -13,12 +13,13 @@
 # The init references check the final SAVE (after 04_init). Yambo 5 only (yambo_rt).
 
 requires = "DFT"
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]
 
 [00_init]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/00_init"
 output = "00_init"
 runlevel = "init"
@@ -29,7 +30,7 @@ actions = ["mkdir SAVE_backup", "cp SAVE/ns.* SAVE_backup", "rm -fr SAVE", "cp -
 "REFERENCE/Y5/r-00_init_setup" = ["Game Over & Game summary"]
 
 [00_ypp]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/00_ypp"
 output = "00_ypp"
 runlevel = "ypp"
@@ -39,7 +40,7 @@ dependencies = ["00_init"]
 "REFERENCE/Y5/r-00_ypp_fixsyms" = ["Game Over & Game summary"]
 
 [01_init]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/01_init"
 output = "01_init"
 runlevel = "init"
@@ -50,7 +51,7 @@ actions = ["rm -fr SAVE", "mv FixSymm/SAVE ./", "rmdir FixSymm"]
 "REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
 
 [01_ip]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/01_ip"
 output = "01_ip"
 runlevel = "rt"
@@ -66,7 +67,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-01_ip.thermodynamics" = ["o-01_ip.thermodynamics"]
 
 [01_ip_vel]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/01_ip_vel"
 output = "01_ip_vel"
 runlevel = "rt"
@@ -80,7 +81,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-01_ip_vel.polarization" = ["o-01_ip_vel.polarization"]
 
 [01_td_ip_qssin]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/01_td_ip_qssin"
 output = "01_td_ip_qssin"
 runlevel = "rt"
@@ -94,7 +95,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-01_td_ip_qssin.polarization" = ["o-01_td_ip_qssin.polarization"]
 
 [01_td_ip_qssin_vel]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/01_td_ip_qssin_vel"
 output = "01_td_ip_qssin_vel"
 runlevel = "rt"
@@ -108,7 +109,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-01_td_ip_qssin_vel.polarization" = ["o-01_td_ip_qssin_vel.polarization"]
 
 [01_ypp]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/01_ypp"
 output = "01_ypp"
 flags = "01_ip"
@@ -122,7 +123,7 @@ dependencies = ["01_init", "01_ip"]
 "REFERENCE/Y5/o-01_ypp.YPP-eps_along_E" = ["o-01_ypp.YPP-eps_along_E"]
 
 [01_ypp_vel]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/01_ypp_vel"
 output = "01_ypp_vel"
 flags = "01_ip_vel"
@@ -136,7 +137,7 @@ dependencies = ["01_init", "01_ip_vel"]
 "REFERENCE/Y5/o-01_ypp_vel.YPP-eps_along_E" = ["o-01_ypp_vel.YPP-eps_along_E"]
 
 [02_coll_fock]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/02_coll_FOCK"
 output = "02_coll_FOCK"
 runlevel = "collisions"
@@ -147,7 +148,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-02_coll_FOCK.ndb.COLLISIONS_HXC" = ["02_coll_FOCK/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
 
 [02_coll_hartree]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/02_coll_HARTREE"
 output = "02_coll_HARTREE"
 runlevel = "collisions"
@@ -158,7 +159,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-02_coll_HARTREE.ndb.COLLISIONS_HXC" = ["02_coll_HARTREE/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
 
 [02_tdh]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/02_tdh"
 output = "02_tdh"
 runlevel = "rt"
@@ -174,7 +175,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-02_tdh.thermodynamics" = ["o-02_tdh.thermodynamics"]
 
 [02_tdh_coll]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/02_tdh_coll"
 output = "02_tdh_coll"
 flags = "02_coll_HARTREE"
@@ -191,7 +192,7 @@ dependencies = ["01_init", "02_coll_hartree"]
 "REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = ["o-02_tdh_coll.thermodynamics"]
 
 [02_ypp]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/02_ypp"
 output = "02_ypp"
 flags = "02_tdh"
@@ -205,7 +206,7 @@ dependencies = ["01_init", "02_tdh"]
 "REFERENCE/Y5/o-02_ypp.YPP-eps_along_E" = ["o-02_ypp.YPP-eps_along_E"]
 
 [02_ypp_coll]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/02_ypp_coll"
 output = "02_ypp_coll"
 flags = "02_tdh_coll"
@@ -219,7 +220,7 @@ dependencies = ["01_init", "02_tdh_coll"]
 "REFERENCE/Y5/o-02_ypp_coll.YPP-eps_along_E" = ["o-02_ypp_coll.YPP-eps_along_E"]
 
 [03_coll_tdlda]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/03_coll_tdlda"
 output = "03_coll_tdlda"
 runlevel = "collisions"
@@ -230,7 +231,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-03_coll_tdlda.ndb.COLLISIONS_HXC" = ["03_coll_tdlda/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
 
 [03_tdlda]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/03_tdlda"
 output = "03_tdlda"
 runlevel = "rt"
@@ -246,7 +247,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-03_tdlda.thermodynamics" = ["o-03_tdlda.thermodynamics"]
 
 [03_tdlda_coll]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/03_tdlda_coll"
 output = "03_tdlda_coll"
 flags = "03_coll_tdlda"
@@ -263,7 +264,7 @@ dependencies = ["01_init", "03_coll_tdlda"]
 "REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = ["o-03_tdlda_coll.thermodynamics"]
 
 [03_ypp]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/03_ypp"
 output = "03_ypp"
 flags = "03_tdlda"
@@ -277,7 +278,7 @@ dependencies = ["01_init", "03_tdlda"]
 "REFERENCE/Y5/o-03_ypp.YPP-eps_along_E" = ["o-03_ypp.YPP-eps_along_E"]
 
 [03_ypp_coll]
-exe = "ypp_rt"
+exe = "rt_pp"
 input = "INPUTS/Y5/03_ypp_coll"
 output = "03_ypp_coll"
 flags = "03_tdlda_coll"
@@ -291,7 +292,7 @@ dependencies = ["01_init", "03_tdlda_coll"]
 "REFERENCE/Y5/o-03_ypp_coll.YPP-eps_along_E" = ["o-03_ypp_coll.YPP-eps_along_E"]
 
 [04_init]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/04_init"
 output = "04_init"
 runlevel = "init"
@@ -304,7 +305,7 @@ actions = ["rm -fr SAVE_rt", "mv    SAVE SAVE_rt", "cp -r SAVE_backup SAVE"]
 "REFERENCE/Y5/o-04_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
 
 [05_alda]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/05_alda"
 output = "05_alda"
 runlevel = "bse"
@@ -317,7 +318,7 @@ dependencies = ["04_init"]
 "REFERENCE/Y5/o-05_alda.jdos_q1_diago_alda_bse" = ["o-05_alda.jdos_q1_diago_alda_bse"]
 
 [06_h]
-exe = "yambo_rt"
+exe = "rt"
 input = "INPUTS/Y5/06_h"
 output = "06_h"
 runlevel = "bse"

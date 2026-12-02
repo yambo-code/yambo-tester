@@ -6,6 +6,7 @@
 # have different rows and are never compared with each other here.
 
 requires = "DFT"  # starts from the SAVE of AlAs/DFT
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

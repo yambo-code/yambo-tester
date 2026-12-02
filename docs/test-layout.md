@@ -52,7 +52,8 @@ dependencies = ["01_init"]
 Important fields:
 
 - `exe`: key into the executable registry, for example `yambo`, `ypp`,
-  `yambo_ph`, `ypp_ph`, or a custom key declared under `[executables]`.
+  project keys such as `rt`/`rt_pp` or `elph`/`elph_pp` (mapped to `yambo_rt`/`ypp_rt`,
+  `yambo_ph`/`ypp_ph` in `[executables]`), or a custom key declared there.
 - `input`: input file passed with `-F`; also used for step ordering.
 - `output`: output directory/name passed with `-J` and `-C`.
 - `input_dir`: input directory passed with `-I`, used by conversion tools such as `p2y`.
@@ -168,6 +169,29 @@ With no selected runlevel, every workflow step runs as before.
 Reference type detection is based on `Path(reference_key).name`, so
 `REFERENCE/Y6/o-file`, `REFERENCE/Y5/r-file`, and legacy `o-file` keys are
 classified by their basename.
+
+## Test Sets
+
+`set = "small" | "medium" | "large"` is workflow metadata
+(`WORKFLOW_METADATA_KEYS`, version overlay allowed). `--small`, `--medium`
+and `--large` replace `[tests]` with the workflows of that set and the smaller
+ones (`workflow_set_tests()` in `src/yambo_tester/selection.py`), keeping
+only the workflows that support the detected Yambo major version. Required
+workflows are added by `requires` and carry no `set`; standalone DFT
+workflows (Si_bulk/DFT, Iron_With-SOC/DFT) have their own. A workflow without
+`set` is not stable. The packaged `[tests]` table is the small set.
+
+Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
+
+- small (~4.5 min serial): AlAs/GW, Al_bulk/ELPH, Al_bulk/GW-OPTICS,
+  H2/OPTICS, H2/RT, H2/SC, He/GW, PA_chain/GW, PA_chain/GW-OPTICS, hBN/GW.
+- medium (+~17 min): Al111/WORKFLOW, Al_bulk/GW, C6H3Cl3/GW-OPTICS, CH4 (five
+  variants), H_chain/2.05, H_chain/2.5, Iron_With-SOC/DFT, SiH4/WORKFLOW,
+  Si_bulk/DFT, hBN/GW-OPTICS.
+- large (+~30 min): Iron_Without-SOC/GW, Nickel/GW, Si_bulk/GW, hBN_2D/GW.
+- not stable: GrCo/GW_bench, Si_bulk/GW-RUNTIME.
+
+`yambo-tester --list-sets` prints the current lists.
 
 ## Workflow Dependencies
 

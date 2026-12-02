@@ -8,7 +8,7 @@ import tomllib
 from .log import setup_logging
 from .config import load_config, check_parameters
 from .runner import download_workflow_tarball, setup_rundir, run_test, run_pytest, workflow_requires
-from .selection import expand_workflow_requirements
+from .selection import TEST_SETS, expand_workflow_requirements, workflow_sets, workflow_set_tests
 from .parallel import download_tarballs, run_parallel  # --parallel
 from .benchmark import collect, prepare_jobs, submit  # benchmark mode
 
@@ -42,6 +42,16 @@ def load_workflow_keywords():
 def print_keywords(keywords):
     for keyword in keywords:
         print(keyword)
+
+
+def print_sets(tests_dir):
+    """Print the workflows of each test set (not cumulative)."""
+    sets = workflow_sets(tests_dir)
+    for test_set in TEST_SETS:
+        print(f"{test_set}:")
+        for (system, workflow_type), level in sets.items():
+            if level == test_set:
+                print(f"  {system}/{workflow_type}")
 
 
 def set_cl_args(config):
@@ -100,6 +110,16 @@ def set_cl_args(config):
                             help='List the runlevel keywords known to the tester and exit.',
                             dest='list_runlevels',
                             action='store_true')
+    list_group.add_argument('--list-sets',
+                            help='List the workflows of each test set and exit.',
+                            dest='list_sets',
+                            action='store_true')
+    set_group = parser.add_mutually_exclusive_group()  # test sets: take priority over [tests]
+    for test_set, text in zip(TEST_SETS, ('the minimal set (GitHub-hosted CI)',
+                                          'the small and medium sets (self-hosted CI)',
+                                          'every stable workflow (all sets)')):
+        set_group.add_argument(f'--{test_set}', help=f'Run {text} instead of [tests].',
+                               dest='test_set', action='store_const', const=test_set)
     parser.add_argument('--submit',  # benchmark mode: one SLURM job per node count
                         help='Write and sbatch one job per [benchmark] node count of the selected workflows, then exit.',
                         dest='submit', action='store_true')
@@ -158,6 +178,9 @@ def main():
     # Setup
     config = load_config()
     config = set_cl_args(config)
+    if config['parameters'].get('list_sets'):
+        print_sets(config['parameters']['tests_dir'])
+        return
     if config['parameters'].get('list_executables') or config['parameters'].get('list_runlevels'):
         keywords = load_workflow_keywords()
         if config['parameters'].get('list_executables'):
@@ -177,6 +200,11 @@ def main():
 
     if parameters['init']:
         return
+
+    if parameters.get('test_set'):  # --small/--medium/--large replace [tests]
+        config['tests'] = workflow_set_tests(parameters['tests_dir'], parameters['test_set'], parameters['yambo_version'])
+        count = sum(len(types) for types in config['tests'].values())
+        logger.info(f"Test set: {parameters['test_set']} ({count} workflows for Yambo {parameters['yambo_version']})")
 
     # Workflows in run order: a workflow's `requires` (e.g. GW -> DFT) runs first, added if not selected
     requires = {}

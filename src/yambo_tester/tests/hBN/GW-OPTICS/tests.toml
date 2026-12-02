@@ -14,6 +14,7 @@
 # steps would be skipped there).
 
 requires = "DFT-GW-OPTICS"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]

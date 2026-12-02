@@ -50,7 +50,7 @@ The simplest way to run **yambo-tester** is:
 yambo-tester
 ```
 
-This command uses all default parameters and automatically runs all currently available tests.
+This command uses all default parameters and runs the workflows of the `[tests]` table, which by default is the small test set (see [Test Sets](#test-sets)).
 
 A complete list of command-line arguments can be displayed with:
 
@@ -171,7 +171,7 @@ In typical usage, the user should set parameters either on the command line or i
 ### Executable Discovery
 
 - Core executables are `yambo`, `p2y`, and `a2y`. If any of them cannot be found, execution stops with an error.
-- `ypp` and the project executables such as `yambo_rt`, `ypp_rt`, `yambo_ph`, and `ypp_ph` are optional. They are only checked if you register them under `[executables]` or with `--exe KEY=VALUE`; otherwise, the corresponding workflow steps are skipped.
+- `ypp` and the project executables are optional. Steps name a project executable by key: `<project>` for its yambo and `<project>_pp` for its ypp, e.g. `rt`/`rt_pp`, `sc`/`sc_pp`, `nl`/`nl_pp`, `elph`/`elph_pp`. Register the keys under `[executables]` (`rt = "yambo_rt"`, `rt_pp = "ypp_rt"`, `elph = "yambo_ph"`, `elph_pp = "ypp_ph"`, ...) or with `--exe KEY=VALUE`; otherwise, the corresponding workflow steps are skipped.
 - If `yambo_bin` is set, executable lookup starts there; otherwise, executables are searched in the system `PATH`.
 - Additional executables can be registered under `[executables]` or with `--exe KEY=VALUE`.
 - To inspect the packaged workflow keyword inventory without running tests, use `yambo-tester --list-executables` or `yambo-tester --list-runlevels`.
@@ -201,6 +201,36 @@ requires = "DFT"  # starts from the SAVE of <system>/DFT
   `SAVE`), every step of the dependent workflow is reported as skipped with
   reason `required-workflow-failed`; the failure itself is reported by the
   required workflow.
+
+### Test Sets
+
+Every stable workflow belongs to one of three test sets, chosen with a
+`set` key in its `tests.toml`:
+
+```toml
+requires = "DFT"
+set = "small"  # "small", "medium" or "large"
+```
+
+| Option | Runs | Meant for |
+| --- | --- | --- |
+| `--small` | the small set | standard CI on GitHub-hosted runners (a few minutes at 1 MPI task x 1 thread) |
+| `--medium` | the small and medium sets | self-hosted CI (e.g. Corvina) |
+| `--large` | all three sets: every stable workflow | full validation on self-hosted machines |
+
+- The options are mutually exclusive and replace the `[tests]` table of
+  `config.toml`; without them `[tests]` is used. The packaged `[tests]` table
+  is the small set.
+- Required workflows (`requires`, e.g. `<system>/DFT`) are added
+  automatically, so they normally carry no `set`.
+- Workflows that do not support the detected Yambo major version
+  (`[yambo_versions] supported`) are left out of the set.
+- A workflow without `set` is **not stable**: it runs only when you list it in
+  `[tests]` yourself.
+- `yambo-tester --list-sets` prints the workflows of each set.
+- Some small-set workflows use project executables (`ypp`, `rt`/`rt_pp`,
+  `sc`/`sc_pp`, `elph`/`elph_pp`); register them under `[executables]` or
+  their steps are skipped (see [Executable Discovery](#executable-discovery)).
 
 ### Parallel Execution
 
@@ -423,7 +453,8 @@ The following features and improvements are planned for future releases of yambo
 
 - [ ] Integration of additional tests from the official Yambo test suite and other validated sources, expanding the coverage of physical scenarios and computational workflows.
 - [x] Support for auxiliary executables such as p2y and a2y, enabling full preparation and conversion workflows prior to Yambo runs.
-- [x] Support for project-specific executables (e.g., yambo_rt, ypp_rt, etc.).
+- [x] Support for project-specific executables (e.g., `rt = "yambo_rt"`, `rt_pp = "ypp_rt"`).
+- [x] Test sets for CI (`--small`, `--medium`, `--large`).
 - [ ] Publishing the package on PyPI, allowing installation via pip install yambo-tester and integration into CI pipelines without local cloning.
 - [x] Generation of a final test report suitable for upload to a web portal or dashboard, enabling remote monitoring of test outcomes.
 - [x] Parallel execution of tests (`--parallel`, one process per workflow on disjoint cores)

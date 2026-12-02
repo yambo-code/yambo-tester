@@ -6,6 +6,7 @@
 # Yambo 5 only: every step uses the BSE solver, which Yambo 6 main does not compile.
 
 requires = "DFT-Distorted_A_fcc"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]

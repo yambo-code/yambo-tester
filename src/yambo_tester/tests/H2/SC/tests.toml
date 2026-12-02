@@ -8,12 +8,13 @@
 # The init references check the final SAVE (after 01_init). Yambo 5 only (yambo_sc).
 
 requires = "DFT"
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]
 
 [00_init]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/00_init"
 output = "00_init"
 runlevel = "init"
@@ -24,7 +25,7 @@ actions = ["mkdir SAVE_backup", "cp SAVE/ns.* SAVE_backup", "rm -fr SAVE", "cp -
 "REFERENCE/Y5/r-00_init_setup" = ["Game Over & Game summary"]
 
 [00_ypp]
-exe = "ypp_sc"
+exe = "sc_pp"
 input = "INPUTS/Y5/00_ypp"
 output = "00_ypp"
 runlevel = "ypp"
@@ -34,7 +35,7 @@ dependencies = ["00_init"]
 "REFERENCE/Y5/r-00_ypp_fixsyms" = ["Game Over & Game summary"]
 
 [01_init]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/01_init"
 output = "01_init"
 runlevel = "init"
@@ -47,7 +48,7 @@ actions = ["rm -fr SAVE", "mv FixSymm/SAVE ./", "rmdir FixSymm"]
 "REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
 
 [02_hpdft_coll]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/02_H+DFT_coll"
 output = "02_H+DFT_coll"
 runlevel = "collisions"
@@ -57,7 +58,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/r-02_H+DFT_coll_collisions" = ["Game Over & Game summary"]
 
 [02_hf_coll]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/02_HF_coll"
 output = "02_HF_coll"
 runlevel = "collisions"
@@ -67,7 +68,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/r-02_HF_coll_collisions" = ["Game Over & Game summary"]
 
 [03_qp_hf]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/03_QP-HF"
 output = "03_QP-HF"
 runlevel = "qp"
@@ -79,7 +80,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-03_QP-HF.ndb.HF_and_locXC" = ["03_QP-HF/ndb.HF_and_locXC", "Sx", "Vxc"]
 
 [04_sc_hf]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/04_SC-HF"
 output = "04_SC-HF"
 runlevel = "sc"
@@ -90,7 +91,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-04_SC-HF.SC_E_History" = ["o-04_SC-HF.SC_E_History"]
 
 [04_sc_hf_coll]
-exe = "yambo_sc"
+exe = "sc"
 input = "INPUTS/Y5/04_SC-HF_coll"
 output = "04_SC-HF_coll"
 flags = "02_HF_coll"

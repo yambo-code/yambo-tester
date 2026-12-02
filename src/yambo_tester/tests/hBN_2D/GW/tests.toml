@@ -21,6 +21,7 @@
 # RIM_W_E is not referenced: its G=0 wing elements come from an interpolant whose q=0 value is
 # numerical noise (ill-conditioned in Y5 too).
 requires = "DFT"  # starts from the SAVE of hBN_2D/DFT
+set = "large"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

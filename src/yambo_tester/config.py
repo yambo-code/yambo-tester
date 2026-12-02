@@ -98,15 +98,13 @@ def load_config():
             config["executables"][name] = value
 
     if not "tests" in config:
-        config['tests'] = {
-            "Al_bulk": ["DFT", "GW-OPTICS", "ELPH"],
-            "PA_chain": ["DFT", "GW-OPTICS"],
-            "He": ["DFT"],
-            "Nickel": ["DFT"],
-            "AlAs": ["DFT"],
-            "hBN": ["DFT"],
-            "Iron_With-SOC": ["DFT"],
-            "Iron_Without-SOC": ["DFT"],
+        config['tests'] = {  # the small test set, as in data/config.toml
+            "AlAs": ["GW"],
+            "Al_bulk": ["ELPH", "GW-OPTICS"],
+            "H2": ["OPTICS", "RT", "SC"],
+            "He": ["GW"],
+            "PA_chain": ["GW", "GW-OPTICS"],
+            "hBN": ["GW"],
         }
 
     return config

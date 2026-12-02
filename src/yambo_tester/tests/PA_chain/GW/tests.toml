@@ -13,6 +13,7 @@
 # references still come from the full G set and must be regenerated with Yambo 6.
 
 requires = "DFT"  # starts from the SAVE of PA_chain/DFT
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

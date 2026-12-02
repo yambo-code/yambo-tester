@@ -2,6 +2,7 @@
 # with GW-OPTICS/ as top directory (same files).
 sha256 = "30885afc205aef54b7984a8ddbccaadf400f265f64cb8b65b9ac02f3cc3e23e2"
 tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]

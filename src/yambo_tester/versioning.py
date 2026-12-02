@@ -6,6 +6,7 @@ WORKFLOW_METADATA_KEYS = {
     "sha256", "tarball_url", "yambo_versions", "versions",
     "benchmark",  # [benchmark] table, not a step
     "requires",  # workflow type of the same system whose SAVE this workflow starts from
+    "set",  # test set: "small", "medium" or "large" (none: not stable)
 }
 
 YAMBO_VERSION_DOWNLOAD_LINKS = {

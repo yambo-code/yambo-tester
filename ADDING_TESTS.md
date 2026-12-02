@@ -191,6 +191,7 @@ workflow metadata, followed by one table per run step.
 ```toml
 sha256 = "0123456789abcdef..."
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+set = "medium"  # test set; leave it out while the workflow is not stable
 
 [yambo_versions]
 supported = ["5", "6"]
@@ -221,7 +222,11 @@ dependencies = ["01_init"]
 Required step fields:
 
 - `exe`: executable key from the configuration registry, such as `yambo`,
-  `ypp`, `yambo_ph`, `ypp_ph`, or a custom key defined under `[executables]`.
+  `ypp`, a project key such as `elph` or `elph_pp`, or a custom key defined
+  under `[executables]`. Project keys are `<project>` for the yambo executable
+  and `<project>_pp` for its ypp (`rt`/`rt_pp`, `sc`/`sc_pp`, `nl`/`nl_pp`,
+  `elph`/`elph_pp`); `config.toml` maps them to the binaries, e.g.
+  `elph = "yambo_ph"`, `elph_pp = "ypp_ph"`.
 - `runlevel`: primary Yambo runlevel covered by the step, such as `init`,
   `qp`, `bse`, `optics`, `lifetimes`, `gf`, `rim_cut`, or `ypp`.
 - `dependencies`: list of prerequisite step table names needed when this step
@@ -365,19 +370,20 @@ Port the behaviour, not the legacy scripts.
 
 The legacy driver picks the executable from a marker file in the workflow
 folder (`libs/RUN_executables.pm`) and the ypp variant from the input
-runlevels (`libs/RUN_get_runlevels.pm`). Use the same executable as `exe`:
+runlevels (`libs/RUN_get_runlevels.pm`). Use the matching executable key as
+`exe` (the binary in brackets is what `config.toml` usually maps it to):
 
 | Legacy marker | yambo steps | ypp steps |
 | --- | --- | --- |
 | none | `yambo` | `ypp` |
-| `RT`, `PL` | `yambo_rt` | `ypp_rt` |
-| `SC`, `MAGNETIC` | `yambo_sc` | `ypp_sc` |
-| `NL` | `yambo_nl` | `ypp_nl` |
-| `ELPH` | `yambo_ph` | `ypp_ph` |
-| `QED` | `yambo_qed` (not in Yambo 5.3.0) | — |
+| `RT`, `PL` | `rt` (`yambo_rt`) | `rt_pp` (`ypp_rt`) |
+| `SC`, `MAGNETIC` | `sc` (`yambo_sc`) | `sc_pp` (`ypp_sc`) |
+| `NL` | `nl` (`yambo_nl`) | `nl_pp` (`ypp_nl`) |
+| `ELPH` | `elph` (`yambo_ph`) | `elph_pp` (`ypp_ph`) |
+| `QED` | `qed` (`yambo_qed`, not in Yambo 5.3.0) | — |
 
 These project executables are optional: register them under `[executables]`
-(e.g. `yambo_rt = "yambo_rt"`) or the steps are skipped. Workflows that need
+(e.g. `rt = "yambo_rt"`, `rt_pp = "ypp_rt"`) or the steps are skipped. Workflows that need
 them declare `supported = ["5"]` until they are ported to Yambo 6.
 
 ### Porting A Legacy Abinit Input To Abinit 10
@@ -461,6 +467,15 @@ follow a2y 5.4). `p2y` is not affected.
 
 ### Final Checklist
 
+- Put each new top-level workflow in a test set (`set = "small"`, `"medium"`
+  or `"large"` in its `tests.toml`); a workflow without `set` is not stable
+  and runs only when listed in `[tests]`. Required workflows (`DFT`,
+  `DFT-<workflow>`) need no `set`. Choose by run time at 1 MPI task x 1
+  thread and tarball size: `small` is for GitHub-hosted CI (short
+  workflows, small tarballs); `medium` and `large` for self-hosted CI.
+  If you add a workflow to `small`, update the `[tests]` table of
+  `src/yambo_tester/data/config.toml` and the default in `config.py`
+  (`pytest` checks they match the small set).
 - Update the list of workflows that require `DFT` in
   `docs/test-layout.md` (Workflow Dependencies).
 - Add a dated entry to `docs/ai-dev/imported-test-validation-progress.md`.
@@ -474,5 +489,5 @@ follow a2y 5.4). `p2y` is not affected.
 The main configuration file now stores executables under `[executables]`
 instead of top-level `[parameters]` fields. Core executables are `yambo`,
 `p2y`, and `a2y`. Optional executables such as `ypp` and project tools such
-as `yambo_ph` are only checked when you register them explicitly in
+as `elph` (`yambo_ph`) are only checked when you register them explicitly in
 `[executables]` or override them on the command line with `--exe KEY=VALUE`.

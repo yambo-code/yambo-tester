@@ -4,6 +4,7 @@
 # on 1 MPI task with Yambo 5.3.0). Y6 (r23880) vs Y5 (5.3.0): Fock within 1e-5 eV, Vxc and E within 1.1e-3 eV.
 
 requires = "DFT"  # starts from the SAVE of Nickel/DFT
+set = "large"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

@@ -1,5 +1,6 @@
 sha256 = "9403bd13676a2d1dbd44f14ef34e844a59d198b5a7c5dad66407a6981d9d4e22"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

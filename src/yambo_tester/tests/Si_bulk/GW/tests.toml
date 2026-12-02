@@ -13,6 +13,7 @@
 # looser where the README of testing-materials/Silicon/GW documents intrinsic noise.
 sha256 = "b82315a4c4ab058cda5a2d80055be6fc880aa41f56b358c7267cd204a9d9fa0b"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+set = "large"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

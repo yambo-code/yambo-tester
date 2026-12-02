@@ -9,6 +9,7 @@
 # skipped (no APP_BSE) and so is the R-space dipole step: r23880 crashes there (segmentation fault).
 
 requires = "DFT"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

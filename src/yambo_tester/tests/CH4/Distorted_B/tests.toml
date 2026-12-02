@@ -7,6 +7,7 @@
 
 
 requires = "DFT-Distorted_B"
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]
