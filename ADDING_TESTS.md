@@ -144,7 +144,7 @@ example:
 
 ```text
 DFT/DB/0D_H2_o_DS2_WFK.nc     # H2_DFT.tar.gz, read by a2y (input = "DB/0D_H2_o_DS2_WFK.nc")
-DFT/Si.save/...               # Si_bulk_DFT.tar.gz, read by p2y (input_dir = "Si.save")
+DFT/si.save/...               # Si_bulk_DFT.tar.gz, read by p2y (input_dir = "si.save")
 ```
 
 Workflows with `requires = "DFT"` have no tarball at all; see
@@ -354,6 +354,11 @@ Port the behaviour, not the legacy scripts.
     `0D_H2.log_reference`);
   - QE: `scf.in`, `nscf.in`, their outputs when available, and the
     pseudopotentials.
+- Write the DFT output in HDF5: QE built with HDF5 (the `<prefix>.save`
+  holds `wfc*.hdf5` and `charge-density.hdf5`, not `.dat`; check
+  `ldd $(which pw.x)` for `libhdf5`), Abinit NetCDF-4 (`iomode 3`). The
+  QE tarball keeps only `data-file-schema.xml`, the `.hdf5` files and the
+  pseudopotentials of the `.save` folder.
 - Check that the new DFT run reproduces the legacy one (total energy and
   eigenvalues) and say so in the `tests.toml` header comment.
 - Names that depend on the legacy layout:

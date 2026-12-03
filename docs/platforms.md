@@ -33,7 +33,7 @@ Runs:
 - In that `config.toml` set `scratch_dir = "<WORK>"` and
   `cache_dir = "<WORK>/cache"`. New `<system>_DFT.tar.gz` tarballs go in the
   cache; their DFT calculations are kept in `<WORK>/ABINIT/<system>` and
-  `<WORK>/QE`.
+  `<WORK>/QE_hdf5/<system>_<type>` (`<WORK>/QE` holds the older `.dat` runs).
 - Parallel mode (`--parallel`, see `README.md`): the pool is at most `0-15`
   (one CPU per physical core; CPUs `N` and `N+16` are hyperthread siblings).
   Use `mpi_launcher = "mpirun"`, not a binding wrapper such as `mpirun_cores`,
@@ -66,6 +66,16 @@ Choosing the Yambo build:
     (CUDA Fortran), `module load profile/nvhpc/25.7` (HPC-X, Open MPI 4.1).
     Use at most one MPI rank per GPU.
 
+Quantum ESPRESSO (for `p2y` workflows), built with HDF5:
+
+```bash
+module load spack/1.1
+module load quantum-espresso/7.5--openmpi-5.0.8--gcc-14.3.0-hdf5-s2riudn
+```
+
+The other QE 7.5 module (`...-qd52igf`) has no HDF5 and writes `.dat` SAVEs:
+do not use it for test tarballs.
+
 Abinit (for `a2y` workflows):
 
 ```bash
@@ -79,19 +89,21 @@ OpenBLAS on Cascade Lake (Xeon Silver 4208, AVX-512): always run with
 export OPENBLAS_CORETYPE=Haswell
 ```
 
-- Symptom: with 1 OpenMP thread some GW PPA steps give NaN in the QP
-  energies, every time (e.g. Si_bulk/GW-RUNTIME `04_ppa`, Yambo 5.3.0, gcc
-  14.3.0 stack). MPI is not involved: the NaN also appears without `mpirun`.
-- Cause: OpenBLAS 0.3.30 is built with DYNAMIC_ARCH and picks the SkylakeX
-  (AVX-512) kernels at runtime; some of them give wrong results in
-  single-thread mode.
-- Workaround: `OPENBLAS_CORETYPE=Haswell` forces the AVX2 kernels (slightly
-  slower). The variable reaches the MPI ranks, and both the gcc stack and the
-  nvhpc stack (Yambo 5.4 GPU) use a DYNAMIC_ARCH OpenBLAS that honours it.
-  With it the QP energies agree within 1e-5 eV. SandyBridge kernels, 2 OpenMP
-  threads, or MKL instead of OpenBLAS also avoid the NaN.
-- This is not a fix: the real fix is a build with MKL or with an OpenBLAS
-  without the bug (look for SkylakeX zgemm/zgemv issues).
+- Symptom: some GW PPA steps give NaN in every QP energy (e.g. the former
+  Si_bulk/GW-RUNTIME `04_ppa`, Yambo 5.3.0, gcc 14.3.0 stack), depending on the OpenBLAS kernel, the
+  number of OpenMP threads and of MPI tasks. MPI is not the cause.
+- Cause (found 2026-12-03): a q = Gamma wing X(G, G'=1) of Si_bulk that vanishes by
+  symmetry (|X| ~ 1e-8 of noise; G = 17 or 24 in the runs checked) sometimes comes
+  out exactly 0 in X(i*PPAPntXp). The PPA pole of each element is `sqrt(X(0)/X(iwp) - 1)`
+  (`src/qp/QP_ppa_cohsex.F`, same code in Yambo 5.4 and 6): 0/0 gives NaN, which
+  passes the `<= 1` guard and spreads to every state through q = Gamma. Every NaN
+  run of the 2026-12-02 tests (SkylakeX 1 thread, 1 MPI task) and of 2026-12-03
+  (Haswell 2 tasks, SandyBridge in another step) has that element exactly 0; no
+  NaN-free run has it.
+- `OPENBLAS_CORETYPE` only changes the rounding: Haswell avoided the NaN with the
+  old `.dat` SAVE but not with the HDF5 one. Keep `OPENBLAS_CORETYPE=Haswell` for
+  reproducibility, but it is not a fix; the fix belongs in Yambo (treat
+  `X(iwp) == 0` like the `<= 1` case, i.e. use the default pole).
 
 MPI core binding: set `mpi_launcher` to a small wrapper script.
 

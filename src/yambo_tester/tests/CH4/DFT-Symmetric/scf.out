@@ -1,5 +1,5 @@
 
-     Program PWSCF v.7.5 starts on  2Dec2026 at 18:53:10 
+     Program PWSCF v.7.5 starts on  3Dec2026 at 10:45:23 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -15,7 +15,7 @@
      Threads/MPI process:                     1
 
      MPI processes distributed on     1 nodes
-     927 MiB available memory on the printing compute node when the environment starts
+     5283 MiB available memory on the printing compute node when the environment starts
 
      Reading input from scf.in
 
@@ -128,9 +128,9 @@
      starting charge       7.9999, renormalised to       8.0000
      Starting wfcs are   80 randomized atomic wfcs
 
-     total cpu time spent up to now is        0.4 secs
+     total cpu time spent up to now is        0.5 secs
 
-     per-process dynamical memory:    11.0 Mb
+     per-process dynamical memory:    11.4 Mb
 
      Self-consistent Calculation
 
@@ -138,7 +138,7 @@
      Davidson diagonalization with overlap
      ethr =  1.00E-02,  avg # of iterations =  3.0
 
-     total cpu time spent up to now is        0.4 secs
+     total cpu time spent up to now is        0.5 secs
 
      total energy              =     -15.95369567 Ry
      estimated scf accuracy    <       0.52789976 Ry
@@ -147,7 +147,7 @@
      Davidson diagonalization with overlap
      ethr =  6.60E-03,  avg # of iterations =  2.0
 
-     total cpu time spent up to now is        0.4 secs
+     total cpu time spent up to now is        0.5 secs
 
      total energy              =     -16.06482721 Ry
      estimated scf accuracy    <       0.24009274 Ry
@@ -174,7 +174,7 @@
      Davidson diagonalization with overlap
      ethr =  4.85E-06,  avg # of iterations =  2.0
 
-     total cpu time spent up to now is        0.5 secs
+     total cpu time spent up to now is        0.6 secs
 
      total energy              =     -16.11071293 Ry
      estimated scf accuracy    <       0.00002122 Ry
@@ -183,7 +183,7 @@
      Davidson diagonalization with overlap
      ethr =  2.65E-07,  avg # of iterations =  2.0
 
-     total cpu time spent up to now is        0.5 secs
+     total cpu time spent up to now is        0.6 secs
 
      total energy              =     -16.11071779 Ry
      estimated scf accuracy    <       0.00000627 Ry
@@ -192,7 +192,7 @@
      Davidson diagonalization with overlap
      ethr =  7.84E-08,  avg # of iterations =  1.0
 
-     total cpu time spent up to now is        0.5 secs
+     total cpu time spent up to now is        0.6 secs
 
      End of self-consistent calculation
 
@@ -229,48 +229,48 @@
      Writing all to output data dir ./CH4.save/ :
      XML data file, charge density, pseudopotentials, collected wavefunctions
 
-     init_run     :      0.38s CPU      0.38s WALL (       1 calls)
-     electrons    :      0.13s CPU      0.13s WALL (       1 calls)
+     init_run     :      0.41s CPU      0.41s WALL (       1 calls)
+     electrons    :      0.15s CPU      0.16s WALL (       1 calls)
      forces       :      0.00s CPU      0.00s WALL (       1 calls)
 
      Called by init_run:
-     wfcinit      :      0.02s CPU      0.02s WALL (       1 calls)
-     potinit      :      0.01s CPU      0.01s WALL (       1 calls)
-     hinit0       :      0.34s CPU      0.34s WALL (       1 calls)
+     wfcinit      :      0.03s CPU      0.03s WALL (       1 calls)
+     potinit      :      0.02s CPU      0.02s WALL (       1 calls)
+     hinit0       :      0.36s CPU      0.36s WALL (       1 calls)
 
      Called by electrons:
-     c_bands      :      0.06s CPU      0.06s WALL (       7 calls)
+     c_bands      :      0.07s CPU      0.07s WALL (       7 calls)
      sum_band     :      0.02s CPU      0.02s WALL (       7 calls)
      v_of_rho     :      0.06s CPU      0.06s WALL (       8 calls)
-     mix_rho      :      0.00s CPU      0.00s WALL (       7 calls)
+     mix_rho      :      0.00s CPU      0.01s WALL (       7 calls)
 
      Called by c_bands:
-     init_us_2    :      0.00s CPU      0.01s WALL (      16 calls)
-     regterg      :      0.05s CPU      0.05s WALL (       7 calls)
+     init_us_2    :      0.00s CPU      0.00s WALL (      16 calls)
+     regterg      :      0.07s CPU      0.07s WALL (       7 calls)
 
      Called by *egterg:
-     rdiaghg      :      0.01s CPU      0.01s WALL (      23 calls)
-     h_psi        :      0.06s CPU      0.06s WALL (      24 calls)
+     rdiaghg      :      0.00s CPU      0.00s WALL (      23 calls)
+     h_psi        :      0.08s CPU      0.08s WALL (      24 calls)
      g_psi        :      0.00s CPU      0.00s WALL (      16 calls)
 
      Called by h_psi:
      h_psi:calbec :      0.00s CPU      0.00s WALL (      24 calls)
-     vloc_psi     :      0.06s CPU      0.06s WALL (      24 calls)
+     vloc_psi     :      0.07s CPU      0.07s WALL (      24 calls)
                                         0.00s GPU  (      24 calls)
      add_vuspsi   :      0.00s CPU      0.00s WALL (      24 calls)
 
      General routines
-     calbec       :      0.00s CPU      0.00s WALL (      28 calls)
-     fft          :      0.34s CPU      0.34s WALL (      65 calls)
+     calbec       :      0.01s CPU      0.01s WALL (      28 calls)
+     fft          :      0.36s CPU      0.37s WALL (      65 calls)
      ffts         :      0.00s CPU      0.00s WALL (       7 calls)
-     fftw         :      0.06s CPU      0.06s WALL (     303 calls)
+     fftw         :      0.07s CPU      0.07s WALL (     303 calls)
 
      Parallel routines
 
-     PWSCF        :      0.54s CPU      0.55s WALL
+     PWSCF        :      0.61s CPU      0.62s WALL
 
 
-   This run was terminated on:  18:53:10   2Dec2026            
+   This run was terminated on:  10:45:24   3Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

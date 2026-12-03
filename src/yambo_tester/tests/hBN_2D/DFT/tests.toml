@@ -3,7 +3,10 @@
 # At porting time Y6 agreed with Y5 to 1e-5 eV on Fock and 1.2e-3 eV on V_xc. VXCRLvcs is the full
 # set on purpose: with the GGA in the vacuum, V_xc truncated at 1000 RL is unconverged and the two
 # versions truncate it differently (13 meV apart there; 0.7 eV apart at 3461 RL).
-sha256 = "f10d16adff1903e504e3fa5e64fb16bc133ac195fad159d8137db5993bae3695"
+# 2026-12-03: SAVE rebuilt in HDF5 format (QE 7.5 built with HDF5) from the same inputs;
+# eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
+# The ONCV pseudopotentials are now kept here (pseudo_dir = './').
+sha256 = "0fb41d50617fa8957efb77492d2380de60efd936857da3bf4f2d10bb451fe87b"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
 
 [yambo_versions]

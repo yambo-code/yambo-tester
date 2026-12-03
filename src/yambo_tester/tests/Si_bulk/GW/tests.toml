@@ -11,26 +11,22 @@
 # versions' files have different rows and are never compared with each other here.
 # Tolerances are relative (numpy rtol, atol 1e-6): 1e-3 for deterministic quantities,
 # looser where the README of testing-materials/Silicon/GW documents intrinsic noise.
-sha256 = "b82315a4c4ab058cda5a2d80055be6fc880aa41f56b358c7267cd204a9d9fa0b"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+# 2026-12-03: the SAVE now comes from Si_bulk/DFT (HDF5 rebuild of the former tarball DFT).
+# HF is unchanged; the correlation references of degenerate states were regenerated (Y5, Y6):
+# the diagonal self-energy of a degenerate multiplet depends on the wavefunction gauge (e.g.
+# COHSEX k7 bands 5-6: -0.481/-0.386 eV before, -0.434/-0.434 eV now, same sum).
+requires = "DFT"  # starts from the SAVE of Si_bulk/DFT
 set = "large"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]
-
-[00_p2y]
-step_type = "p2y"
-input_dir = "si.save"
-
-[01_init]
-step_type = "init"
 
 [02_hf]
 exe = "yambo"
 input = "INPUTS/Y6/02_hf"
 output = "02_hf"
 runlevel = "hf"
-dependencies = ["01_init"]
+dependencies = []
 
 [02_hf.reference]
 "REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", tolerance = 0.001 }
@@ -49,7 +45,7 @@ exe = "yambo"
 input = "INPUTS/Y6/03_cohsex"
 output = "03_cohsex"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [03_cohsex.reference]
 "REFERENCE/Y6/o-03_cohsex.Fock-V_xc-CoHSeX_qp" = { path = "o-03_cohsex.Fock-V_xc-CoHSeX_qp", tolerance = 0.001 }
@@ -71,7 +67,7 @@ exe = "yambo"
 input = "INPUTS/Y6/04_ppa"
 output = "04_ppa"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [04_ppa.reference]
 "REFERENCE/Y6/o-04_ppa.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_ppa.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.001, skip_columns = [9, 11] }
@@ -94,7 +90,7 @@ exe = "yambo"
 input = "INPUTS/Y6/05_rim_ppa"
 output = "05_rim_ppa"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [05_rim_ppa.reference]
 "REFERENCE/Y6/o-05_rim_ppa.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-05_rim_ppa.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.001, skip_columns = [9, 11] }
@@ -115,7 +111,7 @@ exe = "yambo"
 input = "INPUTS/Y6/06_cut_hf"
 output = "06_cut_hf"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [06_cut_hf.reference]
 "REFERENCE/Y6/o-06_cut_hf.Fock-V_xc_qp" = { path = "o-06_cut_hf.Fock-V_xc_qp", tolerance = 0.001 }
@@ -135,7 +131,7 @@ exe = "yambo"
 input = "INPUTS/Y6/07_ppa_T"
 output = "07_ppa_T"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [07_ppa_T.reference]
 "REFERENCE/Y6/o-07_ppa_T.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-07_ppa_T.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.001, skip_columns = [9, 11] }
@@ -157,7 +153,7 @@ exe = "yambo"
 input = "INPUTS/Y6/08_cohsex_T"
 output = "08_cohsex_T"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [08_cohsex_T.reference]
 "REFERENCE/Y6/o-08_cohsex_T.Fock-V_xc-CoHSeX_qp" = { path = "o-08_cohsex_T.Fock-V_xc-CoHSeX_qp", tolerance = 0.001 }
@@ -181,7 +177,7 @@ exe = "yambo"
 input = "INPUTS/Y6/09_ppa_gf"
 output = "09_ppa_gf"
 runlevel = "gf"
-dependencies = ["01_init"]
+dependencies = []
 
 [09_ppa_gf.reference]
 "REFERENCE/Y6/o-09_ppa_gf.GF_band_4_k_1" = { path = "o-09_ppa_gf.GF_band_4_k_1", tolerance = 0.01 }
@@ -204,7 +200,7 @@ exe = "yambo"
 input = "INPUTS/Y6/10_ff"
 output = "10_ff"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [10_ff.reference]
 "REFERENCE/Y6/o-10_ff.Fock-V_xc-Real-Axis_qp" = { path = "o-10_ff.Fock-V_xc-Real-Axis_qp", tolerance = 0.001, skip_columns = [9, 11] }
@@ -227,7 +223,7 @@ exe = "yambo"
 input = "INPUTS/Y6/11_ff_s"
 output = "11_ff_s"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [11_ff_s.reference]
 "REFERENCE/Y6/o-11_ff_s.Fock-V_xc-Real-Axis_qp" = { path = "o-11_ff_s.Fock-V_xc-Real-Axis_qp", tolerance = 0.01, skip_columns = [9, 11] }

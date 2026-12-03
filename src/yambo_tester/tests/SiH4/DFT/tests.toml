@@ -4,8 +4,10 @@
 # (scf_reference.out, nscf_reference.out). 01_init is the legacy SiH4 01_init input (MaxGvecs).
 # Y5 references from Yambo 5.3.0 with the legacy ndb.gops and ndb.kindx (reproduced). Y6 references
 # from Yambo 6.0.0 r23880 (Yambo 6 has no MaxGvecs and keeps every G shell).
+# 2026-12-03: SAVE rebuilt in HDF5 format (QE 7.5 built with HDF5) from the same inputs;
+# eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
 
-sha256 = "a4cc9d4dce61245aad00bc4c97fd84713935acf0c20ff7e1f1fbf7e053dbefac"
+sha256 = "c361c49258424ad34e38e34b6294f4117c096dedb4edab70c1a67947f9b1a471"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
 
 [yambo_versions]

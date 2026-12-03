@@ -1,5 +1,5 @@
 
-     Program PWSCF v.7.5 starts on  2Dec2026 at 18:45:51 
+     Program PWSCF v.7.5 starts on  3Dec2026 at 10:45:30 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -15,7 +15,7 @@
      Threads/MPI process:                     1
 
      MPI processes distributed on     1 nodes
-     1258 MiB available memory on the printing compute node when the environment starts
+     5191 MiB available memory on the printing compute node when the environment starts
 
      Reading input from nscf.in
 
@@ -124,7 +124,7 @@
 
      ethr =  1.00E-05,  avg # of iterations = 61.0
 
-     total cpu time spent up to now is       35.2 secs
+     total cpu time spent up to now is       35.4 secs
 
      End of band structure calculation
 
@@ -141,45 +141,45 @@
      Writing all to output data dir ./SiH4.save/ :
      XML data file, pseudopotentials, collected wavefunctions
 
-     init_run     :      1.22s CPU      1.28s WALL (       1 calls)
-     electrons    :     33.61s CPU     33.87s WALL (       1 calls)
+     init_run     :      1.39s CPU      1.46s WALL (       1 calls)
+     electrons    :     33.47s CPU     33.84s WALL (       1 calls)
 
      Called by init_run:
      wfcinit      :      0.00s CPU      0.00s WALL (       1 calls)
-     potinit      :      0.06s CPU      0.10s WALL (       1 calls)
-     hinit0       :      0.95s CPU      0.97s WALL (       1 calls)
+     potinit      :      0.07s CPU      0.12s WALL (       1 calls)
+     hinit0       :      1.00s CPU      1.02s WALL (       1 calls)
 
      Called by electrons:
-     c_bands      :     33.61s CPU     33.87s WALL (       1 calls)
-     v_of_rho     :      0.04s CPU      0.06s WALL (       1 calls)
+     c_bands      :     33.47s CPU     33.83s WALL (       1 calls)
+     v_of_rho     :      0.04s CPU      0.07s WALL (       1 calls)
 
      Called by c_bands:
      init_us_2    :      0.00s CPU      0.00s WALL (       1 calls)
-     cegterg      :     33.01s CPU     33.24s WALL (       4 calls)
+     cegterg      :     32.77s CPU     33.09s WALL (       4 calls)
 
      Called by *egterg:
-     cdiaghg      :      0.17s CPU      0.17s WALL (      62 calls)
-     h_psi        :     26.23s CPU     26.36s WALL (      66 calls)
-     g_psi        :      0.14s CPU      0.14s WALL (      61 calls)
+     cdiaghg      :      0.15s CPU      0.15s WALL (      62 calls)
+     h_psi        :     27.21s CPU     27.38s WALL (      66 calls)
+     g_psi        :      0.13s CPU      0.14s WALL (      61 calls)
 
      Called by h_psi:
-     h_psi:calbec :      0.21s CPU      0.21s WALL (      66 calls)
-     vloc_psi     :     25.69s CPU     25.76s WALL (      66 calls)
+     h_psi:calbec :      0.17s CPU      0.17s WALL (      66 calls)
+     vloc_psi     :     26.78s CPU     26.87s WALL (      66 calls)
                                         0.00s GPU  (      66 calls)
-     add_vuspsi   :      0.16s CPU      0.16s WALL (      66 calls)
+     add_vuspsi   :      0.12s CPU      0.13s WALL (      66 calls)
 
      General routines
-     calbec       :      0.21s CPU      0.21s WALL (      66 calls)
-     fft          :      0.96s CPU      0.97s WALL (       3 calls)
-     fftw         :     22.04s CPU     22.07s WALL (    3996 calls)
+     calbec       :      0.17s CPU      0.17s WALL (      66 calls)
+     fft          :      1.01s CPU      1.02s WALL (       3 calls)
+     fftw         :     22.91s CPU     22.95s WALL (    3996 calls)
      davcio       :      0.00s CPU      0.01s WALL (       2 calls)
 
      Parallel routines
 
-     PWSCF        :     34.89s CPU     35.37s WALL
+     PWSCF        :     34.93s CPU     35.55s WALL
 
 
-   This run was terminated on:  18:46:26   2Dec2026            
+   This run was terminated on:  10:46: 5   3Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

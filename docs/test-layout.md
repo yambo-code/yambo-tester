@@ -177,8 +177,8 @@ classified by their basename.
 and `--large` replace `[tests]` with the workflows of that set and the smaller
 ones (`workflow_set_tests()` in `src/yambo_tester/selection.py`), keeping
 only the workflows that support the detected Yambo major version. Required
-workflows are added by `requires` and carry no `set`; standalone DFT
-workflows (Si_bulk/DFT, Iron_With-SOC/DFT) have their own. A workflow without
+workflows are added by `requires` and carry no `set`; a standalone DFT
+workflow (Iron_With-SOC/DFT) has its own. A workflow without
 `set` is not stable. The packaged `[tests]` table is the small set.
 
 Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
@@ -187,9 +187,10 @@ Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
   H2/OPTICS, H2/RT, H2/SC, He/GW, PA_chain/GW, PA_chain/GW-OPTICS, hBN/GW.
 - medium (+~17 min): Al111/WORKFLOW, Al_bulk/GW, C6H3Cl3/GW-OPTICS, CH4 (five
   variants), H_chain/2.05, H_chain/2.5, Iron_With-SOC/DFT, SiH4/WORKFLOW,
-  Si_bulk/DFT, hBN/GW-OPTICS.
+  hBN/GW-OPTICS (Si_bulk/DFT was here until it became the DFT of Si_bulk/GW,
+  2026-12-03).
 - large (+~30 min): Iron_Without-SOC/GW, Nickel/GW, Si_bulk/GW, hBN_2D/GW.
-- not stable: GrCo/GW_bench, Si_bulk/GW-RUNTIME.
+- not stable: GrCo/GW_bench (Si_bulk/GW-RUNTIME was removed on 2026-12-03).
 
 `yambo-tester --list-sets` prints the current lists.
 
@@ -231,9 +232,7 @@ dependencies = []
 - `--download_only` skips workflows with `requires`.
 
 Currently AlAs, Al_bulk, He, hBN, hBN_2D, Iron_Without-SOC, Nickel and
-PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `WORKFLOW` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`. Si_bulk `GW` and `GW-RUNTIME` keep their own
-tarball because their SAVE comes from a different QE calculation than
-Si_bulk/DFT.
+PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `WORKFLOW` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`; Si_bulk `GW` requires `DFT`.
 
 The procedure for importing a legacy system as a `DFT` workflow plus
 `requires = "DFT"` workflows (DFT inputs, conversion tarball, Y5/Y6 reference

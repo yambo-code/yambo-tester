@@ -2,7 +2,7 @@
   calculation = 'nscf'
   restart_mode = 'from_scratch'
   outdir = './'
-  pseudo_dir = '../../pseudos_dojo'
+  pseudo_dir = './'
   verbosity = 'high'
   wf_collect = .true.
   prefix = 'hBN'

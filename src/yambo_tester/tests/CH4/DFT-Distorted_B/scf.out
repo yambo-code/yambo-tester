@@ -1,5 +1,5 @@
 
-     Program PWSCF v.7.5 starts on  2Dec2026 at 18:53: 8 
+     Program PWSCF v.7.5 starts on  3Dec2026 at 10:45:32 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -15,7 +15,7 @@
      Threads/MPI process:                     1
 
      MPI processes distributed on     1 nodes
-     939 MiB available memory on the printing compute node when the environment starts
+     4948 MiB available memory on the printing compute node when the environment starts
 
      Reading input from scf.in
 
@@ -130,7 +130,7 @@
 
      total cpu time spent up to now is        0.4 secs
 
-     per-process dynamical memory:    11.1 Mb
+     per-process dynamical memory:    11.3 Mb
 
      Self-consistent Calculation
 
@@ -138,7 +138,7 @@
      Davidson diagonalization with overlap
      ethr =  1.00E-02,  avg # of iterations =  3.0
 
-     total cpu time spent up to now is        0.4 secs
+     total cpu time spent up to now is        0.5 secs
 
      total energy              =     -15.86578784 Ry
      estimated scf accuracy    <       0.49927310 Ry
@@ -183,7 +183,7 @@
      Davidson diagonalization with overlap
      ethr =  3.16E-07,  avg # of iterations =  2.0
 
-     total cpu time spent up to now is        0.5 secs
+     total cpu time spent up to now is        0.6 secs
 
      End of self-consistent calculation
 
@@ -220,8 +220,8 @@
      Writing all to output data dir ./CH4_3dist.save/ :
      XML data file, charge density, pseudopotentials, collected wavefunctions
 
-     init_run     :      0.37s CPU      0.37s WALL (       1 calls)
-     electrons    :      0.10s CPU      0.10s WALL (       1 calls)
+     init_run     :      0.38s CPU      0.38s WALL (       1 calls)
+     electrons    :      0.11s CPU      0.11s WALL (       1 calls)
      forces       :      0.00s CPU      0.00s WALL (       1 calls)
 
      Called by init_run:
@@ -232,36 +232,36 @@
      Called by electrons:
      c_bands      :      0.05s CPU      0.05s WALL (       6 calls)
      sum_band     :      0.01s CPU      0.01s WALL (       6 calls)
-     v_of_rho     :      0.04s CPU      0.04s WALL (       7 calls)
+     v_of_rho     :      0.05s CPU      0.05s WALL (       7 calls)
      mix_rho      :      0.00s CPU      0.00s WALL (       6 calls)
 
      Called by c_bands:
      init_us_2    :      0.00s CPU      0.00s WALL (      14 calls)
-     regterg      :      0.04s CPU      0.04s WALL (       6 calls)
+     regterg      :      0.05s CPU      0.05s WALL (       6 calls)
 
      Called by *egterg:
-     rdiaghg      :      0.01s CPU      0.01s WALL (      24 calls)
-     h_psi        :      0.05s CPU      0.05s WALL (      25 calls)
+     rdiaghg      :      0.00s CPU      0.00s WALL (      24 calls)
+     h_psi        :      0.06s CPU      0.06s WALL (      25 calls)
      g_psi        :      0.00s CPU      0.00s WALL (      18 calls)
 
      Called by h_psi:
      h_psi:calbec :      0.00s CPU      0.00s WALL (      25 calls)
-     vloc_psi     :      0.04s CPU      0.04s WALL (      25 calls)
+     vloc_psi     :      0.05s CPU      0.05s WALL (      25 calls)
                                         0.00s GPU  (      25 calls)
      add_vuspsi   :      0.00s CPU      0.00s WALL (      25 calls)
 
      General routines
      calbec       :      0.00s CPU      0.00s WALL (      29 calls)
-     fft          :      0.33s CPU      0.34s WALL (      57 calls)
+     fft          :      0.34s CPU      0.34s WALL (      57 calls)
      ffts         :      0.00s CPU      0.00s WALL (       6 calls)
-     fftw         :      0.04s CPU      0.04s WALL (     278 calls)
+     fftw         :      0.05s CPU      0.05s WALL (     278 calls)
 
      Parallel routines
 
-     PWSCF        :      0.52s CPU      0.54s WALL
+     PWSCF        :      0.55s CPU      0.57s WALL
 
 
-   This run was terminated on:  18:53: 9   2Dec2026            
+   This run was terminated on:  10:45:32   3Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

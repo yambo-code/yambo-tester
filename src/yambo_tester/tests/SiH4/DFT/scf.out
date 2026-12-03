@@ -1,5 +1,5 @@
 
-     Program PWSCF v.7.5 starts on  2Dec2026 at 18:45:46 
+     Program PWSCF v.7.5 starts on  3Dec2026 at 10:45:24 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -15,7 +15,7 @@
      Threads/MPI process:                     1
 
      MPI processes distributed on     1 nodes
-     1604 MiB available memory on the printing compute node when the environment starts
+     5219 MiB available memory on the printing compute node when the environment starts
 
      Reading input from scf.in
 
@@ -120,9 +120,9 @@
      negative rho (up, down):  3.397E-02 0.000E+00
      Starting wfcs are    8 randomized atomic wfcs
 
-     total cpu time spent up to now is        1.6 secs
+     total cpu time spent up to now is        1.7 secs
 
-     per-process dynamical memory:    85.2 Mb
+     per-process dynamical memory:    85.5 Mb
 
      Self-consistent Calculation
 
@@ -132,7 +132,7 @@
 
      negative rho (up, down):  2.372E-02 0.000E+00
 
-     total cpu time spent up to now is        1.9 secs
+     total cpu time spent up to now is        2.1 secs
 
      total energy              =     -12.44189141 Ry
      estimated scf accuracy    <       0.25375114 Ry
@@ -143,7 +143,7 @@
 
      negative rho (up, down):  4.467E-03 0.000E+00
 
-     total cpu time spent up to now is        2.2 secs
+     total cpu time spent up to now is        2.5 secs
 
      total energy              =     -12.39410331 Ry
      estimated scf accuracy    <       0.10405417 Ry
@@ -154,7 +154,7 @@
 
      negative rho (up, down):  4.489E-03 0.000E+00
 
-     total cpu time spent up to now is        2.5 secs
+     total cpu time spent up to now is        2.9 secs
 
      total energy              =     -12.40706026 Ry
      estimated scf accuracy    <       0.00363205 Ry
@@ -165,7 +165,7 @@
 
      negative rho (up, down):  2.384E-03 0.000E+00
 
-     total cpu time spent up to now is        2.9 secs
+     total cpu time spent up to now is        3.3 secs
 
      total energy              =     -12.40719301 Ry
      estimated scf accuracy    <       0.00576105 Ry
@@ -176,7 +176,7 @@
 
      negative rho (up, down):  1.677E-03 0.000E+00
 
-     total cpu time spent up to now is        3.2 secs
+     total cpu time spent up to now is        3.7 secs
 
      total energy              =     -12.40730938 Ry
      estimated scf accuracy    <       0.00077633 Ry
@@ -185,7 +185,7 @@
      Davidson diagonalization with overlap
      ethr =  9.70E-06,  avg # of iterations =  2.0
 
-     total cpu time spent up to now is        3.5 secs
+     total cpu time spent up to now is        4.1 secs
 
      total energy              =     -12.40722458 Ry
      estimated scf accuracy    <       0.00052910 Ry
@@ -196,7 +196,7 @@
 
      negative rho (up, down):  1.791E-06 0.000E+00
 
-     total cpu time spent up to now is        3.8 secs
+     total cpu time spent up to now is        4.5 secs
 
      total energy              =     -12.40725449 Ry
      estimated scf accuracy    <       0.00001808 Ry
@@ -207,7 +207,7 @@
 
      negative rho (up, down):  1.655E-06 0.000E+00
 
-     total cpu time spent up to now is        4.2 secs
+     total cpu time spent up to now is        5.0 secs
 
      total energy              =     -12.40725952 Ry
      estimated scf accuracy    <       0.00000254 Ry
@@ -218,7 +218,7 @@
 
      negative rho (up, down):  5.855E-06 0.000E+00
 
-     total cpu time spent up to now is        4.6 secs
+     total cpu time spent up to now is        5.5 secs
 
      total energy              =     -12.40725931 Ry
      estimated scf accuracy    <       0.00000158 Ry
@@ -227,7 +227,7 @@
      Davidson diagonalization with overlap
      ethr =  1.97E-08,  avg # of iterations =  1.0
 
-     total cpu time spent up to now is        4.8 secs
+     total cpu time spent up to now is        5.8 secs
 
      End of self-consistent calculation
 
@@ -251,47 +251,47 @@
      Writing all to output data dir ./SiH4.save/ :
      XML data file, charge density, pseudopotentials, collected wavefunctions
 
-     init_run     :      1.46s CPU      1.52s WALL (       1 calls)
-     electrons    :      3.20s CPU      3.31s WALL (       1 calls)
+     init_run     :      1.57s CPU      1.65s WALL (       1 calls)
+     electrons    :      4.01s CPU      4.15s WALL (       1 calls)
 
      Called by init_run:
-     wfcinit      :      0.12s CPU      0.12s WALL (       1 calls)
-     potinit      :      0.07s CPU      0.09s WALL (       1 calls)
-     hinit0       :      0.96s CPU      0.97s WALL (       1 calls)
+     wfcinit      :      0.15s CPU      0.15s WALL (       1 calls)
+     potinit      :      0.07s CPU      0.10s WALL (       1 calls)
+     hinit0       :      1.00s CPU      1.01s WALL (       1 calls)
 
      Called by electrons:
-     c_bands      :      1.40s CPU      1.42s WALL (      10 calls)
-     sum_band     :      0.74s CPU      0.76s WALL (      10 calls)
-     v_of_rho     :      0.46s CPU      0.47s WALL (      11 calls)
-     mix_rho      :      0.54s CPU      0.58s WALL (      10 calls)
+     c_bands      :      1.86s CPU      1.89s WALL (      10 calls)
+     sum_band     :      0.92s CPU      0.95s WALL (      10 calls)
+     v_of_rho     :      0.56s CPU      0.58s WALL (      11 calls)
+     mix_rho      :      0.61s CPU      0.67s WALL (      10 calls)
 
      Called by c_bands:
-     init_us_2    :      0.07s CPU      0.07s WALL (      21 calls)
-     cegterg      :      1.35s CPU      1.37s WALL (      10 calls)
+     init_us_2    :      0.08s CPU      0.08s WALL (      21 calls)
+     cegterg      :      1.80s CPU      1.84s WALL (      10 calls)
 
      Called by *egterg:
      cdiaghg      :      0.00s CPU      0.00s WALL (      26 calls)
-     h_psi        :      1.38s CPU      1.40s WALL (      27 calls)
+     h_psi        :      1.85s CPU      1.88s WALL (      27 calls)
      g_psi        :      0.01s CPU      0.01s WALL (      16 calls)
 
      Called by h_psi:
      h_psi:calbec :      0.02s CPU      0.02s WALL (      27 calls)
-     vloc_psi     :      1.35s CPU      1.37s WALL (      27 calls)
+     vloc_psi     :      1.81s CPU      1.84s WALL (      27 calls)
                                         0.00s GPU  (      27 calls)
      add_vuspsi   :      0.01s CPU      0.01s WALL (      27 calls)
 
      General routines
      calbec       :      0.02s CPU      0.02s WALL (      27 calls)
-     fft          :      1.31s CPU      1.33s WALL (      32 calls)
-     ffts         :      0.11s CPU      0.11s WALL (      10 calls)
-     fftw         :      1.33s CPU      1.33s WALL (     260 calls)
+     fft          :      1.41s CPU      1.42s WALL (      32 calls)
+     ffts         :      0.14s CPU      0.14s WALL (      10 calls)
+     fftw         :      1.80s CPU      1.80s WALL (     260 calls)
 
      Parallel routines
 
-     PWSCF        :      4.73s CPU      4.97s WALL
+     PWSCF        :      5.65s CPU      5.94s WALL
 
 
-   This run was terminated on:  18:45:51   2Dec2026            
+   This run was terminated on:  10:45:30   3Dec2026            
 
 =------------------------------------------------------------------------------=
    JOB DONE.

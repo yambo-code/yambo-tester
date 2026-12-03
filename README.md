@@ -280,8 +280,8 @@ bind = true         # false: no binding flags (e.g. with a custom mpi_launcher w
   workflows may then share cores.
 - **Steps larger than the slot.** A step whose own `nprocs` (times `thrs`)
   exceeds the slot is skipped, with its dependent steps, and reported as
-  skipped with reason `parallel-slot-exceeded`. For example the 4-task steps
-  of Si_bulk/GW-RUNTIME are skipped with a 2-core slot.
+  skipped with reason `parallel-slot-exceeded`. For example a step with
+  `nprocs = 4` is skipped with a 2-core slot.
 - **Dependencies.** A workflow with `requires` starts when its required
   workflow has finished; independent workflows start in the usual run order as
   soon as a slot is free.

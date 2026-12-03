@@ -4,8 +4,8 @@
 # Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread); legacy references kept where 5.3.0 passes
 # them. Legacy vs 5.3.0: IP/RPA/TDDFT within 0.5%, TDDFT_func_der 10%, E_INDX ordering of degenerate states differs; the coupling BSE (02_BSE_CPL) alpha differs by 72% of its maximum and the CD of the symmetric molecule is numerical noise: both regenerated, to be checked.
 # Yambo 5 only: every step uses the BSE solver, which Yambo 6 main does not compile.
-
-
+# 2026-12-03: 04_TDDFT_func_der ALDA spectra regenerated after the HDF5 rebuild of the DFT SAVE
+# (peaks within ~1%, the independent-particle columns identical).
 requires = "DFT-Symmetric"
 set = "medium"  # test set (--small/--medium/--large); no set = not stable
 

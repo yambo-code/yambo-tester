@@ -4,8 +4,10 @@
 # (*_reference.out). 01_init is the default setup (the legacy 00_init input has no variables).
 # Y5 references from Yambo 5.3.0 with the legacy ndb.gops and ndb.kindx (reproduced); Y6 references
 # from Yambo 6.0.0 r23880. Y5 vs Y6: identical eigenvalues, same shells and k/q indexes.
+# 2026-12-03: SAVE rebuilt in HDF5 format (QE 7.5 built with HDF5) from the same inputs;
+# eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
 
-sha256 = "2c2b012af29860be75ae1ee7dbc1a2722f3049c8a686848f5a9f2ca5d13f874d"
+sha256 = "594cd3037d94cc534a871784f65fe84ba6460f4a0a80d5dadc14622f7a496128"
 tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
 
 [yambo_versions]
