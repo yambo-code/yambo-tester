@@ -1,30 +1,19 @@
-# Formerly PA_chain/PA_chain. Tarball PA_chain_GW-OPTICS.tar.gz: the legacy PA_chain.tar.gz repacked
-# with GW-OPTICS/ as top directory (same files).
-sha256 = "30885afc205aef54b7984a8ddbccaadf400f265f64cb8b65b9ac02f3cc3e23e2"
-tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
+# Formerly PA_chain/PA_chain. Since 2026-12-03 it starts from the SAVE of PA_chain/DFT instead of the
+# legacy PA_chain.tar.gz SAVE (same QE inputs; eigenvalues within 0.9 meV). Regenerated then: QP_Z of
+# 03_QP_PPA_terminator (one Z ~ 1e-3 moved by 10%) and the 04_BSE / 04_BSE_ws alpha spectra (2 of
+# 100 points off by ~13%). The legacy QE outputs are in PA_chain/DFT (*.out_REFERENCE).
+requires = "DFT"  # starts from the SAVE of PA_chain/DFT
 set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]
-
-[01_init]
-exe = "yambo"
-input = "INPUTS/Y5/01_init"
-output = "01_init"
-runlevel = "init"
-dependencies = []
-
-[01_init.reference]
-"REFERENCE/Y5/o-01_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
-"REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
 
 [01_rim_cut]
 exe = "yambo"
 input = "INPUTS/Y5/01_rim_cut"
 output = "01_rim_cut"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [01_rim_cut.reference]
 "REFERENCE/Y5/o-01_rim_cut.ndb.cutoff" = ["01_rim_cut/ndb.cutoff", "CUT_BARE_QPG"]
@@ -35,7 +24,7 @@ exe = "yambo"
 input = "INPUTS/Y5/01_rim_cut_ws"
 output = "01_rim_cut_ws"
 runlevel = "rim_cut"
-dependencies = ["01_init"]
+dependencies = []
 
 [01_rim_cut_ws.reference]
 "REFERENCE/Y5/o-01_rim_cut_ws.ndb.cutoff" = ["01_rim_cut_ws/ndb.cutoff", "CUT_BARE_QPG"]

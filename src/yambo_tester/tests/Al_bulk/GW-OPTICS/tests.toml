@@ -1,28 +1,18 @@
-sha256 = "94694929d9414ba4dd4dccf65d2c113f17ed9d73c44db25eede0b800efd1f1d8"
-tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
+# Al bulk lifetimes, COHSEX, RPA (with and without Drude). Since 2026-12-03 it starts from the SAVE
+# of Al_bulk/DFT instead of the legacy SAVE tarball (eigenvalues within 0.004 meV except the two
+# highest bands, 7 meV): every reference still passes.
+requires = "DFT"  # starts from the SAVE of Al_bulk/DFT
 set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5"]
-
-[01_init]
-exe = "yambo"
-input = "INPUTS/Y5/01_init"
-output = "01_init"
-runlevel = "init"
-dependencies = []
-
-[01_init.reference]
-"REFERENCE/Y5/o-01_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
-"REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
 
 [02_lifetimes]
 exe = "yambo"
 input = "INPUTS/Y5/02_Lifetimes"
 output = "02_Lifetimes"
 runlevel = "lifetimes"
-dependencies = ["01_init"]
+dependencies = []
 
 [02_lifetimes.reference]
 "REFERENCE/Y5/r-02_Lifetimes_life" = ["Game Over & Game summary"]
@@ -33,7 +23,7 @@ exe = "yambo"
 input = "INPUTS/Y5/03_QP_COHSEX"
 output = "03_QP_COHSEX"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [03_qp_cohsex.reference]
 "REFERENCE/Y5/o-03_QP_COHSEX.ndb.em1s_fragment_1" = ["03_QP_COHSEX/ndb.em1s_fragment_1", "X_Q_1"]
@@ -47,7 +37,7 @@ exe = "yambo"
 input = "INPUTS/Y5/03_QP_COHSEX_drude"
 output = "03_QP_COHSEX_drude"
 runlevel = "qp"
-dependencies = ["01_init"]
+dependencies = []
 
 [03_qp_cohsex_drude.reference]
 "REFERENCE/Y5/o-03_QP_COHSEX_drude.ndb.HF_and_locXC" = ["03_QP_COHSEX_drude/ndb.HF_and_locXC", "Sx", "Vxc"]
@@ -61,7 +51,7 @@ exe = "yambo"
 input = "INPUTS/Y5/05_RPA"
 output = "05_RPA"
 runlevel = "optics"
-dependencies = ["01_init"]
+dependencies = []
 
 [05_rpa.reference]
 "REFERENCE/Y5/o-05_RPA.eel_q1_inv_rpa_dyson" = ["05_RPA/o-05_RPA.eel_q1_inv_rpa_dyson"]
@@ -75,7 +65,7 @@ exe = "yambo"
 input = "INPUTS/Y5/05_RPA_drude"
 output = "05_RPA_drude"
 runlevel = "optics"
-dependencies = ["01_init"]
+dependencies = []
 
 [05_rpa_drude.reference]
 "REFERENCE/Y5/o-05_RPA_drude.eel_q1_inv_rpa_dyson" = ["05_RPA_drude/o-05_RPA_drude.eel_q1_inv_rpa_dyson"]

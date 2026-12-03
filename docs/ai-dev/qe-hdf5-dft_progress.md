@@ -91,3 +91,23 @@ regenerated for the HDF5 SAVE.
   `CH4_DFT-Symmetric`, `CH4_DFT-Symmetric_b3lyp`, `CH4_DFT-Distorted_A`,
   `CH4_DFT-Distorted_A_fcc`, `CH4_DFT-Distorted_B`. `Si_bulk_GW` and `Si_bulk_GW-RUNTIME` are no
   longer used.
+
+## 2026-12-03 — Al_bulk/GW-OPTICS and PA_chain/GW-OPTICS from their DFT
+
+Both had their own legacy SAVE tarball (`databases/tests`, p2y revision 14047). Compared with the
+SAVE of Al_bulk/DFT and PA_chain/DFT (p2y 5.3.0): same bands (20, 25), k points (8, 6), G
+vectors, wavefunction components and symmetries; eigenvalues within 0.004 meV for Al except the
+two highest bands (6.6, 7.4 meV), within 0.9 meV for PA_chain. The `01_init` inputs are identical.
+
+- Both now `requires = "DFT"`: no tarball, no `01_init` (and its references), `dependencies = []`;
+  the tracked `SAVE/.empty` and `SAVE_converted/.empty` placeholders removed (the copy of the DFT
+  SAVE fails on an existing `SAVE/`).
+- PA_chain/GW-OPTICS/DFT (legacy inputs, `scf.in` actually a Yambo log): removed; its
+  `scf.out_REFERENCE`/`nscf.out_REFERENCE` moved to PA_chain/DFT.
+- Al_bulk/GW-OPTICS: every reference passes unchanged. PA_chain/GW-OPTICS: 5 references
+  regenerated (QP_Z of 03_QP_PPA_terminator, one Z ~ 1e-3 moved by 10%; 04_BSE and 04_BSE_ws
+  alpha, 2 of 100 points off by ~13%).
+- Al_bulk/ELPH keeps its tarball (it needs the `ndb.elph_gkkp` phonon databases).
+- Yambo 5.3.0, 1x1 (`gwoptics_verify_y5`): Al_bulk DFT 9, GW 19, GW-OPTICS 25, ELPH 14;
+  PA_chain DFT 9, GW 19, GW-OPTICS 88 passed. The `Al_bulk_GW-OPTICS` and `PA_chain_GW-OPTICS`
+  tarballs are no longer used.

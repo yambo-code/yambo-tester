@@ -232,7 +232,8 @@ dependencies = []
 - `--download_only` skips workflows with `requires`.
 
 Currently AlAs, Al_bulk, He, hBN, hBN_2D, Iron_Without-SOC, Nickel and
-PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `WORKFLOW` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`; Si_bulk `GW` requires `DFT`.
+PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `WORKFLOW` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`; Si_bulk `GW` and Al_bulk and PA_chain `GW-OPTICS` require `DFT`.
+Al_bulk/ELPH keeps its own SAVE tarball (it also needs the `ndb.elph_gkkp` phonon databases).
 
 The procedure for importing a legacy system as a `DFT` workflow plus
 `requires = "DFT"` workflows (DFT inputs, conversion tarball, Y5/Y6 reference
