@@ -229,7 +229,7 @@ set = "small"  # "small", "medium" or "large"
   `[tests]` yourself.
 - `yambo-tester --list-sets` prints the workflows of each set.
 - Some small-set workflows use project executables (`ypp`, `rt`/`rt_pp`,
-  `sc`/`sc_pp`, `elph`/`elph_pp`); register them under `[executables]` or
+  `sc`/`sc_pp`); register them under `[executables]` or
   their steps are skipped (see [Executable Discovery](#executable-discovery)).
 
 ### Parallel Execution

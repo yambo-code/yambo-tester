@@ -100,7 +100,7 @@ def load_config():
     if not "tests" in config:
         config['tests'] = {  # the small test set, as in data/config.toml
             "AlAs": ["GW"],
-            "Al_bulk": ["ELPH", "GW-OPTICS"],
+            "Al_bulk": ["GW-OPTICS"],
             "H2": ["OPTICS", "RT", "SC"],
             "He": ["GW"],
             "PA_chain": ["GW", "GW-OPTICS"],

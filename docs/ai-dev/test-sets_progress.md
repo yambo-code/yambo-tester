@@ -78,3 +78,10 @@ Sets agreed with the user:
   Same result serially and without `OPENBLAS_CORETYPE`, so not caused by parallel mode or the
   test-set change; no earlier Y6 run of these two workflows on Corvina to compare with. Open.
 - A fresh `yambo-tester -i` config has the small set as `[tests]`.
+
+## 2026-12-09 — Al_bulk/ELPH out of the sets
+
+Al_bulk/ELPH is set aside (its HDF5 SAVE rebuild is on hold, see
+`qe-hdf5-dft_progress.md`): its `set = "small"` key was removed, so it is not stable and
+runs only when listed in `[tests]` by hand. The packaged default `[tests]` table
+(`config.py`, `data/config.toml`) follows the small set and drops it too.

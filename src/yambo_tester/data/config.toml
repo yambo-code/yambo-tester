@@ -55,7 +55,7 @@ bind = true         # false: no binding flags (e.g. with a custom mpi_launcher w
 # The small test set (`yambo-tester --list-sets`); --small, --medium or --large replace this table.
 # Required workflows (e.g. <system>/DFT) are added automatically.
 AlAs = ["GW"]
-Al_bulk = ["ELPH", "GW-OPTICS"]
+Al_bulk = ["GW-OPTICS"]
 H2 = ["OPTICS", "RT", "SC"]
 He = ["GW"]
 PA_chain = ["GW", "GW-OPTICS"]

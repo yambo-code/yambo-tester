@@ -190,7 +190,9 @@ Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
   hBN/GW-OPTICS (Si_bulk/DFT was here until it became the DFT of Si_bulk/GW,
   2026-12-03).
 - large (+~30 min): Iron_Without-SOC/GW, Nickel/GW, Si_bulk/GW, hBN_2D/GW.
-- not stable: GrCo/GW_bench (Si_bulk/GW-RUNTIME was removed on 2026-12-03).
+- not stable: GrCo/GW_bench (Si_bulk/GW-RUNTIME was removed on 2026-12-03),
+  Al_bulk/ELPH (taken out of the small set on 2026-12-09: kept, but run only
+  when listed in `[tests]`).
 
 `yambo-tester --list-sets` prints the current lists.
 
