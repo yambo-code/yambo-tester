@@ -118,7 +118,7 @@ def set_cl_args(config):
     for test_set, text in zip(TEST_SETS, ('the minimal set (GitHub-hosted CI)',
                                           'the small and medium sets (self-hosted CI)',
                                           'every stable workflow (all sets)')):
-        set_group.add_argument(f'--{test_set}', help=f'Run {text} instead of [tests].',
+        set_group.add_argument(f'--{test_set}', help=f'Run {text} instead of [tests]; with -i, write it in [tests].',
                                dest='test_set', action='store_const', const=test_set)
     parser.add_argument('--submit',  # benchmark mode: one SLURM job per node count
                         help='Write and sbatch one job per [benchmark] node count of the selected workflows, then exit.',

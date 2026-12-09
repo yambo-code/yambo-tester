@@ -1,6 +1,7 @@
 # Copyright (c) 2025 Nicola Spallanzani
 # Licensed under the MIT License. See LICENSE file for details.
 
+import json
 import shutil
 import string
 import tomllib
@@ -11,6 +12,7 @@ import importlib.resources
 from datetime import datetime
 from .versioning import resolve_yambo_version
 from .variants import load_variant  # --variant check
+from .selection import workflow_set_tests
 
 # Default parameters
 PARAMETERS = {
@@ -212,6 +214,24 @@ def resolve_runtime_yambo_version(parameters, detected_info=None, logger=None):
     return parameters
 
 
+
+def set_tests_table(template, tests, test_set):
+    """
+    Return the config.toml ``template`` text with the entries of its ``[tests]`` table
+    (the last table of the template) replaced by ``tests`` ({system: [types]}), and its
+    first comment line naming ``test_set``. Used by ``-i --medium`` and ``-i --large``.
+    """
+    head, sep, table = template.partition("\n[tests]\n")
+    if not sep:
+        raise ValueError("The config.toml template has no [tests] table.")
+    comments = [line for line in table.splitlines() if line.startswith("#")]
+    if comments:
+        comments[0] = comments[0].replace(
+            "The small test set", f"The {test_set} test set and the smaller ones", 1)
+    entries = [f"{system} = {json.dumps(types)}" for system, types in tests.items()]
+    return head + sep + "\n".join(comments + entries) + "\n"
+
+
 def check_parameters(parameters, executables=None, logger=None):
     """
     Check parameters one by one and report it in the main logger.
@@ -237,8 +257,14 @@ def check_parameters(parameters, executables=None, logger=None):
             logger.error('File config.toml already exists!')
         else:
             config_default = importlib.resources.files("yambo_tester.data") / "config.toml"
-            shutil.copyfile(config_default, 'config.toml')
-            logger.info("Copied the config.toml template.")
+            test_set = parameters.get('test_set') or 'small'
+            if test_set == 'small':  # the template's [tests] is already the small set
+                shutil.copyfile(config_default, 'config.toml')
+            else:  # -i --medium / -i --large: write that set in [tests]
+                tests = workflow_set_tests(parameters['tests_dir'], test_set)
+                Path('config.toml').write_text(
+                    set_tests_table(config_default.read_text(), tests, test_set))
+            logger.info(f"Copied the config.toml template ([tests]: the {test_set} test set).")
 
     else:
         # Check directories

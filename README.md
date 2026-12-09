@@ -64,6 +64,11 @@ You can generate a template configuration file (`config.toml`) using:
 yambo-tester -i
 ```
 
+Its `[tests]` table is the small test set. `yambo-tester -i --medium` or
+`yambo-tester -i --large` writes that set (with the smaller ones) in `[tests]`
+instead, so it can be edited before the run; `-i --small` is the same as `-i`.
+With `-i` nothing is run, and an existing `config.toml` is not overwritten.
+
 To run only workflow steps for one or more Yambo runlevels, use the repeatable
 `--runlevel` option:
 
@@ -220,7 +225,8 @@ set = "small"  # "small", "medium" or "large"
 
 - The options are mutually exclusive and replace the `[tests]` table of
   `config.toml`; without them `[tests]` is used. The packaged `[tests]` table
-  is the small set.
+  is the small set. With `-i` they choose the set written in the new
+  `config.toml` instead (see [Usage](#usage)).
 - Required workflows (`requires`, e.g. `<system>/DFT`) are added
   automatically, so they normally carry no `set`.
 - Workflows that do not support the detected Yambo major version

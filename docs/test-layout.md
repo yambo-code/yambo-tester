@@ -179,7 +179,9 @@ ones (`workflow_set_tests()` in `src/yambo_tester/selection.py`), keeping
 only the workflows that support the detected Yambo major version. Required
 workflows are added by `requires` and carry no `set`; a standalone DFT
 workflow (Iron_With-SOC/DFT) has its own. A workflow without
-`set` is not stable. The packaged `[tests]` table is the small set.
+`set` is not stable. The packaged `[tests]` table is the small set;
+`-i --medium` and `-i --large` write the template with that set in `[tests]`
+(`set_tests_table()` in `src/yambo_tester/config.py`, every Yambo version).
 
 Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
 

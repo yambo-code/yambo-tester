@@ -85,3 +85,12 @@ Al_bulk/ELPH is set aside (its HDF5 SAVE rebuild is on hold, see
 `qe-hdf5-dft_progress.md`): its `set = "small"` key was removed, so it is not stable and
 runs only when listed in `[tests]` by hand. The packaged default `[tests]` table
 (`config.py`, `data/config.toml`) follows the small set and drops it too.
+
+## 2026-12-09 — `-i` with a test set
+
+`-i --medium` and `-i --large` write the config.toml template with that set (and the
+smaller ones) in `[tests]`; `-i` and `-i --small` copy the template as before (small
+set). The set flags used to be ignored with `-i`. The workflows are not filtered by Yambo
+version (none is detected at `-i`); at run time the usual `supported` check applies.
+`set_tests_table()` in `config.py`; test `test_init_writes_the_requested_test_set`;
+README (Usage, Test Sets) and `docs/test-layout.md` updated.

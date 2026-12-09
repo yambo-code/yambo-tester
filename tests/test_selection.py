@@ -1,4 +1,6 @@
+import importlib.resources
 import sys
+import tomllib
 
 import pytest
 
@@ -144,3 +146,28 @@ def test_list_sets_prints_each_set(set_tests_dir, tmp_path, monkeypatch, capsys)
     assert capsys.readouterr().out.splitlines() == [
         "small:", "  A/GW", "  A/RT", "medium:", "  B/OPTICS", "large:", "  C/GW",
     ]
+
+
+@pytest.mark.parametrize("flags, expected", [
+    ([], {"A": ["GW", "RT"]}),
+    (["--small"], {"A": ["GW", "RT"]}),
+    (["--medium"], {"A": ["GW", "RT"], "B": ["OPTICS"]}),
+    (["--large"], {"A": ["GW", "RT"], "B": ["OPTICS"], "C": ["GW"]}),
+])
+def test_init_writes_the_requested_test_set(set_tests_dir, tmp_path, monkeypatch, flags, expected):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    monkeypatch.chdir(run_dir)
+    monkeypatch.setattr(sys, "argv", ["yambo-tester", "-i", "--tests", str(set_tests_dir), *flags])
+
+    main()
+
+    with (run_dir / "config.toml").open("rb") as f:
+        config = tomllib.load(f)
+    if flags in ([], ["--small"]):  # unchanged behavior: the packaged template, small set of the package
+        template = importlib.resources.files("yambo_tester.data") / "config.toml"
+        assert (run_dir / "config.toml").read_text() == template.read_text()
+    else:
+        assert config["tests"] == expected
+        assert f"# The {flags[0][2:]} test set" in (run_dir / "config.toml").read_text()
+        assert "parameters" in config and "executables" in config  # rest of the template kept
