@@ -185,8 +185,8 @@ Sets at their introduction (2026-12-02, times at 1x1 with Yambo 5.3.0):
 
 - small (~4.5 min serial): AlAs/GW, Al_bulk/ELPH, Al_bulk/GW-OPTICS,
   H2/OPTICS, H2/RT, H2/SC, He/GW, PA_chain/GW, PA_chain/GW-OPTICS, hBN/GW.
-- medium (+~17 min): Al111/WORKFLOW, Al_bulk/GW, C6H3Cl3/GW-OPTICS, CH4 (five
-  variants), H_chain/2.05, H_chain/2.5, Iron_With-SOC/DFT, SiH4/WORKFLOW,
+- medium (+~17 min): Al111/OPTICS, Al_bulk/GW, C6H3Cl3/GW-OPTICS, CH4 (five
+  variants), H_chain/2.05, H_chain/2.5, Iron_With-SOC/DFT, SiH4/OPTICS,
   hBN/GW-OPTICS (Si_bulk/DFT was here until it became the DFT of Si_bulk/GW,
   2026-12-03).
 - large (+~30 min): Iron_Without-SOC/GW, Nickel/GW, Si_bulk/GW, hBN_2D/GW.
@@ -232,7 +232,7 @@ dependencies = []
 - `--download_only` skips workflows with `requires`.
 
 Currently AlAs, Al_bulk, He, hBN, hBN_2D, Iron_Without-SOC, Nickel and
-PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `WORKFLOW` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`; Si_bulk `GW` and Al_bulk and PA_chain `GW-OPTICS` require `DFT`.
+PA_chain `GW`, H2 `OPTICS`, `RT` and `SC`, and C6H3Cl3 `GW-OPTICS`, require `DFT`; H_chain `2.05` and `2.5` require `DFT-2.05` and `DFT-2.5`; Al111 and SiH4 `OPTICS` require `DFT`; each CH4 variant requires its `DFT-<variant>`; hBN `GW-OPTICS` requires `DFT-GW-OPTICS`; Si_bulk `GW` and Al_bulk and PA_chain `GW-OPTICS` require `DFT`.
 Al_bulk/ELPH keeps its own SAVE tarball (it also needs the `ndb.elph_gkkp` phonon databases).
 
 The procedure for importing a legacy system as a `DFT` workflow plus

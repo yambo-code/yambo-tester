@@ -1,5 +1,5 @@
-# Al(111) slab (legacy yambo-tests Al111, a system folder without workflows: WORKFLOW is a
-# placeholder name). RPA (Hartree kernel) EELS at finite q (q2), RPA eps with a Drude term at q1, and
+# Al(111) slab (legacy yambo-tests Al111, a system folder without workflows; formerly the placeholder
+# Al111/WORKFLOW). RPA (Hartree kernel) EELS at finite q (q2), RPA eps with a Drude term at q1, and
 # HF + V_xc for k 1, bands 10-17.
 # Y5 references: the legacy ones (Yambo 5.3.0 reproduces the spectra and o-04_HF.hf); the HF database
 # dump was regenerated. Y6 references from Yambo 6.0.0 r23880 (develop variant), inputs ported to

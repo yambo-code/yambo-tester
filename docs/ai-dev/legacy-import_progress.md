@@ -216,3 +216,10 @@ keys; they now use `rt`/`rt_pp` and `sc`/`sc_pp`. ADDING_TESTS.md, README.md,
 docs/test-layout.md, the packaged `config.toml` comments and `workflow_keywords.toml`
 follow the convention. Check with Yambo 5.3.0 1x1: H2/RT 117, H2/SC 22, Al_bulk/ELPH 14
 passed (ELPH had all steps skipped before, since `elph` was not registered).
+
+## Rename of the placeholder workflows (2026-12-09)
+
+Al111/WORKFLOW and SiH4/WORKFLOW were renamed to Al111/OPTICS and SiH4/OPTICS (both
+are optics workflows). Earlier entries in this file and in the other `docs/ai-dev`
+files keep the old name as history; `docs/test-layout.md`, `ADDING_TESTS.md` and the
+two `tests.toml` headers use the new one.

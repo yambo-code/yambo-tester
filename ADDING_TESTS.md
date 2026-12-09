@@ -364,7 +364,8 @@ Port the behaviour, not the legacy scripts.
 - Names that depend on the legacy layout:
   - a legacy system folder that is itself a workflow (it has `INPUTS/`
     directly) becomes `<system>/DFT` plus `<system>/WORKFLOW`, a placeholder
-    name to be replaced by a descriptive one;
+    name to be replaced by a descriptive one (Al111 and SiH4 became
+    `OPTICS`);
   - a legacy workflow with its own DFT folder (e.g.
     `Black-Phosphorus/RT/DFT`) becomes `<system>/DFT-<workflow>` plus
     `<system>/<workflow>` with `requires = "DFT-<workflow>"`. Several

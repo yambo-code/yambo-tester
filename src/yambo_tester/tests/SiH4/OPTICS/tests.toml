@@ -1,5 +1,5 @@
-# SiH4 molecule (0D) in a 35 bohr box (legacy yambo-tests SiH4, a system folder without workflows:
-# WORKFLOW is a placeholder name). IP optics with G-space (v) and R-space (x) dipoles, TDDFT-ALDA in
+# SiH4 molecule (0D) in a 35 bohr box (legacy yambo-tests SiH4, a system folder without workflows;
+# formerly the placeholder SiH4/WORKFLOW). IP optics with G-space (v) and R-space (x) dipoles, TDDFT-ALDA in
 # r-space through the BSE solver (resonant and coupling), static W, and BSE with the SEX kernel
 # (resonant and coupling).
 # Y5 references: the legacy ones, which Yambo 5.3.0 reproduces (spectra, BSE included); the em1s dumps
