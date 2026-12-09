@@ -1,4 +1,5 @@
-# H chain (1D), H-H spacing variant 2.5: optical absorption with the legacy yambo-tests H_chain/2.5
+# H chain (1D), H-H spacing variant 2.5 (workflow formerly named H_chain/2.5): optical absorption
+# with the legacy yambo-tests H_chain/2.5
 # inputs: TDDFT-ALDA in r-space through the BSE solver (causal, 3.5 eV scissor), BSE with the SEX
 # kernel with and without RIM, and TDDFT-LRC (alpha = -8) through the Dyson equation.
 # Y5 references from Yambo 5.3.0 (1 MPI task, 1 thread). Legacy references kept where 5.3.0 passes

@@ -223,3 +223,10 @@ Al111/WORKFLOW and SiH4/WORKFLOW were renamed to Al111/OPTICS and SiH4/OPTICS (b
 are optics workflows). Earlier entries in this file and in the other `docs/ai-dev`
 files keep the old name as history; `docs/test-layout.md`, `ADDING_TESTS.md` and the
 two `tests.toml` headers use the new one.
+
+## Rename of the H_chain workflows (2026-12-09)
+
+H_chain/2.05 and H_chain/2.5 were renamed to H_chain/OPTICS-2.05 and H_chain/OPTICS-2.5.
+Their DFT workflows keep the names DFT-2.05 and DFT-2.5 (`requires` unchanged); the
+tarballs belong to the DFT workflows and are not affected. Earlier entries keep the old
+names as history.
