@@ -111,3 +111,25 @@ two highest bands (6.6, 7.4 meV), within 0.9 meV for PA_chain. The `01_init` inp
 - Yambo 5.3.0, 1x1 (`gwoptics_verify_y5`): Al_bulk DFT 9, GW 19, GW-OPTICS 25, ELPH 14;
   PA_chain DFT 9, GW 19, GW-OPTICS 88 passed. The `Al_bulk_GW-OPTICS` and `PA_chain_GW-OPTICS`
   tarballs are no longer used.
+
+## 2026-12-03 — Al_bulk/ELPH SAVE rebuild attempt (on hold)
+
+Recipe: the legacy inputs in `Al_bulk/ELPH/DFTP` (scf 8x8x8 shifted; `ph.x`
+`electron_phonon='dvscf'` on the 8 IBZ q of 4x4x4; nscf 4x4x4, 20 bands; `ph.x`
+`electron_phonon='yambo'`) run with the HDF5 QE 7.5, then the sequence of the legacy
+`Si_bulk/RT/DFT/generate_GKKP_DBs/generate_DBs.sh`: `p2y`, `yambo_ph` setup, `ypp_ph` with
+`gkkp` and `DBsPATH= "."` (the `s.dbph_*` files must sit next to `SAVE`: an absolute
+`DBsPATH` finds nothing). Files in `<WORK>/QE_hdf5/Al_bulk_ELPH` (`run/`, `yambo/`,
+`Al_bulk_ELPH.tar.gz`).
+
+- `ndb.elph_gkkp` matches the legacy one: same layout (3 modes, 8 q not expanded, 64 k, 20
+  bands), phonon frequencies within 0.03 cm-1, sum |g|^2 per k within 2e-4, E(k+q) within
+  0.006 meV for every q except Gamma.
+- At q = Gamma the new E(k+q) is 20-70 meV away from the nscf eigenvalues (band 1 excepted); in
+  the legacy database it equals them. The legacy `ns.db1` is itself ~6 meV off its own gkkp
+  energies.
+- ELPH test (Yambo 5.3.0): 10 passed, 4 failed (`02_QP`, `05_QP` `.qp` and `ndb.QP`); most E-Eo
+  within ~1 meV, Gamma band 5 -4.7 -> -39.5 meV, a few states near E_F 5-12 meV; QP_Z unstable.
+
+On hold: the user is asking a colleague whether the q = Gamma E(k+q) of `ph.x` 7.5 is expected.
+The legacy `Al_bulk_ELPH.tar.gz` stays in use.
