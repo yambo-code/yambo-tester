@@ -105,23 +105,17 @@ The resolved major version is written to `results.toml`, and validation uses it
 to apply version-specific metadata.
 
 Workflow files own supported-version and tarball-source metadata. DFT
-runlevel workflows use the Yambo 6 database tarball repository for both Yambo 5
-and Yambo 6 execution:
+workflow tarballs are release assets of the `yambo-code/yambo-tester-databases`
+GitHub repository, used for both Yambo 5 and Yambo 6 execution; their
+`tarball_url` is the download path of the release (the file name is appended at
+run time):
 
 ```toml
 sha256 = "..."
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]
-```
-
-Tarballs added or rebuilt since December 2026 are release assets of the
-`yambo-code/yambo-tester-databases` GitHub repository; their `tarball_url` is
-the download path of the release (the file name is appended at run time):
-
-```toml
-tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 ```
 
 Non-DFT Yambo 5-only workflows use the legacy test repository:

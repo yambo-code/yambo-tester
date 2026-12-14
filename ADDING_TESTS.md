@@ -169,7 +169,7 @@ top-level `[versions."<major>"]` table:
 
 ```toml
 sha256 = "0123456789abcdef..."
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]
@@ -196,7 +196,9 @@ gh release create db-2027.01 --repo yambo-code/yambo-tester-databases \
     --title "Test databases 2027.01" --notes "..." <System>_<Type>.tar.gz
 ```
 
-Older tarballs are still served from `https://media.yambo-code.eu/robots/databases/`.
+Release `db-2026.12` holds the tarballs of every DFT workflow. Only legacy
+Yambo 5 tarballs not yet migrated (e.g. `Al_bulk/ELPH`) are still served from
+`https://media.yambo-code.eu/robots/databases/tests`.
 
 At runtime, tarball URLs are resolved from CLI `--download_link`, then
 `download_link` in `config.toml`, then the workflow metadata after applying the
@@ -210,7 +212,7 @@ workflow metadata, followed by one table per run step.
 
 ```toml
 sha256 = "0123456789abcdef..."
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 set = "medium"  # test set; leave it out while the workflow is not stable
 
 [yambo_versions]

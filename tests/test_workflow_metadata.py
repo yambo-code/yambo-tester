@@ -57,6 +57,8 @@ def test_imported_workflows_declare_version_support_and_tarball_url():
         if is_dft_workflow(path) or is_dft_source(config["tarball_url"]):
             assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
             assert is_dft_source(config["tarball_url"]), path
+            if is_dft_workflow(path):  # every DFT tarball is a databases release asset
+                assert config["tarball_url"].startswith(RELEASE_URL_PREFIX), path
         else:
             assert config["yambo_versions"]["supported"] == ["5"], path
             assert config["tarball_url"] == TESTS_URL, path
