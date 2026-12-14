@@ -8,7 +8,7 @@
 # and 6.0 order the G-vectors differently inside shells of equal |G|). WF and KB stay per version.
 
 sha256 = "dcc75499a17cb1fadc779233e0adf7445677bce6d6280119b71ea2c589c57624"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

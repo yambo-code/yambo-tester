@@ -7,7 +7,7 @@
 # 3e-7 relative); the umklapp G indexes differ (a2y G-vector ordering). WF and KB stay per version.
 
 sha256 = "028bb08b5b69b896dba3845328c5d782a8d5d5d17569337944f452ca4dbd30f4"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

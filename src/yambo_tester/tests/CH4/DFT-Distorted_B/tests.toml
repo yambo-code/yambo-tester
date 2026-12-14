@@ -8,7 +8,7 @@
 # eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
 
 sha256 = "594cd3037d94cc534a871784f65fe84ba6460f4a0a80d5dadc14622f7a496128"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

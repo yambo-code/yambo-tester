@@ -7,7 +7,7 @@
 # 4e-7 relative); the umklapp G indexes of Qindx/Sindx differ (122 vs 123): a2y 5.3 and 6.0 order the G-vectors differently inside shells of equal |G|. WF and KB references stay per version.
 
 sha256 = "c44c1c7d0c58616dfca9b9dac82c473bfefa62d055245d1a1aca51d20ee46758"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

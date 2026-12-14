@@ -10,7 +10,7 @@
 # a2y 5.3 and 6.0 order the G-vectors differently inside shells of equal |G|.
 
 sha256 = "9365dc71175b4aa4207306148b84892e32e3e39f67739cb6694c20d8b4f9a249"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

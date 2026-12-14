@@ -11,6 +11,12 @@ from yambo_tester.versioning import WORKFLOW_METADATA_KEYS
 
 DFT_URL = "https://media.yambo-code.eu/robots/databases/y6"
 TESTS_URL = "https://media.yambo-code.eu/robots/databases/tests"
+RELEASE_URL_PREFIX = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-"
+
+
+def is_dft_source(url):
+    """Yambo 6 database repository or a release of the yambo-tester-databases GitHub repository."""
+    return url == DFT_URL or url.startswith(RELEASE_URL_PREFIX)
 
 
 def workflow_files():
@@ -46,10 +52,11 @@ def test_imported_workflows_declare_version_support_and_tarball_url():
             continue
 
         # DFT workflows and workflows written for Yambo 6 (e.g. Si_bulk/GW, hBN_2D/GW) run on both
-        # majors from the Yambo 6 repository; legacy imported workflows are Yambo 5 only.
-        if is_dft_workflow(path) or config["tarball_url"] == DFT_URL:
+        # majors from the Yambo 6 repository or a databases release; legacy imported workflows are
+        # Yambo 5 only.
+        if is_dft_workflow(path) or is_dft_source(config["tarball_url"]):
             assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
-            assert config["tarball_url"] == DFT_URL, path
+            assert is_dft_source(config["tarball_url"]), path
         else:
             assert config["yambo_versions"]["supported"] == ["5"], path
             assert config["tarball_url"] == TESTS_URL, path
@@ -144,7 +151,7 @@ def test_dft_workflows_use_yambo6_tarballs_and_yambo5_step_overlays():
             continue
         config = load_workflow_file(path)
 
-        assert config.get("versions", {}).get("5", {}).get("tarball_url", DFT_URL) == DFT_URL, path
+        assert is_dft_source(config.get("versions", {}).get("5", {}).get("tarball_url", DFT_URL)), path
         for step_name, step in config.items():
             if step_name in WORKFLOW_METADATA_KEYS:
                 continue

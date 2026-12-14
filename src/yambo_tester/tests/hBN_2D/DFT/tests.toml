@@ -7,7 +7,7 @@
 # eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
 # The ONCV pseudopotentials are now kept here (pseudo_dir = './').
 sha256 = "0fb41d50617fa8957efb77492d2380de60efd936857da3bf4f2d10bb451fe87b"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

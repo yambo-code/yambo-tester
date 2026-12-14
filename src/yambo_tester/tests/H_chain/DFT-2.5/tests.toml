@@ -7,7 +7,7 @@
 # 4e-7 relative); same k/q and symmetry indexes. WF and KB references stay per version.
 
 sha256 = "68b016770302fcf8641154d35dccf2ab153dc70fe3878be6e4b71160f66016ee"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

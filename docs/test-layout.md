@@ -116,6 +116,14 @@ tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
 supported = ["5", "6"]
 ```
 
+Tarballs added or rebuilt since December 2026 are release assets of the
+`yambo-code/yambo-tester-databases` GitHub repository; their `tarball_url` is
+the download path of the release (the file name is appended at run time):
+
+```toml
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
+```
+
 Non-DFT Yambo 5-only workflows use the legacy test repository:
 
 ```toml

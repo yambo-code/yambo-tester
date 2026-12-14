@@ -5,7 +5,7 @@
 # points, eigenvalues within 3e-5 eV. The p2y and init references are the ones of that tarball,
 # except ns.wf_fragments_1_1 (Y5, Y6): wavefunction phases are arbitrary, regenerated.
 sha256 = "23641b88e01393366abd707c6d9c4787fc05d14eecb212a53dbf7f9bac80f69b"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

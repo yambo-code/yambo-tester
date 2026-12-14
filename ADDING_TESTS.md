@@ -178,6 +178,26 @@ supported = ["5", "6"]
 tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
 ```
 
+New tarballs are published as assets of a release of the public
+`yambo-code/yambo-tester-databases` GitHub repository, and `tarball_url` is the
+download path of that release:
+
+```toml
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/<tag>"
+```
+
+`yambo-tester` downloads `<tarball_url>/<System>_<Type>.tar.gz`. Never replace
+an asset of an existing release with different content: publish a new release
+(tags `db-<YYYY.MM>`, e.g. `db-2026.12`) and update `tarball_url` and `sha256`
+only in the workflows that changed. For example:
+
+```bash
+gh release create db-2027.01 --repo yambo-code/yambo-tester-databases \
+    --title "Test databases 2027.01" --notes "..." <System>_<Type>.tar.gz
+```
+
+Older tarballs are still served from `https://media.yambo-code.eu/robots/databases/`.
+
 At runtime, tarball URLs are resolved from CLI `--download_link`, then
 `download_link` in `config.toml`, then the workflow metadata after applying the
 selected Yambo-version overlay. Workflows that do not support the selected
@@ -412,10 +432,10 @@ a `scf.files` file):
 
 Then pack the WFK as described in
 [Conversion-Workflow Tarball](#conversion-workflow-tarball), put it in the
-cache directory, and write its `sha256` and
-`tarball_url = "https://media.yambo-code.eu/robots/databases/y6"` in
-`tests.toml`. Uploading the tarball to
-`https://media.yambo-code.eu/robots/databases/y6` is a manual step.
+cache directory, and write its `sha256` and `tarball_url` in `tests.toml`.
+Publishing the tarball as a release asset of `yambo-code/yambo-tester-databases`
+(see [Conversion-Workflow Tarball](#conversion-workflow-tarball)) is a manual
+step.
 
 ### Order Of Work And Reference Policy
 
