@@ -1,0 +1,515 @@
+     __      __   ______   __       __  _______    ______                 
+    |  \    /  \ /      \ |  \     /  \|       \  /      \                
+     \$$\  /  $$|  $$$$$$\| $$\   /  $$| $$$$$$$\|  $$$$$$\               
+      \$$\/  $$ | $$__| $$| $$$\ /  $$$| $$__/ $$| $$  | $$               
+       \$$  $$  | $$    $$| $$$$\  $$$$| $$    $$| $$  | $$               
+        \$$$$   | $$$$$$$$| $$\$$ $$ $$| $$$$$$$\| $$  | $$               
+        | $$    | $$  | $$| $$ \$$$| $$| $$__/ $$| $$__/ $$               
+        | $$    | $$  | $$| $$  \$ | $$| $$    $$ \$$    $$               
+         \$$     \$$   \$$ \$$      \$$ \$$$$$$$   \$$$$$$                
+                                                                          
+    Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea             
+                           Branch is                                      
+            MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                        
+                   http://www.yambo-code.eu                               
+ 
+ 12/02/2026 at 18:34 yambo @ corvina
+ ==================================================
+
+ Cores               :  1
+ Threads per core    :  1
+ Threads total       :  1
+ Nodes Computing     :  1
+ Nodes IO            :  1
+
+ Fragmented WFs      : yes
+ CORE databases      : .
+ Additional I/O      : .
+ Communications      : 04_LRC
+ Input file          : 04_LRC/04_LRC
+ Report file         : 04_LRC/r-04_LRC_optics_chi_tddft
+ Verbose log/report  : no
+ Log files           : 04_LRC/LOG
+
+ Job   string        : 04_LRC
+
+ Precision           : SINGLE
+  
+ [RD./SAVE//ns.db1]--------------------------------------------------------------
+  Bands                                            :  20
+  K-points                                         :   41
+  G-vectors                                        :   50689 [RL space]
+  Components                                       :   6419 [wavefunctions]
+  Symmetries                                       :  16 [spatial]
+  Spinor components                                :  1
+  Spin polarizations                               :  1
+  Temperature                                      :  0.000000 [eV]
+  Electrons                                        :  2.000000
+  WF G-vectors                                     :   8723
+  Max atoms/species                                :  2
+  No. of atom species                              :  1
+  Exact exchange fraction in XC                    :  0.000000
+  Exact exchange screening in XC                   :  0.000000
+  Magnetic symmetries                              : no
+ - S/N 002263 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ [02] CORE Variables Setup
+ =========================
+
+
+  [02.01] Unit cells
+  ==================
+
+  Cell kind             :  Unknown
+  Atoms in the cell     :  H
+  number of H  atoms    :  2
+
+  List of atomic masses
+  Mass of H     :  1.007940
+
+  List of atomic coordinates    : [cc]
+  H1       :   1.02500  12.50000  12.50000  order 1
+  H2       :   3.02500  12.50000  12.50000  order 2
+
+  Alat factors          :   4.05000  25.00000  25.00000 [a.u.]
+  Direct lattice volume :   2531.25    [a.u.]
+  Direct lattice vectors:  A[ 1 ]  A[ 2 ]  A[ 3 ]
+   A[ 1 ]:  1.000000  0.000000  0.000000  [iru]
+   A[ 2 ]:  0.000000  1.000000  0.000000  [iru]
+   A[ 3 ]:  0.000000  0.000000  1.000000  [iru]
+
+  Recip. lattice volume :  0.097995 [a.u.]
+  Recip. lattice vectors:  B[ 1 ]  B[ 2 ]  B[ 3 ]
+   B[ 1 ]:  1.000000  0.000000  0.000000  [iku]
+   B[ 2 ]:  0.000000  1.000000  0.000000  [iku]
+   B[ 3 ]:  0.000000  0.000000  1.000000  [iku]
+   
+
+  [02.02] Symmetries
+  ==================
+
+  Inversion symmetry    : yes
+  Spatial inversion     : yes
+  Inversion index       :  2
+  K-space Time-reversal : no
+  Magnetic symmetries   : no
+  Group table correct   : yes
+  Symmetries units      :  [cc]
+
+   [S  1]:  1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  2]: -1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  3]: -1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  4]:  1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  5]:  1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  6]: -1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  7]: -1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  8]:  1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  9]:  1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S 10]: -1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+   [S 11]: -1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+   [S 12]:  1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S 13]:  1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+   [S 14]: -1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S 15]: -1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S 16]:  1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+
+  [02.03] Reciprocal space
+  ========================
+
+  nG shells         :  2878
+  nG charge         :   50689
+  nG WFs            :   8723
+  nC WFs            :   6419
+  G-vecs. in first 80 shells:  [ Number ]
+     1    5    9   13   21   25   29   37   45
+    49   57   61   69   81   89   97  101  109
+   113  121  123  131  139  147  155  163  179
+   187  195  203  219  223  235  251  259  267
+    275   291   299   307   323   331   355   359   375
+    391   407   415   423   427   443   451   459   467
+    483   499   515   523   527   535   551   567   575
+    599   607   615   631   647   663   671   675   691
+    703   711   719   751   759   767   783   791
+  ...
+  Shell energy in first 80 shells:  [ mHa ]
+     0.0000   31.5827   63.1655  126.3310  157.9137  252.6619  284.2447  315.8275  410.5757
+    505.324      536.907      568.490      631.655      789.569      821.151      915.900      1010.65      1073.81   
+    1136.98      1168.56      1203.43      1235.01      1263.31      1266.59      1294.89      1329.76      1361.34   
+    1421.22      1456.09      1487.67      1519.25      1547.55      1579.14      1614.00      1642.30      1673.89   
+    1708.75      1740.33      1771.92      1831.80      1835.08      1926.55      1993.00      2021.30      2024.58   
+    2052.88      2119.33      2147.63      2214.07      2273.96      2277.24      2305.54      2337.12      2340.41   
+    2371.99      2466.74      2498.32      2526.62      2558.20      2589.79      2624.65      2684.53      2750.98   
+    2782.56      2810.86      2842.45      2845.73      2877.31      3035.23      3063.53      3095.11      3129.97   
+    3158.27      3189.86      3224.72      3256.31      3284.61      3347.77      3351.05      3442.52   
+  ...
+
+  [02.04] K-grid lattice
+  ======================
+
+  Compatible Grid is   : 1D
+  Base K vectors       :  K_min[ 1 ]  K_min[ 2 ]  K_min[ 3 ]
+  K_min[ 1 ] : -0.012500  0.000000  0.000000 [rlu]
+  Grid dimensions      :   80
+  K lattice UC volume  :  0.001225 [a.u.]
+
+  [02.05] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Bosonic    Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Finite Temperature mode                       : no
+  [X] El. density                                   :  0.53320E+22 [cm-3]
+  [X] Fermi Level                                   : -4.716593 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min                           :  0.267119 [eV]
+  [X] Valence Band Max                              :  0.000000 [eV]
+  [X] Filled Bands                                  :  1
+  [X] Empty Bands                                   :   2  20
+  [X] Direct Gap                                    :  0.267119 [eV]
+  [X] Direct Gap localized at k                     :   41
+  [X] Indirect Gap                                  :  0.267119 [eV]
+  [X] Indirect Gap between kpts                     :   41   41
+  [X] Last valence band width                       :  7.960161 [eV]
+  [X] 1st conduction band width                     :  7.282849 [eV]
+   
+   
+
+ [03] Transferred momenta grid and indexing
+ ==========================================
+
+ [RD./SAVE//ndb.kindx]-----------------------------------------------------------
+  Fragmentation                                    : no
+  Polarization last K ( bz)                        :   80
+  Polarization last K (ibz)                        :   41
+  QP states                                        :    1   41
+  X grid is uniform                                : yes
+  Grids (string)                                   :  X B S
+  Grids (int-vector)                               :  1  1  0  1
+ - S/N 002263 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ IBZ Q-points                                      :   41
+ BZ  Q-points                                      :   80
+
+ K/Q-points units:
+ rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [ 1]         [rlu]:  0.000000  0.000000  0.000000
+ Q [ 2]         [rlu]:  0.012500  0.000000  0.000000
+ Q [ 3]         [rlu]:  0.025000  0.000000  0.000000
+ Q [ 4]         [rlu]:  0.037500  0.000000  0.000000
+ Q [ 5]         [rlu]:  0.050000  0.000000  0.000000
+ Q [ 6]         [rlu]:  0.062500  0.000000  0.000000
+ Q [ 7]         [rlu]:  0.075000  0.000000  0.000000
+ Q [ 8]         [rlu]:  0.087500  0.000000  0.000000
+ Q [ 9]         [rlu]:  0.100000  0.000000  0.000000
+ Q [10]         [rlu]:  0.112500  0.000000  0.000000
+ Q [11]         [rlu]:  0.125000  0.000000  0.000000
+ Q [12]         [rlu]:  0.137500  0.000000  0.000000
+ Q [13]         [rlu]:  0.150000  0.000000  0.000000
+ Q [14]         [rlu]:  0.162500  0.000000  0.000000
+ Q [15]         [rlu]:  0.175000  0.000000  0.000000
+ Q [16]         [rlu]:  0.187500  0.000000  0.000000
+ Q [17]         [rlu]:  0.200000  0.000000  0.000000
+ Q [18]         [rlu]:  0.212500  0.000000  0.000000
+ Q [19]         [rlu]:  0.225000  0.000000  0.000000
+ Q [20]         [rlu]:  0.237500  0.000000  0.000000
+ Q [21]         [rlu]:  0.250000  0.000000  0.000000
+ Q [22]         [rlu]:  0.262500  0.000000  0.000000
+ Q [23]         [rlu]:  0.275000  0.000000  0.000000
+ Q [24]         [rlu]:  0.287500  0.000000  0.000000
+ Q [25]         [rlu]:  0.300000  0.000000  0.000000
+ Q [26]         [rlu]:  0.312500  0.000000  0.000000
+ Q [27]         [rlu]:  0.325000  0.000000  0.000000
+ Q [28]         [rlu]:  0.337500  0.000000  0.000000
+ Q [29]         [rlu]:  0.350000  0.000000  0.000000
+ Q [30]         [rlu]:  0.362500  0.000000  0.000000
+ Q [31]         [rlu]:  0.375000  0.000000  0.000000
+ Q [32]         [rlu]:  0.387500  0.000000  0.000000
+ Q [33]         [rlu]:  0.400000  0.000000  0.000000
+ Q [34]         [rlu]:  0.412500  0.000000  0.000000
+ Q [35]         [rlu]:  0.425000  0.000000  0.000000
+ Q [36]         [rlu]:  0.437500  0.000000  0.000000
+ Q [37]         [rlu]:  0.450000  0.000000  0.000000
+ Q [38]         [rlu]:  0.462500  0.000000  0.000000
+ Q [39]         [rlu]:  0.475000  0.000000  0.000000
+ Q [40]         [rlu]:  0.487500  0.000000  0.000000
+ Q [41]         [rlu]:  0.500000  0.000000  0.000000
+
+ [WARNING] [Xd] User bands 1-2 break level degeneracy
+
+ [WARNING] [Xd] Bands redefined to be 1-4
+
+ [04] External/Internal QP corrections
+ =====================================
+
+ [QP_apply] Action to be applied: USER defined scissor
+
+  [04.01]  QP corrections report
+  ==============================
+
+  [X+QP] === General ===
+  [X+QP] Electronic Temperature                     :  0.000000  0.000000 [eV K]
+  [X+QP] Bosonic    Temperature                     :  0.000000  0.000000 [eV K]
+  [X+QP] Finite Temperature mode                    : no
+  [X+QP] El. density                                :  0.53320E+22 [cm-3]
+  [X+QP] Fermi Level                                :  0.000000 [eV]
+
+  [X+QP] === Gaps and Widths ===
+  [X+QP] Conduction Band Min                        :  3.767119 [eV]
+  [X+QP] Valence Band Max                           :  0.000000 [eV]
+  [X+QP] Filled Bands                               :  1
+  [X+QP] Empty Bands                                :   2  20
+  [X+QP] Direct Gap                                 :  3.767119 [eV]
+  [X+QP] Direct Gap localized at k                  :   41
+  [X+QP] Indirect Gap                               :  3.767119 [eV]
+  [X+QP] Indirect Gap between kpts                  :   41   41
+  [X+QP] Last valence band width                    :  7.960161 [eV]
+  [X+QP] 1st conduction band width                  :  7.282850 [eV]
+   
+   
+  [coarse-grid] Minimum Bare Gap        [ev]:  0.267119
+  [coarse-grid] Minimum Gap Correction  [ev]:  3.500000
+   
+  Eqp @ K [ 1]
+  -7.960161  8.102848  8.102848  8.162252  9.064576  9.110305  9.484409  9.484409
+  Eqp @ K [ 2]
+  -7.954995  8.107978  8.107978  8.167372  9.069694  9.115424  9.489529  9.489529
+  Eqp @ K [ 3]
+  -7.939806  8.123324  8.123324  8.182716  9.085044  9.130769  9.504879  9.504879
+  Eqp @ K [ 4]
+  -7.914494  8.148901  8.148901  8.208293  9.110628  9.156340  9.530459  9.530459
+  Eqp @ K [ 5]
+  -7.879042  8.184711  8.184711  8.244102  9.146444  9.192142  9.566275  9.566275
+  Eqp @ K [ 6]
+  -7.833422  8.230758  8.230758  8.290140  9.192494  9.238174  9.612325  9.612325
+  Eqp @ K [ 7]
+  -7.777619  8.287045  8.287045  8.346413  9.248778  9.294438  9.668610  9.668610
+  Eqp @ K [ 8]
+  -7.711727  8.353559  8.353559  8.412913  9.315295  9.360931  9.735126  9.735126
+  Eqp @ K [ 9]
+  -7.635705  8.430300  8.430300  8.489645  9.392046  9.437651  9.811874  9.811874
+  Eqp @ K [10]
+  -7.549520  8.517281  8.517281  8.576609  9.479030  9.524601  9.898857  9.898857
+  Eqp @ K [11]
+  -7.453173  8.614499  8.614499  8.673804  9.576246  9.621783  9.996076  9.996076
+  Eqp @ K [12]
+   -7.34675   8.72194   8.72194   8.78123   9.68370   9.72919  10.10353  10.10353
+  Eqp @ K [13]
+   -7.23015   8.83963   8.83963   8.89889   9.80138   9.84683  10.22121  10.22121
+  Eqp @ K [14]
+   -7.10352   8.96753   8.96753   9.02677   9.92930   9.97469  10.34912  10.34912
+  Eqp @ K [15]
+   -6.96659   9.10568   9.10568   9.16489  10.06745  10.11279  10.48727  10.48727
+  Eqp @ K [16]
+   -6.81950   9.25408   9.25408   9.31324  10.21583  10.26112  10.63566  10.63566
+  Eqp @ K [17]
+   -6.66233   9.41270   9.41270   9.47182  10.37445  10.41967  10.79428  10.79428
+  Eqp @ K [18]
+   -6.49512   9.58155   9.58155   9.64062  10.54330  10.58845  10.96313  10.96313
+  Eqp @ K [19]
+   -6.31782   9.76062   9.76062   9.81966  10.72239  10.76745  11.14221  11.14221
+  Eqp @ K [20]
+   -6.13046   9.94993   9.94993  10.00892  10.91171  10.95666  11.33153  11.33153
+  Eqp @ K [21]
+   -5.93301  10.14946  10.14946  10.20840  11.11126  11.15609  11.53107  11.53107
+  Eqp @ K [22]
+   -5.72529  10.35924  10.35924  10.41811  11.32104  11.36572  11.74086  11.74086
+  Eqp @ K [23]
+   -5.50763  10.57925  10.57925  10.63803  11.54106  11.58542  11.96087  11.96087
+  Eqp @ K [24]
+   -5.27970  10.80950  10.80950  10.86811  11.77131  11.81104  11.89634  12.19112
+  Eqp @ K [25]
+   -5.04183  11.04997  11.04997  11.10762  11.33134  12.01180  12.05698  12.43160
+  Eqp @ K [26]
+   -4.79383  10.77857  11.30068  11.30068  11.35989  12.26252  12.30730  12.68232
+  Eqp @ K [27]
+   -4.53587  10.23565  11.56161  11.56161  11.62051  12.52347  12.56804  12.94327
+  Eqp @ K [28]
+   -4.26786   9.70243  11.83278  11.83278  11.89154  12.79465  12.83905  13.21445
+  Eqp @ K [29]
+   -3.98958   9.17873  12.11419  12.11419  12.17285  13.07607  13.12032  13.49586
+  Eqp @ K [30]
+   -3.70139   8.66409  12.40582  12.40582  12.46440  13.36773  13.41181  13.78751
+  Eqp @ K [31]
+   -3.40316   8.15890  12.70769  12.70769  12.76618  13.66961  13.71354  14.08940
+  Eqp @ K [32]
+   -3.09505   7.66326  13.01979  13.01979  13.07819  13.98173  14.02549  14.40151
+  Eqp @ K [33]
+   -2.77665   7.17699  13.34214  13.34214  13.40044  14.30408  14.34768  14.72386
+  Eqp @ K [34]
+   -2.44866   6.70092  13.67469  13.67469  13.73291  14.63667  14.68007  15.05644
+  Eqp @ K [35]
+   -2.11049   6.23464  14.01750  14.01750  14.07561  14.97949  15.02271  15.39926
+  Eqp @ K [36]
+   -1.76261   5.77807  14.37054  14.37054  14.42854  15.33254  15.37556  15.75231
+  Eqp @ K [37]
+   -1.40533   5.33160  14.73380  14.73380  14.79169  15.69583  15.73863  16.11558
+  Eqp @ K [38]
+   -1.03882   4.89555  15.10728  15.10728  15.16506  16.06935  16.11191  16.48909
+  Eqp @ K [39]
+   -0.66398   4.47113  15.49099  15.49099  15.54867  16.45310  16.49540  16.87280
+  Eqp @ K [40]
+   -0.28613   4.06352  15.88491  15.88491  15.94248  16.70367  16.70367  16.76072
+  Eqp @ K [41]
+    0.00000   3.76712  16.28114  16.28114  16.29721  16.29721  16.34319  16.34988
+
+ [05] Dipoles
+ ============
+
+
+  [05.01] Setup: observables and procedures
+  =========================================
+
+  [RD./SAVE//ns.kb_pp]------------------------------------------------------------
+   Fragmentation                                    : yes
+  - S/N 002263 ---------------------------------------------- v.05.03.00 r.23927 -
+  [WF-Oscillators/G space/Transverse up loader] Normalization (few states)  min/max  :  0.273045E-8   1.00000   
+
+  [WR./04_LRC//ndb.dipoles]-------------------------------------------------------
+   Brillouin Zone Q/K grids (IBZ/BZ)                :   41   80   41   80
+   RL vectors                                       :   8723 [WF]
+   Fragmentation                                    : yes
+   Electronic Temperature                           :  0.000000 [K]
+   Bosonic    Temperature                           :  0.000000 [K]
+   DIP band range                                   :   1   4
+   DIP band range limits                            :  1  2
+   DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+   RL vectors in the sum                            :   8723
+   [r,Vnl] included                                 : yes
+   Bands ordered                                    : yes
+   Direct v evaluation                              : no
+   Approach used                                    : G-space v
+   Dipoles computed                                 : R V P [G-space]
+   Wavefunctions                                    : Teter 93(XC)
+  - S/N 002263 ---------------------------------------------- v.05.03.00 r.23927 -
+
+  [WARNING] [r,Vnl^pseudo] included in position and velocity dipoles.
+
+  [WARNING] In case H contains other non local terms, these are neglected
+
+ [06] Optics
+ ===========
+
+ [RD./04_LRC//ndb.dipoles]-------------------------------------------------------
+  Brillouin Zone Q/K grids (IBZ/BZ)                :   41   80   41   80
+  RL vectors                                       :   8723 [WF]
+  Fragmentation                                    : yes
+  Electronic Temperature                           :  0.000000 [K]
+  Bosonic    Temperature                           :  0.000000 [K]
+  DIP band range                                   :   1   4
+  DIP band range limits                            :  1  2
+  DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+  RL vectors in the sum                            :   8723
+  [r,Vnl] included                                 : yes
+  Bands ordered                                    : yes
+  Direct v evaluation                              : no
+  Approach used                                    : G-space v
+  Dipoles computed                                 : R V P [G-space]
+  Wavefunctions                                    : Teter 93(XC)
+ - S/N 002263 ---------------------------------------------- v.05.03.00 r.23927 -
+ [X-CG] R(p) Tot o/o(of R):   75  240  100
+
+ Timing [Min/Max/Average]: 02s/02s/02s
+
+ [07] Timing Overview
+ ====================
+
+ Clock: global
+                       io_ATMPROJ_pwscf :      0.0000s CPU
+                             Xo (REDUX) :      0.0000s CPU
+                             io_COL_CUT :      0.0000s CPU
+                            io_KB_pwscf :      0.0000s CPU (   2 calls,   0.015 msec avg)
+                                  io_HF :      0.0000s CPU
+                         io_Double_Grid :      0.0001s CPU (   2 calls,   0.030 msec avg)
+                                   io_X :      0.0001s CPU (   5 calls,   0.018 msec avg)
+                IO_and_Messaging_switch :      0.0003s CPU (  89 calls,   0.003 msec avg)
+                           PP_uspp_init :      0.0008s CPU (  42 calls,   0.020 msec avg)
+                               io_QINDX :      0.0121s CPU (   2 calls,   6.068 msec avg)
+                                io_GROT :      0.0178s CPU (   2 calls,   8.888 msec avg)
+      MATRIX transfer (X_G_X_redux_1_1) :      0.0180s CPU (1000 calls,   0.018 msec avg)
+                           io_KB_abinit :      0.0214s CPU (   3 calls,   7.121 msec avg)
+      MATRIX transfer (X_G_X_redux_2_1) :      0.0226s CPU (1000 calls,   0.023 msec avg)
+                              X (REDUX) :      0.0240s CPU
+                             io_DIPOLES :      0.0259s CPU (  90 calls,   0.288 msec avg)
+                              FFT_setup :      0.0578s CPU
+                            io_fragment :      0.3563s CPU (  83 calls,   4.293 msec avg)
+                         DIPOLE_g_space :      0.4341s CPU
+                            WF_load_FFT :      0.4680s CPU (  42 calls,  11.142 msec avg)
+                                  io_WF :      0.5720s CPU ( 167 calls,   3.425 msec avg)
+                      SERIAL_lin_system :      0.5969s CPU (1000 calls,   0.597 msec avg)
+                         LINEAR ALGEBRA :      0.5979s CPU (1000 calls,   0.598 msec avg)
+                         Xo (procedure) :      0.8257s CPU
+                          X (procedure) :      0.8499s CPU
+                                Dipoles :      1.4499s CPU
+
+ [08] Memory Overview
+ ====================
+
+ Memory Usage: global (Only MASTER cpu here). [O] stands for group 'O'
+ Memory treshold are: 51.20000 [Mb] (basic treshold)  512.0000 [Mb] (SAVEs treshold)
+
+
+         Max memory used   :  208.1210 [Mb]
+
+ [09] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:34 yambo @ corvina [start]
+ 12/02/2026 at 18:34                 [end]
+
+ Timing   [Min/Max/Average]: 03s/03s/03s
+             [Time-Profile]:      3.9859s
+
+ .-ACKNOWLEDGMENT
+ |
+ | The users of YAMBO have little formal obligations with respect to
+ | the YAMBO group (those specified in the GNU General Public
+ | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+ | common practice in the scientific literature, to acknowledge the
+ | efforts of people that have made the research possible. In this
+ | spirit, please find below the reference we kindly ask you to use
+ | in order to acknowledge YAMBO
+ |
+ | Many-body perturbation theory calculations using the yambo code
+ | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+ | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+ | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+ | J. Phys.: Condens. Matter 31, 325902 (2019).
+ |
+ | Yambo: An ab initio tool for excited state calculations
+ | A. Marini, C. Hogan, M. Grüning, D. Varsano
+ | Computer Physics Communications 180, 1392 (2009).
+ |
+  
+ .-Input file  04_LRC/04_LRC
+ | optics                           # [R] Linear Response optical properties
+ | chi                              # [R][CHI] Dyson equation for Chi.
+ | tddft                            # [R][K] Use TDDFT kernel
+ | BoseTemp= 0.000000         eV    # Bosonic Temperature
+ | DegFix                         # Force the code to impose the energy levels to respect their degeneracy
+ | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+ | Chimod= "LRC"                    # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+ | LRC_alpha=-8.000000              # [TDDFT] LRC alpha factor
+ | NGsBlkXd= 101              RL    # [Xd] Response block size
+ | % QpntsRXd
+ |  1 | 1 |                             # [Xd] Transferred momenta
+ | %
+ | % BndsRnXd
+ |   1 |  4 |                           # [Xd] Polarization function bands
+ | %
+ | % EnRngeXd
+ |   0.00000 | 10.00000 |         eV    # [Xd] Energy range
+ | %
+ | % DmRngeXd
+ |  0.100000 | 0.100000 |         eV    # [Xd] Damping range
+ | %
+ | ETStpsXd= 1000                   # [Xd] Total Energy steps
+ | % LongDrXd
+ |  1.000000 | 0.000000 | 0.000000 |        # [Xd] [cc] Electric Field
+ | %
+ | % XfnQP_E
+ |  3.500000 | 1.000000 | 1.000000 |        # [EXTQP Xd] E parameters  (c/v) eV|adim|adim
+ | %
+ | DipComputed= "R V P [G-space]"   # [DIP] [default R P V; extra P2 Spin Orb]

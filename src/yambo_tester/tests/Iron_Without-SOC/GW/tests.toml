@@ -8,6 +8,7 @@
 #   ill-conditioned. Looser tolerance for that step.
 
 requires = "DFT"  # starts from the SAVE of Iron_Without-SOC/DFT
+set = "large"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

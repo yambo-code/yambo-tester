@@ -1,0 +1,60 @@
+# C6H3Cl3 molecule in a 10x6x10 Angstrom box, Gamma only: legacy yambo-tests C6H3Cl3/DFT (C6H3Cl3.in,
+# Abinit 5.8.0) adapted to Abinit 10 (no .files file): NetCDF WFK (iomode 3) with KB form factors
+# (prtkbff) for a2y, as in H2; kssform/nbandkss (KSS file) are obsolete and dropped; xangst -> xcart Angstrom.
+# Run from the workflow directory: mpirun -np 1 abinit input/C6H3Cl3.abi
+# The tarball C6H3Cl3_DFT.tar.gz holds DFT/DB/C6H3Cl3_o_DS2_WFK.nc.
+
+pseudos "psp/6c.pspnc, psp/1h.pspnc, psp/17cl.pspnc"
+output_file    "output/C6H3Cl3.abo"
+indata_prefix  "DB/C6H3Cl3_i"
+outdata_prefix "DB/C6H3Cl3_o"
+tmpdata_prefix "DB/C6H3Cl3"
+
+iomode 3
+
+ndtset 2
+
+#Dataset 1 : usual self-consistent calculation
+kptopt 1          # Option for the automatic generation of k points
+ngkpt  1 1 1
+nshiftk 1
+shiftk 0.0 0.0 0.0
+diemac1 12.0
+tolvrs1 1.0d-8
+
+#Dataset 2 : non self-consistent calculation of 50 bands
+iscf2    -2             # Non self-consistent calculation
+getden2  -1             # Read previous density file
+getwfk2  -1
+tolwfr2  1.0d-12
+nstep2   2000
+nband2   50
+istwfk2  *1
+prtkbff2 1
+symmorphi2 0
+
+#Definition of the unit cell
+acell 10.00 6.00 10.00 Angstrom
+rprim 1.0000 0.0000 0.0000
+      0.0000 1.0000 0.0000
+      0.0000 0.0000 1.0000
+#Definition of the atom types
+ntypat 3
+znucl 6 1 17
+#Definition of the atoms
+natom 12
+typat 3 3 3 1 1 1 1 1 1 2 2 2
+xcart  -0.4870    0.2310   -0.3358
+        4.2846   -2.2832   -0.1429
+        1.9074   -0.6523    4.4196
+        0.8324   -0.3948    0.5751
+        2.9683   -1.5204    0.6618
+        1.9042   -0.7896    2.7040
+        1.8991   -1.0135   -0.0768
+        0.8349   -0.2829    1.9655
+        2.9708   -1.4085    2.0522
+        1.8972   -1.1006   -1.1612
+        0.0029    0.1996    2.4739
+        3.8048   -1.8039    2.6282 Angstrom
+#Definition of the planewave basis set
+ecut 20.0

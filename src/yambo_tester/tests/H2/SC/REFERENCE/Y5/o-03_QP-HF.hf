@@ -1,0 +1,35 @@
+#                                                           
+#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$     
+# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$    
+#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$    
+#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$    
+#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$    
+#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$    
+#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/    
+#     |__/   |__/  |__/|__/     |__/|_______/  \______/     
+#                                                           
+#       Version 4.3.0 Revision 15624 Hash 7ed12fb           
+#                     MPI+SLK Build                         
+#               http://www.yambo-code.org                   
+#
+# Hartree-Fock Components and Corrections
+#
+#    K-point      Band         Eo           Ehf          LDA          HF
+#
+     1.00000      1.00000      0.00000     -6.21518    -12.85627    -19.07145
+     1.00000      2.00000     11.31762     11.82815     -0.68072     -0.17019
+     1.00000      3.00000     12.86685     14.49723     -2.05836     -0.42799
+     1.00000      4.00000     13.13538     14.29850     -1.35401     -0.19090
+     1.00000      5.00000     13.13538     14.29850     -1.35401     -0.19090
+# 
+# 07/24/2018 at 09:35 YAMBO_SC @ NewLaptop [start]
+# 07/24/2018 at 09:35                      [end]
+#
+# .-Input file : yambo.in
+# | HF_and_locXC                   # [R XX] Hartree-Fock Self-energy and Vxc
+# | BoseTemp= 0.000000     eV      # Bosonic Temperature
+# | FFTGvecs=  4945        RL      # [FFT] Plane-waves
+# | EXXRLvcs=  4945        RL      # [XX] Exchange    RL components
+# | %QPkrange                      # [GW] QP generalized Kpoint/Band indices
+# |   1|  1|  1|  5|
+# | %

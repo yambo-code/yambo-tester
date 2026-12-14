@@ -4,22 +4,19 @@ import tomllib
 from pathlib import Path
 
 from yambo_tester.template_expansion import expand_workflow_templates, workflow_uses_templates
+from yambo_tester.config import load_config
+from yambo_tester.selection import TEST_SETS, workflow_set_tests
 from yambo_tester.versioning import WORKFLOW_METADATA_KEYS
 
 
 DFT_URL = "https://media.yambo-code.eu/robots/databases/y6"
 TESTS_URL = "https://media.yambo-code.eu/robots/databases/tests"
-EXPECTED_DEFAULT_TESTS = {
-    "Al_bulk": ["DFT", "GW-OPTICS", "ELPH"],
-    "PA_chain": ["DFT", "PA_chain"],
-    "Si_bulk": ["DFT"],
-    "He": ["DFT"],
-    "Nickel": ["DFT"],
-    "AlAs": ["DFT"],
-    "hBN": ["DFT"],
-    "Iron_With-SOC": ["DFT"],
-    "Iron_Without-SOC": ["DFT"],
-}
+RELEASE_URL_PREFIX = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-"
+
+
+def is_dft_source(url):
+    """Yambo 6 database repository or a release of the yambo-tester-databases GitHub repository."""
+    return url == DFT_URL or url.startswith(RELEASE_URL_PREFIX)
 
 
 def workflow_files():
@@ -34,6 +31,16 @@ def load_workflow_file(path):
     return config
 
 
+def is_dft_workflow(path):
+    """DFT workflows: <system>/DFT, or <system>/DFT-<workflow> for a DFT used by one workflow."""
+    return path.parent.name == "DFT" or path.parent.name.startswith("DFT-")
+
+
+# A newly imported system starts with Yambo 5 only and gains Yambo 6 once its Y6 references exist
+# (ADDING_TESTS.md, "Order Of Work And Reference Policy").
+IMPORT_SUPPORT = (["5"], ["5", "6"])
+
+
 def test_imported_workflows_declare_version_support_and_tarball_url():
     assert workflow_files()
     for path in workflow_files():
@@ -41,14 +48,17 @@ def test_imported_workflows_declare_version_support_and_tarball_url():
 
         if "requires" in config:  # starts from the SAVE of a sibling workflow: no tarball of its own
             assert "tarball_url" not in config and "sha256" not in config, path
-            assert config["yambo_versions"]["supported"] == ["5", "6"], path
+            assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
             continue
 
         # DFT workflows and workflows written for Yambo 6 (e.g. Si_bulk/GW, hBN_2D/GW) run on both
-        # majors from the Yambo 6 repository; legacy imported workflows are Yambo 5 only.
-        if path.parent.name == "DFT" or config["tarball_url"] == DFT_URL:
-            assert config["yambo_versions"]["supported"] == ["5", "6"], path
-            assert config["tarball_url"] == DFT_URL, path
+        # majors from the Yambo 6 repository or a databases release; legacy imported workflows are
+        # Yambo 5 only.
+        if is_dft_workflow(path) or is_dft_source(config["tarball_url"]):
+            assert config["yambo_versions"]["supported"] in IMPORT_SUPPORT, path
+            assert is_dft_source(config["tarball_url"]), path
+            if is_dft_workflow(path):  # every DFT tarball is a databases release asset
+                assert config["tarball_url"].startswith(RELEASE_URL_PREFIX), path
         else:
             assert config["yambo_versions"]["supported"] == ["5"], path
             assert config["tarball_url"] == TESTS_URL, path
@@ -64,11 +74,37 @@ def test_required_workflows_exist_and_have_no_requirement_themselves():
         assert "requires" not in load_workflow_file(required), path
 
 
-def test_packaged_default_config_restores_validated_workflows():
+def test_packaged_default_config_is_the_small_set():
     with Path("src/yambo_tester/data/config.toml").open("rb") as f:
         config = tomllib.load(f)
 
-    assert config["tests"] == EXPECTED_DEFAULT_TESTS
+    assert config["tests"] == workflow_set_tests(Path("src/yambo_tester/tests"), "small")
+
+
+def test_internal_default_tests_are_the_small_set(tmp_path, monkeypatch):
+    (tmp_path / "config.toml").write_text("[parameters]\n")  # local config without [tests]
+    monkeypatch.chdir(tmp_path)
+
+    config = load_config()
+
+    tests_dir = Path(__file__).resolve().parent.parent / "src/yambo_tester/tests"
+    assert config["tests"] == workflow_set_tests(tests_dir, "small")
+
+
+def test_workflow_sets_are_known_and_not_on_required_workflows():
+    required = set()
+    for path in workflow_files():
+        with path.open("rb") as f:
+            config = tomllib.load(f)
+        if "requires" in config:
+            required.add(path.parent.parent / config["requires"])
+    for path in workflow_files():
+        with path.open("rb") as f:
+            config = tomllib.load(f)
+        if "set" in config:
+            assert config["set"] in TEST_SETS, path
+            # a required workflow runs with its dependents: its own set would be redundant
+            assert path.parent not in required, path
 
 
 def test_imported_reference_keys_are_explicit_relative_paths():
@@ -113,11 +149,11 @@ def test_imported_fixture_inputs_and_references_are_versioned_by_support():
 
 def test_dft_workflows_use_yambo6_tarballs_and_yambo5_step_overlays():
     for path in workflow_files():
-        if path.parent.name != "DFT":
+        if not is_dft_workflow(path):
             continue
         config = load_workflow_file(path)
 
-        assert config.get("versions", {}).get("5", {}).get("tarball_url", DFT_URL) == DFT_URL, path
+        assert is_dft_source(config.get("versions", {}).get("5", {}).get("tarball_url", DFT_URL)), path
         for step_name, step in config.items():
             if step_name in WORKFLOW_METADATA_KEYS:
                 continue

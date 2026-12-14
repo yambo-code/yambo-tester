@@ -1,43 +1,57 @@
 #                                                                     
-#  **    **    **     ****     ****  ******     *******               
-# //**  **    ****   /**/**   **/** /*////**   **/////**              
-#  //****    **//**  /**//** ** /** /*   /**  **     //**             
-#   //**    **  //** /** //***  /** /******  /**      /**             
-#    /**   **********/**  //*   /** /*//// **/**      /**             
-#    /**  /**//////**/**   /    /** /*    /**//**     **              
-#    /**  /**     /**/**        /** /*******  //*******               
-#    //   //      // //         //  ///////    ///////                
 #                                                                     
-# Version 6.0.0 Revision 23875 Hash (prev commit) 4d36a1a             
-#                   Branch is devel-GW                                
-#                MPI+SLK+HDF5_MPI_IO Build                            
+# Y88b    /   e           e    e      888~~\    ,88~-_                
+#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
+#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
+#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
+#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
+#    /   /      Y88b /          Y888b 888__/    `88_-~                
+#                                                                     
+#                                                                     
+# Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534            
+#                     Branch is main                                  
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
 #                http://www.yambo-code.eu                             
 #
 #
-#  Dyson solver                             : exact
+#  Dyson solver                             : o
 #  Number of states                         :  29
 #  Number of bands                          :   6
 #  Number of k-points                       :   8
 #  [Fock] Kind                              : Self-Energy
 #  [Fock] Approximation                     : Fock
 #  [Fock] Number of states                  :  29
+#  [Fock] Bands mixing                      :   0.00000000   
 #  [Fock] Number of frequencies             :  1
 #  [Fock] Total self-energy weight          :   1.00000000   
 #  [Fock] Reciprocal lattice vectors        :  307
+#  [V_xc] Density grid RL vectors           :   3383
 #  [V_xc] Kind                              : V_xc
 #  [V_xc] Approximation                     : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
 #  [V_xc] Number of states                  :  29
+#  [V_xc] Bands mixing                      :   0.00000000   
 #  [V_xc] Number of frequencies             :  1
 #  [V_xc] Total self-energy weight          :  -1.00000000   
 #  [V_xc] Reciprocal lattice vectors        :   3383
 #  [CoHSeX] Kind                            : Self-Energy
 #  [CoHSeX] Approximation                   : CoHSeX
 #  [CoHSeX] Number of states                :  29
+#  [CoHSeX] Bands mixing                    :   0.00000000   
 #  [CoHSeX] Number of frequencies           :  1
 #  [CoHSeX] Total self-energy weight        :   1.00000000   
 #  [CoHSeX] Reciprocal lattice vectors      :   51
 #  [CoHSeX] G[W] bands range                :   1   6
 #  [CoHSeX] Empty bands in COH              : no
+#  [CoHSeX] [X] Bands range                 :   1  10
+#  [CoHSeX] [X] Time-ordering               : T-ordered
+#  [CoHSeX] [X] Electron-Field interacti    : r.E
+#  [CoHSeX] [X] [r,Vnl] included            : no
+#  [CoHSeX] [X] Response function size      :   51
+#  [CoHSeX] [X] Dyson equation Kernel       : HARTREE
+#  [CoHSeX] [X] Reduction fraction          :   100.000000    [%]
+#  [CoHSeX] [X] Number of frequencies       :  1
+#  [CoHSeX] [X] Frequencies range           :   0.00000000      0.00000000    [eV]
+#  [CoHSeX] [X] Damping range               :  0.100000005E-2  0.100000005E-2 [eV]
 #  [CoHSeX] [Xs] Bands range                :   1  10
 #  [CoHSeX] [Xs] Time-ordering              : T-ordered
 #  [CoHSeX] [Xs] Electron-Field interact    : r.E
@@ -57,61 +71,73 @@
 #  QP @ state[ 3 ] b range                  :   6   6
 #
 #
-#    K-point            Band               Eo [eV]            E [eV]             E-Eo [eV]          Fock|Eo [eV]       V_xc|Eo [eV]       CoHSeX|Eo [eV]
+#    K-point            Band               Eo [eV]            E [eV]             E-Eo [eV]          Fock(Eo) [eV]      V_xc(Eo) [eV]      CoHSeX(Eo) [eV]
 #
-        1                  2                  0.000000          -1.115269          -1.115269          -12.53235          -11.27121           0.145868
-        1                  3                  0.000000          -1.089402          -1.089402          -12.53235          -11.27121           0.171731
-        1                   4                 0.000000          -1.108971          -1.108971          -12.53235          -11.27121           0.152164
-        2                  3                 -0.756453          -1.863545          -1.107092          -12.48527          -11.03438           0.343801
-        2                   4                -0.756453          -1.874354          -1.117901          -12.48527          -11.03438           0.332986
-        2                   5                 1.939570           1.708287          -0.231283          -5.711857          -10.03948          -4.558907
-        3                  3                 -1.194291          -2.372958          -1.178667          -12.72927          -11.00585           0.544748
-        3                   4                -1.194291          -2.369623          -1.175332          -12.72927          -11.00585           0.548084
-        3                   5                 1.454553           1.170851          -0.283702          -5.819346          -10.01771          -4.482067
-         4                 3                 -1.869181          -3.156589          -1.287408          -12.52326          -10.66957           0.566281
-         4                  4                -1.869181          -3.079175          -1.209994          -12.52326          -10.66957           0.643699
-         4                  5                 1.131737           0.754023          -0.377714          -5.372091          -9.291793          -4.297416
-         4                  6                 3.125372           2.878748          -0.246624          -4.536862          -9.110992          -4.820754
-         5                 3                 -3.487262          -4.848690          -1.361428          -12.47102          -10.15093           0.958661
-         5                  4                -2.181883          -3.433495          -1.251612          -12.71797          -10.66364           0.802720
-         5                  5                 1.527177           1.254443          -0.272734          -5.064059          -9.147183          -4.355857
-         5                  6                 4.432319           4.154420          -0.277898          -4.746638          -9.540674          -5.071935
-         6                 3                 -3.694957          -5.089160          -1.394203          -12.40043          -9.990482           1.015744
-         6                  4                -1.318831          -2.467076          -1.148245          -12.57763          -10.90943           0.519958
-         6                  5                 2.420159           2.282849          -0.137310          -5.107855          -9.526009          -4.555462
-         6                  6                 4.728638           4.654287          -0.074351          -4.853840          -10.05378          -5.274288
-         7                 3                 -2.819647          -4.195410          -1.375763          -12.90793          -10.53609           0.996080
-         7                  4                -2.819647          -4.173902          -1.354255          -12.90793          -10.53609           1.017589
-         7                  5                 0.734618           0.253320          -0.481297          -5.032300          -8.896844          -4.345842
-         7                  6                 0.734618           0.348604          -0.386014          -5.032299          -8.896854          -4.250569
-         8                 3                 -3.788287          -5.248277          -1.459990          -12.38904          -9.922784           1.006266
-         8                  4                -3.788287          -5.156155          -1.367867          -12.38904          -9.922789           1.098384
-         8                  5                 4.280911           3.977530          -0.303381          -4.906003          -9.473114          -4.870491
-         8                  6                 4.280911           4.007326          -0.273585          -4.906007          -9.473118          -4.840696
+        1                  2                  0.000000          -1.051071          -1.051071          -12.53234          -11.27121           0.210056
+        1                  3                  0.000000          -1.062839          -1.062839          -12.53234          -11.27121           0.198289
+        1                   4                 0.000000          -1.199726          -1.199726          -12.53234          -11.27121           0.061403
+        2                  3                 -0.756455          -1.867040          -1.110584          -12.48526          -11.03438           0.340301
+        2                   4                -0.756455          -1.870860          -1.114404          -12.48526          -11.03438           0.336477
+        2                   5                 1.939564           1.708278          -0.231286          -5.711858          -10.03948          -4.558908
+        3                  3                 -1.194293          -2.365195          -1.170901          -12.72926          -11.00585           0.552512
+        3                   4                -1.194293          -2.377389          -1.183095          -12.72926          -11.00585           0.540313
+        3                   5                 1.454548           1.170842          -0.283706          -5.819347          -10.01771          -4.482069
+         4                 3                 -1.869186          -3.147512          -1.278326          -12.52326          -10.66957           0.575363
+         4                  4                -1.869186          -3.088265          -1.219079          -12.52326          -10.66957           0.634613
+         4                  5                 1.131724           0.754007          -0.377718          -5.372095          -9.291793          -4.297416
+         4                  6                 3.125358           2.878734          -0.246624          -4.536862          -9.110992          -4.820755
+         5                 3                 -3.487270          -4.848697          -1.361427          -12.47102          -10.15093           0.958659
+         5                  4                -2.181888          -3.433498          -1.251610          -12.71796          -10.66363           0.802718
+         5                  5                 1.527164           1.254429          -0.272736          -5.064061          -9.147183          -4.355858
+         5                  6                 4.432309           4.154405          -0.277904          -4.746640          -9.540671          -5.071935
+         6                 3                 -3.694966          -5.089168          -1.394202          -12.40043          -9.990481           1.015743
+         6                  4                -1.318834          -2.467075          -1.148241          -12.57762          -10.90942           0.519954
+         6                  5                 2.420147           2.282830          -0.137317          -5.107856          -9.526003          -4.555463
+         6                  6                 4.728628           4.654275          -0.074353          -4.853841          -10.05378          -5.274288
+         7                 3                 -2.819653          -4.223262          -1.403609          -12.90792          -10.53609           0.968229
+         7                  4                -2.819653          -4.146058          -1.326405          -12.90793          -10.53609           1.045438
+         7                  5                 0.734604           0.300952          -0.433652          -5.032304          -8.896857          -4.298205
+         7                  6                 0.734604           0.300941          -0.433663          -5.032304          -8.896847          -4.298205
+         8                 3                 -3.788297          -5.202227          -1.413930          -12.38904          -9.922784           1.052324
+         8                  4                -3.788297          -5.202227          -1.413930          -12.38904          -9.922785           1.052324
+         8                  5                 4.280901           3.992420          -0.288481          -4.906007          -9.473121          -4.855595
+         8                  6                 4.280902           3.992419          -0.288483          -4.906007          -9.473119          -4.855595
 # 
-# 10/12/2026 at 20:01 yambo @ UNIJ2P4Q7TFK3 [start]
-# 10/12/2026 at 20:01                       [end]
+# 12/03/2026 at 10:46 yambo @ corvina [start]
+# 12/03/2026 at 10:46                 [end]
+#  
+# Timing   [Min/Max/Average]: 03s/03s/03s
 #
 # .-Input file  03_cohsex/03_cohsex
 # | #
 # | # ==== Runlevels ===
+# | HF_lXC                                      # Hartree-Fock
+# | gw                                          # GW self-energy, needs a screening -X
+# | dyson                                       # Solver
 # | dipoles                                     # Oscillator strenghts (or dipoles)
 # | X_static                                    # Statically Screened Interaction
-# | self_energy                                 # Self-energy and quasi-particle corrections
+# | #
+# | # ==== OpenMP ===
+# | HF_lXC_Threads= 1                           # [HF_lXC] Number of threads
+# | DIP_Threads= 1                              # [DIP] Number of threads
+# | GW_Threads= 1                               # [GW] Number of threads
 # | #
 # | # ==== MPI (V=parallel) ===
-# | HFlXC_CPU= "2.1.1.1"                        # CPUs for each role
-# | HFlXC_ROLEs= "qp.g.q.b"                     # CPUs roles (qp,g,q,b)
-# | DIP_CPU= "2.1.1"                            # CPUs for each role
-# | DIP_ROLEs= "k.c.v"                          # CPUs roles (k,c,v)
-# | EM1S_CPU= "2.1.1.1.1"                       # CPUs for each role
-# | EM1S_ROLEs= "q.g.k.c.v"                     # CPUs roles (q,g,k,c,v)
+# | HFlXC_CPU= ""                               # CPUs for each role
+# | HFlXC_ROLEs= ""                             # CPUs roles (qp,g,q,b)
+# | DIP_CPU= ""                                 # CPUs for each role
+# | DIP_ROLEs= ""                               # CPUs roles (k,c,v)
+# | EM1S_CPU= ""                                # CPUs for each role
+# | EM1S_ROLEs= ""                              # CPUs roles (q,g,k,c,v)
 # | EM1S_nCPU_LinAlg_INV=-1                     # CPUs for Linear Algebra (if -1 it is automatically set)
-# | GW_CPU= "2.1.1.1"                           # CPUs for each role
-# | GW_ROLEs= "qp.g.q.b"                        # CPUs roles (qp,g,q,b)
+# | GW_CPU= ""                                  # CPUs for each role
+# | GW_ROLEs= ""                                # CPUs roles (qp,g,q,b)
 # | #
 # | # ==== Bosons (V=bosons) ===
 # | BoseTemp= 0.000000                   [K]    # Bosonic Temperature
+# | #
+# | # ==== FFT ===
+# | #FFTAliased                     # [FFT] Minimal boxes, pair densities alias (Yambo 5, less memory)
 # | #
 # | # ==== Fields (V=fields) ===
 # | EF_interaction= "r.E"                       # Interaction kind (r.E|p.A)
@@ -125,6 +151,9 @@
 # | # ==== Hartree-Fock (V=hf) ===
 # | EXXRLvcs= 307                        [RL]   # Exchange    RL components
 # | VXCRLvcs=  3383                      [RL]   # XCpotential RL components
+# | #
+# | # ==== Response Function (V=X) ===
+# | X_Threads= 1                                # [X] Number of threads for response functions
 # | #
 # | # ==== Static dielectric matrix (V=X) ===
 # | EM1S_NGsBlk=  51                     [RL]   # Response block size
@@ -147,5 +176,13 @@
 # |   1 | 10 |                                  # G[W] bands range
 # | %
 # | #
-# | # ==== Self-energy (V=qp) ===
-# | SEApprox= "COHSEX"                          # Self-energy approximation ("HF","COHSEX","PPA")
+# | # ==== Dyson solver (V=qp) ===
+# | DysSolver= "o"                              # Dyson Equation solver ("o","n","s","g")
+# | # ==== Hartree-Fock (V=hf) ===
+# | %HF_lXC_krange                   # Generalized Kpoint/Band indices
+# | 1|2|1|4|
+# | %
+# | # ==== GW (V=gw) ===
+# | %GW_krange                       # Generalized Kpoint/Band indices
+# | 1|2|1|4|
+# | %

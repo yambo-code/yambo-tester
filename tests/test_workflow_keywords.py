@@ -50,7 +50,7 @@ def test_list_executables_flag_prints_keywords_and_exits(monkeypatch, capsys):
     main()
 
     captured = capsys.readouterr()
-    assert captured.out.splitlines() == ["a2y", "elph", "elph_pp", "p2y", "yambo"]
+    assert captured.out.splitlines() == load_workflow_keywords()["executables"]
     assert captured.err == ""
 
 
@@ -61,5 +61,5 @@ def test_list_runlevels_flag_prints_keywords_and_exits(monkeypatch, capsys):
     main()
 
     captured = capsys.readouterr()
-    assert captured.out.splitlines() == ["a2y", "bse", "gf", "hf", "init", "lifetimes", "optics", "p2y", "pp", "qp", "rim_cut", "rim_w"]
+    assert captured.out.splitlines() == load_workflow_keywords()["runlevels"]
     assert captured.err == ""

@@ -1,0 +1,40 @@
+#                                                           
+#  ____  ____     _       ____    ____  ______      ___     
+# |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.   
+#   \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \  
+#    \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |  
+#    _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /  
+#   |______||____| |____||_____||_____||_______/  `.___."   
+#                                                           
+#                                                           
+#                                                           
+#        Version 4.3.0 Revision 15190 Hash 23fe2ad          
+#                      MPI+SLK Build                        
+#                http://www.yambo-code.org                  
+#
+optics                         # [R OPT] Optics
+bss                            # [R BSS] Bethe Salpeter Equation solver
+bse                            # [R BSE] Bethe Salpeter Equation.
+bsk                            # [R BSK] Bethe Salpeter Equation kernel
+BSEmod= "resonant"             # [BSE] resonant/retarded/coupling
+BSEprop= "abs jdos"
+BSKmod= "Hartree"              # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+BSSmod= "di"                    # [BSS] (h)aydock/(d)iagonalization/(i)nversion/(t)ddft`
+BSENGexx=  63          RL      # [BSK] Exchange components
+% BEnRange
+-10.00000 | 10.00000 | eV      # [BSS] Energy range
+%
+% BDmRange
+  0.10000 |  0.10000 | eV      # [BSS] Damping range
+%
+BEnSteps= 2001                 # [BSS] Energy steps
+% BLongDir
+ 1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field
+%
+% BSEQptR
+ 1 | 4 |                       # [BSK] Transferred momenta range
+%
+% BSEBands
+  3 | 10 |                     # [BSK] Bands range
+%
+BSEprop= "abs jdos"

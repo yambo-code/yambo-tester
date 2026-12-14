@@ -1,0 +1,781 @@
+                                                                          
+     __  __   ________   ___ __ __    _______   ______                    
+    /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                   
+    \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                  
+     \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \                 
+      \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \                
+        \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \               
+         \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/               
+                                                                          
+                                                                          
+    Version 6.0.0 Revision 23880 Hash (prev commit) 4a234534              
+                        Branch is main                                    
+            MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                        
+                   http://www.yambo-code.eu                               
+ 
+ 12/02/2026 at 18:35 yambo @ corvina
+
+ [01] Units
+ ==========
+
+
+  [01.01] Constants (SI)
+  ======================
+
+  Planck constant             :  0.66261E-33 [J s]
+  Planck constant / 2 pi      :  0.10546E-33 [J s]
+  Speed of light              :  0.299792E+9 [m/s]
+  Speed of light              :  137.0360 [au]
+  Electron charge             :  0.16022E-18 [C]
+  Avogadro number             :  0.60221E+24 [none]
+  Boltzmann constant          :  0.13806E-22 [J/K]
+  Rydberg constant            :  0.109737E+8 [1/m]
+  Fine structure constant     :  0.007297 [none]
+  Atomic mass unit            :  0.16605E-26 [kg]
+  Atomic mass unit            :  0.16605E-26 [au]
+  Electron mass               :  0.91094E-30 [kg]
+  mu0                         :  0.125664E-5 [N/A^2]
+  epsilon0                    :  0.88542E-11 [C^2/N m^2]
+  E_hatree                    :  0.43597E-17 [J]
+  Bohr radius                 :  0.52918E-10 [m]
+  Bohr magneton               :  0.92740E-23 [J/T]
+
+  [01.02] Convertions
+  ===================
+
+  Length                      : 1 [au]=  1.000000 [Am - AU]
+  Frequency                   : 1 [au]=  0.41341E+17 [Hz - SI]
+  Temperature                 : 1 [au]=   315775.    [K - SI]
+  Energy                      : 1 [au]=  27.21139 [eV - INT]
+  Time                        : 1 [au]=  0.024189 [fs - SI]
+
+ [02] Setup
+ ==========
+
+ [RD@./SAVE//ns.electrons]----------------------------------------------
+  Number of bands                      :  20
+  Number of K-points                   :   41
+  Spinor components                    :  1
+  Spin polarizations                   :  1
+  Number of electrons                  :  2.000000
+  Exchange-correlation                 : Teter 93(XC)
+  Exact exchange fraction              :  0.000000
+  Exact exchange screening             :  0.000000
+  Temperature                          :  0.000000 [K]
+ - S/N 000375 ------------------------------------ v.06.00.00 r.23880 -
+ [RD@./SAVE//ns.lattices]-----------------------------------------------
+  Reciprocal space vectors             :   50689
+  Symmetries                           :  16 spatial
+  Max atoms/species                    :  2
+  Atomic species                       :  1
+  Magnetic symmetries                  : no
+  Lattice parameters                   :   4.05000  25.00000  25.00000 [Am]
+ - S/N 000375 ------------------------------------ v.06.00.00 r.23880 -
+  
+ Job string                  : 01_init
+ CORE databases              : .
+ Additional I/O              : .
+ Communications              : 01_init
+ Input file                  : (none)
+ Report file                 : 01_init/r-01_init_setup
+ Verbose log/report          : no
+ Log files                   : 01_init/LOG
+ Precision                             : SINGLE
+
+  [02.01] OpenMP environment
+  ==========================
+
+
+  [02.02] MPI environment
+  =======================
+
+  MPI cpu                               :  1
+  OPENMP threads                        :  1
+  Computing nodes                       :  1
+  IO nodes                              :  1
+
+  [02.03] Direct Lattice
+  ======================
+
+
+  Cell kind                             : Unknown
+  Atoms in the cell                     : H
+  number of H  atoms                    :  2
+
+  List of atomic masses
+  H  mass:   1.007940 [Da]
+
+  List of atomic coordinates [cc]
+  H1:    1.02500  12.50000  12.50000 [Am]
+  H2:    3.02500  12.50000  12.50000 [Am]
+
+  Lattice constants:    4.05000  25.00000  25.00000 [Am]
+  Direct lattice volume:    2531.25    [Am^3]
+  Direct lattice vectors:   A[ 1 ]  A[ 2 ]  A[ 3 ]
+  A[ 1 ]:   1.000000  0.000000  0.000000 [iru]
+  A[ 2 ]:   0.000000  1.000000  0.000000 [iru]
+  A[ 3 ]:   0.000000  0.000000  1.000000 [iru]
+
+  A[ 1 ]:   4.050000  0.000000  0.000000 [Am]
+  A[ 2 ]:    0.00000  25.00000   0.00000 [Am]
+  A[ 3 ]:    0.00000   0.00000  25.00000 [Am]
+
+  [02.04] Symmetries
+  ==================
+
+  Symmetries system                     : Carthesian
+  Inversion symmetry                    : yes
+  Spatial inversion                     : yes
+  Inversion index                       :  2
+  Time-reversal                         : no
+   
+   [S  1]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  2]:  -1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  3]:  -1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  4]:   1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  5]:   1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  6]:  -1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  7]:  -1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S  8]:   1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S  9]:   1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S 10]:  -1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+   [S 11]:  -1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+   [S 12]:   1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S 13]:   1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+   [S 14]:  -1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S 15]:  -1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S 16]:   1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+
+ [03] Reciprocal Lattice
+ =======================
+
+
+ Reciprocal lattice volume             :  0.097995 [1/Am^3]
+ Reciprocal lattice vectors            :  B[ 1 ]  B[ 2 ]  B[ 3 ]
+ B[ 1 ]:   1.000000  0.000000  0.000000  [iku]
+ B[ 2 ]:   0.000000  1.000000  0.000000  [iku]
+ B[ 3 ]:   0.000000  0.000000  1.000000  [iku]
+
+ B[ 1 ]:   1.551404  0.000000  0.000000 [Am]
+ B[ 2 ]:   0.000000  0.251327  0.000000 [Am]
+ B[ 3 ]:   0.000000  0.000000  0.251327 [Am]
+
+  [03.01] Shells
+  ==============
+
+  Number of shells                      :  2878
+  Reciprocal charge vectors             :   50689
+  G-vecs. in first 80 shells            :  [ Number ]
+     1    5    9   13   21   25   29   37   45
+    49   57   61   69   81   89   97  101  109
+   113  121  123  131  139  147  155  163  179
+   187  195  203  219  223  235  251  259  267
+    275   291   299   307   323   331   355   359   375
+    391   407   415   423   427   443   451   459   467
+    483   499   515   523   527   535   551   567   575
+    599   607   615   631   647   663   671   675   691
+    703   711   719   751   759   767   783   791
+  ...
+  Shell energy in first 80 shells       : [mHa]
+    0.000000  63.16549  126.3310  157.9137  252.6619  284.2447  315.8275  410.5757
+    505.3239  568.4895  631.6548  789.5687  821.1515  915.8997   1010.65   1073.81
+     1136.98   1203.43   1235.01   1263.31   1266.59   1294.89   1329.76   1361.34
+     1421.22   1487.67   1519.25   1547.55   1579.14   1614.00   1642.30   1673.89
+     1708.75   1771.92   1831.80   1835.08   1926.55   1993.00   2021.30   2024.58
+     2052.88   2147.63   2214.07   2273.96   2277.24   2305.54   2337.12   2340.41
+     2371.99   2498.32   2526.62   2558.20   2589.79   2624.65   2684.53   2750.98
+     2782.56   2842.45   2845.73   2877.31   3035.23   3063.53   3095.11   3129.97
+     3158.27   3224.72   3256.31   3284.61   3347.77   3351.05   3442.52
+  ...
+   
+
+ [04] K-points
+ =============
+
+ Compatible Grid is                    : 1D
+ Base K vectors                        :  K_min[ 1 ]  K_min[ 2 ]  K_min[ 3 ]
+ K_min[ 1 ]                            : -0.012500  0.000000  0.000000 [rlu]
+ Grid dimensions                       :   80
+ K lattice UC volume                   :  0.001225 [a.u.]
+
+ IBZ K-points                          :   41
+ BZ  K-points                          :   80
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ K [1]:   0.000000  0.000000  0.000000 [rlu] [WF components 6419]
+ K [2]:   0.012500  0.000000  0.000000 [rlu] [WF components 6383]
+ K [3]:   0.025000  0.000000  0.000000 [rlu] [WF components 6387]
+ K [4]:   0.037500  0.000000  0.000000 [rlu] [WF components 6395]
+ K [5]:   0.050000  0.000000  0.000000 [rlu] [WF components 6395]
+ K [6]:   0.062500  0.000000  0.000000 [rlu] [WF components 6403]
+ K [7]:   0.075000  0.000000  0.000000 [rlu] [WF components 6399]
+ K [8]:   0.087500  0.000000  0.000000 [rlu] [WF components 6387]
+ K [9]:   0.100000  0.000000  0.000000 [rlu] [WF components 6399]
+ K [10]:   0.112500  0.000000  0.000000 [rlu] [WF components 6407]
+ K [11]:   0.125000  0.000000  0.000000 [rlu] [WF components 6383]
+ K [12]:   0.137500  0.000000  0.000000 [rlu] [WF components 6391]
+ K [13]:   0.150000  0.000000  0.000000 [rlu] [WF components 6375]
+ K [14]:   0.162500  0.000000  0.000000 [rlu] [WF components 6383]
+ K [15]:   0.175000  0.000000  0.000000 [rlu] [WF components 6367]
+ K [16]:   0.187500  0.000000  0.000000 [rlu] [WF components 6343]
+ K [17]:   0.200000  0.000000  0.000000 [rlu] [WF components 6323]
+ K [18]:   0.212500  0.000000  0.000000 [rlu] [WF components 6323]
+ K [19]:   0.225000  0.000000  0.000000 [rlu] [WF components 6319]
+ K [20]:   0.237500  0.000000  0.000000 [rlu] [WF components 6315]
+ K [21]:   0.250000  0.000000  0.000000 [rlu] [WF components 6335]
+ K [22]:   0.262500  0.000000  0.000000 [rlu] [WF components 6327]
+ K [23]:   0.275000  0.000000  0.000000 [rlu] [WF components 6323]
+ K [24]:   0.287500  0.000000  0.000000 [rlu] [WF components 6299]
+ K [25]:   0.300000  0.000000  0.000000 [rlu] [WF components 6311]
+ K [26]:   0.312500  0.000000  0.000000 [rlu] [WF components 6319]
+ K [27]:   0.325000  0.000000  0.000000 [rlu] [WF components 6319]
+ K [28]:   0.337500  0.000000  0.000000 [rlu] [WF components 6327]
+ K [29]:   0.350000  0.000000  0.000000 [rlu] [WF components 6307]
+ K [30]:   0.362500  0.000000  0.000000 [rlu] [WF components 6307]
+ K [31]:   0.375000  0.000000  0.000000 [rlu] [WF components 6299]
+ K [32]:   0.387500  0.000000  0.000000 [rlu] [WF components 6283]
+ K [33]:   0.400000  0.000000  0.000000 [rlu] [WF components 6259]
+ K [34]:   0.412500  0.000000  0.000000 [rlu] [WF components 6258]
+ K [35]:   0.425000  0.000000  0.000000 [rlu] [WF components 6242]
+ K [36]:   0.437500  0.000000  0.000000 [rlu] [WF components 6226]
+ K [37]:   0.450000  0.000000  0.000000 [rlu] [WF components 6234]
+ K [38]:   0.462500  0.000000  0.000000 [rlu] [WF components 6246]
+ K [39]:   0.475000  0.000000  0.000000 [rlu] [WF components 6246]
+ K [40]:   0.487500  0.000000  0.000000 [rlu] [WF components 6254]
+ K [41]:   0.500000  0.000000  0.000000 [rlu] [WF components 6270]
+
+ [05] Electrons
+ ==============
+
+
+  [05.01] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature            :  0.000000 [K]
+  [X] Bosonic Temperature               :  0.000000 [K]
+  [X] Finite Temperature mode           : no
+  [X] El. density                       :  0.854283E+9 [C/m^3]
+  [X] Fermi Level                       : -4.716593 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min               :  0.267119 [eV]
+  [X] Valence Band Max                  :  0.000000 [eV]
+  [X] Filled Bands                      :  1
+  [X] Empty Bands                       :   2  20
+  [X] Direct Gap                        :  0.267119 [eV]
+  [X] Direct Gap localized at k         :   41
+  [X] Indirect Gap                      :  0.267119 [eV]
+  [X] Indirect Gap between kpts         :   41   41
+  [X] Last valence band width           :  7.960161 [eV]
+  [X] 1st conduction band width         :  7.282850 [eV]
+   
+   
+  Non degenerated bands @ K [ 1]:   16
+   1  2
+   
+  Energies [eV] @ K [ 1]
+  -7.960161  4.602848 [eV]
+   
+  Occupations @ K [ 1]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 2]:   16
+   1  2
+   
+  Energies [eV] @ K [ 2]
+  -7.954996  4.607979 [eV]
+   
+  Occupations @ K [ 2]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 3]:   15
+   1  2
+   
+  Energies [eV] @ K [ 3]
+  -7.939806  4.623325 [eV]
+   
+  Occupations @ K [ 3]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 4]:   15
+   1  2
+   
+  Energies [eV] @ K [ 4]
+  -7.914495  4.648902 [eV]
+   
+  Occupations @ K [ 4]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 5]:   15
+   1  2
+   
+  Energies [eV] @ K [ 5]
+  -7.879043  4.684711 [eV]
+   
+  Occupations @ K [ 5]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 6]:   16
+   1  2
+   
+  Energies [eV] @ K [ 6]
+  -7.833423  4.730759 [eV]
+   
+  Occupations @ K [ 6]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 7]:   15
+   1  2
+   
+  Energies [eV] @ K [ 7]
+  -7.777620  4.787045 [eV]
+   
+  Occupations @ K [ 7]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 8]:   16
+   1  2
+   
+  Energies [eV] @ K [ 8]
+  -7.711728  4.853559 [eV]
+   
+  Occupations @ K [ 8]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [ 9]:   15
+   1  2
+   
+  Energies [eV] @ K [ 9]
+  -7.635705  4.930301 [eV]
+   
+  Occupations @ K [ 9]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [10]:   15
+   1  2
+   
+  Energies [eV] @ K [10]
+  -7.549521  5.017281 [eV]
+   
+  Occupations @ K [10]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [11]:   16
+   1  2
+   
+  Energies [eV] @ K [11]
+  -7.453174  5.114499 [eV]
+   
+  Occupations @ K [11]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [12]:   15
+   1  2
+   
+  Energies [eV] @ K [12]
+  -7.346754  5.221943 [eV]
+   
+  Occupations @ K [12]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [13]:   15
+   1  2
+   
+  Energies [eV] @ K [13]
+  -7.230146  5.339627 [eV]
+   
+  Occupations @ K [13]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [14]:   15
+   1  2
+   
+  Energies [eV] @ K [14]
+  -7.103516  5.467527 [eV]
+   
+  Occupations @ K [14]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [15]:   15
+   1  2
+   
+  Energies [eV] @ K [15]
+  -6.966591  5.605684 [eV]
+   
+  Occupations @ K [15]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [16]:   16
+   1  2
+   
+  Energies [eV] @ K [16]
+  -6.819500  5.754082 [eV]
+   
+  Occupations @ K [16]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [17]:   16
+   1  2
+   
+  Energies [eV] @ K [17]
+  -6.662327  5.912704 [eV]
+   
+  Occupations @ K [17]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [18]:   15
+   1  2
+   
+  Energies [eV] @ K [18]
+  -6.495121  6.081548 [eV]
+   
+  Occupations @ K [18]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [19]:   15
+   1  2
+   
+  Energies [eV] @ K [19]
+  -6.317824  6.260625 [eV]
+   
+  Occupations @ K [19]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [20]:   16
+   1  2
+   
+  Energies [eV] @ K [20]
+  -6.130464  6.449929 [eV]
+   
+  Occupations @ K [20]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [21]:   16
+   1  2
+   
+  Energies [eV] @ K [21]
+  -5.933012  6.649460 [eV]
+   
+  Occupations @ K [21]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [22]:   16
+   1  2
+   
+  Energies [eV] @ K [22]
+  -5.725291  6.859242 [eV]
+   
+  Occupations @ K [22]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [23]:   16
+   1  2
+   
+  Energies [eV] @ K [23]
+  -5.507630  7.079247 [eV]
+   
+  Occupations @ K [23]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [24]:   16
+   1  2
+   
+  Energies [eV] @ K [24]
+  -5.279696  7.309499 [eV]
+   
+  Occupations @ K [24]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [25]:   16
+   1  2
+   
+  Energies [eV] @ K [25]
+  -5.041833  7.549968 [eV]
+   
+  Occupations @ K [25]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [26]:   16
+   1  2
+   
+  Energies [eV] @ K [26]
+  -4.793833  7.278572 [eV]
+   
+  Occupations @ K [26]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [27]:   16
+   1  2
+   
+  Energies [eV] @ K [27]
+  -4.535868  6.735650 [eV]
+   
+  Occupations @ K [27]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [28]:   16
+   1  2
+   
+  Energies [eV] @ K [28]
+  -4.267859  6.202434 [eV]
+   
+  Occupations @ K [28]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [29]:   16
+   1  2
+   
+  Energies [eV] @ K [29]
+  -3.989582  5.678730 [eV]
+   
+  Occupations @ K [29]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [30]:   16
+   1  2
+   
+  Energies [eV] @ K [30]
+  -3.701394  5.164093 [eV]
+   
+  Occupations @ K [30]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [31]:   16
+   1  2
+   
+  Energies [eV] @ K [31]
+  -3.403160  4.658904 [eV]
+   
+  Occupations @ K [31]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [32]:   16
+   1  2
+   
+  Energies [eV] @ K [32]
+  -3.095055  4.163262 [eV]
+   
+  Occupations @ K [32]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [33]:   16
+   1  2
+   
+  Energies [eV] @ K [33]
+  -2.776653  3.676990 [eV]
+   
+  Occupations @ K [33]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [34]:   16
+   1  2
+   
+  Energies [eV] @ K [34]
+  -2.448657  3.200918 [eV]
+   
+  Occupations @ K [34]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [35]:   16
+   1  2
+   
+  Energies [eV] @ K [35]
+  -2.110493  2.734641 [eV]
+   
+  Occupations @ K [35]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [36]:   16
+   1  2
+   
+  Energies [eV] @ K [36]
+  -1.762615  2.278071 [eV]
+   
+  Occupations @ K [36]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [37]:   16
+   1  2
+   
+  Energies [eV] @ K [37]
+  -1.405331  1.831601 [eV]
+   
+  Occupations @ K [37]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [38]:   16
+   1  2
+   
+  Energies [eV] @ K [38]
+  -1.038817  1.395552 [eV]
+   
+  Occupations @ K [38]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [39]:   16
+   1  2
+   
+  Energies [eV] @ K [39]
+  -0.663982  0.971134 [eV]
+   
+  Occupations @ K [39]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [40]:   16
+   1  2
+   
+  Energies [eV] @ K [40]
+  -0.286133  0.563515 [eV]
+   
+  Occupations @ K [40]
+   2.000000  0.000000
+   
+  Non degenerated bands @ K [41]:   16
+   1  2
+   
+  Energies [eV] @ K [41]
+   0.000000  0.267119 [eV]
+   
+  Occupations @ K [41]
+   2.000000  0.000000
+   
+
+  [05.02] Exchange-correlation components
+  =======================================
+
+
+ [06] Transferred momenta grid and indexes
+ =========================================
+
+
+ IBZ Q-points                          :   41
+ BZ  Q-points                          :   80
+
+ Units: rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]:   0.000000  0.000000  0.000000 [rlu]
+ Q [2]:   0.012500  0.000000  0.000000 [rlu]
+ Q [3]:   0.025000  0.000000  0.000000 [rlu]
+ Q [4]:   0.037500  0.000000  0.000000 [rlu]
+ Q [5]:   0.050000  0.000000  0.000000 [rlu]
+ Q [6]:   0.062500  0.000000  0.000000 [rlu]
+ Q [7]:   0.075000  0.000000  0.000000 [rlu]
+ Q [8]:   0.087500  0.000000  0.000000 [rlu]
+ Q [9]:   0.100000  0.000000  0.000000 [rlu]
+ Q [10]:   0.112500  0.000000  0.000000 [rlu]
+ Q [11]:   0.125000  0.000000  0.000000 [rlu]
+ Q [12]:   0.137500  0.000000  0.000000 [rlu]
+ Q [13]:   0.150000  0.000000  0.000000 [rlu]
+ Q [14]:   0.162500  0.000000  0.000000 [rlu]
+ Q [15]:   0.175000  0.000000  0.000000 [rlu]
+ Q [16]:   0.187500  0.000000  0.000000 [rlu]
+ Q [17]:   0.200000  0.000000  0.000000 [rlu]
+ Q [18]:   0.212500  0.000000  0.000000 [rlu]
+ Q [19]:   0.225000  0.000000  0.000000 [rlu]
+ Q [20]:   0.237500  0.000000  0.000000 [rlu]
+ Q [21]:   0.250000  0.000000  0.000000 [rlu]
+ Q [22]:   0.262500  0.000000  0.000000 [rlu]
+ Q [23]:   0.275000  0.000000  0.000000 [rlu]
+ Q [24]:   0.287500  0.000000  0.000000 [rlu]
+ Q [25]:   0.300000  0.000000  0.000000 [rlu]
+ Q [26]:   0.312500  0.000000  0.000000 [rlu]
+ Q [27]:   0.325000  0.000000  0.000000 [rlu]
+ Q [28]:   0.337500  0.000000  0.000000 [rlu]
+ Q [29]:   0.350000  0.000000  0.000000 [rlu]
+ Q [30]:   0.362500  0.000000  0.000000 [rlu]
+ Q [31]:   0.375000  0.000000  0.000000 [rlu]
+ Q [32]:   0.387500  0.000000  0.000000 [rlu]
+ Q [33]:   0.400000  0.000000  0.000000 [rlu]
+ Q [34]:   0.412500  0.000000  0.000000 [rlu]
+ Q [35]:   0.425000  0.000000  0.000000 [rlu]
+ Q [36]:   0.437500  0.000000  0.000000 [rlu]
+ Q [37]:   0.450000  0.000000  0.000000 [rlu]
+ Q [38]:   0.462500  0.000000  0.000000 [rlu]
+ Q [39]:   0.475000  0.000000  0.000000 [rlu]
+ Q [40]:   0.487500  0.000000  0.000000 [rlu]
+ Q [41]:   0.500000  0.000000  0.000000 [rlu]
+
+  [06.01] Response + Bethe-Salpter indexes
+  ========================================
+
+
+  [06.02] Self-Energy + Collisions indexes
+  ========================================
+
+  [WR@./SAVE//ndb.KPT_indexes]-------------------------------------------
+   Fragmentation                        : yes
+   Polarization last K ( bz)            :   80
+   Polarization last K (ibz)            :   41
+   QP states                            :    1   41
+   Q points computed                    :    1   41
+   X grid is uniform                    : yes
+   Grids (string)                       :  X B C S
+   Grids (int-vector)                   :  1  1  1  1
+  - S/N 000375 ------------------------------------ v.06.00.00 r.23880 -
+
+ [07] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:35 yambo @ corvina [start]
+ 12/02/2026 at 18:35                 [end]
+
+  [07.01] Timing Overview
+  =======================
+
+  Clock: global
+       IO_srv_Messaging_switch :      0.0000s CPU (3 calls,   0.003 msec avg)
+                    io_COL_CUT :      0.0000s CPU
+                io_PP_KB_pwscf :      0.0000s CPU
+           io_DL_ATMPROJ_pwscf :      0.0000s CPU
+                          io_X :      0.0001s CPU (4 calls,   0.026 msec avg)
+                     io_FineGd :      0.0001s CPU (2 calls,   0.053 msec avg)
+                       io_COLL :      0.0001s CPU (5 calls,   0.023 msec avg)
+                         io_SE :      0.0001s CPU (5 calls,   0.024 msec avg)
+               IO_srv_fragment :      0.0017s CPU (4 calls,   0.425 msec avg)
+                  io_EL_shells :      0.0030s CPU (3 calls,   0.999 msec avg)
+               io_PP_KB_abinit :      0.0051s CPU
+                         io_WF :      0.0071s CPU
+                  io_RL_shells :      0.0079s CPU (3 calls,   2.645 msec avg)
+                io_KPT_indexes :      0.0134s CPU (4 calls,   3.342 msec avg)
+                    KPT_driver :      0.0584s CPU
+
+  .-ACKNOWLEDGMENT
+  |
+  | The users of YAMBO have little formal obligations with respect to
+  | the YAMBO group (those specified in the GNU General Public
+  | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+  | common practice in the scientific literature, to acknowledge the
+  | efforts of people that have made the research possible. In this
+  | spirit, please find below the reference we kindly ask you to use
+  | in order to acknowledge YAMBO
+  |
+  | Many-body perturbation theory calculations using the yambo code
+  | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+  | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+  | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+  | J. Phys.: Condens. Matter 31, 325902 (2019).
+  |
+  | Yambo: An ab initio tool for excited state calculations
+  | A. Marini, C. Hogan, M. Grüning, D. Varsano
+  | Computer Physics Communications 180, 1392 (2009).
+  |
+   
+ .-Input file  (none)
+ | #
+ | # ==== MPI (V=parallel) ===
+ | KPT_CPU= ""                                 # CPUs for each role
+ | KPT_ROLEs= ""                               # CPUs roles (k)
+ | #
+ | # ==== Bosons (V=bosons) ===
+ | BoseTemp= 0.000000                   [K]    # Bosonic Temperature
+ | #
+ | # ==== Brillouin Zone (V=KPT) ===
+ | % IkSigLim
+ |    1 |  41 |                                # QP K-points indices range
+ | %
+ | % IqXLim
+ |    1 |  41 |                                # X transferred momenta range
+ | %
+ | K_grids= " X B C S"                         # Select the grids (X=response, S=sigma, C=collisions, B=bse) [default X S C B]

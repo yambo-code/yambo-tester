@@ -1,0 +1,232 @@
+# Formerly PA_chain/PA_chain. Since 2026-12-03 it starts from the SAVE of PA_chain/DFT instead of the
+# legacy PA_chain.tar.gz SAVE (same QE inputs; eigenvalues within 0.9 meV). Regenerated then: QP_Z of
+# 03_QP_PPA_terminator (one Z ~ 1e-3 moved by 10%) and the 04_BSE / 04_BSE_ws alpha spectra (2 of
+# 100 points off by ~13%). The legacy QE outputs are in PA_chain/DFT (*.out_REFERENCE).
+requires = "DFT"  # starts from the SAVE of PA_chain/DFT
+set = "small"  # test set (--small/--medium/--large); no set = not stable
+
+[yambo_versions]
+supported = ["5"]
+
+[01_rim_cut]
+exe = "yambo"
+input = "INPUTS/Y5/01_rim_cut"
+output = "01_rim_cut"
+runlevel = "rim_cut"
+dependencies = []
+
+[01_rim_cut.reference]
+"REFERENCE/Y5/o-01_rim_cut.ndb.cutoff" = ["01_rim_cut/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/r-01_rim_cut_rim_cut" = ["Game Over & Game summary"]
+
+[01_rim_cut_ws]
+exe = "yambo"
+input = "INPUTS/Y5/01_rim_cut_ws"
+output = "01_rim_cut_ws"
+runlevel = "rim_cut"
+dependencies = []
+
+[01_rim_cut_ws.reference]
+"REFERENCE/Y5/o-01_rim_cut_ws.ndb.cutoff" = ["01_rim_cut_ws/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/r-01_rim_cut_rim_cut_ws" = ["Game Over & Game summary"]
+
+[02_GF_MPA_samp1-grid1]
+exe = "yambo"
+input = "INPUTS/Y5/02_GF_MPA_samp1-grid1"
+output = "02_GF_MPA_samp1-grid1"
+runlevel = "gf"
+nprocs = 1
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_GF_MPA_samp1-grid1.reference]
+"REFERENCE/Y5/o-02_GF_MPA_samp1-grid1.G_Sc_band_5_k_6" = ["o-02_GF_MPA_samp1-grid1.G_Sc_band_5_k_6"]
+"REFERENCE/Y5/o-02_GF_MPA_samp1-grid1.G_Sc_band_6_k_6" = ["o-02_GF_MPA_samp1-grid1.G_Sc_band_6_k_6"]
+"REFERENCE/Y5/o-02_GF_MPA_samp1-grid1.ndb.HF_and_locXC" = ["02_GF_MPA_samp1-grid1/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_GF_MPA_samp1-grid1.ndb.RIM" = ["02_GF_MPA_samp1-grid1/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/r-02_GF_MPA_samp1-grid1-grid1_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_GF_MPA_samp3-grid1]
+exe = "yambo"
+input = "INPUTS/Y5/02_GF_MPA_samp3-grid1"
+output = "02_GF_MPA_samp3-grid1"
+runlevel = "gf"
+nprocs = 1
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_GF_MPA_samp3-grid1.reference]
+"REFERENCE/Y5/o-02_GF_MPA_samp3-grid1.G_Sc_band_5_k_6" = ["o-02_GF_MPA_samp3-grid1.G_Sc_band_5_k_6"]
+"REFERENCE/Y5/o-02_GF_MPA_samp3-grid1.G_Sc_band_6_k_6" = ["o-02_GF_MPA_samp3-grid1.G_Sc_band_6_k_6"]
+"REFERENCE/Y5/o-02_GF_MPA_samp3-grid1.ndb.HF_and_locXC" = ["02_GF_MPA_samp3-grid1/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_GF_MPA_samp3-grid1.ndb.RIM" = ["02_GF_MPA_samp3-grid1/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/r-02_GF_MPA_samp3-grid1-grid1_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_GF_PPA_grid1]
+exe = "yambo"
+input = "INPUTS/Y5/02_GF_PPA_grid1"
+output = "02_GF_PPA_grid1"
+runlevel = "gf"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_GF_PPA_grid1.reference]
+"REFERENCE/Y5/o-02_GF_PPA_grid1.G_Sc_band_5_k_6" = ["o-02_GF_PPA_grid1.G_Sc_band_5_k_6"]
+"REFERENCE/Y5/o-02_GF_PPA_grid1.G_Sc_band_6_k_6" = ["o-02_GF_PPA_grid1.G_Sc_band_6_k_6"]
+"REFERENCE/Y5/o-02_GF_PPA_grid1.ndb.HF_and_locXC" = ["02_GF_PPA_grid1/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_GF_PPA_grid1.ndb.RIM" = ["02_GF_PPA_grid1/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/o-02_GF_PPA_grid1.ndb.pp_fragment_1" = ["02_GF_PPA_grid1/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-02_GF_PPA_grid1_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_QP_MPA_samp1]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_MPA_samp1"
+output = "02_QP_MPA_samp1"
+runlevel = "qp"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_QP_MPA_samp1.reference]
+"REFERENCE/Y5/o-02_QP_MPA_samp1.qp" = ["o-02_QP_MPA_samp1.qp"]
+"REFERENCE/Y5/o-02_QP_MPA_samp1.ndb.QP" = ["02_QP_MPA_samp1/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_MPA_samp1.ndb.HF_and_locXC" = ["02_QP_MPA_samp1/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/r-02_QP_MPA_samp1_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_QP_MPA_samp2]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_MPA_samp2"
+output = "02_QP_MPA_samp2"
+runlevel = "qp"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_QP_MPA_samp2.reference]
+"REFERENCE/Y5/o-02_QP_MPA_samp2.qp" = ["o-02_QP_MPA_samp2.qp"]
+"REFERENCE/Y5/o-02_QP_MPA_samp2.ndb.QP" = ["02_QP_MPA_samp2/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_MPA_samp2.ndb.HF_and_locXC" = ["02_QP_MPA_samp2/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/r-02_QP_MPA_samp2_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_QP_MPA_samp3]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_MPA_samp3"
+output = "02_QP_MPA_samp3"
+runlevel = "qp"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_QP_MPA_samp3.reference]
+"REFERENCE/Y5/o-02_QP_MPA_samp3.qp" = ["o-02_QP_MPA_samp3.qp"]
+"REFERENCE/Y5/o-02_QP_MPA_samp3.ndb.QP" = ["02_QP_MPA_samp3/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_MPA_samp3.ndb.HF_and_locXC" = ["02_QP_MPA_samp3/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/r-02_QP_MPA_samp3_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[02_QP_PPA]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_PPA"
+output = "02_QP_PPA"
+runlevel = "qp"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_QP_PPA.reference]
+"REFERENCE/Y5/o-02_QP_PPA.qp" = ["o-02_QP_PPA.qp"]
+"REFERENCE/Y5/o-02_QP_PPA.ndb.HF_and_locXC" = ["02_QP_PPA/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_QP_PPA.ndb.QP" = ["02_QP_PPA/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_PPA.ndb.pp_fragment_1" = ["02_QP_PPA/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-02_QP_PPA_em1d_ppa_HF_and_locXC_gw0_rim_cut" = ["Game Over & Game summary"]
+
+[02_QP_PPA_covariant]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_PPA_covariant"
+output = "02_QP_PPA_covariant"
+runlevel = "qp"
+dependencies = ["01_rim_cut"]
+flags = "01_rim_cut"
+
+[02_QP_PPA_covariant.reference]
+"REFERENCE/Y5/o-02_QP_PPA_covariant.qp" = ["o-02_QP_PPA_covariant.qp"]
+"REFERENCE/Y5/o-02_QP_PPA_covariant.ndb.HF_and_locXC" = ["02_QP_PPA_covariant/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_QP_PPA_covariant.ndb.QP" = ["02_QP_PPA_covariant/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_PPA_covariant.ndb.pp_fragment_1" = ["02_QP_PPA_covariant/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-02_QP_PPA_covariant_em1d_ppa_HF_and_locXC_gw0_rim_cut" = ["Game Over & Game summary"]
+
+[02_QP_PPA_ws]
+exe = "yambo"
+input = "INPUTS/Y5/02_QP_PPA_ws"
+output = "02_QP_PPA_ws"
+runlevel = "qp"
+dependencies = ["01_rim_cut_ws"]
+flags = "01_rim_cut_ws"
+
+[02_QP_PPA_ws.reference]
+"REFERENCE/Y5/o-02_QP_PPA_ws.qp" = ["o-02_QP_PPA_ws.qp"]
+"REFERENCE/Y5/o-02_QP_PPA_ws.ndb.HF_and_locXC" = ["02_QP_PPA_ws/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_QP_PPA_ws.ndb.QP" = ["02_QP_PPA_ws/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/o-02_QP_PPA_ws.ndb.pp_fragment_1" = ["02_QP_PPA_ws/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-02_QP_PPA_ws_em1d_ppa_HF_and_locXC_gw0_rim_cut" = ["Game Over & Game summary"]
+
+[03_GF_PPA_grid1]
+exe = "yambo"
+input = "INPUTS/Y5/03_GF_PPA_grid1"
+output = "03_GF_PPA_grid1"
+runlevel = "gf"
+dependencies = ["01_rim_cut"]
+
+[03_GF_PPA_grid1.reference]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.G_Sc_band_5_k_6" = ["o-03_GF_PPA_grid1.G_Sc_band_5_k_6"]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.G_Sc_band_6_k_6" = ["o-03_GF_PPA_grid1.G_Sc_band_6_k_6"]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.ndb.HF_and_locXC" = ["03_GF_PPA_grid1/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.ndb.RIM" = ["03_GF_PPA_grid1/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.ndb.pp_fragment_1" = ["03_GF_PPA_grid1/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-03_GF_PPA_grid1.ndb.cutoff" = ["03_GF_PPA_grid1/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/r-03_GF_PPA_grid1_HF_and_locXC_gw0_rim_cut_em1d_mpa" = ["Game Over & Game summary"]
+
+[03_QP_PPA_terminator]
+exe = "yambo"
+input = "INPUTS/Y5/03_QP_PPA_terminator"
+output = "03_QP_PPA_terminator"
+runlevel = "qp"
+dependencies = ["01_rim_cut", "02_QP_PPA"]
+flags = "03_QP_PPA_terminator_REF-DBs,01_rim_cut"
+actions = ["mkdir 03_QP_PPA_terminator_REF-DBs", "cp 02_QP_PPA/dip_iR_and_P* 03_QP_PPA_terminator_REF-DBs/", "cp 02_QP_PPA/ndb.pp* 03_QP_PPA_terminator_REF-DBs/", "cp 02_QP_PPA/ndb.HF_and_locXC 03_QP_PPA_terminator_REF-DBs/"]
+
+[03_QP_PPA_terminator.reference]
+"REFERENCE/Y5/o-03_QP_PPA_terminator.qp" = ["03_QP_PPA_terminator/o-03_QP_PPA_terminator.qp"]
+"REFERENCE/Y5/o-03_QP_PPA_terminator.ndb.QP" = ["03_QP_PPA_terminator/ndb.QP", "QP_Z"]
+"REFERENCE/Y5/r-03_QP_PPA_terminator_em1d_ppa_HF_and_locXC_gw0_rim_cut" = ["Game Over & Game summary"]
+
+[04_BSE]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE"
+output = "04_BSE"
+runlevel = "bse"
+dependencies = ["01_rim_cut", "02_QP_PPA"]
+flags = "01_rim_cut,02_QP_PPA"
+
+[04_BSE.reference]
+"REFERENCE/Y5/o-04_BSE.02_QP_PPA.data" = ["o-04_BSE.02_QP_PPA.data"]
+"REFERENCE/Y5/o-04_BSE.02_QP_PPA.fit" = ["o-04_BSE.02_QP_PPA.fit"]
+"REFERENCE/Y5/o-04_BSE.alpha_q1_diago_bse" = ["o-04_BSE.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE.alpha_q1_haydock_bse" = ["o-04_BSE.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-04_BSE.alpha_q1_inv_bse" = ["o-04_BSE.alpha_q1_inv_bse"]
+"REFERENCE/Y5/o-04_BSE.jdos_q1_diago_bse" = ["o-04_BSE.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE.ndb.em1s_fragment_1" = ["04_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-04_BSE_rim_cut_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+
+[04_BSE_ws]
+exe = "yambo"
+input = "INPUTS/Y5/04_BSE_ws"
+output = "04_BSE_ws"
+runlevel = "bse"
+dependencies = ["01_rim_cut_ws", "02_QP_PPA_ws"]
+flags = "01_rim_cut_ws,02_QP_PPA_ws"
+
+[04_BSE_ws.reference]
+"REFERENCE/Y5/o-04_BSE_ws.02_QP_PPA_ws.data" = ["o-04_BSE_ws.02_QP_PPA_ws.data"]
+"REFERENCE/Y5/o-04_BSE_ws.02_QP_PPA_ws.fit" = ["o-04_BSE_ws.02_QP_PPA_ws.fit"]
+"REFERENCE/Y5/o-04_BSE_ws.alpha_q1_diago_bse" = ["o-04_BSE_ws.alpha_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_ws.alpha_q1_haydock_bse" = ["o-04_BSE_ws.alpha_q1_haydock_bse"]
+"REFERENCE/Y5/o-04_BSE_ws.jdos_q1_diago_bse" = ["o-04_BSE_ws.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_ws.ndb.em1s_fragment_1" = ["04_BSE_ws/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/r-04_BSE_ws_rim_cut_optics_bss_bse_em1s" = ["Game Over & Game summary"]
+"REFERENCE/Y5/o-04_BSE_ws.alpha_q1_inv_bse" = { path = "o-04_BSE_ws.alpha_q1_inv_bse", tolerance = 0.11 }

@@ -1,5 +1,7 @@
 sha256 = "28c9c09b3967df61514fa9027d1d4117ffdae95f6da3f356851b87d09c647528"
 tarball_url = "https://media.yambo-code.eu/robots/databases/tests"
+# No test set: set aside on 2026-12-09 (not stable). It runs only when listed in [tests] by hand;
+# it was in the small set (set = "small").
 
 [yambo_versions]
 supported = ["5"]

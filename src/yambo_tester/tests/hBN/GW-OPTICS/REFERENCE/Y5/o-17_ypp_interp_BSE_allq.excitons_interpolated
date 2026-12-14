@@ -1,0 +1,57 @@
+#                                                                     
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
+#
+#     |q| (a.u.)         e1                 e2                q_x (rlu)          q_y (rlu)          q_z (rlu)
+#
+       0.00000000         2.42753816         2.42758036         0.00000000         0.00000000         0.00000000   
+      0.888138041E-1      2.43471241         2.44164944        0.333333351E-1     0.333333313E-1      0.00000000   
+      0.177627608         2.45235443         2.47782803        0.666666701E-1     0.666666627E-1      0.00000000   
+      0.266441405         2.47259283         2.52301311        0.100000001        0.100000009         0.00000000   
+      0.355255187         2.49036884         2.56648874        0.133333340        0.133333325         0.00000000   
+      0.444068968         2.50560474         2.60421324        0.166666657        0.166666657         0.00000000   
+      0.532882810         2.51955700         2.63558555        0.200000003        0.200000018         0.00000000   
+      0.621696591         2.53129506         2.65911222        0.233333349        0.233333319         0.00000000   
+      0.710510433         2.53879571         2.67284298        0.266666681        0.266666651         0.00000000   
+      0.799324274         2.54202175         2.67775083        0.299999982        0.300000012         0.00000000   
+      0.888138056         2.54281640         2.67827988        0.333333313        0.333333313         0.00000000   
+# 
+# 12/02/2026 at 19:02 ypp @ corvina [start]
+# 12/02/2026 at 19:02               [end]
+#
+# .-Input file  17_ypp_interp_BSE_allq/17_ypp_interp_BSE_allq
+# | excitons                         # [R] Excitonic properties
+# | interpolate                      # [R] Interpolate
+# | BoseTemp= 0.000000         eV    # Bosonic Temperature
+# | BANDS_built_in                 # Print the bands of the generating points of the circuit using the nearest internal point
+# | INTERP_mode= "BOLTZ"             # Interpolation mode (NN=nearest point, BOLTZ=boltztrap aproach)
+# | INTERP_Shell_Fac= 20.00000       # The bigger it is a higher number of shells is used
+# | INTERP_NofNN= 1                  # Number of Nearest sites in the NN method
+# | BANDS_steps= 10                  # Number of divisions
+# | cooIn= "rlu"                     # Points coordinates (in) cc/rlu/iku/alat
+# | cooOut= "rlu"                    # Points coordinates (out) cc/rlu/iku/alat
+# | States= "1 - 2"                  # Index of the BS state(s)
+# | % INTERP_Grid
+# | -1 |-1 |-1 |                             # Interpolation BZ Grid
+# | %
+# | #PrtDOS                        # Print Exciton Density of States
+# | % DOSERange
+# |  1.000000 |-1.000000 |         eV    # Energy range
+# | %
+# | DOSESteps=  500                  # Energy steps
+# | DOS_broad= 0.100000        eV    # Broadening of the DOS
+# | %BANDS_kpts                      # K points of the bands circuit
+# |  0.000000| 0.000000| 0.000000|
+# |  0.333333| 0.333333| 0.000000|
+# | %

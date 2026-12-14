@@ -1,0 +1,25 @@
+#                                                           
+#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$     
+# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$    
+#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$    
+#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$    
+#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$    
+#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$    
+#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/    
+#     |__/   |__/  |__/|__/     |__/|_______/  \______/     
+#                                                           
+#       Version 4.1.0 Revision 13915 Hash aec9c80           
+#                       MPI Build                           
+#               http://www.yambo-code.org                   
+#
+collisions                   # [R] Eval the extended Collisions
+HXC_Potential= "HARTREE+FOCK" # [SC] SC HXC Potential
+% COLLBands
+  1 |  5 |                   # [COLL] Bands for the collisions
+%
+EXXCut=0.5000E-3             # [SC,RT] Cutoff on the exchange, 0=full 1=none
+COLLCut=0.5000E-3            # [SC,RT] Cutoff on the collisions, 0=full 1=none
+EXXRLvcs=  39127       RL    # [XX] Exchange RL components
+#ALLGexx                     # [XX] Force the use use all RL vectors for the exchange part
+HARRLvcs=  39127       RL    # [HA] Hartree  RL components
+#ALLGHAR                     # [HA] Force the use use all RL vectors for the Hartree potential

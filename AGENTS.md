@@ -4,14 +4,14 @@
 
 `yambo-tester` is a Python test runner and validator for regression tests of the Yambo HPC code. Yambo itself is mainly Fortran/C and supports MPI, OpenMP, and accelerator builds, but this repository should remain clean, idiomatic Python.
 
-Use the legacy `yambo-tests` repository only as a behavioral reference, not as code to port line by line. The local checkout is usually at `~/src/yambo-tests`.
+Use the legacy `yambo-tests` repository only as a behavioral reference, not as code to port line by line. Its local checkout is `<YAMBO_TESTS>` (see [docs/platforms.md](docs/platforms.md)).
 
 ## First Things To Read
 
 - `README.md`: user-facing reference for installation, CLI usage, configuration precedence, executable discovery, scratch/cache behavior, and current roadmap.
-- [docs/codex/test-layout.md](docs/codex/test-layout.md): imported test layout and `tests.toml` conventions.
-- [docs/codex/validation-rules.md](docs/codex/validation-rules.md): Yambo output types and legacy validation concepts.
-- [docs/codex/imported-test-validation-progress.md](docs/codex/imported-test-validation-progress.md): current progress on imported-test validation fixes.
+- [docs/test-layout.md](docs/test-layout.md): imported test layout and `tests.toml` conventions.
+- [docs/validation-rules.md](docs/validation-rules.md): Yambo output types and legacy validation concepts.
+- [docs/ai-dev/imported-test-validation-progress.md](docs/ai-dev/imported-test-validation-progress.md): current progress on imported-test validation fixes.
 
 ## Repository Map
 
@@ -20,7 +20,10 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - `src/yambo_tester/download.py`: SAVE tarball download and extraction support.
 - `src/yambo_tester/log.py`: logging setup.
 - `src/yambo_tester/runner.py`: run-directory setup, Yambo command execution, and pytest launch.
-- `src/yambo_tester/selection.py`: runlevel filtering, dependency expansion, and intentional skip markers.
+- `src/yambo_tester/selection.py`: runlevel filtering, dependency expansion, intentional skip markers, and test sets (`--small`/`--medium`/`--large`).
+- `src/yambo_tester/parallel.py`: `--parallel` mode: workflow scheduler on disjoint core slots, child process per workflow, concurrent downloads, summary.
+- `src/yambo_tester/resources.py`: CPU core pool (`auto` detection of free cores, one CPU per physical core).
+- `src/yambo_tester/launcher.py`: MPI flavour detection and per-step core-binding flags.
 - `src/yambo_tester/versioning.py`: Yambo major-version normalization plus workflow and step metadata overlays.
 - `src/yambo_tester/data/config.toml`: packaged default/template config.
 - `src/yambo_tester/reference_compare.py`: shared numeric reference-comparison helpers.
@@ -37,7 +40,8 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - Keep test data layout compatible with the imported `yambo-tests/TESTS/MAIN` structure when practical.
 - Do not blindly translate Perl, Bash, or Fortran from `yambo-tests`; extract the behavior and implement it clearly in Python.
 - Be careful with MPI/OpenMP/GPU assumptions. Missing project executables should skip only the affected tests, while missing core executables should fail early as described in the README.
-- Treat `tests.toml` as the owner of workflow-specific behavior. Keep validation and runner code generic, and encode per-workflow metadata there with explicit keys such as `runlevel`, `dependencies`, `nprocs`, `skip` (step skipped for a version), `skip_columns`, `variables`, `tolerance`, `whitelist`, and version overlays.
+- Treat `tests.toml` as the owner of workflow-specific behavior. Keep validation and runner code generic, and encode per-workflow metadata there with explicit keys such as `runlevel`, `dependencies`, `nprocs`, `skip` (step skipped for a version), `skip_columns`, `variables`, `tolerance`, `whitelist`, `set` (test set), and version overlays.
+- Every new stable top-level workflow joins a test set (`set = "small" | "medium" | "large"` in its `tests.toml`); without `set` it is not stable and runs only when listed in `[tests]`. The packaged `[tests]` table equals the small set.
 - Put reusable step behavior in `src/yambo_tester/data/workflow_templates.toml` and keep per-workflow differences as local `tests.toml` overrides.
 - Keep Yambo 5/Yambo 6 behavior version-aware. `--yambo-version`/`-y` overrides detection; otherwise the runner detects the major version from `yambo -h` and falls back to Yambo 5 compatibility.
 - Workflow tarball sources come from CLI `--download_link`, then config `[parameters].download_link`, then resolved `tests.toml` metadata (`tarball_url` after `[versions."<major>"]` overlay). Do not reintroduce a global automatic download-link default that bypasses workflow metadata.
@@ -55,7 +59,7 @@ The urgent development path is to make the already imported tests pass correctly
 When fixing validation:
 
 - Inspect the failing imported test and its `tests.toml` first.
-- Compare against `~/src/yambo-tests/config/RULES.h`, `~/src/yambo-tests/config/WHITELIST.h`, and `~/src/yambo-tests/scripts/find_the_diff/` only for semantics.
+- Compare against `<YAMBO_TESTS>/config/RULES.h`, `<YAMBO_TESTS>/config/WHITELIST.h`, and `<YAMBO_TESTS>/scripts/find_the_diff/` only for semantics.
 - Fix bad `tests.toml` paths and metadata before changing Python validation logic.
 - Add focused pytest coverage or fixture coverage for the rule being implemented.
 - Keep numerical tolerances and skip/whitelist behavior explicit and documented in code or supporting docs.
@@ -82,15 +86,23 @@ Full `yambo-tester` runs require valid Yambo executables and access to cached or
 
 Standard procedure for full imported-test runs:
 
-1. Create or reuse an isolated `/home/nicola/tmp/yambo-tester-<target>` directory.
-2. Generate `config.toml` there with `/home/nicola/src/yambo-tester/.env/bin/yambo-tester -i`.
+1. Create or reuse an isolated run directory under `<WORK>`.
+2. Generate `config.toml` there with `<VENV>/bin/yambo-tester -i`.
 3. Select only the target workflow in `[tests]` when debugging a specific imported workflow; leave the default `[tests]` table for combined checks.
-4. Load the Yambo module stack before running:
+4. Load the environment of the Yambo build under test (modules, `yambo_bin`, `yambo_variant`; see [docs/platforms.md](docs/platforms.md)), then run:
 
 ```bash
-module load spack/1.0
-module load yambo/5.3.0--gcc-14.3.0--openmpi-5.0.8-projects-omp-pario-slk-slepc-27vuyas
-/home/nicola/src/yambo-tester/.env/bin/yambo-tester
+<VENV>/bin/yambo-tester
 ```
 
 5. Inspect `pytest-report.xml`, `tester.log`, and `results.toml` in the generated scratch workflow directory.
+
+## Machine-Specific Paths
+
+The docs use placeholders instead of absolute paths: `<YAMBO_TESTER>` (this
+repository), `<VENV>` (its virtual environment), `<YAMBO_TESTS>` (legacy
+suite), `<WORK>` (run, scratch and cache area) and `<YAMBO_BIN>` (a Yambo
+build outside `PATH`). Their values, the module stacks of each Yambo build
+and other per-machine settings are in [docs/platforms.md](docs/platforms.md).
+Absolute paths in the `docs/ai-dev/*_plan.md` and `*_progress.md` logs are
+historical records of the machine where the work was done.

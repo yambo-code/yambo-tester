@@ -1,0 +1,425 @@
+                                                                          
+                                                                          
+    Y88b    /   e           e    e      888~~\    ,88~-_                  
+     Y88b  /   d8b         d8b  d8b     888   |  d888   \                 
+      Y88b/   /Y88b       d888bdY88b    888 _/  88888    |                
+       Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |                
+        Y   /____Y88b   /   YY   Y888b  888   |  Y888   /                 
+       /   /      Y88b /          Y888b 888__/    `88_-~                  
+                                                                          
+                                                                          
+    Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea             
+                          Branch is                                       
+            MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                        
+                   http://www.yambo-code.eu                               
+ 
+ 12/02/2026 at 18:23 yambo_rt @ corvina
+ ==================================================
+
+ Cores               :  1
+ Threads per core    :  1
+ Threads total       :  1
+ Nodes Computing     :  1
+ Nodes IO            :  1
+
+ Fragmented WFs      : yes
+ CORE databases      : .
+ Additional I/O      : .
+ Communications      : 01_td_ip_qssin
+ Input file          : 01_td_ip_qssin/01_td_ip_qssin
+ Report file         : 01_td_ip_qssin/r-01_td_ip_qssin_negf
+ Verbose log/report  : no
+ Log files           : 01_td_ip_qssin/LOG
+
+ Job   string        : 01_td_ip_qssin
+
+ Precision           : SINGLE
+  
+ [RD./SAVE//ns.db1]--------------------------------------------------------------
+  Bands                                            :   50
+  K-points                                         :  1
+  G-vectors                                        :   67283 [RL space]
+  Components                                       :   8385 [wavefunctions]
+  Symmetries                                       :   8 [spatial]
+  Spinor components                                :  1
+  Spin polarizations                               :  1
+  Temperature                                      :  0.000000 [eV]
+  Electrons                                        :  2.000000
+  WF G-vectors                                     :   8385
+  Max atoms/species                                :  2
+  No. of atom species                              :  1
+  Exact exchange fraction in XC                    :  0.000000
+  Exact exchange screening in XC                   :  0.000000
+  Magnetic symmetries                              : no
+ - S/N 005787 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ [02] CORE Variables Setup
+ =========================
+
+
+  [02.01] Unit cells
+  ==================
+
+  Cell kind             :  CUB
+  Atoms in the cell     :  H
+  number of H  atoms    :  2
+
+  List of atomic masses
+  Mass of H     :  1.007940
+
+  List of atomic coordinates    : [cc]
+  H1       :  6.500000  7.500000  7.500000  order 1
+  H2       :  5.500000  7.500000  7.500000  order 2
+
+  Alat factors          :  15.00000  15.00000  15.00000 [a.u.]
+  Direct lattice volume :   3375.00    [a.u.]
+  Direct lattice vectors:  A[ 1 ]  A[ 2 ]  A[ 3 ]
+   A[ 1 ]:  1.000000  0.000000  0.000000  [iru]
+   A[ 2 ]:  0.000000  1.000000  0.000000  [iru]
+   A[ 3 ]:  0.000000  0.000000  1.000000  [iru]
+
+  Recip. lattice volume :  0.073496 [a.u.]
+  Recip. lattice vectors:  B[ 1 ]  B[ 2 ]  B[ 3 ]
+   B[ 1 ]:  1.000000  0.000000  0.000000  [iku]
+   B[ 2 ]:  0.000000  1.000000  0.000000  [iku]
+   B[ 3 ]:  0.000000  0.000000  1.000000  [iku]
+   
+
+  [02.02] Symmetries
+  ==================
+
+  Inversion symmetry    : no
+  Spatial inversion     : no
+  K-space Time-reversal : no
+  Magnetic symmetries   : no
+  Group table correct   : yes
+  Symmetries units      :  [cc]
+
+   [S 1]:  1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000  1.000000
+   [S 2]:  1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000  1.000000
+   [S 3]:  1.000000  0.000000  0.000000  0.000000  1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S 4]:  1.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  0.000000  0.000000 -1.000000
+   [S 5]:  1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000  1.000000  0.000000
+   [S 6]:  1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000  1.000000  0.000000
+   [S 7]:  1.000000  0.000000  0.000000  0.000000  0.000000  1.000000  0.000000 -1.000000  0.000000
+   [S 8]:  1.000000  0.000000  0.000000  0.000000  0.000000 -1.000000  0.000000 -1.000000  0.000000
+
+  [02.03] Reciprocal space
+  ========================
+
+  nG shells         :   95
+  nG charge         :   4945
+  nG WFs            :   8385
+  nC WFs            :   8385
+  G-vecs. in first 9 shells:  [ Number ]
+     1    7   19   27   33   57   81   93  123
+  ...
+  Shell energy in first 9 shells:  [ mHa ]
+     0.0000   87.7298  175.4596  263.1894  350.9193  438.6490  526.3788  701.8386  789.5682
+  ...
+
+  [02.04] K-grid lattice
+  ======================
+
+  Compatible Grid is   : 0D
+  K lattice UC volume  :  0.073496 [a.u.]
+
+  [02.05] Energies & Occupations
+  ==============================
+
+  [X] === General ===
+  [X] Electronic Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Bosonic    Temperature                        :  0.000000  0.000000 [eV K]
+  [X] Finite Temperature mode                       : no
+  [X] El. density                                   :  0.39990E+22 [cm-3]
+  [X] Fermi Level                                   : -11.50650 [eV]
+
+  [X] === Gaps and Widths ===
+  [X] Conduction Band Min                           :  11.31762 [eV]
+  [X] Valence Band Max                              :  0.000000 [eV]
+  [X] Filled Bands                                  :  1
+  [X] Empty Bands                                   :    2   50
+  [X] Direct Gap                                    :  11.31762 [eV]
+  [X] Direct Gap localized at k                     :  1
+   
+   
+
+ [03] Transferred momenta grid and indexing
+ ==========================================
+
+ [RD./SAVE//ndb.kindx]-----------------------------------------------------------
+  Fragmentation                                    : no
+  Polarization last K ( bz)                        :  1
+  Polarization last K (ibz)                        :  1
+  QP states                                        :  1  1
+  X grid is uniform                                : yes
+  Grids (string)                                   :  X S
+  Grids (int-vector)                               :  1  0  0  1
+ - S/N 005787 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ IBZ Q-points                                      :  1
+ BZ  Q-points                                      :  1
+
+ K/Q-points units:
+ rlu = crystal or reduced units; cc = cartesian coordinates; iku = interal k-units
+
+ Q [1]          [rlu]:  0.000000  0.000000  0.000000
+
+ [04] Dipoles
+ ============
+
+
+  [04.01] Setup: observables and procedures
+  =========================================
+
+  [RD./SAVE//ns.kb_pp]------------------------------------------------------------
+   Fragmentation                                    : yes
+  - S/N 005787 ---------------------------------------------- v.05.03.00 r.23927 -
+  [WF-Oscillators/G space/Transverse up loader] Normalization (few states)  min/max  :  0.78162E-09   1.0000    
+
+  [WR./01_td_ip_qssin//ndb.dipoles]-----------------------------------------------
+   Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+   RL vectors                                       :   4945 [WF]
+   Fragmentation                                    : yes
+   Electronic Temperature                           :  0.000000 [K]
+   Bosonic    Temperature                           :  0.000000 [K]
+   DIP band range                                   :   1   9
+   DIP band range limits                            :   9   1
+   DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+   RL vectors in the sum                            :   4945
+   [r,Vnl] included                                 : yes
+   Bands ordered                                    : no
+   Direct v evaluation                              : no
+   Approach used                                    : G-space v
+   Dipoles computed                                 : R V P P2 [G-space]
+   Wavefunctions                                    : Teter 93(XC)
+  - S/N 005787 ---------------------------------------------- v.05.03.00 r.23927 -
+
+ [05] IP Real-Time Dynamics
+ ==========================
+
+
+  [05.01] Pre-Initialization
+  ==========================
+
+
+   [05.01.01] External/Internal QP corrections
+   ===========================================
+
+   [QP_apply] Action to be applied: USER defined scissor
+
+  [05.02] Dipoles
+  ===============
+
+  [RD./01_td_ip_qssin//ndb.dipoles]-----------------------------------------------
+   Brillouin Zone Q/K grids (IBZ/BZ)                :  1  1  1  1
+   RL vectors                                       :   4945 [WF]
+   Fragmentation                                    : yes
+   Electronic Temperature                           :  0.000000 [K]
+   Bosonic    Temperature                           :  0.000000 [K]
+   DIP band range                                   :   1   9
+   DIP band range limits                            :   9   1
+   DIP e/h energy range                             : -1.000000 -1.000000 [eV]
+   RL vectors in the sum                            :   4945
+   [r,Vnl] included                                 : yes
+   Bands ordered                                    : no
+   Direct v evaluation                              : no
+   Approach used                                    : G-space v
+   Dipoles computed                                 : R V P P2 [G-space]
+   Wavefunctions                                    : Teter 93(XC)
+  - S/N 005787 ---------------------------------------------- v.05.03.00 r.23927 -
+
+  [05.03] Initialization
+  ======================
+
+
+   [05.03.01] Dephasing matrix setup
+   =================================
+
+   [RT] Quasiparticle Dephasing applied
+
+   [WARNING] Rabi_term: No transition found within 0.1 Hartree of the field frequency
+
+   [05.03.02] Messaging
+   ====================
+
+   ---General---
+   Integrator                 : EULER + RK2 + RWA
+   Simulation time            :  40.00000 [fs]
+   Basic time step            :  0.020000 [fs]
+              steps           :  2001
+         time step   (now)    :  0.020000 [fs]
+   ---Memory---
+   Memory depth(G)            :  0.000000 [fs]
+   Memory steps(G)            :  2
+
+   ---Lifetimes---
+   Evaluated Time points          : 0
+   Relaxation time approximation  : no
+   Equilibrium is zero temperature: no
+   Equilibrium scattering included: no
+
+   ---Flags (if any)---
+   Hxc approximation          : IP
+
+   ---I/O---
+   T cache step  of J,P,M     :  0.020000 [fs]
+   T between I/O of   OBS     :  2.000000 [fs]
+   T between I/O of   CAR     :  0.100000 [fs]
+             I/O of   GFs     :  1.000000 [fs]
+                  outputs     :  0.100000 [fs]
+
+   ---Retarded GF---
+   Retarded Green`s function  : HS
+           Energy ref  (c)    :  0.000000 [eV]
+                       (v)    :  0.000000 [eV]
+           Analytic term (c)               :  0.050000  0.000000  0.000000 [eV,adim,eV^-1]
+                         (v)               :  0.050000  0.000000  0.000000 [eV,adim,eV^-1]
+
+   ---K Grid---
+   Double Grid support          : no
+   K-points            (TOTAL):  1
+
+   ---Fields---
+   Gauge                               : length
+   Field#1 field                       : QSSIN
+   Field#1 polarization                : linear
+   Field#1 frequency range             :  8.000000  0.000000  0.516958  Infinity [eV/fs]
+   Field#1 elemental oscillation       :  0.516958 [fs]
+   Field#1 width                       :  10.00000 [fs]
+   Field#1 start time                  :  0.100000 [fs]
+   Field#1 energy steps                :  1
+   Field#1 electric field              :  0.613783E+7 [V/m]
+   Field#1 max intensity               :   10000.0    [kW/cm^2]
+   Field#1 max fluence                 :  0.12665E-10 [nJ/cm^2]
+   Field#1 area at selected Rabi trans.:  0.000000
+   Field#1 final time                  :  40.00000 [fs]
+   Field#1 half maximum full width     :  23.54820 [fs]
+
+  [05.04] Start and Restart
+  =========================
+
+   
+
+  [05.05] Real-Time dynamics
+  ==========================
+
+
+ [06] Timing Overview
+ ====================
+
+ Clock: global
+             io_ATMPROJ_pwscf :      0.0000s CPU
+                 PP_uspp_init :      0.0000s CPU
+                   io_COL_CUT :      0.0000s CPU
+                  io_KB_pwscf :      0.0000s CPU (   2 calls,   0.012 msec avg)
+                        io_HF :      0.0000s CPU
+                io_COLLISIONS :      0.0000s CPU (   3 calls,   0.014 msec avg)
+             RT output (INIT) :      0.0001s CPU
+               io_Double_Grid :      0.0001s CPU (   2 calls,   0.032 msec avg)
+                         io_X :      0.0001s CPU (   5 calls,   0.017 msec avg)
+                 RT avg redux :      0.0019s CPU (4002 calls,   0.000 msec avg)
+               RT Apply Field :      0.0045s CPU (4001 calls,   0.001 msec avg)
+      IO_and_Messaging_switch :      0.0078s CPU (4010 calls,   0.002 msec avg)
+               RT Hamiltonian :      0.0083s CPU (4001 calls,   0.002 msec avg)
+                  WF_load_FFT :      0.0095s CPU
+                     io_QINDX :      0.0112s CPU (   2 calls,   5.585 msec avg)
+                  io_fragment :      0.0127s CPU (   2 calls,   6.330 msec avg)
+                      io_GROT :      0.0150s CPU (   3 calls,   4.993 msec avg)
+                        io_WF :      0.0192s CPU (   4 calls,   4.804 msec avg)
+                 io_KB_abinit :      0.0204s CPU (   3 calls,   6.803 msec avg)
+                   io_DIPOLES :      0.0233s CPU (  10 calls,   2.327 msec avg)
+                RT integrator :      0.0281s CPU (4000 calls,   0.007 msec avg)
+                RT average Op :      0.0369s CPU (4002 calls,   0.009 msec avg)
+               DIPOLE_g_space :      0.0418s CPU
+               RT observables :      0.0429s CPU (2001 calls,   0.021 msec avg)
+                    RT output :      0.0477s CPU (1604 calls,   0.030 msec avg)
+             io_RT_components :      0.1852s CPU ( 437 calls,   0.424 msec avg)
+              RT databases IO :      0.1969s CPU (2001 calls,   0.098 msec avg)
+                      Dipoles :      1.0565s CPU
+
+ [07] Memory Overview
+ ====================
+
+ Memory Usage: global (Only MASTER cpu here). [O] stands for group 'O'
+ Memory treshold are: 51.20000 [Mb] (basic treshold)  512.0000 [Mb] (SAVEs treshold)
+
+
+         Max memory used   :  2.493000 [Mb]
+
+ [08] Game Over & Game summary
+ =============================
+
+ 12/02/2026 at 18:23 yambo_rt @ corvina [start]
+ 12/02/2026 at 18:23                    [end]
+
+  
+ .-ACKNOWLEDGMENT
+ |
+ | The users of YAMBO have little formal obligations with respect to
+ | the YAMBO group (those specified in the GNU General Public
+ | License, http://www.gnu.org/copyleft/gpl.txt). However, it is
+ | common practice in the scientific literature, to acknowledge the
+ | efforts of people that have made the research possible. In this
+ | spirit, please find below the reference we kindly ask you to use
+ | in order to acknowledge YAMBO
+ |
+ | Many-body perturbation theory calculations using the yambo code
+ | D. Sangalli, A. Ferretti, H. Miranda, C. Attaccalite, I. Marri, E. Cannuccia, P. Melo,
+ | M Marsili, F Paleari, A Marrazzo, G Prandini, P Bonfà, M O Atambo, F Affinito,
+ | M Palummo, A Molina-Sánchez, C Hogan, M Grüning, D Varsano and A Marini.
+ | J. Phys.: Condens. Matter 31, 325902 (2019).
+ |
+ | Yambo: An ab initio tool for excited state calculations
+ | A. Marini, C. Hogan, M. Grüning, D. Varsano
+ | Computer Physics Communications 180, 1392 (2009).
+ |
+  
+ .-Input file  01_td_ip_qssin/01_td_ip_qssin
+ | negf                             # [R] NEQ Real-time dynamics
+ | BoseTemp= 0.000000         eV    # Bosonic Temperature
+ | DBsIOoff= "GF OCCs"              # [IO] Space-separated list of DB with NO I/O. DB=(DIP,X,HF,COLLs,J,GF,CARRIERs,OBS,W,SC,BS,ALL)
+ | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+ | RT_Threads= 1                    # [OPENMP/RT] Number of threads for real-time
+ | HXC_Potential= "IP"              # [SC] SC HXC Potential
+ | FFTGvecs=  4945            RL    # [FFT] Plane-waves
+ | HARRLvcs=  4945            RL    # [HA] Hartree     RL components
+ | % GfnQP_Wv
+ |  0.050000 | 0.000000 | 0.000000 |        # [EXTQP G] W parameters  (valence) eV| 1|eV^-1
+ | %
+ | % GfnQP_Wc
+ |  0.050000 | 0.000000 | 0.000000 |        # [EXTQP G] W parameters  (conduction) eV| 1 |eV^-1
+ | %
+ | % RTBands
+ |   1 |  9 |                           # [RT] Bands
+ | %
+ | Integrator= "EULER + RK2 + RWA"  # [RT] Integrator. Use keywords space separated  ( "EULER/EXPn/INV" "SIMPLE/RK2/RK4/HEUN" "RWA")
+ | % RTehEny
+ |   0.00000 | 14.96685 |         eV    # [RT] Electron-hole energy range
+ | %
+ | RADLifeTime= 0.000000      fs    # [RT] Radiative life-time (if negative RADLifeTime=Phase_LifeTime)
+ | PhLifeTime= 0.000000       fs    # [RT] Constant Dephasing Time
+ | RTstep= 0.020000           fs    # [RT] Real Time step length
+ | NETime= 40.00000           fs    # [RT] Simulation Time
+ | % IOtime
+ |  0.100000 | 1.000000 | 0.100000 |  fs    # [RT] Time between two consecutive I/O (CARRIERs - GF - OUTPUT)
+ | %
+ | % IOCachetime
+ |  0.020000 | 2.000000 |         fs    # [RT] Time between two consecutive (caching - I/O) of OBSERVABLES
+ | %
+ | % Field1_Freq
+ |  8.000000 | 0.000000 |         eV    # [RT Field1] Frequency
+ | %
+ | Field1_NFreqs= 1                 # [RT Field1] Frequency
+ | Field1_Int=  10000.0       kWLm2 # [RT Field1] Intensity
+ | Field1_Width= 10.00000     fs    # [RT Field1] Width
+ | Field1_FWHM= 23.54820      fs    # [RT Field1] Full Width at Half Maximum (overwrite width if set)
+ | Field1_kind= "QSSIN"             # [RT Field1] Kind(SIN|SOFTSIN| see more on src/modules/mod_fields.F)
+ | Field1_pol= "linear"             # [RT Field1] Pol(linear|circular)
+ | % Field1_Dir
+ |  1.000000 | 0.000000 | 0.000000 |        # [RT Field1] Versor
+ | %
+ | Field1_Tstart= 0.100000    fs    # [RT Field1] Initial Time
+ | %DephMatrix                      # [RT] Dephasing Matrix (bnd1 | bnd2 | kpt | dephasing(fs) |)
+ | 1|1|1|-1.000000|
+ | %

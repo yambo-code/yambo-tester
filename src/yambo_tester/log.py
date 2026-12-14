@@ -78,6 +78,24 @@ def setup_logging(logfile: Path = None, level=logging.INFO, console=True, name=M
     return logger
 
 
+def setup_stream_logger(stream, level=logging.INFO, name=MAIN_LOGGER_NAME):
+    """
+    Configure a named logger that writes only to ``stream``, with the console format.
+
+    Used by the child process of a parallel workflow: its main-logger messages go to the
+    workflow console file, which the parent prints when the workflow ends.
+    """
+    logger = logging.getLogger(name)
+    logger.setLevel(level)
+    logger.propagate = False
+    _reset_handlers(logger)
+    handler = logging.StreamHandler(stream)
+    handler.setLevel(level)
+    handler.setFormatter(logging.Formatter(fmt="%(levelname)-8s | %(message)s"))
+    logger.addHandler(handler)
+    return logger
+
+
 def setup_test_logger(run_dir: Path, level=logging.INFO):
     """
     Configure a dedicated logger for one test run directory.

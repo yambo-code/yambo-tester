@@ -1,2 +1,2 @@
-executables = ["a2y", "elph", "elph_pp", "p2y", "yambo"]
-runlevels = ["a2y", "bse", "gf", "hf", "init", "lifetimes", "optics", "p2y", "pp", "qp", "rim_cut", "rim_w"]
+executables = ["a2y", "elph", "elph_pp", "p2y", "rt", "rt_pp", "sc", "sc_pp", "yambo", "ypp"]
+runlevels = ["a2y", "bse", "collisions", "em1s", "gf", "hf", "init", "lifetimes", "optics", "p2y", "pp", "qp", "rim_cut", "rim_w", "rt", "sc", "ypp"]

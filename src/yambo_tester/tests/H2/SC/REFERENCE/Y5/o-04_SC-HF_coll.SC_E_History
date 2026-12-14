@@ -1,0 +1,47 @@
+#                                                           
+#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$     
+# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$    
+#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$    
+#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$    
+#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$    
+#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$    
+#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/    
+#     |__/   |__/  |__/|__/     |__/|_______/  \______/     
+#                                                           
+#       Version 4.3.0 Revision 15624 Hash 7ed12fb           
+#                     MPI+SLK Build                         
+#               http://www.yambo-code.org                   
+#
+# Unit cell atoms                 :2H
+# xc Functional                   :HARTREE+FOCK
+# [SC] Local Potential            : no
+# [SC] Bands                      :1 - 5
+# [SC] K-points                   :1
+# [SC] Bands mixing               : 100.0000
+# [SC] Sx RL components           :4945
+# [SC] FFT mesh points            :9261
+#
+#    Iteration    E_b1_k1      E_b2_k1      E_b3_k1
+#
+     1.00000      0.00000     18.04627     20.51508
+     2.00000      0.00000     18.02190     20.49426
+     3.00000      0.00000     18.01678     20.48993
+     4.00000      0.00000     18.01567     20.48899
+     5.00000      0.00000     18.01542     20.48879
+# 
+# 07/24/2018 at 09:35 YAMBO_SC @ NewLaptop [start]
+# 07/24/2018 at 09:35                      [end]
+#
+# .-Input file : yambo.in
+# | scrun                          # [R] Self-Consistent single-particle calculation
+# | BoseTemp= 0.000000     eV      # Bosonic Temperature
+# | HXC_Potential= "HARTREE+FOCK"  # [SC] SC HXC Potential
+# | FFTGvecs=  4945        RL      # [FFT] Plane-waves
+# | % SCBands
+# |   1 |  5 |                     # [SC] Bands
+# | %
+# | SCIter= 200                    # [SC] SC Iterations
+# | SCEtresh=   0.0100     eV      # [SC] Energy convergence threshold
+# | SCRhoTresh=0.1000E-4           # [SC] Rho convergence threshold
+# | SC_precondition= "none"        # [SC] Kind of preconditionin: thomas-fermi, simple, none
+# | BandMix= 100.0000              # [SC] Band mixing

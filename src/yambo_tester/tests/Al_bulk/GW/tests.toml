@@ -13,6 +13,7 @@
 # still come from the full G set and must be regenerated with Yambo 6.
 
 requires = "DFT"  # starts from the SAVE of Al_bulk/DFT
+set = "medium"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

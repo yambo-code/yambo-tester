@@ -1,0 +1,10 @@
+# Yambo 6 (main) port of the legacy yambo-tests Al111 04_HF input: HF_and_locXC -> self_energy with
+# SEApprox="HF", QPkrange -> QP_krange (QPerange dropped: the k/band range alone gives the same 8 states).
+#
+self_energy                    # Self-energy
+FFTGvecs= 1011         RL      # Plane-waves
+EXXRLvcs= 2913         RL      # Exchange RL components
+SEApprox= "HF"                 # Self-energy approximation
+%QP_krange
+  1| 1 | 10| 17|
+%

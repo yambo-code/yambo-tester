@@ -9,7 +9,7 @@
 # MaxGvecs and keeps all 532 shells in ndb.RL_shells (95 in Y5 ndb.gops).
 
 sha256 = "9de55b113793cd55fe2b14b48bfead6ac68ca0d59c581d45ecb280163fcadfa1"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

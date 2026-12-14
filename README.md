@@ -50,7 +50,7 @@ The simplest way to run **yambo-tester** is:
 yambo-tester
 ```
 
-This command uses all default parameters and automatically runs all currently available tests.
+This command uses all default parameters and runs the workflows of the `[tests]` table, which by default is the small test set (see [Test Sets](#test-sets)).
 
 A complete list of command-line arguments can be displayed with:
 
@@ -63,6 +63,11 @@ You can generate a template configuration file (`config.toml`) using:
 ```bash
 yambo-tester -i
 ```
+
+Its `[tests]` table is the small test set. `yambo-tester -i --medium` or
+`yambo-tester -i --large` writes that set (with the smaller ones) in `[tests]`
+instead, so it can be edited before the run; `-i --small` is the same as `-i`.
+With `-i` nothing is run, and an existing `config.toml` is not overwritten.
 
 To run only workflow steps for one or more Yambo runlevels, use the repeatable
 `--runlevel` option:
@@ -123,7 +128,7 @@ When testing a build
 outside `PATH`, combine version detection or override with `--bin`:
 
 ```bash
-yambo-tester --bin /home/nicola/src/yambo-6.0/bin
+yambo-tester --bin <YAMBO_BIN>
 ```
 
 ### Development-branch variants
@@ -135,7 +140,7 @@ self-energy with the `HF_lXC`, `gw` and `dyson` runlevels instead of
 with `yambo_variant` in `[parameters]`:
 
 ```bash
-yambo-tester --bin ~/codes/6.0-develop/bin --variant develop
+yambo-tester --bin <YAMBO_BIN> --variant develop
 ```
 
 The variant is never guessed from the binary, because revision numbers and
@@ -171,7 +176,7 @@ In typical usage, the user should set parameters either on the command line or i
 ### Executable Discovery
 
 - Core executables are `yambo`, `p2y`, and `a2y`. If any of them cannot be found, execution stops with an error.
-- `ypp` and the project executables such as `yambo_rt`, `ypp_rt`, `yambo_ph`, and `ypp_ph` are optional. They are only checked if you register them under `[executables]` or with `--exe KEY=VALUE`; otherwise, the corresponding workflow steps are skipped.
+- `ypp` and the project executables are optional. Steps name a project executable by key: `<project>` for its yambo and `<project>_pp` for its ypp, e.g. `rt`/`rt_pp`, `sc`/`sc_pp`, `nl`/`nl_pp`, `elph`/`elph_pp`. Register the keys under `[executables]` (`rt = "yambo_rt"`, `rt_pp = "ypp_rt"`, `elph = "yambo_ph"`, `elph_pp = "ypp_ph"`, ...) or with `--exe KEY=VALUE`; otherwise, the corresponding workflow steps are skipped.
 - If `yambo_bin` is set, executable lookup starts there; otherwise, executables are searched in the system `PATH`.
 - Additional executables can be registered under `[executables]` or with `--exe KEY=VALUE`.
 - To inspect the packaged workflow keyword inventory without running tests, use `yambo-tester --list-executables` or `yambo-tester --list-runlevels`.
@@ -201,6 +206,100 @@ requires = "DFT"  # starts from the SAVE of <system>/DFT
   `SAVE`), every step of the dependent workflow is reported as skipped with
   reason `required-workflow-failed`; the failure itself is reported by the
   required workflow.
+
+### Test Sets
+
+Every stable workflow belongs to one of three test sets, chosen with a
+`set` key in its `tests.toml`:
+
+```toml
+requires = "DFT"
+set = "small"  # "small", "medium" or "large"
+```
+
+| Option | Runs | Meant for |
+| --- | --- | --- |
+| `--small` | the small set | standard CI on GitHub-hosted runners (a few minutes at 1 MPI task x 1 thread) |
+| `--medium` | the small and medium sets | self-hosted CI (e.g. Corvina) |
+| `--large` | all three sets: every stable workflow | full validation on self-hosted machines |
+
+- The options are mutually exclusive and replace the `[tests]` table of
+  `config.toml`; without them `[tests]` is used. The packaged `[tests]` table
+  is the small set. With `-i` they choose the set written in the new
+  `config.toml` instead (see [Usage](#usage)).
+- Required workflows (`requires`, e.g. `<system>/DFT`) are added
+  automatically, so they normally carry no `set`.
+- Workflows that do not support the detected Yambo major version
+  (`[yambo_versions] supported`) are left out of the set.
+- A workflow without `set` is **not stable**: it runs only when you list it in
+  `[tests]` yourself.
+- `yambo-tester --list-sets` prints the workflows of each set.
+- Some small-set workflows use project executables (`ypp`, `rt`/`rt_pp`,
+  `sc`/`sc_pp`); register them under `[executables]` or
+  their steps are skipped (see [Executable Discovery](#executable-discovery)).
+
+### Parallel Execution
+
+On a machine with many cores, `--parallel` runs independent workflows at the
+same time, each on its own set of cores. It is off by default; without it the
+workflows run one after the other as before.
+
+```bash
+yambo-tester --parallel --max-cores 8
+```
+
+Each workflow gets a fixed slot of `nprocs x thrs` cores (`thrs` only when Yambo
+has OpenMP) and keeps it until it ends, so with `nprocs = 2`, `thrs = 1` and
+8 cores four workflows run at once. Options come from the `[parallel]` table of
+`config.toml`, and each can be overridden on the command line:
+
+```toml
+[parallel]          # used only with --parallel
+max_cores = 0       # core budget for all running workflows; 0 = every core in `cores`
+cores = "auto"      # "auto" or a CPU list such as "0-7" or "0-3,8-11"
+busy_threshold = 50 # auto: a core loaded above this percent (over ~1 s) is busy
+bind = true         # false: no binding flags (e.g. with a custom mpi_launcher wrapper)
+```
+
+| Option | Command line |
+| --- | --- |
+| enable | `--parallel` |
+| `max_cores` | `--max-cores N` |
+| `cores` | `--cores LIST` |
+| `bind = false` | `--no-bind` |
+
+- **Cores.** The pool holds one CPU per physical core (the first hyperthread).
+  `cores = "auto"` drops the cores that are busy when the run starts: loaded
+  above `busy_threshold`, or bound to a running process of any user. An
+  explicit list must be within the CPUs `yambo-tester` may use. `max_cores`
+  keeps the first cores of the pool. A slot larger than the pool stops the
+  run before any workflow starts.
+- **Binding.** Each step is pinned to the cores of its workflow, so concurrent
+  `mpirun` calls do not land on the same cores. The flags follow the MPI found
+  by `<mpi_launcher> --version`: Open MPI 5
+  (`--map-by pe-list=<cpus>:ordered --bind-to core`), Open MPI 4.1 / HPC-X
+  (`--cpu-list <cpus> --bind-to cpu-list:ordered`), otherwise
+  `taskset -c <cpus>` before the command (also without MPI). With more than one
+  thread per rank, every rank is bound to the whole slot. No flags are added
+  for `srun`, for a wrapper script used as `mpi_launcher` (a script not named
+  `mpirun`/`mpiexec`), or with `bind = false`; a warning says that concurrent
+  workflows may then share cores.
+- **Steps larger than the slot.** A step whose own `nprocs` (times `thrs`)
+  exceeds the slot is skipped, with its dependent steps, and reported as
+  skipped with reason `parallel-slot-exceeded`. For example a step with
+  `nprocs = 4` is skipped with a 2-core slot.
+- **Dependencies.** A workflow with `requires` starts when its required
+  workflow has finished; independent workflows start in the usual run order as
+  soon as a slot is free.
+- **Downloads.** Missing tarballs are downloaded first, up to four at a time
+  (also with `--download_only --parallel`). A failed download is removed from
+  the cache.
+- **Output.** Each workflow runs in its own process and writes its output to
+  `<scratch>/<label>/<system>_<workflow>.console.log`. The console shows one
+  line when a workflow starts and one when it ends (time, status, pytest
+  counts); the whole output of a workflow is printed as one block when it ends,
+  so workflows never interleave. A summary table closes the run, also after
+  Ctrl-C.
 
 ### Scratch and Cache Directories
 
@@ -278,6 +377,7 @@ To refresh after the tarball changes, run `chmod -R u+w <cache>/extracted/<tarba
 ### Documentation
 
 - [Adding new tests](ADDING_TESTS.md): how to organize input and reference files, prepare the SAVE tarball, place it in the cache, and write `tests.toml`.
+- [Platforms](docs/platforms.md): per-machine paths, module stacks of the Yambo builds, and the placeholders (`<VENV>`, `<WORK>`, `<YAMBO_BIN>`, ...) used in the docs.
 
 Workflow steps may also use packaged reusable metadata templates with
 `step_type`. A compact step such as:
@@ -359,10 +459,11 @@ The following features and improvements are planned for future releases of yambo
 
 - [ ] Integration of additional tests from the official Yambo test suite and other validated sources, expanding the coverage of physical scenarios and computational workflows.
 - [x] Support for auxiliary executables such as p2y and a2y, enabling full preparation and conversion workflows prior to Yambo runs.
-- [x] Support for project-specific executables (e.g., yambo_rt, ypp_rt, etc.).
+- [x] Support for project-specific executables (e.g., `rt = "yambo_rt"`, `rt_pp = "ypp_rt"`).
+- [x] Test sets for CI (`--small`, `--medium`, `--large`).
 - [ ] Publishing the package on PyPI, allowing installation via pip install yambo-tester and integration into CI pipelines without local cloning.
 - [x] Generation of a final test report suitable for upload to a web portal or dashboard, enabling remote monitoring of test outcomes.
-- [ ] Parallel execution of tests using the `concurrent.futures.ProcessPoolExecutor` module
+- [x] Parallel execution of tests (`--parallel`, one process per workflow on disjoint cores)
 - [x] Definition of keys in tests.toml files for specific selections of tests types
 - [x] Add support for different Yambo versions
 - [x] Add support for internal definition of OMP_NUM_THREADS variable

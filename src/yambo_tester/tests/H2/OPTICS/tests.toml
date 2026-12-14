@@ -13,6 +13,7 @@
 # above 1% of the maximum).
 
 requires = "DFT"  # starts from the SAVE of H2/DFT (a2y + init, MaxGvecs=4945 RL in Yambo 5)
+set = "small"  # test set (--small/--medium/--large); no set = not stable
 
 [yambo_versions]
 supported = ["5", "6"]

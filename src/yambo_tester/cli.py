@@ -8,7 +8,8 @@ import tomllib
 from .log import setup_logging
 from .config import load_config, check_parameters
 from .runner import download_workflow_tarball, setup_rundir, run_test, run_pytest, workflow_requires
-from .selection import expand_workflow_requirements
+from .selection import TEST_SETS, expand_workflow_requirements, workflow_sets, workflow_set_tests
+from .parallel import download_tarballs, run_parallel  # --parallel
 from .benchmark import collect, prepare_jobs, submit  # benchmark mode
 
 
@@ -41,6 +42,16 @@ def load_workflow_keywords():
 def print_keywords(keywords):
     for keyword in keywords:
         print(keyword)
+
+
+def print_sets(tests_dir):
+    """Print the workflows of each test set (not cumulative)."""
+    sets = workflow_sets(tests_dir)
+    for test_set in TEST_SETS:
+        print(f"{test_set}:")
+        for (system, workflow_type), level in sets.items():
+            if level == test_set:
+                print(f"  {system}/{workflow_type}")
 
 
 def set_cl_args(config):
@@ -99,6 +110,16 @@ def set_cl_args(config):
                             help='List the runlevel keywords known to the tester and exit.',
                             dest='list_runlevels',
                             action='store_true')
+    list_group.add_argument('--list-sets',
+                            help='List the workflows of each test set and exit.',
+                            dest='list_sets',
+                            action='store_true')
+    set_group = parser.add_mutually_exclusive_group()  # test sets: take priority over [tests]
+    for test_set, text in zip(TEST_SETS, ('the minimal set (GitHub-hosted CI)',
+                                          'the small and medium sets (self-hosted CI)',
+                                          'every stable workflow (all sets)')):
+        set_group.add_argument(f'--{test_set}', help=f'Run {text} instead of [tests]; with -i, write it in [tests].',
+                               dest='test_set', action='store_const', const=test_set)
     parser.add_argument('--submit',  # benchmark mode: one SLURM job per node count
                         help='Write and sbatch one job per [benchmark] node count of the selected workflows, then exit.',
                         dest='submit', action='store_true')
@@ -111,6 +132,12 @@ def set_cl_args(config):
     parser.add_argument('--nodes',  # set inside benchmark jobs
                         help='Node count of this benchmark run: patches the [benchmark] parallel strategy into the inputs.',
                         type=int, dest='nodes')
+    parallel_group = parser.add_argument_group('parallel mode', 'Run workflows at the same time on disjoint cores ([parallel] in config.toml).')
+    parallel_group.add_argument('--parallel', help='Run independent workflows in parallel.', dest='parallel', action='store_true')
+    parallel_group.add_argument('--max-cores', help='Core budget for all running workflows (0: every core in --cores).',
+                                type=int, dest='max_cores')
+    parallel_group.add_argument('--cores', help='"auto" or a CPU list such as "0-7" for the workflows.', type=str, dest='cores')
+    parallel_group.add_argument('--no-bind', help='Do not bind steps to their cores.', dest='bind', action='store_false', default=None)
     parser.add_argument('--exe',
                         help='Executable override in KEY=VALUE form. May be repeated.',
                         type=parse_executable_override,
@@ -118,6 +145,12 @@ def set_cl_args(config):
                         dest='executables')
     args = parser.parse_args()
 
+    config.setdefault('parallel', {})
+    for arg in ('max_cores', 'cores', 'bind'):  # [parallel] overrides
+        val = getattr(args, arg)
+        if val is not None:
+            config['parallel'][arg] = val
+        delattr(args, arg)
     for arg, val in args.__dict__.items():
         if arg == 'executables':
             continue
@@ -145,6 +178,9 @@ def main():
     # Setup
     config = load_config()
     config = set_cl_args(config)
+    if config['parameters'].get('list_sets'):
+        print_sets(config['parameters']['tests_dir'])
+        return
     if config['parameters'].get('list_executables') or config['parameters'].get('list_runlevels'):
         keywords = load_workflow_keywords()
         if config['parameters'].get('list_executables'):
@@ -165,6 +201,11 @@ def main():
     if parameters['init']:
         return
 
+    if parameters.get('test_set'):  # --small/--medium/--large replace [tests]
+        config['tests'] = workflow_set_tests(parameters['tests_dir'], parameters['test_set'], parameters['yambo_version'])
+        count = sum(len(types) for types in config['tests'].values())
+        logger.info(f"Test set: {parameters['test_set']} ({count} workflows for Yambo {parameters['yambo_version']})")
+
     # Workflows in run order: a workflow's `requires` (e.g. GW -> DFT) runs first, added if not selected
     requires = {}
     def requires_of(test_name, test_type):
@@ -178,7 +219,9 @@ def main():
         if (test_name, test_type) not in selected:
             logger.info(f"[{test_name}/{test_type}] Added: required by another selected workflow")
 
-    if parameters['donly']:
+    if parameters['donly'] and parameters.get('parallel'):  # concurrent downloads
+        download_tarballs(workflows, {workflow: parameters for workflow in workflows}, logger)
+    elif parameters['donly']:
         for test_name, test_type in workflows:
             test = {'name': test_name, 'type': test_type}
             tar_file, process = download_workflow_tarball(test, parameters, logger)
@@ -187,13 +230,20 @@ def main():
                 if retcode != 0:
                     raise RuntimeError(f"Download of tarball {tar_file} failed.")
     else:
+        # Parameters of each workflow: a required workflow runs in full (its SAVE is needed)
+        workflow_parameters = {}
+        for test_name, test_type in workflows:
+            workflow_parameters[(test_name, test_type)] = parameters
+            if (test_name, test_type) in required and parameters.get('runlevels'):
+                workflow_parameters[(test_name, test_type)] = dict(parameters, runlevels=[])
+                logger.info(f"[{test_name}/{test_type}] Runlevel selection ignored: required by another workflow")
+        if parameters.get('parallel'):  # concurrent workflows on disjoint cores
+            run_parallel(workflows, requires_of, workflow_parameters, config['parallel'], parameters, logger)
+            return
         # Running the tests
         for test_name, test_type in workflows:
             test = {'name': test_name, 'type': test_type}
-            test_parameters = parameters
-            if (test_name, test_type) in required and parameters.get('runlevels'):
-                test_parameters = dict(parameters, runlevels=[])  # its SAVE is needed: run every step
-                logger.info(f"[{test_name}/{test_type}] Runlevel selection ignored: required by another workflow")
+            test_parameters = workflow_parameters[(test_name, test_type)]
             logger.info(f"[{test_name}/{test_type}] Starting test")
             test['test_dir'], test['run_dir']  = setup_rundir(test, test_parameters, logger)
             local_logger = run_test(test, test_parameters, logger, verbose=parameters['verbose'])

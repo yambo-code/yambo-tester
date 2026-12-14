@@ -1,0 +1,35 @@
+#                                                           
+#   __   __     _        __  __       ____      U  ___  u   
+#   \ \ / / U  /"\  U u |" \/ "| u U | __") u    \/"_ \/    
+#    \ V /   \/ _ \/   \| |\/| |/   \|  _ \/     | | | |    
+#   U_|"|_u  / ___ \    | |  | |     | |_) | .-,_| |_| |    
+#     |_|   /_/   \_\   |_|  |_|     |____/   \_)-\___/     
+# .-,//|(_   \\    >>  <<,-,,-.     _|| \\_        \\       
+#  \_) (__) (__)  (__)  (./  \.)   (__) (__)      (__)      
+#                                                           
+#                                                           
+#        Version 4.3.0 Revision 15190 Hash 23fe2ad          
+#                      MPI+SLK Build                        
+#                http://www.yambo-code.org                  
+#
+optics                         # [R OPT] Optics
+bse                            # [R BSE] Bethe Salpeter Equation.
+BSEmod= "retarded"             # [BSE] resonant/retarded/coupling
+BSKmod= "IP"                   # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+BSEprop= "abs jdos"
+% BEnRange
+-10.00000 | 10.00000 | eV      # [BSS] Energy range
+%
+% BDmRange
+  0.10000 |  0.10000 | eV      # [BSS] Damping range
+%
+BEnSteps= 2001                 # [BSS] Energy steps
+% BLongDir
+ 1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field
+%
+% BSEQptR
+ 1 | 4 |                       # [BSK] Transferred momenta range
+%
+% BSEBands
+  1 | 10 |                     # [BSK] Bands range
+%

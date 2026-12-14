@@ -1,5 +1,5 @@
 sha256 = "47254b61d2cb882d5ee84ddb8b568fa46c3bc094ee4756924548c681310a9899"
-tarball_url = "https://media.yambo-code.eu/robots/databases/y6"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
 
 [yambo_versions]
 supported = ["5", "6"]

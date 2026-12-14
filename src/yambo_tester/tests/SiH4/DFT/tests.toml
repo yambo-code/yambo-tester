@@ -1,0 +1,25 @@
+# SiH4 molecule (0D) in a 35 bohr cubic box, Gamma only, 40 bands: QE conversion with p2y. scf.in and
+# nscf.in are the legacy yambo-tests SiH4/DFT inputs (pw_scf.inp, pw_nscf.inp) run with QE 7.5:
+# total energy within 1e-7 Ry and the 40 eigenvalues within 3 meV of the legacy QE 5.0.2 outputs
+# (scf_reference.out, nscf_reference.out). 01_init is the legacy SiH4 01_init input (MaxGvecs).
+# Y5 references from Yambo 5.3.0 with the legacy ndb.gops and ndb.kindx (reproduced). Y6 references
+# from Yambo 6.0.0 r23880 (Yambo 6 has no MaxGvecs and keeps every G shell).
+# 2026-12-03: SAVE rebuilt in HDF5 format (QE 7.5 built with HDF5) from the same inputs;
+# eigenvalues identical (<1e-11 eV) to the former .dat SAVE.
+
+sha256 = "c361c49258424ad34e38e34b6294f4117c096dedb4edab70c1a67947f9b1a471"
+tarball_url = "https://github.com/yambo-code/yambo-tester-databases/releases/download/db-2026.12"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[00_p2y]
+step_type = "p2y"
+input_dir = "SiH4.save"
+
+[01_init]
+step_type = "init"
+input = "INPUTS/Y6/01_init"
+
+[01_init.versions."5"]
+input = "INPUTS/Y5/01_init"

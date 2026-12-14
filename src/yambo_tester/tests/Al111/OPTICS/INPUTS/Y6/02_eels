@@ -1,0 +1,29 @@
+# Yambo 6 (main) port of the legacy yambo-tests Al111 input: chi -> Dyson_response, Xd variables -> OPT_*,
+# Chimod -> TDDFTKernel, DrudeWXd -> OPT_DrudeW. Same blocks, bands, ranges and steps as INPUTS/Y5.
+#
+optics                         # Linear Response optical properties
+Dyson_response                 # Dyson equation for the response function
+dipoles                        # Oscillator strenghts (or dipoles)
+kernel                         # Kernel
+FFTGvecs= 1011         RL      # Plane-waves
+TDDFTKernel= "HARTREE"         # TDDFT Kernel
+OPT_NGsBlk=  55        RL      # Response block size
+% DipBands
+  1 | 25 |                     # Bands range for dipoles
+%
+% OPT_QpntsR
+ 2 | 2 |                       # Transferred momenta
+%
+% OPT_BndsRn
+  5 | 25 |                     # Polarization function bands
+%
+% OPT_EnRnge
+  5.00000 | 15.00000 | eV      # Real frequency range
+%
+% OPT_DmRnge
+  0.10000 |  0.50000 | eV      # Frequency damping range
+%
+OPT_ETStps= 101                # Frequency steps
+% OPT_LongDr
+ 1.000000 | 0.000000 | 0.000000 |   # [cc] Electric Field
+%

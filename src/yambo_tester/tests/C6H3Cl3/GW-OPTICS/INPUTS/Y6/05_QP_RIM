@@ -1,0 +1,35 @@
+# Yambo 6 (main) port of the legacy yambo-tests C6H3Cl3 05_QP_RIM input: 04_QP plus RIM
+# (5e6 random q-points, 9 RL), no cutoff. Same renames as INPUTS/Y6/04_QP.
+#
+rim_cut                        # Coulomb potential
+self_energy                    # Self-energy
+X_PPA                          # Plasmon-pole screening
+dipoles                        # Oscillator strenghts (or dipoles)
+RandQpts= 5000000              # Number of random q-points in the BZ
+RandGvec= 9            RL      # Coulomb interaction RS components
+CUTGeo= "none"                 # Coulomb cutoff geometry
+EXXRLvcs= 17279        RL      # Exchange RL components
+% DipBands
+  1 | 50 |                     # Bands range for dipoles
+%
+% PPA_QpntsR
+ 1 | 1 |                       # Transferred momenta
+%
+% PPA_BndsRn
+  1 | 50 |                     # Polarization function bands
+%
+PPA_NGsBlk= 1500       mHa     # Response block size
+% PPA_LongDr
+ 1.000000 | 0.000000 | 0.000000 |   # [cc] Electric Field
+%
+TDDFTKernel= "HARTREE"         # TDDFT Kernel
+PPA_PPAPnt= 27.21138   eV      # PPA imaginary energy
+DysSolver= "n"                 # Dyson Equation solver
+% GbndRnge
+  10 | 40 |                    # G[W] bands range
+%
+GDamping= 0.10000      eV      # G[W] damping
+SEApprox= "PPA"                # Self-energy approximation
+%QP_krange
+  1|  1| 14| 34|
+%
