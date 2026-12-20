@@ -34,10 +34,6 @@ PARAMETERS = {
 # Parallel mode ([parallel] in config.toml, used only with --parallel)
 PARALLEL = {'max_cores': 0, 'cores': "auto", 'busy_threshold': 50.0, 'bind': True}
 
-# Default SLURM settings for benchmark mode ([cluster] in config.toml)
-CLUSTER = {'partition': "", 'account': "", 'qos': "", 'time': "01:00:00", 'modules': [], 'setup': [], 'mpi': "",  # used by --submit; mpi "" = parameters.mpi_launcher
-           'nodes': [], 'tasks_per_node': 0, 'threads': 0, 'template': ""}  # machine shape (empty: from [benchmark]), own sbatch template
-
 REQUIRED_EXECUTABLES = {
     'yambo': 'yambo',
     'p2y': 'p2y',
@@ -80,7 +76,6 @@ def load_config():
     if config["parameters"].get("download_link"):
         config["parameters"]["download_link_origin"] = "config"
     config.setdefault("executables", {})
-    config["cluster"] = {**CLUSTER, **config.get("cluster", {})}  # benchmark SLURM defaults, file values win
     config["parallel"] = {**PARALLEL, **config.get("parallel", {})}  # parallel-mode defaults, file values win
 
     # Overwrite default parameters with those read from the config file.
