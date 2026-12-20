@@ -57,3 +57,11 @@ Plan: `benchmark-redesign_plan.md`.
   QP and report references PASSED; Time-Profile 4339 s (it ran next to the Y6 run).
 - Step stderr: the stderr of `setup` and `module load` now goes to `<step>.env.log`, so a failed
   step shows the error of the code instead of the module messages.
+- Large, QE references (2026-12-20): QE 7.6 GPU (`opt/q-e/7.6-gpu-cuda`, CUDA Fortran, 2 MPI x
+  4 threads, 2 TITAN V, `-nk 2`), in `tmp/agents/yambo-tester-grco-large-qe-ref`:
+  - scf 1 min 52 s: etot -1249.41433603 Ry, Fermi 2.6052 eV, magnetization 5.82;
+  - nscf with 2000 bands: Fermi 2.6055 eV, bands done in ~35 min; stopped while writing the
+    wave functions (~105 GB, more than the free space of `/scratch`). An nscf with 100 bands
+    gives the same Fermi energy (2.6055), as tiny (500 bands) and small (2000) do (2.6667);
+  - these four values are `large/REFERENCE/QE/o-00_scf.{etot,efermi,magn}` and `o-01_nscf.efermi`.
+  - Note for cluster runs of large: the nscf `outdir` needs ~110 GB.
