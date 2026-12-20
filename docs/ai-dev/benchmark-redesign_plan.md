@@ -1,7 +1,7 @@
 # Benchmark mode redesign — plan
 
-Status: **planned** (discussion with the user on 2026-12-20). The old benchmark mode was
-removed the same day (see "Removed" below); nothing of the new design is implemented yet.
+Status: **implemented** (2026-12-20), see `benchmark-redesign_progress.md`. Discussion with the
+user on 2026-12-20; the old benchmark mode was removed the same day (see "Removed" below).
 
 ## Goal
 
@@ -186,6 +186,8 @@ pseudopotentials `pseudo/{H,C,Co}.upf` shared in `benchmarks/GrCo/PSEUDO`).
 
 - More QE options (per-step `options_nscf`).
 - Local phase environments beyond `modules`/`setup` (none planned).
+- Yambo 6 references of GrCo: waiting for a Yambo 6 fix of the QP basis widened for degeneracy
+  in PPA but not in V_xc (`QPN_driver.F`: "have different bases"); the Y6 inputs keep the Y5 QP states.
 - Medium GrCo variant.
 
 ## Order of work

@@ -51,3 +51,54 @@ def test_parse_report_lists_missing_columns(tmp_path):
     r_file = tmp_path / "r-x"  # minimal report
     r_file.write_text("[Time-Profile]: 10s\n\n Clock: global\n Dipoles : 1.0s P1 [MAX]\n\n")  # no Xo/X/SE timers
     assert parse_report(r_file)["missing"] == ["Xo", "X", "Self Energy"]  # never a silent 0
+
+
+def test_resolve_parallel_star_and_errors():
+    from yambo_tester.benchmark import resolve_parallel
+    plan = resolve_parallel({"chi": {"q": 1, "k": 2, "c": "*"}, "gw": {"qp": 4, "b": 2}}, 8)
+    assert plan == {"chi": {"q": 1, "k": 2, "c": 4}, "gw": {"qp": 4, "b": 2}}  # "*" = remaining tasks
+    with pytest.raises(ValueError, match="not a multiple"):
+        resolve_parallel({"chi": {"k": 3, "c": "*"}}, 8)
+    with pytest.raises(ValueError, match="multiply to 4"):
+        resolve_parallel({"gw": {"qp": 2, "b": 2}}, 8)
+    with pytest.raises(ValueError, match="at most one"):
+        resolve_parallel({"gw": {"qp": "*", "b": "*"}}, 8)
+
+
+def test_check_parallel_every_node_count_and_limits():
+    from yambo_tester.benchmark import check_parallel
+    settings = {"bench": {"launcher": "slurm", "nodes": [1, 4], "tasks_per_node": 4},
+                "parallel": {"gw": {"q": 1, "qp": "*", "b": 1}}, "limits": {"gw": {"qp": 8, "b": 0}}}
+    with pytest.raises(ValueError, match=r"4 node\(s\), 16 tasks: gw.qp = 16 > 8 \(limit of X\)"):
+        check_parallel(settings, "X")
+    settings["bench"]["launcher"] = "local"  # one point: tasks_per_node MPI tasks
+    assert check_parallel(settings, "X") == {1: {"gw": {"q": 1, "qp": 4, "b": 1}}}
+
+
+def test_parallel_lines_names_per_version():
+    from yambo_tester.benchmark import parallel_lines
+    plan = {"chi": {"q": 1, "c": 8}, "gw": {"qp": 2, "b": 4}}
+    assert parallel_lines(plan, "5") == {"X_and_IO_CPU": "1 8", "X_and_IO_ROLEs": "q c", "SE_CPU": "2 4", "SE_ROLEs": "qp b"}
+    assert parallel_lines(plan, "6")["PPA_CPU"] == "1 8" and parallel_lines(plan, "6")["GW_ROLEs"] == "qp b"
+
+
+def test_pw_quantities():
+    from yambo_tester.benchmark import pw_quantities
+    text = ("     total magnetization       =     5.70 Bohr mag/cell\n"
+            "!    total energy              =   -1249.41814020 Ry\n"
+            "     the Fermi energy is     2.6672 ev\n     total magnetization       =     5.72 Bohr mag/cell\n")
+    assert pw_quantities(text) == {"etot": -1249.4181402, "efermi": 2.6672, "magn": 5.72}  # last values
+
+
+def test_packaged_benchmarks_and_config_text(tmp_path):
+    import tomllib
+    from yambo_tester.benchmark import benchmark_config_text, benchmark_settings, check_parallel, list_benchmarks, load_benchmark
+    assert {"GrCo/tiny", "GrCo/small", "GrCo/large"} <= set(list_benchmarks())
+    with pytest.raises(ValueError, match="Available benchmarks: .*GrCo/small"):
+        load_benchmark("GrCo/nope")
+    for name in list_benchmarks():
+        config = tomllib.loads(benchmark_config_text(name))  # -i --benchmark output parses
+        assert "tests" not in config and config["benchmark"]["name"] == name
+        _, definition = load_benchmark(name)
+        config["benchmark"]["launcher"] = "slurm"
+        check_parallel(benchmark_settings(config, definition), name)  # defaults respect the limits

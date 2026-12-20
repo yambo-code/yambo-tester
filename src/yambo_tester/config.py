@@ -172,8 +172,13 @@ def get_yambo_info(yambo: str) -> dict:
         * ``compilation`` — Details about configuration options.
     """
     process = subprocess.run([str(yambo), "-h"], capture_output=True, text=True)
+    return parse_yambo_info(process.stderr)
+
+
+def parse_yambo_info(text):
+    """Parse the `yambo -h` banner (version, revision, hash, configuration) into a dict."""
     info = {}
-    for line in process.stderr.split('\n'):
+    for line in text.split('\n'):
         if 'Version' in line:
             tmp = line.split(':')[1].strip().split()
             info['version'] = tmp[0].split('.')

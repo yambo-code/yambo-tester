@@ -1,0 +1,132 @@
+#                                                                     
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
+#
+#
+# GW solver                                       : Newton
+# GW approximation                                : PPA
+# PPA imaginary Energy                            :   27.2113838    [ev]
+# RIM G`s                                         :  1
+# RIM random pts                                  :  3000000
+# dS/dw steps                                     :  2
+# dS/dw step                                      :  0.100000001    [ev]
+# X G`s                                           :  301 [used]
+# X G`s                                           :  301 [disk]
+# X bands                                         :     1   500
+# X poles                                         :   100.000000    [o/o]
+# X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
+# X Hxc Kernel                                    : HARTREE
+# X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
+# Sc/G bands                                      :     1   500
+# Sc/G damping                                    :  0.100000001    [ev]
+# Sc bands terminator                             : no
+# Sx RL components                                :  110539
+#                                                 
+# QP @ state[ 1 ] K range                         :  1  1
+# QP @ state[ 1 ] b range                         :   38   39
+# QP @ state[ 2 ] K range                         :  1  1
+# QP @ state[ 2 ] b range                         :   44   45
+# QP @ state[ 3 ] K range                         :   7   7
+# QP @ state[ 3 ] b range                         :   35   36
+# QP @ state[ 4 ] K range                         :   7   7
+# QP @ state[ 4 ] b range                         :   40   41
+# GF energies kind                                : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+# GF WF`s kind                                    : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+# Xs energies kind                                : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+# Xs WF`s kind                                    : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+#
+# Vxc  =Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
+# Vnlxc=Hartree-Fock
+#
+#    K-point            Band               Eo [eV]            E-Eo [eV]          Sc|Eo [eV]         Spin_Pol
+#
+        1                   38               -1.795308          -1.485061           1.128454           1
+        1                   38               -0.232022          -0.104914           1.646465          -1
+        1                   39               -1.398211          -0.540330           7.643239           1
+        1                   39                0.174059           2.020094           0.003326          -1
+        1                   44               -0.883982          -0.552056           6.715744           1
+        1                   44                0.936048           2.099217          -1.868559          -1
+        1                   45                2.318583           0.444080          -2.178320           1
+        1                   45                2.433767           0.439260          -2.249601          -1
+         7                  35               -1.861981          -0.584434           7.418183           1
+         7                  35               -0.314506          -0.189371           1.164843          -1
+         7                  36               -1.301434          -0.598718           6.897063           1
+         7                  36                0.245032           1.926868          -0.958290          -1
+         7                  40               -0.180288          -0.755024           2.804272           1
+         7                  40                1.015476           1.914288          -2.006127          -1
+         7                  41                0.245572           1.484334           1.093497           1
+         7                  41                1.403194           2.006579          -2.365242          -1
+# 
+# 12/20/2026 at 16:14 yambo @ corvina [start]
+# 12/20/2026 at 17:15                 [end]
+#  
+# Timing   [Min/Max/Average]: 01h-01m/01h-01m/01h-01m
+#
+# .-Input file  04_gw/04_gw
+# | HF_and_locXC                     # [R] Hartree-Fock
+# | gw0                              # [R] GW approximation
+# | rim_cut                          # [R] Coulomb potential
+# | em1d                             # [R][X] Dynamically Screened Interaction
+# | ppa                              # [R][Xp] Plasmon Pole Approximation for the Screened Interaction
+# | el_el_corr                       # [R] Electron-Electron Correlation
+# | ElecTemp= 0.025861         eV    # Electronic Temperature
+# | BoseTemp= 0.025861         eV    # Bosonic Temperature
+# | NLogCPUs= 10                     # [PARALLEL] Live-timing CPU`s (0 for all)
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs= 17655            RL    # [FFT] Plane-waves
+# | X_and_IO_CPU= "1 1 1 4 1"        # [PARALLEL] CPUs for each role
+# | X_and_IO_ROLEs= "q g k c v"      # [PARALLEL] CPUs roles (q,g,k,c,v)
+# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
+# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | DIP_CPU= "1 4 1"                 # [PARALLEL] CPUs for each role
+# | DIP_ROLEs= "k c v"               # [PARALLEL] CPUs roles (k,c,v)
+# | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
+# | SE_CPU= "1 1 1 4"                # [PARALLEL] CPUs for each role
+# | SE_ROLEs= "g q qp b"             # [PARALLEL] CPUs roles (q,g,qp,b)
+# | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
+# | RandQpts= 3000000                # [RIM] Number of random q-points in the BZ
+# | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
+# | CUTGeo= "box z"                  # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws/slab X/Y/Z/XY..
+# | % CUTBox
+# |   0.00000 |  0.00000 | 68.00000 |        # [CUT] [au] Box sides
+# | %
+# | CUTRadius= 0.000000              # [CUT] [au] Sphere/Cylinder radius
+# | CUTCylLen= 0.000000              # [CUT] [au] Cylinder length
+# | CUTwsGvec= 0.000000              # [CUT] WS cutoff: number of G to be modified
+# | EXXRLvcs= 110539           RL    # [XX] Exchange    RL components
+# | VXCRLvcs= 110539           RL    # [XC] XCpotential RL components
+# | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+# | % BndsRnXp
+# |     1 |  500 |                       # [Xp] Polarization function bands
+# | %
+# | NGsBlkXp=  6               Ry    # [Xp] Response block size
+# | % LongDrXp
+# |  0.577350E-5 | 0.577350E-5 | 0.577350E-5 # [Xp] [cc] Electric Field
+# | %
+# | PPAPntXp= 1.000000         Ha    # [Xp] PPA imaginary energy
+# | % GbndRnge
+# |     1 |  500 |                       # [GW] G[W] bands range
+# | %
+# | GTermKind= "none"                # [GW] GW terminator ("none","BG" Bruneval-Gonze,"BRS" Berger-Reining-Sottile)
+# | DysSolver= "n"                   # [GW] Dyson Equation solver ("n","s","g","q")
+# | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
+# | 7|7|35|36|
+# | 7|7|40|41|
+# | 1|1|38|39|
+# | 1|1|44|45|
+# | %
+# | %QPerange                        # [GW] QP generalized Kpoint/Energy indices
+# | 1|7| 0.000000|-1.000000|
+# | %

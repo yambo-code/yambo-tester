@@ -111,16 +111,23 @@ def build_run_command(run, parameters, cpus=None):
     if executable is None:
         raise FileNotFoundError(f"{run['exe']}: executable not available.")
     cmd.append(str(executable))
+    cmd.extend(step_arguments(run))
+    return cmd
+
+
+def step_arguments(run):
+    """Arguments of a step after its executable: options, input (-F or `input_flag`), -I, -J/-C."""
+    args = str(run.get('options', '')).split()  # e.g. pw.x "-nk 2" (benchmark QE steps)
     if run.get('input'):
-        cmd.extend(['-F', str(run['input'])])
+        args.extend([str(run.get('input_flag', '-F')), str(run['input'])])  # pw.x takes -input
     if run.get('input_dir'):
-        cmd.extend(['-I', str(run['input_dir'])])
+        args.extend(['-I', str(run['input_dir'])])
     flags = ""
     if run.get('flags'):
         flags = f",{run['flags']}"
     if run.get('output'):
-        cmd.extend(['-J', str(run['output']) + flags, '-C', str(run['output'])])
-    return cmd
+        args.extend(['-J', str(run['output']) + flags, '-C', str(run['output'])])
+    return args
 
 
 def command_reference_output(std_out, run, run_dir):

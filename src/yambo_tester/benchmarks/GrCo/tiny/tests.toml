@@ -1,0 +1,103 @@
+# GrCo benchmark (tiny): graphene on a 4-layer Co(0001) slab with an H atom, spin-polarized,
+# QE 7.5 PBE ONCV (PSEUDO shared by the variants), 75 Ry, 6x6x1 k-grid (7 IBZ points), nscf 500 bands;
+# Yambo GW: PPA, HF + correlation, 500 bands, response block 6 Ry, box-z Coulomb cutoff + RIM
+# (3e6 random q), 8 QP states x 2 spins. Inputs from benchmark-scripts/yambo/grco (small inputs with 500 bands and a 6 Ry block).
+# References: QE and Yambo 5.3.0 from a Corvina run (8 MPI x 2 threads); Y6 still to be produced.
+# Run: yambo-tester -i --benchmark GrCo/tiny, edit config.toml, yambo-tester.
+set = "benchmark"
+
+[yambo_versions]
+supported = ["5", "6"]
+
+[benchmark]                    # defaults copied by -i --benchmark into config.toml
+nodes = [1]
+tasks_per_node = 8
+threads = 2
+
+[benchmark.parallel]           # block -> role -> MPI tasks; "*" = the remaining tasks
+dip = { k = 1, c = "*", v = 1 }
+chi = { q = 1, g = 1, k = 1, c = "*", v = 1 }
+fock = { g = 1, q = 1, qp = 1, b = "*" }
+gw = { g = 1, q = 1, qp = 1, b = "*" }
+
+[benchmark.limits]             # maximum MPI tasks per role (0 = no limit): k and q points, QP states, bands
+dip = { k = 7 }
+chi = { q = 7, k = 7 }
+fock = { q = 7, qp = 16, b = 500 }
+gw = { q = 7, qp = 16, b = 500 }
+
+[benchmark.qe]                 # QE phase defaults
+nodes = 1
+options = "-nk 2"
+
+[00_scf]
+exe = "pw"
+phase = "qe"
+input = "INPUTS/QE/scf.in"
+input_flag = "-input"
+runlevel = "dft"
+dependencies = []
+
+[00_scf.reference]
+STDOUT = ["JOB DONE."]
+"REFERENCE/QE/o-00_scf.etot" = { path = "o-00_scf.etot", tolerance = 1e-6 }
+"REFERENCE/QE/o-00_scf.efermi" = { path = "o-00_scf.efermi", tolerance = 5e-3 }
+"REFERENCE/QE/o-00_scf.magn" = { path = "o-00_scf.magn", tolerance = 1e-2 }
+
+[01_nscf]
+exe = "pw"
+phase = "qe"
+input = "INPUTS/QE/nscf.in"
+input_flag = "-input"
+runlevel = "dft"
+dependencies = ["00_scf"]
+
+[01_nscf.reference]
+STDOUT = ["JOB DONE."]
+"REFERENCE/QE/o-01_nscf.efermi" = { path = "o-01_nscf.efermi", tolerance = 5e-3 }
+
+[02_p2y]
+exe = "p2y"
+phase = "init"
+input_dir = "out/grco.save"
+runlevel = "p2y"
+dependencies = ["01_nscf"]
+
+[02_p2y.reference]
+STDOUT = ["Game Over"]
+
+[02_p2y.versions."5".reference]
+STDOUT = ["== P2Y completed =="]
+
+[03_init]
+exe = "yambo"
+phase = "init"
+output = "03_init"
+runlevel = "init"
+dependencies = ["02_p2y"]
+
+[03_init.reference]
+"REFERENCE/Y6/r-03_init_setup" = ["Game Over & Game summary"]
+
+[03_init.versions."5".reference]
+"REFERENCE/Y5/r-03_init_setup" = ["Game Over & Game summary"]
+
+# HF + PPA GW with box cutoff and RIM: the benchmark step (timed)
+[04_gw]
+exe = "yambo"
+phase = "bench"
+input = "INPUTS/Y6/04_gw"
+output = "04_gw"
+runlevel = "qp"
+dependencies = ["03_init"]
+
+[04_gw.reference]
+"REFERENCE/Y6/o-04_gw.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_gw.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.01 }
+"REFERENCE/Y6/r-04_gw" = ["Game Over & Game summary"]
+
+[04_gw.versions."5"]
+input = "INPUTS/Y5/04_gw"
+
+[04_gw.versions."5".reference]
+"REFERENCE/Y5/o-04_gw.qp" = { path = "o-04_gw.qp", tolerance = 0.01 }
+"REFERENCE/Y5/r-04_gw" = ["Game Over & Game summary"]

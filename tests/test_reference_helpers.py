@@ -480,6 +480,13 @@ def test_stdout_or_log_contains_passes_with_log_only(tmp_path):
     )
 
 
+def test_stdout_or_log_contains_reads_the_mpi_rank_log(tmp_path):
+    (tmp_path / "LOG").mkdir()
+    (tmp_path / "LOG" / "l_p2y_CPU_1").write_text("work\n== P2Y completed ==\n")
+
+    assert_stdout_or_log_contains("setup\n", tmp_path, "p2y", "== P2Y completed ==", "STDOUT")
+
+
 def test_stdout_or_log_contains_fails_when_missing_from_both(tmp_path):
     with pytest.raises(AssertionError):
         assert_stdout_or_log_contains(

@@ -10,6 +10,8 @@ from .config import load_config, check_parameters
 from .runner import download_workflow_tarball, setup_rundir, run_test, run_pytest, workflow_requires
 from .selection import TEST_SETS, expand_workflow_requirements, workflow_sets, workflow_set_tests
 from .parallel import download_tarballs, run_parallel  # --parallel
+from .benchmark import benchmark_config_text, collect, list_benchmarks  # benchmark mode
+from . import bench_runner  # benchmark runs (local, SLURM)
 
 
 def parse_executable_override(value):
@@ -119,6 +121,16 @@ def set_cl_args(config):
                                           'every stable workflow (all sets)')):
         set_group.add_argument(f'--{test_set}', help=f'Run {text} instead of [tests]; with -i, write it in [tests].',
                                dest='test_set', action='store_const', const=test_set)
+    bench_group = parser.add_argument_group('benchmark mode', 'One benchmark per launch, from a config.toml with [benchmark].')
+    bench_group.add_argument('--benchmark', help='Benchmark <system>/<variant>; with -i, write its config.toml.',
+                             type=str, dest='benchmark_name', metavar='NAME')
+    bench_group.add_argument('--list-benchmarks', help='List the available benchmarks and exit.',
+                             dest='list_benchmarks', action='store_true')
+    bench_group.add_argument('--dry-run', help='With launcher = "slurm": write and print the jobs, no sbatch.',
+                             dest='dry_run', action='store_true')
+    bench_group.add_argument('--collect', help='Read the benchmark.toml files under DIR, print the scaling table, '
+                             'write DIR/summary.csv and exit.', type=str, dest='collect', metavar='DIR')
+    bench_group.add_argument('--bench-job', help=argparse.SUPPRESS, type=str, dest='bench_job')  # inside SLURM jobs
     parallel_group = parser.add_argument_group('parallel mode', 'Run workflows at the same time on disjoint cores ([parallel] in config.toml).')
     parallel_group.add_argument('--parallel', help='Run independent workflows in parallel.', dest='parallel', action='store_true')
     parallel_group.add_argument('--max-cores', help='Core budget for all running workflows (0: every core in --cores).',
@@ -175,7 +187,33 @@ def main():
         if config['parameters'].get('list_runlevels'):
             print_keywords(keywords["runlevels"])
         return
+    if config['parameters'].get('list_benchmarks'):
+        print("\n".join(list_benchmarks()))
+        return
+    if config['parameters'].get('collect'):  # benchmark timings: table + summary.csv
+        collect(config['parameters']['collect'])
+        return
+    if config['parameters'].get('benchmark_name'):  # --benchmark NAME selects (or overrides) [benchmark] name
+        config.setdefault('benchmark', {})['name'] = config['parameters']['benchmark_name']
+    if config['parameters']['init'] and config['parameters'].get('benchmark_name'):  # -i --benchmark NAME
+        if Path('config.toml').exists():
+            raise SystemExit("config.toml already exists: remove it or use another directory.")
+        Path('config.toml').write_text(benchmark_config_text(config['parameters']['benchmark_name']))
+        print(f"Written config.toml for benchmark {config['parameters']['benchmark_name']}.")
+        return
     logger = setup_logging(Path(config['parameters']['logger']))
+    if 'benchmark' in config:  # benchmark mode
+        logger.info(f"Using {config['config']} (benchmark mode)")
+        try:
+            code = bench_runner.main(config, logger, verbose=config['parameters'].get('verbose', False),
+                                     dry_run=config['parameters'].get('dry_run', False),
+                                     job=config['parameters'].get('bench_job'))
+        except (bench_runner.BenchmarkError, ValueError) as e:
+            logger.error(str(e))
+            raise SystemExit(1)
+        if code:
+            raise SystemExit(code)
+        return
     if not config['parameters']['init']: logger.info(f"Using {config['config']}")
     parameters = check_parameters(config['parameters'], config['executables'], logger)
 
