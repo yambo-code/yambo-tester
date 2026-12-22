@@ -23,7 +23,14 @@ Plan: `comparison-algorithms_plan.md`.
 - [x] Measurement runs: Yambo 5.3.0 and 6, 1 and 2 MPI tasks, `--large`, with the old checks
   (snapshot of commit e38e0a2). Run directories `<WORK>/config/algo_{y53,y6}_np{1,2}-20261222`.
 - [x] Old/new comparison on the same outputs (`recheck.py`), see below.
-- [ ] Final runs with the new code: `<WORK>/config/algo_final_{y53_np2,y6_np2,y54gpu}-20261222`.
+- [ ] Final runs with the new code, `<WORK>/config/algo_final_*-20261222`:
+  - [x] Yambo 5.4 GPU (`5.4-6329df22b-gpu-cudaf`, small set, 2 tasks): 238 passed, 23 failed, 141 skipped.
+    14 failures are references already listed below (Al_bulk and PA_chain GW-OPTICS, He/DFT). The other
+    9 pass with 5.3.0 on CPU: the full-frequency step `05_ff` of AlAs/GW, He/GW and PA_chain/GW (`qp`
+    and `ndb.QP`, 4-12 meV), `em1s` of `04_BSE` and `04_BSE_ws` in PA_chain/GW-OPTICS (2 and 15 small
+    elements) and hBN/DFT `ndb.kindx` (`Qindx` differs).
+  - [ ] `y54cpu`, same commit on CPU, the workflows of these 9: do they come from the version or from the GPU?
+  - [ ] `y53_np2`, `y6_np2`: the first attempt stopped at the start, the machine had no free core. Queued again.
 - [x] Sensitivity test on the references alone (one column perturbed at a time, 7816 perturbations). It
   changed the design in two points:
   - the second-level check first compared the mean of a group: an error on one value was diluted by the
