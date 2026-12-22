@@ -1,8 +1,7 @@
 # Checks for the files that fail in single precision: proposal
 
-Status (2026-12-22): slices of variables (group 3) accepted by the user; group 1 postponed until the
-order of the G vectors is fixed in Yambo; groups 2 and 4 waiting for approval. No `tests.toml`, reference or source file has
-been changed. It follows [comparison-algorithms_progress.md](comparison-algorithms_progress.md).
+Status: **implemented** (2026-12-22), groups 2, 3 and 4. Group 1 is postponed until the order of the
+G vectors is fixed in Yambo. Results in [comparison-algorithms_progress.md](comparison-algorithms_progress.md).
 
 With the double precision references, a standard single precision build of Yambo 5.3.0 fails 55
 references of the large set (module, 1 task). 45 of them belong to four groups with a known
@@ -89,7 +88,8 @@ reference, for example
 proportional = [ { columns = [4, 5, 9], to = 5, factor = 0.005 }, { columns = [7], to = 7, factor = 1e-4 } ]
 ```
 
-In `ndb.QP` the variable `QP_Eo` is added, so that E-Eo is available.
+In `ndb.QP` the variable `QP_Eo` is added, so that E-Eo is available: `to = ["QP_E[:, 0]", "QP_Eo[:]"]` is
+the difference of two columns.
 
 **Still detected** (tested on the eight `qp` files): an error of 2 meV on Eo, Vxc or Sc(Eo) of one state.
 

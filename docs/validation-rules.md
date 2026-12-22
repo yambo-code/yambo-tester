@@ -37,8 +37,12 @@ The current validator is intentionally simpler than the legacy tool:
   the columns of a text file are checked, the first one included, unless they are in `skip_columns`.
 - Bare generated-output filenames resolve relative to the step `output` directory; paths containing directories resolve from the workflow root.
 - Per-reference metadata can set `algorithm`, `columns`, `tolerance`/`tollerance`, `noise_floor`, `offset`,
-  `sort_by`, `cascade`, `skip_columns`, `variables`, and `whitelist`.
+  `sort_by`, `proportional`, `cascade`, `skip_columns`, `variables`, and `whitelist`.
 - For database references, it reads selected variables from the generated NetCDF file and compares their flattened values to reference data.
+  A variable without indexes is compared for the values that the reference holds (the first ones, 100 by
+  default). A slice in Python syntax, `"PP_KB_K1[:, :, ::74]"`, selects the values explicitly and is
+  always compared in full; a slice that does not fit the variable or the reference is an error. In
+  `columns` and `proportional` a slice is named exactly as in `variables`.
 - For report references, it checks completion and, when a non-empty string is configured, checks that string in the report file.
 - For `STDOUT`, it checks the expected string in captured stdout and the step `l_<exe>` log file when available.
 - It rejects output NaN, infinity, and extremely large values before numerical comparison.
@@ -55,6 +59,7 @@ Implemented in `src/yambo_tester/check_algorithms.py`. Names describe the method
 | `absolute` | `abs(out-ref) <= tol`, in the units of the file | energies |
 | `complex` | as `relative`, on the complex number formed by a pair of columns | Im/Re pairs: spectra, response matrices, Green's functions, Z |
 | `signal` | `abs(out-ref) <= tol*max(length of the vector)`, and the norm of the error over the whole curve is within `tol` of the norm of the reference | time series, vectors with components that vanish by symmetry |
+| `zero` | `abs(out) <= tol`, in the units of the file | quantities that must vanish and hold only noise |
 | `magnitude` | as `relative`, on the modulus of the complex number | wavefunction coefficients (arbitrary phase) |
 
 - `relative`, `complex` and `magnitude` do not compare values below 1e-3 of the largest reference value,
@@ -63,7 +68,15 @@ Implemented in `src/yambo_tester/check_algorithms.py`. Names describe the method
 - The rounding of the printed reference (half a unit of the last digit, at most 5e-4 of the value) is
   added to the accepted error of `relative`, `absolute`, `complex` and `magnitude` in text files. Many
   references have four significant digits: 10.01 stands for any value between 10.005 and 10.015.
-- `absolute` needs an explicit tolerance. The global `tollerance` is used by the other algorithms only.
+- `absolute` and `zero` need an explicit tolerance. The global `tollerance` is used by the other algorithms only.
+- `zero` is better than `skip_columns` for a quantity that vanishes: when it becomes finite the check
+  fails. A reference value above the tolerance is an error.
+- `proportional = [{ columns = [4, 5, 9], to = 5, factor = 0.005 }]` adds `0.005*abs(ref column 5)` to the
+  accepted error of these `absolute` columns. `to = [a, b]` takes the difference of two columns. Use it when the
+  error is known to grow with a quantity, and write why:
+  - E-Eo = Z(Sc+Sx-Vxc) has the relative error of Z, so `factor` is the tolerance of Z in the same file.
+    When dSc/dw is a finite difference (full frequency) the rounding of Sc is amplified by about 2/step;
+  - Sx is a long sum: about 1e-4 of its value in single precision, or with a Monte Carlo integration (RIM).
 - With `complex` or `signal` as the algorithm of a text file, column 1 is the abscissa and must agree
   within 1e-5 of its largest value. When the abscissa is a computed energy (`G_Sc`, centered on the QP
   energy) list it in `absolute` instead.

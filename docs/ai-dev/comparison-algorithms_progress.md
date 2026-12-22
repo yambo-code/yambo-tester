@@ -231,3 +231,35 @@ No NaN in `04_ppa`, `05_rim_ppa` and `09_ppa_gf`; `k` and `v` also work in `04_p
 dots: with spaces Yambo reads only the first number, with no warning.
 
 Table of all pairs: `/scratch/nspallan/tmp/agents/yambo-tester-algorithms/pairs_all-20261222.csv`.
+
+## Checks for the single precision failures (2026-12-22)
+
+Groups 2, 3 and 4 of [single-precision-checks_proposal.md](single-precision-checks_proposal.md), approved
+by the user, are implemented. Group 1 (order of the G vectors) waits for the fix in Yambo.
+
+- Engine: slices of NetCDF variables in `variables` and `tester-dump`; option `proportional` of
+  `absolute`; algorithm `zero`.
+- References written again from the run `y53tar_dp_np1`: `kb_pp_pwscf` of the 12 `p2y` systems (about 50
+  values for each projector and atom) and five full frequency `ndb.QP` (AlAs, Al_bulk, He, PA_chain
+  `05_ff`, Si_bulk `10_ff`), which now hold QP_E (real and imaginary part), QP_Eo and QP_Z.
+
+Offline, large set, 864 references:
+
+| Build | Failures before | Now |
+| --- | --- | --- |
+| double tarball, 1 / 2 tasks | 6 / 7 | 6 / 6 (the PPA references not regenerated) |
+| double module, 1 task | 29 | 28 |
+| single module, 1 / 2 tasks | 55 / - | 30 / 38 (with 2 tasks also the PPA NaN of Si_bulk) |
+| single tarball, 2 tasks | 57 | 31 |
+
+These counts include the whitelisted AlAs `kindx`. The Yambo 6 results do not change.
+
+Real runs, small set, 2 tasks: double tarball 402 passed, 0 failed; single tarball 395 passed, 6 failed,
+1 skipped (before: 384, 17, 1). The six are Al_bulk `02_Lifetimes` and `05_RPA_drude` (2), not explained,
+and H2 `wf_fragments`, H2 `05_W.em1s`, hBN `kindx`, order of the G vectors.
+
+Sensitivity: 17 changes applied to real outputs of the double build (2 meV on Eo, Vxc, Sc(Eo); 15 meV on E
+and E-Eo; 4 meV on Sx; 2% on Z; one point of a projector by 0.1% of the maximum; a quantity that must
+vanish and becomes finite; ...) all make the check fail (`sens_new.py`).
+
+Still open: the 10 failures without a known cause, the 6 PPA references, the Yambo 6 references.

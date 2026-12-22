@@ -378,7 +378,8 @@ tester-dump -i file.nc -v var1 -v var2 -o reference.txt --max-values 250
 
 The helper writes variables in the requested order and limits each variable to
 the first 100 flattened values by default. Use `--max-values` to choose a
-different per-variable limit. See [Adding new tests](ADDING_TESTS.md) for the
+different per-variable limit, or a slice in Python syntax, such as
+`-v "var1[0, :, ::10]"`, to select the values. See [Adding new tests](ADDING_TESTS.md) for the
 full reference-preparation workflow.
 
 For quick numeric checks, use the installed `tester` helper. It can compare a
@@ -399,7 +400,7 @@ variables. Variables are read in the requested order, multidimensional arrays
 are flattened, and each variable is compared against the corresponding text
 reference slice. The helper uses the same algorithms as the main workflow
 reference validator: select one with `-a`/`--algorithm` (`relative` by default,
-`exact`, `absolute`, `complex`, `signal`, `magnitude`; see
+`exact`, `absolute`, `complex`, `signal`, `magnitude`, `zero`; see
 [docs/validation-rules.md](docs/validation-rules.md)). With `complex` and
 `magnitude` the pair of text columns starting at the selected one is compared.
 
@@ -410,7 +411,7 @@ indices; text comparisons also report zero-based row indices and the selected
 multidimensional index when the original variable shape is available. By
 default the first 20 mismatches are printed; the total mismatch count is always
 reported. Use `tester --max-mismatches N` to change the CLI detail limit.
-The tolerance is relative, except with `--algorithm absolute`, where it has the
+The tolerance is relative, except with `--algorithm absolute` and `zero`, where it has the
 units of the file. Relative tolerances are applied only to values above `1e-3`
 of the largest reference value.
 

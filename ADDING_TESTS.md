@@ -92,7 +92,14 @@ tester-dump -i 02_QP/ndb.QP -v QP_E,QP_Z -o REFERENCE/o-02_QP.ndb.QP
 
 Variables are written in the order requested on the command line. Each variable
 is flattened in the natural order returned by `netCDF4`; if it contains more
-than 100 elements, only the first 100 flattened values are written. The output
+than 100 elements, only the first 100 flattened values are written. A slice is
+written in full, with the same syntax used in `variables`:
+
+```bash
+tester-dump -i SAVE/ns.kb_pp_pwscf_fragment_1 -v "PP_KB_K1[:, :, ::74]" -o REFERENCE/Y5/o-00_p2y.ns.kb_pp_pwscf_fragment_1
+```
+
+The output
 file contains only numeric values, one value per line, with no headers, comments,
 variable names, or blank lines.
 
@@ -294,17 +301,19 @@ Supported metadata:
 
 - `path`: generated output path. A bare filename is resolved inside the step
   output directory; paths with directories are resolved from the workflow root.
-- `variables`: NetCDF variables to compare for database references.
+- `variables`: NetCDF variables to compare for database references. A slice in Python syntax selects part
+  of a variable: `"PP_KB_K1[:, :, ::74]"`. Without a slice the first values are compared, as many as the
+  reference holds: check that they are significant (they may all be zero, or belong to a tail).
 - `skip_columns`: 1-based text-output columns to skip. The first data column is
   column 1.
 - `algorithm`: check algorithm of the file: `relative` (default), `exact`, `absolute`, `complex`,
-  `signal` or `magnitude`. Choose it from the type of data
+  `signal`, `magnitude` or `zero`. Choose it from the type of data
   ([docs/validation-rules.md](docs/validation-rules.md), "Check Algorithms").
 - `columns`: algorithm per column, or per variable for databases, e.g.
   `{ exact = [1, 2], absolute = [3, 4], complex = [[5, 6]] }`. Other columns use `algorithm`.
-- `noise_floor`, `offset`, `sort_by`, `cascade`: options of the algorithms (same section).
+- `noise_floor`, `offset`, `sort_by`, `proportional`, `cascade`: options of the algorithms (same section).
 - `tolerance`: per-reference comparison tolerance, a number or a table
-  `{ absolute = 0.001, complex = 0.05 }`. For `absolute` it is required and has the units of the file
+  `{ absolute = 0.001, complex = 0.05 }`. For `absolute` and `zero` it is required and has the units of the file
   (1 meV is 0.001 in text files and 3.7e-5 in databases, in Hartree). `tollerance` is also accepted
   for compatibility with the existing configuration spelling.
 - `whitelist`: mark a known noisy or accepted failure as an expected failure.
