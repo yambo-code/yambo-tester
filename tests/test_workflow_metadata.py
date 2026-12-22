@@ -4,7 +4,15 @@ import tomllib
 from pathlib import Path
 
 from yambo_tester.template_expansion import expand_workflow_templates, workflow_uses_templates
+from yambo_tester.check_algorithms import parse_check_spec, plan_checks, prepare
 from yambo_tester.config import load_config
+from yambo_tester.reference_compare import (
+    is_database_reference,
+    is_text_output_reference,
+    load_text_output_data,
+    resolve_reference_path,
+    text_table,
+)
 from yambo_tester.selection import TEST_SETS, workflow_set_tests
 from yambo_tester.versioning import WORKFLOW_METADATA_KEYS
 
@@ -193,3 +201,39 @@ def test_step_child_tables_are_grouped_with_their_step():
                     continue
                 if header.startswith(f"{step_name}."):
                     assert start < pos < end, (path, step_name, header)
+
+
+def numeric_references():
+    """Yield (workflow directory, key, table) for every text and database reference of the package."""
+    files = workflow_files() + sorted(Path("src/yambo_tester/benchmarks").glob("*/*/tests.toml"))
+    for path in files:
+        config = load_workflow_file(path)
+        for step_name, step in config.items():
+            if step_name in WORKFLOW_METADATA_KEYS:
+                continue
+            for table in [step, *step.get("versions", {}).values()]:
+                for key, reference in table.get("reference", {}).items():
+                    if is_text_output_reference(key) or is_database_reference(key):
+                        yield path.parent, key, reference
+
+
+def test_check_algorithms_of_every_reference_are_valid():
+    for workflow, key, reference in numeric_references():
+        path = resolve_reference_path(workflow, key)
+        if not path.exists():  # benchmark references may be still to be produced
+            continue
+        label = f"{workflow}/{key}"
+        options = reference if isinstance(reference, dict) else {}
+        data = load_text_output_data(path)
+        try:
+            spec = parse_check_spec(options, 0.1)
+            if is_database_reference(key):
+                variables = options.get("variables", reference[1:] if isinstance(reference, list) else [])
+                rows = data.shape[0] // len(variables)
+                table = {name: data[i * rows:(i + 1) * rows, 0] for i, name in enumerate(variables)}
+            else:
+                table = text_table(data)
+            for check in plan_checks(spec, table, is_text_output_reference(key)):
+                prepare(check, table, spec.offset)
+        except ValueError as exc:
+            raise AssertionError(f"{label}: {exc}") from exc

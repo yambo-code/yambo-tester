@@ -3,6 +3,7 @@ import warnings
 import numpy as np
 import pytest
 
+from yambo_tester.check_algorithms import parse_check_spec
 from yambo_tester.reference_compare import (
     DEFAULT_MAX_MISMATCH_REPORTS,
     TOO_LARGE,
@@ -92,14 +93,14 @@ def test_comparison_result_handles_scalar_values():
     assert result.mismatches[0].flat_index == 0
 
 
-def test_comparison_result_preserves_reference_nan_semantics():
+def test_comparison_result_rejects_nan_references():
     ref = np.array([np.nan, 1.0])
     out = np.array([2.0, 1.0])
 
     result = compare_significant_values(out, ref, 0.1)
 
-    assert result.passed is True
-    assert result.mismatch_count == 0
+    assert result.passed is False
+    assert result.mismatch_count == 1
 
 
 def test_comparison_result_reports_infinity_mismatch_like_allclose():
@@ -258,7 +259,7 @@ def test_compare_text_output_handles_one_row_multiple_columns(tmp_path):
     ref_file.write_text("1 10.0 20.0\n")
     out_file.write_text("1 10.5 19.5\n")
 
-    compare_text_output(out_file, ref_file, "o-single-row.qp", 0.1, set())
+    compare_text_output(out_file, ref_file, "o-single-row.qp", parse_check_spec({}, 0.1))
 
 
 def test_compare_text_output_skips_one_row_column(tmp_path):
@@ -267,25 +268,26 @@ def test_compare_text_output_skips_one_row_column(tmp_path):
     ref_file.write_text("1 10.0 20.0\n")
     out_file.write_text("1 10.0 99.0\n")
 
-    compare_text_output(out_file, ref_file, "o-single-row.qp", 0.1, {2})
+    compare_text_output(out_file, ref_file, "o-single-row.qp", parse_check_spec({"skip_columns": [3]}, 0.1))
 
 
 def test_compare_text_output_handles_one_row_one_column(tmp_path):
     ref_file = tmp_path / "ref.dat"
     out_file = tmp_path / "out.dat"
-    ref_file.write_text("1\n")
-    out_file.write_text("2\n")
+    ref_file.write_text("10\n")
+    out_file.write_text("10.5\n")
 
-    compare_text_output(out_file, ref_file, "o-single-value.qp", 0.1, set())
+    compare_text_output(out_file, ref_file, "o-single-value.qp", parse_check_spec({}, 0.1))
 
 
 def test_compare_text_output_handles_multiple_rows_one_column(tmp_path):
     ref_file = tmp_path / "ref.dat"
     out_file = tmp_path / "out.dat"
     ref_file.write_text("1\n2\n")
-    out_file.write_text("3\n4\n")
+    out_file.write_text("1\n4\n")
 
-    compare_text_output(out_file, ref_file, "o-one-column.qp", 0.1, set())
+    with pytest.raises(AssertionError, match="column 1"):  # the only column holds the data
+        compare_text_output(out_file, ref_file, "o-one-column.qp", parse_check_spec({}, 0.1))
 
 
 def test_compare_text_output_still_fails_multi_row_difference(tmp_path):
@@ -295,7 +297,7 @@ def test_compare_text_output_still_fails_multi_row_difference(tmp_path):
     out_file.write_text("1 10.0\n2 30.0\n")
 
     with pytest.raises(AssertionError):
-        compare_text_output(out_file, ref_file, "o-multi-row.qp", 0.1, set())
+        compare_text_output(out_file, ref_file, "o-multi-row.qp", parse_check_spec({}, 0.1))
 
 
 def test_workflow_reference_failure_logs_diagnostics_to_tester_log(tmp_path):

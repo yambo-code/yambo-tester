@@ -7,10 +7,17 @@ from pathlib import Path
 import netCDF4 as nc
 import numpy as np
 
+from yambo_tester.check_algorithms import (
+    DEFAULT_ALGORITHM,
+    PAIR_ALGORITHMS,
+    parse_check_spec,
+    plan_checks,
+    relative,
+    run_checks,
+)
 
-ZERO_DFL = 1e-6
+
 TOO_LARGE = 10e99
-SIGNIFICANCE_THRESHOLD = 1e-3
 STDOUT_REFERENCE = "STDOUT"
 NETCDF_MAGIC_HEADERS = (b"CDF", b"\x89HDF\r\n\x1a\n")
 DEFAULT_MAX_MISMATCH_REPORTS = 20
@@ -134,12 +141,6 @@ def parse_variable_list(values):
     return variables
 
 
-def significant_mask(ref_data, out_data):
-    max_abs = np.max(np.abs(ref_data))
-    threshold = max_abs * SIGNIFICANCE_THRESHOLD
-    return (np.abs(ref_data) >= threshold) | (np.abs(out_data) >= threshold)
-
-
 def _safe_magnitude(data):
     values = np.asarray(data)
     if np.iscomplexobj(values):
@@ -188,10 +189,7 @@ def compare_significant_values(
 
     ref_flat = ref_values.ravel()
     out_flat = out_values.ravel()
-    mask = significant_mask(ref_flat, out_flat)
-    close = np.isclose(out_flat[mask], ref_flat[mask], rtol=tol, atol=ZERO_DFL)
-    masked_indices = np.flatnonzero(mask)
-    mismatch_indices = masked_indices[~close]
+    mismatch_indices = np.flatnonzero(~relative(out_flat, ref_flat, tol).ok)
     mismatch_count = int(mismatch_indices.shape[0])
 
     details = []
@@ -294,7 +292,92 @@ def load_text_output_data(path):
     return data
 
 
-def compare_text_output(out_file, ref_file, ref, tol, skip_columns, max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS):
+def _column_label(check, text):
+    if text:
+        return ("column " if len(check.keys) == 1 else "columns ") + ", ".join(str(key) for key in check.keys)
+    return "variable " + ", ".join(check.keys)
+
+
+def _table_mismatches(result, indices, text, shapes, row_offsets):
+    """Describe the elements ``indices`` (flat, in the array the algorithm worked on)."""
+    check = result.check
+    out, ref = result.out.ravel(), result.ref.ravel()
+    details = []
+    for flat_index in map(int, indices):
+        element = np.unravel_index(flat_index, result.ref.shape)
+        row = int(element[0])
+        key = check.keys[element[1]] if len(element) > 1 else check.keys[0]
+        multi_index = None
+        if not text:
+            shape = shapes[key]
+            if check.algorithm in PAIR_ALGORITHMS:  # the last dimension holds the two parts
+                shape = shape[:-1]
+            multi_index = tuple(int(i) for i in np.unravel_index(row, shape))
+            row = row_offsets[key] + row * (2 if check.algorithm in PAIR_ALGORITHMS else 1)
+        abs_diff = float(abs(out[flat_index] - ref[flat_index]))
+        details.append(MismatchDetail(
+            flat_index=flat_index,
+            row_index=row,
+            column=key if text else None,
+            variable=None if text else key,
+            index=multi_index,
+            reference=ref[flat_index].item(),
+            output=out[flat_index].item(),
+            abs_diff=abs_diff,
+            rel_diff=_relative_difference(abs_diff, ref[flat_index]),
+        ))
+    return tuple(details)
+
+
+def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS,
+                   shapes=None, row_offsets=None):
+    """
+    Check an output table with the algorithms of ``spec``.
+
+    Raise AssertionError with the diagnostics of every failed check. Return the messages about the
+    values that failed their check but were accepted by a cascade.
+    """
+    if max_mismatches < 0:
+        raise ValueError(f"maximum mismatch report count must be non-negative: {max_mismatches}")
+
+    failures, accepted = [], []
+    for result in run_checks(out_table, ref_table, spec, text=text):
+        where = f"{label} [{_column_label(result.check, text)}, algorithm {result.check.algorithm}]"
+        if np.any(result.accepted):
+            indices = np.flatnonzero(result.accepted)
+            details = _table_mismatches(result, indices[:max_mismatches], text, shapes, row_offsets)
+            values = "; ".join(
+                f"row {d.row_index}: {_format_value(d.reference)} -> {_format_value(d.output)}" for d in details
+            )
+            accepted.append(f"{where}: {len(indices)} value(s) accepted by {result.cascade}: {values}")
+        if result.passed:
+            continue
+        indices = np.flatnonzero(result.failed)
+        comparison = ComparisonResult(
+            passed=False,
+            total_elements=int(result.ref.size),
+            mismatch_count=len(indices),
+            mismatches=_table_mismatches(result, indices[:max_mismatches], text, shapes, row_offsets),
+            max_reported=max_mismatches,
+        )
+        report = format_comparison_diagnostics(where, comparison, result.tolerance)
+        skipped = int(np.count_nonzero(~result.outcome.compared))
+        if skipped:
+            report += f"\n{skipped} value(s) too small to be compared."
+        if result.outcome.message:
+            report += f"\n{result.outcome.message}"
+        failures.append(report)
+    if failures:
+        raise AssertionError("\n\n".join(failures))
+    return accepted
+
+
+def text_table(data):
+    """Columns of a text file by 1-based number."""
+    return {column + 1: data[:, column] for column in range(data.shape[1])}
+
+
+def compare_text_output(out_file, ref_file, ref, spec, max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS):
     ref_data = load_text_output_data(ref_file)
     out_data = load_text_output_data(out_file)
 
@@ -304,19 +387,11 @@ def compare_text_output(out_file, ref_file, ref, tol, skip_columns, max_mismatch
             f"reference has {ref_data.shape}, output has {out_data.shape}"
         )
 
-    for col in range(1, ref_data.shape[1]):
-        if col in skip_columns:
-            continue
-        assert_finite_output(out_data[:, col], str(out_file))
-        assert_close_significant(
-            out_data[:, col],
-            ref_data[:, col],
-            tol,
-            ref,
-            max_reported=max_mismatches,
-            row_indices=np.arange(ref_data.shape[0]),
-            column=col + 1,
-        )
+    out_table = text_table(out_data)
+    for column, values in out_table.items():
+        if column not in spec.skip_columns:
+            assert_finite_output(values, f"{out_file} column {column}")
+    return compare_tables(out_table, text_table(ref_data), spec, ref, max_mismatches=max_mismatches)
 
 
 def _validate_column_number(column, label):
@@ -339,7 +414,9 @@ def compare_text_columns(
     output_column,
     tolerance,
     max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS,
+    algorithm=DEFAULT_ALGORITHM,
 ):
+    """Compare one column, or with ``complex``/``magnitude`` the pair that starts at that column."""
     reference_path = Path(reference_file)
     output_path = Path(output_file)
 
@@ -360,15 +437,15 @@ def compare_text_columns(
         )
 
     assert_finite_output(out_column, str(output_path))
-    assert_close_significant(
-        out_column,
-        ref_column,
-        tolerance,
-        str(output_path),
-        max_reported=max_mismatches,
-        row_indices=np.arange(ref_column.shape[0]),
-        column=output_column,
-    )
+    keys = [output_column]
+    ref_table, out_table = {output_column: ref_column}, {output_column: out_column}
+    if algorithm in PAIR_ALGORITHMS:
+        keys.append(output_column + 1)
+        ref_table[output_column + 1] = selected_column(ref_data, reference_column + 1, "reference")
+        out_table[output_column + 1] = selected_column(out_data, output_column + 1, "output")
+        assert_finite_output(out_table[output_column + 1], str(output_path))
+    spec = parse_check_spec({"columns": {algorithm: keys}, "tolerance": tolerance})
+    compare_tables(out_table, ref_table, spec, str(output_path), max_mismatches=max_mismatches)
 
 
 def _open_netcdf_dataset(path):
@@ -409,7 +486,9 @@ def compare_reference_column_to_netcdf_variables(
     tolerance,
     label=None,
     max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS,
+    spec=None,
 ):
+    """``spec`` selects the algorithms; without it the default one is used with ``tolerance``."""
     reference_path = Path(reference_file)
     output_path = Path(output_file)
 
@@ -428,25 +507,31 @@ def compare_reference_column_to_netcdf_variables(
         )
 
     rows_per_variable = ref_column.shape[0] // nvars
+    out_table, ref_table, shapes, row_offsets = {}, {}, {}, {}
     for index, variable_info in enumerate(variable_data):
         start = index * rows_per_variable
-        stop = start + rows_per_variable
-        expected = ref_column[start:stop]
+        expected = ref_column[start:start + rows_per_variable]
         if variable_info.shape[0] < expected.shape[0]:
             raise ValueError(
                 f"NetCDF variable {variables[index]} has {variable_info.shape[0]} value(s), "
                 f"reference expects {expected.shape[0]}"
             )
         actual = variable_info[:expected.shape[0]]
-        comparison_label = label or str(output_path)
-        assert_finite_output(actual, str(output_path))
-        assert_close_significant(
-            actual,
-            expected,
-            tolerance,
-            comparison_label,
-            max_reported=max_mismatches,
-            row_indices=np.arange(start, stop),
-            variable=variable_info.name,
-            original_shape=variable_info.original_shape,
-        )
+        assert_finite_output(actual, f"{output_path} variable {variable_info.name}")
+        out_table[variable_info.name] = actual
+        ref_table[variable_info.name] = expected
+        shapes[variable_info.name] = variable_info.original_shape
+        row_offsets[variable_info.name] = start
+
+    spec = spec or parse_check_spec({"tolerance": tolerance})
+    for check in plan_checks(spec, ref_table, text=False):
+        shape = shapes[check.keys[0]]
+        if check.algorithm in PAIR_ALGORITHMS and shape[-1:] != (2,):
+            raise ValueError(
+                f"algorithm '{check.algorithm}' needs a variable whose last dimension is 2, "
+                f"{check.keys[0]} has shape {shape}"
+            )
+    return compare_tables(
+        out_table, ref_table, spec, label or str(output_path), text=False,
+        max_mismatches=max_mismatches, shapes=shapes, row_offsets=row_offsets,
+    )
