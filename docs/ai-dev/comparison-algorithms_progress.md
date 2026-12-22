@@ -200,7 +200,8 @@ Failures with the new references (offline comparison, 864 references; the 6 abov
 Real runs of the small set, 2 tasks: double tarball 402 passed, 0 failed; single tarball 384 passed,
 17 failed, 1 skipped.
 
-What fails in single precision, still to be decided:
+What fails in single precision, still to be decided (proposal for the first four groups:
+[single-precision-checks_proposal.md](single-precision-checks_proposal.md)):
 
 - order of the G vectors (`kindx`, `wf_fragments`, `cutoff`, `em1s`, `pp`);
 - full frequency QP energies, Si_bulk `08_cohsex_T`, `05_rim_ppa`, PA_chain `02_QP_MPA_samp3`,
