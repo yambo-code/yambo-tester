@@ -33,16 +33,63 @@ Use those files to understand behavior, not as implementation templates.
 
 The current validator is intentionally simpler than the legacy tool:
 
-- For text `o-*` files, it reads arrays with `numpy.genfromtxt()` and compares columns after the first column with `numpy.allclose()`.
+- Every numeric reference is checked with the algorithms selected in `tests.toml` (next section). All
+  the columns of a text file are checked, the first one included, unless they are in `skip_columns`.
 - Bare generated-output filenames resolve relative to the step `output` directory; paths containing directories resolve from the workflow root.
-- Per-reference metadata can set `skip_columns`, `tolerance`/`tollerance`, `variables`, and `whitelist`.
+- Per-reference metadata can set `algorithm`, `columns`, `tolerance`/`tollerance`, `noise_floor`, `offset`,
+  `sort_by`, `cascade`, `skip_columns`, `variables`, and `whitelist`.
 - For database references, it reads selected variables from the generated NetCDF file and compares their flattened values to reference data.
 - For report references, it checks completion and, when a non-empty string is configured, checks that string in the report file.
 - For `STDOUT`, it checks the expected string in captured stdout and the step `l_<exe>` log file when available.
 - It rejects output NaN, infinity, and extremely large values before numerical comparison.
-- It masks numerically insignificant near-zero values before relative comparison.
-- It uses the configured global or per-reference `tollerance`/`tolerance` as relative tolerance and `1e-6` as absolute tolerance, with diagnostics generated from the same significant-value mask and NumPy close rule as the final pass/fail decision.
 - Failed numerical comparisons report the total mismatch count and bounded element details. Indices are zero-based flat indices; text comparisons can also report zero-based rows and 1-based columns, and NetCDF comparisons can also report variable names and multidimensional indices. The default detail limit is 20 mismatches.
+
+## Check Algorithms
+
+Implemented in `src/yambo_tester/check_algorithms.py`. Names describe the method, never the data.
+
+| Algorithm | A value is accepted when | Use it for |
+| --- | --- | --- |
+| `relative` (default) | `abs(out-ref) <= tol*abs(ref)` | positive quantities, data without a more specific type |
+| `exact` | it is the same integer | indexes, counts, degeneracies |
+| `absolute` | `abs(out-ref) <= tol`, in the units of the file | energies |
+| `complex` | as `relative`, on the complex number formed by a pair of columns | Im/Re pairs: spectra, response matrices, Green's functions, Z |
+| `signal` | `abs(out-ref) <= tol*max(length of the vector)`, and the norm of the error over the whole curve is within `tol` of the norm of the reference | time series, vectors with components that vanish by symmetry |
+| `magnitude` | as `relative`, on the modulus of the complex number | wavefunction coefficients (arbitrary phase) |
+
+- `relative`, `complex` and `magnitude` do not compare values below 1e-3 of the largest reference value,
+  when both output and reference are below it. There is no fixed absolute threshold: a column of
+  1e-9 is checked like any other. A column that holds only noise needs a declared `noise_floor`.
+- `absolute` needs an explicit tolerance. The global `tollerance` is used by the other algorithms only.
+- With `complex` or `signal` as the algorithm of a text file, column 1 is the abscissa and must agree
+  within 1e-5 of its largest value.
+- `offset = { "3" = 1.0 }` subtracts a constant from column 3. The response of a molecule in a large
+  cell is eps - 1: without the offset the 1 would hide it.
+- `sort_by = [1, 2]` orders the rows by these integer columns first, for tables whose row order has no
+  meaning (e.g. rows sorted by weights that are equal).
+- NaN and infinities fail in the output and in the reference.
+
+The real part of a spectrum crosses zero where the modulus does not: `complex` avoids the false
+failures of `relative` there. An imaginary part with one sign has no such problem, and where it is much
+smaller than the real part `complex` cannot see it, so it is checked by itself too:
+`columns = { complex = [[2, 3]], relative = [2] }`.
+
+### Second-Level Checks
+
+`cascade` declares what to do with a value that failed. When it is accepted the test passes, with a
+warning in `tester.log` and in the pytest summary.
+
+- `group_sum = { by = [1, 3] }`: rows with the same keys (equal integers, other columns within 1e-3, or
+  `within`) form a group. The failed values are accepted when the sum over the group agrees within the
+  tolerance of a single value. For degenerate states, whose single values depend on the wavefunction
+  gauge while the trace does not. The key columns must have passed their own check, and a group of one
+  row is never accepted. Text files only.
+
+### Choosing An Algorithm
+
+Choose from the type of data, before looking at the result of the test, and write the reason when it is
+not the usual one. When a test fails, do not change algorithm or tolerance to make it pass: find out
+why it fails. An algorithm named after a kind of data, or valid for one file only, does not belong here.
 
 ## Development Guidance
 

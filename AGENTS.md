@@ -29,7 +29,8 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - `src/yambo_tester/bench_runner.py`: benchmark runs: phase shells (QE, init, bench), per-phase executable checks, local run, SLURM job chain and `--bench-job`.
 - `src/yambo_tester/benchmarks/<system>/<variant>/`: benchmark data (never selected as test workflows); `<system>/PSEUDO` is shared by the variants.
 - `src/yambo_tester/data/config.toml`: packaged default/template config.
-- `src/yambo_tester/reference_compare.py`: shared numeric reference-comparison helpers.
+- `src/yambo_tester/check_algorithms.py`: check algorithms, per-column selection and second-level checks.
+- `src/yambo_tester/reference_compare.py`: file reading, table comparison and diagnostics.
 - `src/yambo_tester/tests/test_reference.py`: main pytest validation logic.
 - `src/scripts/test_reference.py`: `tester` helper for quick numeric text-column comparisons; keep it aligned with `reference_compare.py`.
 - `src/scripts/tester_dump.py`: `tester-dump` helper for creating numeric text references from selected NetCDF variables.
@@ -45,6 +46,7 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - Be careful with MPI/OpenMP/GPU assumptions. Missing project executables should skip only the affected tests, while missing core executables should fail early as described in the README.
 - Treat `tests.toml` as the owner of workflow-specific behavior. Keep validation and runner code generic, and encode per-workflow metadata there with explicit keys such as `runlevel`, `dependencies`, `nprocs`, `skip` (step skipped for a version), `skip_columns`, `variables`, `tolerance`, `whitelist`, `set` (test set), and version overlays.
 - Every new stable top-level workflow joins a test set (`set = "small" | "medium" | "large"` in its `tests.toml`); without `set` it is not stable and runs only when listed in `[tests]`. The packaged `[tests]` table equals the small set.
+- Choose the check `algorithm` of a reference from the type of its data, never to make a test pass; algorithm names describe the method, not the data (`docs/validation-rules.md`).
 - Put reusable step behavior in `src/yambo_tester/data/workflow_templates.toml` and keep per-workflow differences as local `tests.toml` overrides.
 - Keep Yambo 5/Yambo 6 behavior version-aware. `--yambo-version`/`-y` overrides detection; otherwise the runner detects the major version from `yambo -h` and falls back to Yambo 5 compatibility.
 - Workflow tarball sources come from CLI `--download_link`, then config `[parameters].download_link`, then resolved `tests.toml` metadata (`tarball_url` after `[versions."<major>"]` overlay). Do not reintroduce a global automatic download-link default that bypasses workflow metadata.

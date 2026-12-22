@@ -297,7 +297,15 @@ Supported metadata:
 - `variables`: NetCDF variables to compare for database references.
 - `skip_columns`: 1-based text-output columns to skip. The first data column is
   column 1.
-- `tolerance`: per-reference comparison tolerance. `tollerance` is also accepted
+- `algorithm`: check algorithm of the file: `relative` (default), `exact`, `absolute`, `complex`,
+  `signal` or `magnitude`. Choose it from the type of data
+  ([docs/validation-rules.md](docs/validation-rules.md), "Check Algorithms").
+- `columns`: algorithm per column, or per variable for databases, e.g.
+  `{ exact = [1, 2], absolute = [3, 4], complex = [[5, 6]] }`. Other columns use `algorithm`.
+- `noise_floor`, `offset`, `sort_by`, `cascade`: options of the algorithms (same section).
+- `tolerance`: per-reference comparison tolerance, a number or a table
+  `{ absolute = 0.001, complex = 0.05 }`. For `absolute` it is required and has the units of the file
+  (1 meV is 0.001 in text files and 3.7e-5 in databases, in Hartree). `tollerance` is also accepted
   for compatibility with the existing configuration spelling.
 - `whitelist`: mark a known noisy or accepted failure as an expected failure.
 
