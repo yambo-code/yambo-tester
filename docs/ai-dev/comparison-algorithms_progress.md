@@ -176,14 +176,57 @@ Tests, passed / failed / skipped: double module 1270/101/3 (1 and 2 tasks), tarb
 6. Al_bulk/GW-OPTICS: `02_Lifetimes` (one lifetime 1353 and 1902) and the low-energy part of
    `05_RPA_drude` (10%) differ between single and double. Not explained.
 
-### Proposal for the references (not applied)
+### References regenerated in double precision
 
-| Group | Files | Proposal |
-| --- | --- | --- |
-| Reference passes, all builds agree (6 except for the known NaN) | 757 | keep |
-| Stale: all builds agree with each other, not with the reference | 44 | regenerate with the double module, 1 task |
-| Depend on the order of the G vectors | 20 | compare a quantity that does not depend on the order (singular values), or skip |
-| PPA of Al_bulk and Si_bulk `07_ppa_T`; Iron | 9 | do not regenerate until Yambo is understood |
-| Double reproducible, single not within the tolerance, or noise | 34 | case by case: for full frequency keep 1 meV on Sc(Eo) and give E, E-Eo and Z a tolerance from the measured error |
+Decided by the user (2026-12-22): regenerate all the Yambo 5 references with the double precision
+build of the release tarball (`opt/yambo/5.3.0-tarball-double-cpu`), not only the stale ones.
+
+- Source: large set, 1 MPI task, 1 thread, `OPENBLAS_CORETYPE=Haswell`, run `y53tar_dp_np1`.
+  858 references (615 text, 243 from databases; same variables and number of values as before).
+- **Not regenerated** (6): Al_bulk/GW `04_ppa` and `06_ppa_T`, Si_bulk/GW `07_ppa_T` (`qp` and
+  `ndb.QP`): the static limit of the PPA is wrong in double (finding 1). This is not the NaN fixed in
+  Yambo by 6ea91652f.
+- The reports (`r-*`), the `STDOUT` strings and the Yambo 6 references are unchanged.
+
+Failures with the new references (offline comparison, 864 references; the 6 above included):
+
+| Build | Failures |
+| --- | --- |
+| double tarball, 1 / 2 tasks | 6 / 7 |
+| double module, 1 task | 29 (order of the G vectors, Iron `04_ppa`) |
+| single module, 1 task | 55 |
+| single tarball, 2 tasks | 57 |
+
+Real runs of the small set, 2 tasks: double tarball 402 passed, 0 failed; single tarball 384 passed,
+17 failed, 1 skipped.
+
+What fails in single precision, still to be decided:
+
+- order of the G vectors (`kindx`, `wf_fragments`, `cutoff`, `em1s`, `pp`);
+- full frequency QP energies, Si_bulk `08_cohsex_T`, `05_rim_ppa`, PA_chain `02_QP_MPA_samp3`,
+  C6H3Cl3 `HF_and_locXC` (1.0-1.2 times the tolerance, up to 6 for AlAs `05_ff`);
+- `kb_pp` of CH4 and Nickel: relative check of values close to zero, absolute error 1e-6 to 2e-5;
+- H2/RT `thermodynamics`, `03_tdlda.energy` and column 5 of `04_TDDFT.Esort`: noise;
+- not explained: Iron `04_ppa` and `03_cohsex`, Al_bulk `02_Lifetimes` and `05_RPA_drude`, CH4 `CD_q1`.
+
+### Order of the G vectors: origin
+
+All the 10 systems converted by `a2y` change the order between builds, none of the 12 converted by
+`p2y`. `a2y_db1.F:470-478` sorts the G vectors by |G| with no threshold for equal values, so inside
+a shell the last bit decides. The two builds have the same source, compiler, libraries and flags
+(`-O3 -mtune=native`), but the Spack compiler wrapper adds `-march=cascadelake`: 4693 FMA
+instructions against 0. The build only makes the problem visible. **To be investigated in Yambo**
+(sort with a threshold and a fixed criterion for equal |G|).
+
+### PPA NaN: workaround until the fix is released
+
+Si_bulk/GW with the single module and 2 tasks; the automatic choice distributes over `c`:
+
+```bash
+export YAMBO_X_and_IO_CPU="2.1.1.1.1" YAMBO_X_and_IO_ROLEs="q.g.k.c.v"
+```
+
+No NaN in `04_ppa`, `05_rim_ppa` and `09_ppa_gf`; `k` and `v` also work in `04_ppa`, `c` does not. Use
+dots: with spaces Yambo reads only the first number, with no warning.
 
 Table of all pairs: `/scratch/nspallan/tmp/agents/yambo-tester-algorithms/pairs_all-20261222.csv`.
