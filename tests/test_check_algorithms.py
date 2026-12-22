@@ -185,6 +185,21 @@ def test_magnitude_ignores_the_phase_but_not_the_modulus():
     assert not passes(table(rotated), table(values), {**reference, "algorithm": "complex"}, text=False)
 
 
+# --- zero
+
+def test_zero_checks_that_a_quantity_vanishes():
+    reference = {"algorithm": "zero", "tolerance": 1e-8}
+
+    assert passes(one([3e-10, -5e-9]), one([1e-18, 0.0]), reference)
+    assert not passes(one([3e-10, 2e-8]), one([1e-18, 0.0]), reference)
+    assert not passes(one([3e-10, np.nan]), one([1e-18, 0.0]), reference)
+
+
+def test_zero_rejects_a_reference_that_does_not_vanish():
+    with pytest.raises(ValueError, match="below the tolerance"):
+        passes(one([0.0]), one([1.0]), {"algorithm": "zero", "tolerance": 1e-8})
+
+
 # --- cascade
 
 TABLE = {
@@ -217,6 +232,38 @@ def test_group_sum_accepts_values_mixed_inside_a_group_and_reports_them():
 ])
 def test_group_sum_rejects_everything_else(values):
     assert not passes({**TABLE, 4: np.array(values)}, TABLE, CASCADE)
+
+
+def test_proportional_adds_a_part_of_a_reference_column_to_the_tolerance():
+    ref = {1: np.array([10.0, 0.0]), 2: np.array([2.0, 0.0]), 3: np.array([5.0, 5.0])}
+    reference = {"algorithm": "absolute", "tolerance": 0.001,
+                 "proportional": [{"columns": [1, 2], "to": 2, "factor": 0.005}]}
+
+    def changed(column, row, error):
+        out = {key: values.copy() for key, values in ref.items()}
+        out[column][row] += error
+        return passes(out, ref, reference)
+
+    assert changed(2, 0, 0.0109) and not changed(2, 0, 0.0111)  # 0.001 + 0.005 * 2
+    assert changed(1, 0, 0.0109) and not changed(1, 0, 0.0111)  # measured on column 2
+    assert changed(1, 1, 0.0009) and not changed(1, 1, 0.0011)  # column 2 is zero there
+    assert not changed(3, 0, 0.002)  # not listed
+
+
+def test_proportional_can_use_the_difference_of_two_columns():
+    ref = {1: np.array([-5.0]), 2: np.array([-7.0])}
+    reference = {"algorithm": "absolute", "tolerance": 0.001,
+                 "proportional": [{"columns": [1], "to": [1, 2], "factor": 0.005}]}
+
+    assert passes({**ref, 1: np.array([-5.0109])}, ref, reference)
+    assert not passes({**ref, 1: np.array([-5.0111])}, ref, reference)
+
+
+def test_group_sum_does_not_multiply_the_proportional_part():
+    reference = {**CASCADE, "proportional": [{"columns": [4], "to": 4, "factor": 0.01}]}
+
+    assert passes({**TABLE, 4: np.array([0.13, 0.17, 0.30, 0.40])}, TABLE, reference)
+    assert not passes({**TABLE, 4: np.array([0.1325, 0.17, 0.30, 0.40])}, TABLE, reference)
 
 
 def test_group_sum_needs_matching_keys():
@@ -254,6 +301,12 @@ def test_sort_by_compares_tables_whose_row_order_has_no_meaning():
     ({"columns": {"exact": [2]}, "skip_columns": [2]}, "both skipped and assigned"),
     ({"columns": {"complex": [1, 2, 3]}}, "pairs of columns"),
     ({"offset": {"9": 1.0}}, "does not exist"),
+    ({"algorithm": "zero"}, "'zero' needs an explicit tolerance"),
+    ({"proportional": {"columns": [4]}}, "must be a list of tables"),
+    ({"proportional": [{"columns": [4], "to": 4}]}, "needs 'columns', 'to' and 'factor'"),
+    ({"proportional": [{"columns": [4], "to": [1, 2, 3], "factor": 0.1}]}, "one column, or two"),
+    ({"proportional": [{"columns": [4], "to": 9, "factor": 0.1}]}, "does not exist"),
+    ({"proportional": [{"columns": [4], "to": 4, "factor": 0.1}]}, "not checked with algorithm 'absolute'"),
 ])
 def test_specification_errors_are_never_silent(reference, message):
     with pytest.raises(ValueError, match=message):
@@ -275,7 +328,7 @@ def test_algorithms_reject_nan_references():
 
 
 def test_registry_has_only_method_names():
-    assert set(ALGORITHMS) == {"relative", "exact", "absolute", "complex", "signal", "magnitude"}
+    assert set(ALGORITHMS) == {"relative", "exact", "absolute", "complex", "signal", "magnitude", "zero"}
 
 
 # --- files
@@ -314,6 +367,51 @@ def test_database_mixes_algorithms_by_variable(tmp_path):
     with pytest.raises(ValueError, match="last dimension is 2"):
         compare_reference_column_to_netcdf_variables(
             tmp_path / "ref", tmp_path / "ndb.x", ["flat"], 1, None, spec=parse_check_spec({"algorithm": "complex"}, 0.1))
+
+
+@pytest.fixture
+def database(tmp_path):
+    with Dataset(tmp_path / "ndb.x", "w") as data:
+        data.createDimension("row", 2)
+        data.createDimension("point", 200)
+        data.createVariable("curves", "f8", ("row", "point"))[:] = np.arange(400.0).reshape(2, 200) + 1
+        data.createDimension("state", 3)
+        data.createDimension("part", 2)
+        data.createVariable("pairs", "f8", ("state", "part"))[:] = [[1, 10], [2, 20], [3, 30]]
+    return tmp_path / "ndb.x"
+
+
+def write_reference(path, values):
+    path.write_text("".join(f"{value}\n" for value in values))
+    return path
+
+
+def test_a_slice_selects_the_compared_values(tmp_path, database):
+    def check(values, variables):
+        compare_reference_column_to_netcdf_variables(
+            write_reference(tmp_path / "ref", values), database, variables, 1, 1e-3)
+
+    check([1, 101, 201, 301], ["curves[:, ::100]"])
+    with pytest.raises(AssertionError, match=r"index      = \(1, 0\)"):  # beyond the first 100 values
+        check([1, 101, 202, 301], ["curves[:, ::100]"])
+    # slices are complete, the first values of the other variables share the rest
+    check([10, 20, 30, 1, 2, 3, 4], ["pairs[:, 1]", "curves"])
+
+
+@pytest.mark.parametrize("variable, message", [
+    ("curves[0, :, :]", "does not fit"),
+    ("curves[5, :]", "does not fit"),
+    ("curves[0, 500:]", "selects no value"),
+    ("curves[0, ::0]", "does not fit"),
+    ("curves[a]", "wrong slice"),
+    ("curves[0", "wrong slice"),
+    ("curves[0, ::50]", "the slices select 4 value"),  # the reference must hold the whole slice
+    ("other[0]", "variable not found"),
+])
+def test_wrong_slices_are_errors(tmp_path, database, variable, message):
+    with pytest.raises(ValueError, match=message):
+        compare_reference_column_to_netcdf_variables(
+            write_reference(tmp_path / "ref", [1.0, 2.0]), database, [variable], 1, 1e-3)
 
 
 def test_tester_compares_a_pair_of_text_columns(tmp_path):

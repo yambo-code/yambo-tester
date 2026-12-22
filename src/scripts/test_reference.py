@@ -51,14 +51,15 @@ def build_parser():
         "--variables",
         action="append",
         dest="variables",
-        help="NetCDF variable to compare. Repeat for multiple variables; comma-separated names are also accepted.",
+        help="NetCDF variable to compare, or a slice of it in Python syntax: NAME[0, :, ::10]. Repeat for "
+        "multiple variables; comma-separated names are also accepted.",
     )
     parser.add_argument(
         "-t",
         "--tolerance",
         type=float,
         default=0.1,
-        help="Tolerance: relative, or in the units of the file with --algorithm absolute. Default: 0.1.",
+        help="Tolerance: relative, or in the units of the file with --algorithm absolute and zero. Default: 0.1.",
     )
     parser.add_argument(
         "-a",

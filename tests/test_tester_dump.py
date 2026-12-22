@@ -34,6 +34,18 @@ def test_parse_variables_accepts_repeatable_and_comma_separated_values():
     assert parse_variables(["one", "two,three", "four"]) == ["one", "two", "three", "four"]
 
 
+def test_parse_variables_keeps_the_commas_of_a_slice():
+    assert parse_variables(["matrix[0, ::2],one", "long[:]"]) == ["matrix[0, ::2]", "one", "long[:]"]
+
+
+def test_dump_writes_a_complete_slice(tmp_path):
+    _write_dataset(tmp_path / "sample.nc")
+
+    dump_variables(tmp_path / "sample.nc", ["matrix[1:, 2]", "long[:]"], tmp_path / "reference.txt")
+
+    assert _read_lines(tmp_path / "reference.txt") == ["5", "8", "11"] + [str(i) for i in range(150)]
+
+
 def test_format_numeric_value_preserves_numpy_scalar_type_formatting():
     assert format_numeric_value(np.float32(0.1)) == "0.1"
     assert format_numeric_value(np.float64(0.1)) == "0.1"

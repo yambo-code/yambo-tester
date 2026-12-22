@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Nicola Spallanzani
 # Licensed under the MIT License. See LICENSE file for details.
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -135,10 +136,55 @@ def looks_like_netcdf_output(path):
 def parse_variable_list(values):
     variables = []
     for value in values or []:
-        variables.extend(part.strip() for part in value.split(",") if part.strip())
+        # commas inside brackets separate the indexes of a slice, not variables
+        variables.extend(part.strip() for part in re.split(r",(?![^\[]*\])", value) if part.strip())
     if not variables:
         raise ValueError("at least one NetCDF variable must be provided with -v/--variable/--variables")
     return variables
+
+
+def split_variable(variable):
+    """Split ``NAME[1, :, ::10]`` into the name and its indexes (Python syntax); None without a slice."""
+    match = re.fullmatch(r"([^\[\]]+)\[([^\[\]]*)\]", variable.strip())
+    if match is None:
+        if "[" in variable or "]" in variable:
+            raise ValueError(f"wrong slice: {variable}")
+        return variable, None
+    try:
+        indexes = tuple(_parse_index(token) for token in match[2].split(","))
+    except ValueError as exc:
+        raise ValueError(f"wrong slice: {variable}") from exc
+    return match[1].strip(), indexes
+
+
+def _parse_index(token):
+    parts = [part.strip() for part in token.split(":")]
+    if len(parts) == 1:
+        return int(parts[0])
+    if len(parts) > 3:
+        raise ValueError(token)
+    return slice(*(int(part) if part else None for part in parts))
+
+
+def read_variable(dataset, variable, path):
+    """Numeric values of a NetCDF variable, or of the slice of it that ``variable`` selects."""
+    name, indexes = split_variable(variable)
+    if name not in dataset.variables:
+        available = ", ".join(dataset.variables.keys())
+        detail = f" Available variables: {available}" if available else ""
+        raise ValueError(f"variable not found in {path}: {name}.{detail}")
+    data = np.asarray(dataset.variables[name][:])
+    if not np.issubdtype(data.dtype, np.number):
+        raise TypeError(f"variable is not numeric: {name}")
+    if indexes is None:
+        return data
+    try:
+        selected = np.asarray(data[indexes])
+    except (IndexError, ValueError) as exc:
+        raise ValueError(f"slice {variable} does not fit the variable, of shape {data.shape}: {exc}") from exc
+    if not selected.size:
+        raise ValueError(f"slice {variable} selects no value of the variable, of shape {data.shape}")
+    return selected
 
 
 def _safe_magnitude(data):
@@ -385,7 +431,7 @@ def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatch
             mismatches=_table_mismatches(result, indices[:max_mismatches], text, shapes, row_offsets),
             max_reported=max_mismatches,
         )
-        report = format_comparison_diagnostics(where, comparison, result.tolerance)
+        report = format_comparison_diagnostics(where, comparison, result.tolerance_label)
         skipped = int(np.count_nonzero(~result.outcome.compared))
         if skipped:
             report += f"\n{skipped} value(s) too small to be compared."
@@ -489,19 +535,34 @@ def load_netcdf_variable_data(output_file, variables):
         raise ValueError("at least one NetCDF variable must be provided with -v/--variable/--variables")
 
     with _open_netcdf_dataset(output_path) as dataset:
-        missing = [variable for variable in variables if variable not in dataset.variables]
-        if missing:
-            available = ", ".join(dataset.variables.keys())
-            detail = f" Available variables: {available}" if available else ""
-            raise ValueError(f"variable not found in {output_path}: {missing[0]}.{detail}")
-
         variable_data = []
         for variable in variables:
-            raw_data = np.asarray(dataset.variables[variable][:])
-            if not np.issubdtype(raw_data.dtype, np.number):
-                raise TypeError(f"variable is not numeric: {variable}")
+            raw_data = read_variable(dataset, variable, output_path)
             variable_data.append(NetcdfVariableData(variable, raw_data.ravel(), raw_data.shape))
         return variable_data
+
+
+def _reference_row_counts(rows, variable_data):
+    """Rows of the reference that belong to each variable.
+
+    A slice is always compared in full. The other variables share the remaining rows equally: the
+    reference may hold only the first values of each.
+    """
+    sliced = [split_variable(variable.name)[1] is not None for variable in variable_data]
+    fixed = sum(variable.shape[0] for variable, is_slice in zip(variable_data, sliced) if is_slice)
+    whole = sliced.count(False)
+    left = rows - fixed
+    if whole and left > 0 and left % whole == 0:
+        return [variable.shape[0] if is_slice else left // whole for variable, is_slice in zip(variable_data, sliced)]
+    if not whole and left == 0:
+        return [variable.shape[0] for variable in variable_data]
+    if fixed:
+        raise ValueError(f"reference has {rows} row(s), the slices select {fixed} value(s) "
+                         f"and there are {whole} other variable(s)")
+    raise ValueError(
+        "reference row count is not divisible by the number of NetCDF variables: "
+        f"{rows} row(s), {whole} variable(s)"
+    )
 
 
 def compare_reference_column_to_netcdf_variables(
@@ -525,18 +586,11 @@ def compare_reference_column_to_netcdf_variables(
     ref_column = selected_column(ref_data, reference_column, "reference")
     variable_data = load_netcdf_variable_data(output_path, variables)
 
-    nvars = len(variable_data)
-    if ref_column.shape[0] % nvars != 0:
-        raise ValueError(
-            "reference row count is not divisible by the number of NetCDF variables: "
-            f"{ref_column.shape[0]} row(s), {nvars} variable(s)"
-        )
-
-    rows_per_variable = ref_column.shape[0] // nvars
+    row_counts = _reference_row_counts(ref_column.shape[0], variable_data)
     out_table, ref_table, shapes, row_offsets = {}, {}, {}, {}
+    start = 0
     for index, variable_info in enumerate(variable_data):
-        start = index * rows_per_variable
-        expected = ref_column[start:start + rows_per_variable]
+        expected = ref_column[start:start + row_counts[index]]
         if variable_info.shape[0] < expected.shape[0]:
             raise ValueError(
                 f"NetCDF variable {variables[index]} has {variable_info.shape[0]} value(s), "
@@ -548,6 +602,7 @@ def compare_reference_column_to_netcdf_variables(
         ref_table[variable_info.name] = expected
         shapes[variable_info.name] = variable_info.original_shape
         row_offsets[variable_info.name] = start
+        start += row_counts[index]
 
     spec = spec or parse_check_spec({"tolerance": tolerance})
     for check in plan_checks(spec, ref_table, text=False):

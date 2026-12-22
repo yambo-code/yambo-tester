@@ -7,7 +7,7 @@ from pathlib import Path
 import netCDF4 as nc
 import numpy as np
 
-from yambo_tester.reference_compare import parse_variable_list
+from yambo_tester.reference_compare import parse_variable_list, read_variable, split_variable
 
 
 MAX_VALUES_PER_VARIABLE = 100
@@ -40,19 +40,17 @@ def dump_variables(input_file, variables, output_file, limit=MAX_VALUES_PER_VARI
         raise FileNotFoundError(f"input NetCDF file does not exist: {input_path}")
 
     with nc.Dataset(input_path) as dataset:
-        missing = [variable for variable in variables if variable not in dataset.variables]
-        if missing:
-            available = ", ".join(dataset.variables.keys())
-            detail = f" Available variables: {available}" if available else ""
-            raise ValueError(f"variable not found in {input_path}: {missing[0]}.{detail}")
+        # read everything first: a mistake must not leave a partial reference
+        selected = []
+        for variable in variables:
+            data = read_variable(dataset, variable, input_path).ravel()
+            sliced = split_variable(variable)[1] is not None
+            selected.append(data if sliced else data[:limit])  # a slice is always written in full
 
-        with output_path.open("w", encoding="utf-8") as output:
-            for variable in variables:
-                data = np.asarray(dataset.variables[variable][:]).ravel()
-                if not np.issubdtype(data.dtype, np.number):
-                    raise TypeError(f"variable is not numeric: {variable}")
-                for value in data[:limit]:
-                    output.write(f"{format_numeric_value(value)}\n")
+    with output_path.open("w", encoding="utf-8") as output:
+        for data in selected:
+            for value in data:
+                output.write(f"{format_numeric_value(value)}\n")
 
 
 def build_parser():
@@ -72,7 +70,8 @@ def build_parser():
         action="append",
         dest="variables",
         required=True,
-        help="Variable to dump. Repeat the option for multiple variables; comma-separated names are also accepted.",
+        help="Variable to dump. Repeat the option for multiple variables; comma-separated names are also "
+        "accepted. A slice in Python syntax selects part of it: NAME[0, :, ::10].",
     )
     parser.add_argument(
         "-o",
@@ -84,7 +83,7 @@ def build_parser():
         "--max-values",
         type=positive_int,
         default=MAX_VALUES_PER_VARIABLE,
-        help="Maximum number of flattened values to dump per variable. Default: 100.",
+        help="Maximum number of flattened values to dump per variable; slices are always complete. Default: 100.",
     )
     return parser
 

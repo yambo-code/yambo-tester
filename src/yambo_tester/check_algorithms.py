@@ -9,7 +9,7 @@ A table is a mapping from a column key to a one-dimensional array. Keys are 1-ba
 for text files and variable names for databases.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -61,6 +61,13 @@ def absolute(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
     return Outcome(np.abs(out - ref) <= tolerance + resolution, np.ones(ref.shape, dtype=bool))
 
 
+def zero(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
+    """|out| <= tolerance: a quantity that must vanish. Its reference must vanish as well."""
+    if np.any(np.abs(ref) > tolerance):
+        raise ValueError(f"algorithm 'zero' needs reference values below the tolerance {tolerance}")
+    return Outcome(np.abs(out) <= tolerance, np.ones(ref.shape, dtype=bool))
+
+
 def signal(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
     """Curves of one vector quantity, arrays of shape (rows, components).
 
@@ -85,8 +92,26 @@ ALGORITHMS = {
     "complex": relative,  # same criterion, on complex numbers
     "signal": signal,
     "magnitude": relative,  # same criterion, on the moduli of complex numbers
+    "zero": zero,
 }
+OWN_UNITS = {"absolute", "zero"}  # tolerance in the units of the file: never the global one
 CASCADES = {"group_sum"}
+
+
+@dataclass(frozen=True)
+class Proportional:
+    """Error of ``columns`` accepted on top of the tolerance: factor * |to|, from the reference.
+
+    ``to`` is one column, or two columns whose difference is taken.
+    """
+
+    columns: tuple
+    to: tuple
+    factor: float
+
+    def error(self, table):
+        values = [np.asarray(table[key], dtype=np.float64) for key in self.to]
+        return self.factor * np.abs(values[0] - values[1] if len(values) == 2 else values[0])
 
 
 @dataclass(frozen=True)
@@ -101,6 +126,7 @@ class CheckSpec:
     cascade: dict = field(default_factory=dict)  # {name: options}
     skip_columns: frozenset = frozenset()
     sort_by: tuple = ()  # rows are a set: order them by these columns first
+    proportional: tuple = ()  # Proportional: parts of the tolerance of ``absolute``
 
     def tolerance_for(self, algorithm):
         if isinstance(self.tolerance, dict):
@@ -123,11 +149,32 @@ def _column_key(key):
     return int(key) if isinstance(key, str) and key.isdigit() else key
 
 
+def _parse_proportional(entries):
+    if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("proportional must be a list of tables: [{ columns = [...], to = column, factor = number }]")
+    parsed, seen = [], set()
+    for entry in entries:
+        _known(entry, {"columns", "to", "factor"}, "option of proportional")
+        if set(entry) != {"columns", "to", "factor"} or not entry["columns"]:
+            raise ValueError("proportional needs 'columns', 'to' and 'factor'")
+        to = tuple(entry["to"]) if isinstance(entry["to"], list) else (entry["to"],)
+        if len(to) not in (1, 2):
+            raise ValueError("proportional: 'to' is one column, or two columns whose difference is taken")
+        if not entry["factor"] > 0:
+            raise ValueError("proportional: 'factor' must be positive")
+        repeated = seen & set(entry["columns"])
+        if repeated:
+            raise ValueError(f"proportional: column {min(map(str, repeated))} is listed twice")
+        seen |= set(entry["columns"])
+        parsed.append(Proportional(tuple(entry["columns"]), to, float(entry["factor"])))
+    return tuple(parsed)
+
+
 def parse_check_spec(reference, default_tolerance=None):
     """Build a CheckSpec from a tests.toml reference table; every mistake raises ValueError.
 
-    ``default_tolerance`` is the global relative tolerance. It is not used for ``absolute``, whose
-    tolerance has the units of the file and must be explicit.
+    ``default_tolerance`` is the global relative tolerance. It is not used for ``absolute`` and
+    ``zero``, whose tolerance has the units of the file and must be explicit.
     """
     algorithm = reference.get("algorithm", DEFAULT_ALGORITHM)
     columns = reference.get("columns", {})
@@ -144,10 +191,11 @@ def parse_check_spec(reference, default_tolerance=None):
     else:
         given = {}
     if default_tolerance is not None:
-        for name in set(ALGORITHMS) - {"absolute", "exact"}:
+        for name in set(ALGORITHMS) - OWN_UNITS - {"exact"}:
             given.setdefault(name, float(default_tolerance))
-    if "absolute" in {algorithm, *columns} and "absolute" not in given:
-        raise ValueError("algorithm 'absolute' needs an explicit tolerance, in the units of the file")
+    for name in sorted(OWN_UNITS & {algorithm, *columns}):
+        if name not in given:
+            raise ValueError(f"algorithm '{name}' needs an explicit tolerance, in the units of the file")
 
     cascade = reference.get("cascade", {})
     if not isinstance(cascade, dict):
@@ -167,6 +215,7 @@ def parse_check_spec(reference, default_tolerance=None):
         cascade=dict(cascade),
         skip_columns=frozenset(int(column) for column in reference.get("skip_columns", [])),
         sort_by=tuple(reference.get("sort_by", [])),
+        proportional=_parse_proportional(reference.get("proportional", [])),
     )
 
 
@@ -226,7 +275,8 @@ def plan_checks(spec, keys, text):
         single |= set() if paired else listed
         checks.extend(Check(algorithm, group) for group in groups)
 
-    for column in [*spec.offset, *spec.sort_by, *(c for o in spec.cascade.values() for c in o["by"])]:
+    options = [*spec.offset, *spec.sort_by, *(c for o in spec.cascade.values() for c in o["by"])]
+    for column in [*options, *(c for part in spec.proportional for c in (*part.columns, *part.to))]:
         if column not in keys:
             raise ValueError(f"column {column} does not exist; available: {keys}")
 
@@ -235,6 +285,11 @@ def plan_checks(spec, keys, text):
         checks.insert(0, Check("absolute", (1,), axis=True))
         rest.remove(1)
     checks.extend(Check(spec.algorithm, group) for group in _groups(spec.algorithm, rest, interleaved=not text))
+    absolute_keys = {key for check in checks if check.algorithm == "absolute" and not check.axis for key in check.keys}
+    for part in spec.proportional:
+        for column in part.columns:
+            if column not in absolute_keys:
+                raise ValueError(f"proportional: column {column} is not checked with algorithm 'absolute'")
     return checks
 
 
@@ -279,6 +334,12 @@ class CheckOutcome:
     outcome: Outcome
     accepted: np.ndarray  # failed values accepted by the cascade
     cascade: str = ""
+    extra: np.ndarray | None = None  # accepted error on top of the tolerance, value by value
+    extra_label: str = ""
+
+    @property
+    def tolerance_label(self):
+        return f"{self.tolerance}{self.extra_label}"
 
     @property
     def failed(self):
@@ -324,7 +385,10 @@ def _group_sum(outcome, labels):
             continue
         reference = np.atleast_1d(outcome.ref[members].mean())
         error = (outcome.out[members] - outcome.ref[members]).sum()
-        if function(reference + error, reference, outcome.tolerance).ok.all():
+        tolerance = outcome.tolerance
+        if outcome.extra is not None:  # the strictest member, for the same reason
+            tolerance = tolerance + outcome.extra[members].min()
+        if function(reference + error, reference, tolerance).ok.all():
             accepted |= members & ~outcome.outcome.ok
     return accepted
 
@@ -354,10 +418,21 @@ def run_checks(out_table, ref_table, spec, text=True, resolution=None):
         rounding = 0.0
         if resolution:  # of a complex number: both parts are rounded
             rounding = np.sqrt(sum(resolution[key] ** 2 for key in check.keys))
+        extra, extra_label = None, ""
+        for part in spec.proportional:
+            if check.keys[0] in part.columns:
+                extra = part.error(ref_table)
+                if extra.shape != ref.shape:
+                    raise ValueError(f"proportional: {part.to} has {extra.shape[0]} value(s), "
+                                     f"{check.keys[0]} has {ref.shape[0]}")
+                extra_label = f" + {part.factor} * |{' - '.join(map(str, part.to))}|"
         outcome = ALGORITHMS[check.algorithm](
-            out, ref, tolerance, noise_floor=spec.noise_floor, resolution=rounding
+            out, ref, tolerance if extra is None else tolerance + extra,
+            noise_floor=spec.noise_floor, resolution=rounding,
         )
-        results.append(CheckOutcome(check, tolerance, out, ref, outcome, np.zeros(outcome.ok.shape, dtype=bool)))
+        accepted = np.zeros(outcome.ok.shape, dtype=bool)
+        results.append(CheckOutcome(check, tolerance, out, ref, outcome, accepted,
+                                    extra=extra, extra_label=extra_label))
 
     options = spec.cascade.get("group_sum")
     if options and text and not all(result.passed for result in results):
@@ -369,7 +444,7 @@ def run_checks(out_table, ref_table, spec, text=True, resolution=None):
             integers = {key for result in key_checks if result.check.algorithm == "exact" for key in result.check.keys}
             labels = _row_groups(ref_table, keys, integers, options.get("within", GROUP_WIDTH))
             results = [
-                CheckOutcome(r.check, r.tolerance, r.out, r.ref, r.outcome, _group_sum(r, labels), "group_sum")
+                replace(r, accepted=_group_sum(r, labels), cascade="group_sum")
                 for r in results
             ]
     return results

@@ -12,6 +12,7 @@ from yambo_tester.reference_compare import (
     load_text_output_data,
     resolve_reference_path,
     text_table,
+    split_variable,
 )
 from yambo_tester.selection import TEST_SETS, workflow_set_tests
 from yambo_tester.versioning import WORKFLOW_METADATA_KEYS
@@ -229,6 +230,10 @@ def test_check_algorithms_of_every_reference_are_valid():
             spec = parse_check_spec(options, 0.1)
             if is_database_reference(key):
                 variables = options.get("variables", reference[1:] if isinstance(reference, list) else [])
+                if any(split_variable(name)[1] is not None for name in variables):
+                    # the rows of each slice are known only from the output: check the names
+                    plan_checks(spec, dict.fromkeys(variables), text=False)
+                    continue
                 rows = data.shape[0] // len(variables)
                 table = {name: data[i * rows:(i + 1) * rows, 0] for i, name in enumerate(variables)}
             else:
