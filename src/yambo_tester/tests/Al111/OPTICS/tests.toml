@@ -21,8 +21,8 @@ runlevel = "optics"
 dependencies = []
 
 [02_eels.reference]
-"REFERENCE/Y6/o-02_eels.eps_q2_inv_HARTREE_dyson" = ["o-02_eels.eps_q2_inv_HARTREE_dyson"]
-"REFERENCE/Y6/o-02_eels.eel_q2_inv_HARTREE_dyson" = ["o-02_eels.eel_q2_inv_HARTREE_dyson"]
+"REFERENCE/Y6/o-02_eels.eps_q2_inv_HARTREE_dyson" = { path = "o-02_eels.eps_q2_inv_HARTREE_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y6/o-02_eels.eel_q2_inv_HARTREE_dyson" = { path = "o-02_eels.eel_q2_inv_HARTREE_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 "REFERENCE/Y6/r-02_eels_dipoles_optics_kernel_Dyson_response" = ["Game Over & Game summary"]
 
 [02_eels.versions."5"]
@@ -30,8 +30,8 @@ input = "INPUTS/Y5/02_eels"
 
 [02_eels.versions."5".reference]
 "REFERENCE/Y5/r-02_eels_optics_chi" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_eels.eel_q2_inv_rpa_dyson" = ["o-02_eels.eel_q2_inv_rpa_dyson"]
-"REFERENCE/Y5/o-02_eels.eps_q2_inv_rpa_dyson" = ["o-02_eels.eps_q2_inv_rpa_dyson"]
+"REFERENCE/Y5/o-02_eels.eel_q2_inv_rpa_dyson" = { path = "o-02_eels.eel_q2_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-02_eels.eps_q2_inv_rpa_dyson" = { path = "o-02_eels.eps_q2_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [03_eps_drude]
 exe = "yambo"
@@ -46,8 +46,8 @@ skip = ""
 
 [03_eps_drude.versions."5".reference]
 "REFERENCE/Y5/r-03_EPS_DRUDE_optics_chi" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson" = ["o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson"]
-"REFERENCE/Y5/o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson" = ["o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson"]
+"REFERENCE/Y5/o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson" = { path = "o-03_EPS_DRUDE.eel_q1_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson" = { path = "o-03_EPS_DRUDE.eps_q1_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_hf]
 exe = "yambo"
@@ -57,8 +57,8 @@ runlevel = "qp"
 dependencies = []
 
 [04_hf.reference]
-"REFERENCE/Y6/o-04_HF.Fock-V_xc_qp" = ["o-04_HF.Fock-V_xc_qp"]
-"REFERENCE/Y6/o-04_HF.ndb.QP_Fock-V_xc" = ["04_HF/ndb.QP_Fock-V_xc", "QP energies"]
+"REFERENCE/Y6/o-04_HF.Fock-V_xc_qp" = { path = "o-04_HF.Fock-V_xc_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-04_HF.ndb.QP_Fock-V_xc" = { path = "04_HF/ndb.QP_Fock-V_xc", variables = ["QP energies"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y6/r-04_HF_HF_lXC_dyson" = ["Game Over & Game summary"]
 
 [04_hf.versions."5"]
@@ -66,5 +66,5 @@ input = "INPUTS/Y5/04_HF"
 
 [04_hf.versions."5".reference]
 "REFERENCE/Y5/r-04_HF_HF_and_locXC" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_HF.hf" = ["o-04_HF.hf"]
-"REFERENCE/Y5/o-04_HF.ndb.HF_and_locXC" = ["04_HF/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-04_HF.hf" = { path = "o-04_HF.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-04_HF.ndb.HF_and_locXC" = { path = "04_HF/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }

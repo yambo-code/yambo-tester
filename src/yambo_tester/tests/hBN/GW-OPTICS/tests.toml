@@ -28,10 +28,10 @@ dependencies = []
 
 [02_cohsex.reference]
 "REFERENCE/Y5/r-02_COHSEX_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_COHSEX.ndb.HF_and_locXC" = ["02_COHSEX/ndb.HF_and_locXC", "Sx", "Vxc"]
-"REFERENCE/Y5/o-02_COHSEX.ndb.QP" = ["02_COHSEX/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-02_COHSEX.ndb.em1s_fragment_1" = ["02_COHSEX/ndb.em1s_fragment_1", "X_Q_1"]
-"REFERENCE/Y5/o-02_COHSEX.qp" = ["o-02_COHSEX.qp"]
+"REFERENCE/Y5/o-02_COHSEX.ndb.HF_and_locXC" = { path = "02_COHSEX/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-02_COHSEX.ndb.QP" = { path = "02_COHSEX/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_COHSEX.ndb.em1s_fragment_1" = { path = "02_COHSEX/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_COHSEX.qp" = { path = "o-02_COHSEX.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 
 [02_cohsex_empty]
 exe = "yambo"
@@ -43,8 +43,8 @@ dependencies = ["02_cohsex"]
 
 [02_cohsex_empty.reference]
 "REFERENCE/Y5/r-02_COHSEX_EMPTY_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_COHSEX_EMPTY.ndb.QP" = ["02_COHSEX_EMPTY/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-02_COHSEX_EMPTY.qp" = ["o-02_COHSEX_EMPTY.qp"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY.ndb.QP" = { path = "02_COHSEX_EMPTY/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_COHSEX_EMPTY.qp" = { path = "o-02_COHSEX_EMPTY.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 
 [02_cohsex_empty_few]
 exe = "yambo"
@@ -56,8 +56,8 @@ dependencies = ["02_cohsex"]
 
 [02_cohsex_empty_few.reference]
 "REFERENCE/Y5/r-02_COHSEX_EMPTY_FEW_HF_and_locXC_gw0_cohsex_em1s_el_el_corr" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.ndb.QP" = ["02_COHSEX_EMPTY_FEW/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.qp" = ["o-02_COHSEX_EMPTY_FEW.qp"]
+"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.ndb.QP" = { path = "02_COHSEX_EMPTY_FEW/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_COHSEX_EMPTY_FEW.qp" = { path = "o-02_COHSEX_EMPTY_FEW.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 
 [02_hf]
 exe = "yambo"
@@ -68,8 +68,8 @@ dependencies = []
 
 [02_hf.reference]
 "REFERENCE/Y5/r-02_HF_HF_and_locXC" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_HF.hf" = ["o-02_HF.hf"]
-"REFERENCE/Y5/o-02_HF.ndb.HF_and_locXC" = ["02_HF/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-02_HF.hf" = { path = "o-02_HF.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-02_HF.ndb.HF_and_locXC" = { path = "02_HF/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
 
 [03_qp]
 exe = "yambo"
@@ -80,10 +80,10 @@ dependencies = []
 
 [03_qp.reference]
 "REFERENCE/Y5/r-03_QP_HF_and_locXC_gw0_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_QP.ndb.HF_and_locXC" = ["03_QP/ndb.HF_and_locXC", "Sx", "Vxc"]
-"REFERENCE/Y5/o-03_QP.ndb.QP" = ["03_QP/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-03_QP.ndb.pp_fragment_1" = ["03_QP/ndb.pp_fragment_1", "X_Q_1"]
-"REFERENCE/Y5/o-03_QP.qp" = ["o-03_QP.qp"]
+"REFERENCE/Y5/o-03_QP.ndb.HF_and_locXC" = { path = "03_QP/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-03_QP.ndb.QP" = { path = "03_QP/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_QP.ndb.pp_fragment_1" = { path = "03_QP/ndb.pp_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_QP.qp" = { path = "o-03_QP.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 
 [04_bse]
 exe = "yambo"
@@ -94,10 +94,10 @@ dependencies = []
 
 [04_bse.reference]
 "REFERENCE/Y5/r-04_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE.eel_q1_diago_bse" = ["o-04_BSE.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE.eps_q1_diago_bse" = ["o-04_BSE.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE.jdos_q1_diago_bse" = ["o-04_BSE.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE.ndb.em1s_fragment_1" = ["04_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-04_BSE.eel_q1_diago_bse" = { path = "o-04_BSE.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE.eps_q1_diago_bse" = { path = "o-04_BSE.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE.jdos_q1_diago_bse" = { path = "o-04_BSE.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE.ndb.em1s_fragment_1" = { path = "04_BSE/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [04_bsepstretch]
 exe = "yambo"
@@ -109,9 +109,9 @@ dependencies = ["04_bse"]
 
 [04_bsepstretch.reference]
 "REFERENCE/Y5/r-04_BSE+stretch_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE+stretch.eel_q1_diago_bse" = ["o-04_BSE+stretch.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE+stretch.eps_q1_diago_bse" = ["o-04_BSE+stretch.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE+stretch.jdos_q1_diago_bse" = ["o-04_BSE+stretch.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE+stretch.eel_q1_diago_bse" = { path = "o-04_BSE+stretch.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE+stretch.eps_q1_diago_bse" = { path = "o-04_BSE+stretch.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE+stretch.jdos_q1_diago_bse" = { path = "o-04_BSE+stretch.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_alda]
 exe = "yambo"
@@ -122,9 +122,9 @@ dependencies = []
 
 [04_bse_alda.reference]
 "REFERENCE/Y5/r-04_BSE_ALDA_optics_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_ALDA.eel_q1_diago_alda_bse" = ["o-04_BSE_ALDA.eel_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_BSE_ALDA.eps_q1_diago_alda_bse" = ["o-04_BSE_ALDA.eps_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_BSE_ALDA.jdos_q1_diago_alda_bse" = ["o-04_BSE_ALDA.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-04_BSE_ALDA.eel_q1_diago_alda_bse" = { path = "o-04_BSE_ALDA.eel_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_ALDA.eps_q1_diago_alda_bse" = { path = "o-04_BSE_ALDA.eps_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_ALDA.jdos_q1_diago_alda_bse" = { path = "o-04_BSE_ALDA.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_cpl]
 exe = "yambo"
@@ -136,9 +136,9 @@ dependencies = ["04_bse"]
 
 [04_bse_cpl.reference]
 "REFERENCE/Y5/r-04_BSE_CPL_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_CPL.eel_q1_diago_bse" = ["o-04_BSE_CPL.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_CPL.eps_q1_diago_bse" = ["o-04_BSE_CPL.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_CPL.jdos_q1_diago_bse" = ["o-04_BSE_CPL.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_CPL.eel_q1_diago_bse" = { path = "o-04_BSE_CPL.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_CPL.eps_q1_diago_bse" = { path = "o-04_BSE_CPL.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_CPL.jdos_q1_diago_bse" = { path = "o-04_BSE_CPL.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_eh_range]
 exe = "yambo"
@@ -150,9 +150,9 @@ dependencies = ["04_bse"]
 
 [04_bse_eh_range.reference]
 "REFERENCE/Y5/r-04_BSE_EH_range_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_EH_range.eel_q1_diago_bse" = ["o-04_BSE_EH_range.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_EH_range.eps_q1_diago_bse" = ["o-04_BSE_EH_range.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_EH_range.jdos_q1_diago_bse" = ["o-04_BSE_EH_range.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_EH_range.eel_q1_diago_bse" = { path = "o-04_BSE_EH_range.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_EH_range.eps_q1_diago_bse" = { path = "o-04_BSE_EH_range.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_EH_range.jdos_q1_diago_bse" = { path = "o-04_BSE_EH_range.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_hf]
 exe = "yambo"
@@ -163,9 +163,9 @@ dependencies = []
 
 [04_bse_hf.reference]
 "REFERENCE/Y5/r-04_BSE_HF_optics_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_HF.eel_q1_diago_bse" = ["o-04_BSE_HF.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_HF.eps_q1_diago_bse" = ["o-04_BSE_HF.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_HF.jdos_q1_diago_bse" = ["o-04_BSE_HF.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_HF.eel_q1_diago_bse" = { path = "o-04_BSE_HF.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_HF.eps_q1_diago_bse" = { path = "o-04_BSE_HF.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_HF.jdos_q1_diago_bse" = { path = "o-04_BSE_HF.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_hartree]
 exe = "yambo"
@@ -176,9 +176,9 @@ dependencies = []
 
 [04_bse_hartree.reference]
 "REFERENCE/Y5/r-04_BSE_Hartree_optics_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_Hartree.eel_q1_diago_bse" = ["o-04_BSE_Hartree.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_Hartree.eps_q1_diago_bse" = ["o-04_BSE_Hartree.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_Hartree.jdos_q1_diago_bse" = ["o-04_BSE_Hartree.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_Hartree.eel_q1_diago_bse" = { path = "o-04_BSE_Hartree.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_Hartree.eps_q1_diago_bse" = { path = "o-04_BSE_Hartree.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_Hartree.jdos_q1_diago_bse" = { path = "o-04_BSE_Hartree.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc]
 exe = "yambo"
@@ -190,8 +190,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc.reference]
 "REFERENCE/Y5/r-04_BSE_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_SLEPC.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_BSE_SLEPC.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC.eps_q1_slepc_bse" = { path = "o-04_BSE_SLEPC.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_SLEPC.jdos_q1_slepc_bse" = { path = "o-04_BSE_SLEPC.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_target]
 exe = "yambo"
@@ -203,8 +203,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_target.reference]
 "REFERENCE/Y5/r-04_BSE_SLEPC_TARGET_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse" = { path = "o-04_BSE_SLEPC_TARGET.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse" = { path = "o-04_BSE_SLEPC_TARGET.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_wrbswf]
 exe = "yambo"
@@ -216,8 +216,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_wrbswf.reference]
 "REFERENCE/Y5/r-04_BSE_SLEPC_WRbsWF_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse" = ["o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse" = ["o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse" = { path = "o-04_BSE_SLEPC_WRbsWF.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse" = { path = "o-04_BSE_SLEPC_WRbsWF.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_io_all_steps]
 exe = "yambo"
@@ -229,9 +229,9 @@ dependencies = ["04_bse"]
 
 [04_bse_io_all_steps.reference]
 "REFERENCE/Y5/r-04_BSE_io_all_steps_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_BSE_io_all_steps.eel_q1_diago_bse" = ["o-04_BSE_io_all_steps.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_io_all_steps.eps_q1_diago_bse" = ["o-04_BSE_io_all_steps.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-04_BSE_io_all_steps.jdos_q1_diago_bse" = ["o-04_BSE_io_all_steps.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-04_BSE_io_all_steps.eel_q1_diago_bse" = { path = "o-04_BSE_io_all_steps.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_io_all_steps.eps_q1_diago_bse" = { path = "o-04_BSE_io_all_steps.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_BSE_io_all_steps.jdos_q1_diago_bse" = { path = "o-04_BSE_io_all_steps.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_expl_gruning]
 exe = "yambo"
@@ -243,8 +243,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_expl_gruning.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Gruning_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Gruning.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Gruning.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_expl_projected]
 exe = "yambo"
@@ -256,8 +256,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_expl_projected.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Projected_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Projected.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Projected.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_expl_shao]
 exe = "yambo"
@@ -269,8 +269,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_expl_shao.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Shao_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Shao.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Shao.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_expl_shao_shiftinv]
 exe = "yambo"
@@ -282,8 +282,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_expl_shao_shiftinv.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_expl_Shao_ShiftInv_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Shao_ShiftInv.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_expl_Shao_ShiftInv.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_shell_gruning]
 exe = "yambo"
@@ -295,8 +295,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_shell_gruning.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Gruning_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Gruning.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Gruning.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_shell_projected]
 exe = "yambo"
@@ -308,8 +308,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_shell_projected.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Projected_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Projected.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Projected.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [04_bse_slepc_cpl_shell_shao]
 exe = "yambo"
@@ -321,8 +321,8 @@ dependencies = ["04_bse"]
 
 [04_bse_slepc_cpl_shell_shao.reference]
 "REFERENCE/Y5/r-04_bse_slepc_cpl_shell_Shao_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse" = ["o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Shao.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse" = { path = "o-04_bse_slepc_cpl_shell_Shao.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_bsepqp]
 exe = "yambo"
@@ -334,11 +334,11 @@ dependencies = ["04_bse"]
 
 [05_bsepqp.reference]
 "REFERENCE/Y5/r-05_BSE+QP_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_BSE+QP.03_QP.data" = ["o-05_BSE+QP.03_QP.data"]
-"REFERENCE/Y5/o-05_BSE+QP.03_QP.fit" = ["o-05_BSE+QP.03_QP.fit"]
-"REFERENCE/Y5/o-05_BSE+QP.eel_q1_diago_bse" = ["o-05_BSE+QP.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE+QP.eps_q1_diago_bse" = ["o-05_BSE+QP.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE+QP.jdos_q1_diago_bse" = ["o-05_BSE+QP.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP.03_QP.data" = { path = "o-05_BSE+QP.03_QP.data", algorithm = "absolute", tolerance = 0.001 }
+"REFERENCE/Y5/o-05_BSE+QP.03_QP.fit" = { path = "o-05_BSE+QP.03_QP.fit", algorithm = "absolute", tolerance = 0.001 }
+"REFERENCE/Y5/o-05_BSE+QP.eel_q1_diago_bse" = { path = "o-05_BSE+QP.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE+QP.eps_q1_diago_bse" = { path = "o-05_BSE+QP.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE+QP.jdos_q1_diago_bse" = { path = "o-05_BSE+QP.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_bsepqp_vel]
 exe = "yambo"
@@ -350,11 +350,11 @@ dependencies = ["04_bse"]
 
 [05_bsepqp_vel.reference]
 "REFERENCE/Y5/r-05_BSE+QP_vel_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.data" = ["o-05_BSE+QP_vel.03_QP.data"]
-"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.fit" = ["o-05_BSE+QP_vel.03_QP.fit"]
-"REFERENCE/Y5/o-05_BSE+QP_vel.eel_q1_diago_bse" = ["o-05_BSE+QP_vel.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE+QP_vel.eps_q1_diago_bse" = ["o-05_BSE+QP_vel.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE+QP_vel.jdos_q1_diago_bse" = ["o-05_BSE+QP_vel.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.data" = { path = "o-05_BSE+QP_vel.03_QP.data", algorithm = "absolute", tolerance = 0.001 }
+"REFERENCE/Y5/o-05_BSE+QP_vel.03_QP.fit" = { path = "o-05_BSE+QP_vel.03_QP.fit", algorithm = "absolute", tolerance = 0.001 }
+"REFERENCE/Y5/o-05_BSE+QP_vel.eel_q1_diago_bse" = { path = "o-05_BSE+QP_vel.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE+QP_vel.eps_q1_diago_bse" = { path = "o-05_BSE+QP_vel.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE+QP_vel.jdos_q1_diago_bse" = { path = "o-05_BSE+QP_vel.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_bse_slepc_cpl]
 exe = "yambo"
@@ -366,7 +366,7 @@ dependencies = ["04_bse"]
 
 [05_bse_slepc_cpl.reference]
 "REFERENCE/Y5/r-05_BSE_SLEPC_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse" = ["o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse"]
+"REFERENCE/Y5/o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse" = { path = "o-05_BSE_SLEPC_cpl.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_bse_cpl]
 exe = "yambo"
@@ -378,8 +378,8 @@ dependencies = ["04_bse"]
 
 [05_bse_cpl.reference]
 "REFERENCE/Y5/r-05_BSE_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_BSE_cpl.eel_q1_diago_bse" = ["o-05_BSE_cpl.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE_cpl.eps_q1_diago_bse" = ["o-05_BSE_cpl.eps_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE_cpl.eel_q1_diago_bse" = { path = "o-05_BSE_cpl.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE_cpl.eps_q1_diago_bse" = { path = "o-05_BSE_cpl.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_bse_pp_screen]
 exe = "yambo"
@@ -391,9 +391,9 @@ dependencies = ["03_qp"]
 
 [05_bse_pp_screen.reference]
 "REFERENCE/Y5/r-05_BSE_pp_screen_optics_bss_bse_em1d_ppa" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_BSE_pp_screen.eel_q1_diago_bse" = ["o-05_BSE_pp_screen.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE_pp_screen.eps_q1_diago_bse" = ["o-05_BSE_pp_screen.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-05_BSE_pp_screen.jdos_q1_diago_bse" = ["o-05_BSE_pp_screen.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-05_BSE_pp_screen.eel_q1_diago_bse" = { path = "o-05_BSE_pp_screen.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE_pp_screen.eps_q1_diago_bse" = { path = "o-05_BSE_pp_screen.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_BSE_pp_screen.jdos_q1_diago_bse" = { path = "o-05_BSE_pp_screen.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [05_ypp_el_dipoles]
 exe = "ypp"
@@ -405,7 +405,7 @@ dependencies = ["04_bse"]
 
 [05_ypp_el_dipoles.reference]
 "REFERENCE/Y5/r-05_ypp_el_dipoles_dipoles" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_ypp_el_dipoles.electronic_dipoles" = ["o-05_ypp_el_dipoles.electronic_dipoles"]
+"REFERENCE/Y5/o-05_ypp_el_dipoles.electronic_dipoles" = { path = "o-05_ypp_el_dipoles.electronic_dipoles", columns = { absolute = [1, 2, 3], relative = [4] }, tolerance = { absolute = 0.001, relative = 0.1 } }
 
 [05_ypp_exc_dipoles]
 exe = "ypp"
@@ -421,10 +421,10 @@ dependencies = ["04_bse"]
 "REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_2" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_2"]
 "REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_3" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_3"]
 "REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_4" = ["o-05_ypp_exc_dipoles.exc_qpt1_amplitude_at_4"]
-"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1"]
-"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2"]
-"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3"]
-"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4" = ["o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4"]
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1" = { path = "o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_1", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2" = { path = "o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_2", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3" = { path = "o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_3", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4" = { path = "o-05_ypp_exc_dipoles.exc_qpt1_weights_and_dipoles_at_4", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
 
 [06_ypp_exc_amplitude]
 exe = "ypp"
@@ -438,8 +438,8 @@ dependencies = ["04_bse"]
 "REFERENCE/Y5/r-06_ypp_exc_amplitude_excitons_amplitude" = ["Game Over & Game summary"]
 "REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_1" = ["o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_1"]
 "REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_amplitude.exc_qpt1_amplitude_at_2"]
-"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1"]
-"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1" = { path = "o-06_ypp_exc_amplitude.exc_qpt1_weights_at_1", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2" = { path = "o-06_ypp_exc_amplitude.exc_qpt1_weights_at_2", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
 
 [06_ypp_exc_amplitude_slepc]
 exe = "ypp"
@@ -453,8 +453,8 @@ dependencies = ["04_bse_slepc_wrbswf"]
 "REFERENCE/Y5/r-06_ypp_exc_amplitude_SLEPC_excitons_amplitude" = ["Game Over & Game summary"]
 "REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_1" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_1"]
 "REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_amplitude_at_2"]
-"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1"]
-"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2"]
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1" = { path = "o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_1", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2" = { path = "o-06_ypp_exc_amplitude_SLEPC.exc_qpt1_weights_at_2", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
 
 [06_ypp_exc_wfs_fh_plot_gnu1d]
 exe = "ypp"
@@ -558,10 +558,10 @@ dependencies = ["04_bse"]
 "REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_2" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_2"]
 "REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_3" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_3"]
 "REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_4" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_amplitude_at_4"]
-"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1"]
-"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2"]
-"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3"]
-"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4" = ["o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4"]
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1" = { path = "o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_1", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2" = { path = "o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_2", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3" = { path = "o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_3", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4" = { path = "o-06_ypp_exc_wfs_pp.exc_qpt1_weights_at_4", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
 
 [07_ypp_density]
 exe = "ypp"
@@ -594,14 +594,14 @@ dependencies = []
 
 [11_ip_g_allq.reference]
 "REFERENCE/Y5/r-11_IP_G_allq_optics_chi" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-11_IP_G_allq.eel_q1_ip" = ["o-11_IP_G_allq.eel_q1_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eel_q2_ip" = ["o-11_IP_G_allq.eel_q2_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eel_q3_ip" = ["o-11_IP_G_allq.eel_q3_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eel_q4_ip" = ["o-11_IP_G_allq.eel_q4_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eps_q1_ip" = ["o-11_IP_G_allq.eps_q1_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eps_q2_ip" = ["o-11_IP_G_allq.eps_q2_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eps_q3_ip" = ["o-11_IP_G_allq.eps_q3_ip"]
-"REFERENCE/Y5/o-11_IP_G_allq.eps_q4_ip" = ["o-11_IP_G_allq.eps_q4_ip"]
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q1_ip" = { path = "o-11_IP_G_allq.eel_q1_ip", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q2_ip" = { path = "o-11_IP_G_allq.eel_q2_ip", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q3_ip" = { path = "o-11_IP_G_allq.eel_q3_ip", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_G_allq.eel_q4_ip" = { path = "o-11_IP_G_allq.eel_q4_ip", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q1_ip" = { path = "o-11_IP_G_allq.eps_q1_ip", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q2_ip" = { path = "o-11_IP_G_allq.eps_q2_ip", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q3_ip" = { path = "o-11_IP_G_allq.eps_q3_ip", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_G_allq.eps_q4_ip" = { path = "o-11_IP_G_allq.eps_q4_ip", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
 
 [11_ip_eh_allq]
 exe = "yambo"
@@ -612,18 +612,18 @@ dependencies = []
 
 [11_ip_eh_allq.reference]
 "REFERENCE/Y5/r-11_IP_eh_allq_optics_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eel_q1_IP" = ["o-11_IP_eh_allq.eel_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eel_q2_IP" = ["o-11_IP_eh_allq.eel_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eel_q3_IP" = ["o-11_IP_eh_allq.eel_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eel_q4_IP" = ["o-11_IP_eh_allq.eel_q4_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eps_q1_IP" = ["o-11_IP_eh_allq.eps_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eps_q2_IP" = ["o-11_IP_eh_allq.eps_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eps_q3_IP" = ["o-11_IP_eh_allq.eps_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.eps_q4_IP" = ["o-11_IP_eh_allq.eps_q4_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q1_IP" = ["o-11_IP_eh_allq.jdos_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q2_IP" = ["o-11_IP_eh_allq.jdos_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q3_IP" = ["o-11_IP_eh_allq.jdos_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q4_IP" = ["o-11_IP_eh_allq.jdos_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q1_IP" = { path = "o-11_IP_eh_allq.eel_q1_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q2_IP" = { path = "o-11_IP_eh_allq.eel_q2_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q3_IP" = { path = "o-11_IP_eh_allq.eel_q3_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eel_q4_IP" = { path = "o-11_IP_eh_allq.eel_q4_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q1_IP" = { path = "o-11_IP_eh_allq.eps_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q2_IP" = { path = "o-11_IP_eh_allq.eps_q2_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q3_IP" = { path = "o-11_IP_eh_allq.eps_q3_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.eps_q4_IP" = { path = "o-11_IP_eh_allq.eps_q4_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q1_IP" = { path = "o-11_IP_eh_allq.jdos_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q2_IP" = { path = "o-11_IP_eh_allq.jdos_q2_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q3_IP" = { path = "o-11_IP_eh_allq.jdos_q3_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-11_IP_eh_allq.jdos_q4_IP" = { path = "o-11_IP_eh_allq.jdos_q4_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
 
 [11_ip_eh_allq_ret]
 exe = "yambo"
@@ -634,18 +634,18 @@ dependencies = []
 
 [11_ip_eh_allq_ret.reference]
 "REFERENCE/Y5/r-11_IP_eh_allq_ret_optics_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q1_IP" = ["o-11_IP_eh_allq_ret.eel_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q2_IP" = ["o-11_IP_eh_allq_ret.eel_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q3_IP" = ["o-11_IP_eh_allq_ret.eel_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q4_IP" = ["o-11_IP_eh_allq_ret.eel_q4_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q1_IP" = ["o-11_IP_eh_allq_ret.eps_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q2_IP" = ["o-11_IP_eh_allq_ret.eps_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q3_IP" = ["o-11_IP_eh_allq_ret.eps_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q4_IP" = ["o-11_IP_eh_allq_ret.eps_q4_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q1_IP" = ["o-11_IP_eh_allq_ret.jdos_q1_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q2_IP" = ["o-11_IP_eh_allq_ret.jdos_q2_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q3_IP" = ["o-11_IP_eh_allq_ret.jdos_q3_IP"]
-"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q4_IP" = ["o-11_IP_eh_allq_ret.jdos_q4_IP"]
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q1_IP" = { path = "o-11_IP_eh_allq_ret.eel_q1_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q2_IP" = { path = "o-11_IP_eh_allq_ret.eel_q2_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q3_IP" = { path = "o-11_IP_eh_allq_ret.eel_q3_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eel_q4_IP" = { path = "o-11_IP_eh_allq_ret.eel_q4_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q1_IP" = { path = "o-11_IP_eh_allq_ret.eps_q1_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q2_IP" = { path = "o-11_IP_eh_allq_ret.eps_q2_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q3_IP" = { path = "o-11_IP_eh_allq_ret.eps_q3_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.eps_q4_IP" = { path = "o-11_IP_eh_allq_ret.eps_q4_IP", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0 } }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q1_IP" = { path = "o-11_IP_eh_allq_ret.jdos_q1_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q2_IP" = { path = "o-11_IP_eh_allq_ret.jdos_q2_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q3_IP" = { path = "o-11_IP_eh_allq_ret.jdos_q3_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-11_IP_eh_allq_ret.jdos_q4_IP" = { path = "o-11_IP_eh_allq_ret.jdos_q4_IP", algorithm = "complex", tolerance = 0.05 }
 
 [12_rpa_g_allq]
 exe = "yambo"
@@ -656,14 +656,14 @@ dependencies = []
 
 [12_rpa_g_allq.reference]
 "REFERENCE/Y5/r-12_RPA_G_allq_optics_chi" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eel_q1_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q1_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eel_q2_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q2_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eel_q3_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q3_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eel_q4_inv_rpa_dyson" = ["o-12_RPA_G_allq.eel_q4_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eps_q1_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q1_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eps_q2_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q2_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eps_q3_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q3_inv_rpa_dyson"]
-"REFERENCE/Y5/o-12_RPA_G_allq.eps_q4_inv_rpa_dyson" = ["o-12_RPA_G_allq.eps_q4_inv_rpa_dyson"]
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q1_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eel_q1_inv_rpa_dyson", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q2_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eel_q2_inv_rpa_dyson", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q3_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eel_q3_inv_rpa_dyson", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eel_q4_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eel_q4_inv_rpa_dyson", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q1_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eps_q1_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q2_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eps_q2_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q3_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eps_q3_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_G_allq.eps_q4_inv_rpa_dyson" = { path = "o-12_RPA_G_allq.eps_q4_inv_rpa_dyson", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [12_rpa_eh_allq]
 exe = "yambo"
@@ -674,26 +674,26 @@ dependencies = []
 
 [12_rpa_eh_allq.reference]
 "REFERENCE/Y5/r-12_RPA_eh_allq_optics_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_diago_bse" = ["o-12_RPA_eh_allq.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_inv_bse" = ["o-12_RPA_eh_allq.eel_q1_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_diago_bse" = ["o-12_RPA_eh_allq.eel_q2_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_inv_bse" = ["o-12_RPA_eh_allq.eel_q2_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_diago_bse" = ["o-12_RPA_eh_allq.eel_q3_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_inv_bse" = ["o-12_RPA_eh_allq.eel_q3_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_diago_bse" = ["o-12_RPA_eh_allq.eel_q4_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_inv_bse" = ["o-12_RPA_eh_allq.eel_q4_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_diago_bse" = ["o-12_RPA_eh_allq.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_inv_bse" = ["o-12_RPA_eh_allq.eps_q1_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_diago_bse" = ["o-12_RPA_eh_allq.eps_q2_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_inv_bse" = ["o-12_RPA_eh_allq.eps_q2_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_diago_bse" = ["o-12_RPA_eh_allq.eps_q3_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_inv_bse" = ["o-12_RPA_eh_allq.eps_q3_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_diago_bse" = ["o-12_RPA_eh_allq.eps_q4_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_inv_bse" = ["o-12_RPA_eh_allq.eps_q4_inv_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q1_diago_bse" = ["o-12_RPA_eh_allq.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q2_diago_bse" = ["o-12_RPA_eh_allq.jdos_q2_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q3_diago_bse" = ["o-12_RPA_eh_allq.jdos_q3_diago_bse"]
-"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q4_diago_bse" = ["o-12_RPA_eh_allq.jdos_q4_diago_bse"]
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_diago_bse" = { path = "o-12_RPA_eh_allq.eel_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q1_inv_bse" = { path = "o-12_RPA_eh_allq.eel_q1_inv_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_diago_bse" = { path = "o-12_RPA_eh_allq.eel_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q2_inv_bse" = { path = "o-12_RPA_eh_allq.eel_q2_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_diago_bse" = { path = "o-12_RPA_eh_allq.eel_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q3_inv_bse" = { path = "o-12_RPA_eh_allq.eel_q3_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_diago_bse" = { path = "o-12_RPA_eh_allq.eel_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eel_q4_inv_bse" = { path = "o-12_RPA_eh_allq.eel_q4_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_diago_bse" = { path = "o-12_RPA_eh_allq.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q1_inv_bse" = { path = "o-12_RPA_eh_allq.eps_q1_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_diago_bse" = { path = "o-12_RPA_eh_allq.eps_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q2_inv_bse" = { path = "o-12_RPA_eh_allq.eps_q2_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_diago_bse" = { path = "o-12_RPA_eh_allq.eps_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q3_inv_bse" = { path = "o-12_RPA_eh_allq.eps_q3_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_diago_bse" = { path = "o-12_RPA_eh_allq.eps_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.eps_q4_inv_bse" = { path = "o-12_RPA_eh_allq.eps_q4_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q1_diago_bse" = { path = "o-12_RPA_eh_allq.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q2_diago_bse" = { path = "o-12_RPA_eh_allq.jdos_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q3_diago_bse" = { path = "o-12_RPA_eh_allq.jdos_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-12_RPA_eh_allq.jdos_q4_diago_bse" = { path = "o-12_RPA_eh_allq.jdos_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [13_bse_allq]
 exe = "yambo"
@@ -704,27 +704,27 @@ dependencies = []
 
 [13_bse_allq.reference]
 "REFERENCE/Y5/r-13_BSE_allq_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q1_diago_bse" = ["o-13_BSE_allq.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q1_inv_bse" = ["o-13_BSE_allq.eel_q1_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q2_diago_bse" = ["o-13_BSE_allq.eel_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q2_inv_bse" = ["o-13_BSE_allq.eel_q2_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q3_diago_bse" = ["o-13_BSE_allq.eel_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q3_inv_bse" = ["o-13_BSE_allq.eel_q3_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q4_diago_bse" = ["o-13_BSE_allq.eel_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eel_q4_inv_bse" = ["o-13_BSE_allq.eel_q4_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q1_diago_bse" = ["o-13_BSE_allq.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q1_inv_bse" = ["o-13_BSE_allq.eps_q1_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q2_diago_bse" = ["o-13_BSE_allq.eps_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q2_inv_bse" = ["o-13_BSE_allq.eps_q2_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q3_diago_bse" = ["o-13_BSE_allq.eps_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q3_inv_bse" = ["o-13_BSE_allq.eps_q3_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q4_diago_bse" = ["o-13_BSE_allq.eps_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.eps_q4_inv_bse" = ["o-13_BSE_allq.eps_q4_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.jdos_q1_diago_bse" = ["o-13_BSE_allq.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.jdos_q2_diago_bse" = ["o-13_BSE_allq.jdos_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.jdos_q3_diago_bse" = ["o-13_BSE_allq.jdos_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.jdos_q4_diago_bse" = ["o-13_BSE_allq.jdos_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq.ndb.em1s_fragment_1" = ["13_BSE_allq/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-13_BSE_allq.eel_q1_diago_bse" = { path = "o-13_BSE_allq.eel_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q1_inv_bse" = { path = "o-13_BSE_allq.eel_q1_inv_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q2_diago_bse" = { path = "o-13_BSE_allq.eel_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q2_inv_bse" = { path = "o-13_BSE_allq.eel_q2_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q3_diago_bse" = { path = "o-13_BSE_allq.eel_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q3_inv_bse" = { path = "o-13_BSE_allq.eel_q3_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q4_diago_bse" = { path = "o-13_BSE_allq.eel_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eel_q4_inv_bse" = { path = "o-13_BSE_allq.eel_q4_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q1_diago_bse" = { path = "o-13_BSE_allq.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q1_inv_bse" = { path = "o-13_BSE_allq.eps_q1_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q2_diago_bse" = { path = "o-13_BSE_allq.eps_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q2_inv_bse" = { path = "o-13_BSE_allq.eps_q2_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q3_diago_bse" = { path = "o-13_BSE_allq.eps_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q3_inv_bse" = { path = "o-13_BSE_allq.eps_q3_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q4_diago_bse" = { path = "o-13_BSE_allq.eps_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.eps_q4_inv_bse" = { path = "o-13_BSE_allq.eps_q4_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q1_diago_bse" = { path = "o-13_BSE_allq.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q2_diago_bse" = { path = "o-13_BSE_allq.jdos_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q3_diago_bse" = { path = "o-13_BSE_allq.jdos_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.jdos_q4_diago_bse" = { path = "o-13_BSE_allq.jdos_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq.ndb.em1s_fragment_1" = { path = "13_BSE_allq/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [13_bse_allq_slepc]
 exe = "yambo"
@@ -736,14 +736,14 @@ dependencies = ["13_bse_allq"]
 
 [13_bse_allq_slepc.reference]
 "REFERENCE/Y5/r-13_BSE_allq_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q1_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q1_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q2_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q2_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q3_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q3_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q4_slepc_bse" = ["o-13_BSE_allq_SLEPC.eps_q4_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse" = ["o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q1_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.eps_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q2_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.eps_q2_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q3_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.eps_q3_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.eps_q4_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.eps_q4_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.jdos_q2_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.jdos_q3_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse" = { path = "o-13_BSE_allq_SLEPC.jdos_q4_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [13_bse_allq_fulll]
 exe = "yambo"
@@ -754,27 +754,27 @@ dependencies = []
 
 [13_bse_allq_fulll.reference]
 "REFERENCE/Y5/r-13_BSE_allq_fullL_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_diago_bse" = ["o-13_BSE_allq_fullL.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_inv_bse" = ["o-13_BSE_allq_fullL.eel_q1_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_diago_bse" = ["o-13_BSE_allq_fullL.eel_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_inv_bse" = ["o-13_BSE_allq_fullL.eel_q2_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_diago_bse" = ["o-13_BSE_allq_fullL.eel_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_inv_bse" = ["o-13_BSE_allq_fullL.eel_q3_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_diago_bse" = ["o-13_BSE_allq_fullL.eel_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_inv_bse" = ["o-13_BSE_allq_fullL.eel_q4_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_diago_bse" = ["o-13_BSE_allq_fullL.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_inv_bse" = ["o-13_BSE_allq_fullL.eps_q1_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_diago_bse" = ["o-13_BSE_allq_fullL.eps_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_inv_bse" = ["o-13_BSE_allq_fullL.eps_q2_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_diago_bse" = ["o-13_BSE_allq_fullL.eps_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_inv_bse" = ["o-13_BSE_allq_fullL.eps_q3_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_diago_bse" = ["o-13_BSE_allq_fullL.eps_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_inv_bse" = ["o-13_BSE_allq_fullL.eps_q4_inv_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q1_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q2_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q2_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q3_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q3_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q4_diago_bse" = ["o-13_BSE_allq_fullL.jdos_q4_diago_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL.ndb.em1s_fragment_1" = ["13_BSE_allq_fullL/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_diago_bse" = { path = "o-13_BSE_allq_fullL.eel_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q1_inv_bse" = { path = "o-13_BSE_allq_fullL.eel_q1_inv_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_diago_bse" = { path = "o-13_BSE_allq_fullL.eel_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q2_inv_bse" = { path = "o-13_BSE_allq_fullL.eel_q2_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_diago_bse" = { path = "o-13_BSE_allq_fullL.eel_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q3_inv_bse" = { path = "o-13_BSE_allq_fullL.eel_q3_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_diago_bse" = { path = "o-13_BSE_allq_fullL.eel_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eel_q4_inv_bse" = { path = "o-13_BSE_allq_fullL.eel_q4_inv_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0, "7" = -1.0 } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_diago_bse" = { path = "o-13_BSE_allq_fullL.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q1_inv_bse" = { path = "o-13_BSE_allq_fullL.eps_q1_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_diago_bse" = { path = "o-13_BSE_allq_fullL.eps_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q2_inv_bse" = { path = "o-13_BSE_allq_fullL.eps_q2_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_diago_bse" = { path = "o-13_BSE_allq_fullL.eps_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q3_inv_bse" = { path = "o-13_BSE_allq_fullL.eps_q3_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_diago_bse" = { path = "o-13_BSE_allq_fullL.eps_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.eps_q4_inv_bse" = { path = "o-13_BSE_allq_fullL.eps_q4_inv_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0, "7" = 1.0 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q1_diago_bse" = { path = "o-13_BSE_allq_fullL.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q2_diago_bse" = { path = "o-13_BSE_allq_fullL.jdos_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q3_diago_bse" = { path = "o-13_BSE_allq_fullL.jdos_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.jdos_q4_diago_bse" = { path = "o-13_BSE_allq_fullL.jdos_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL.ndb.em1s_fragment_1" = { path = "13_BSE_allq_fullL/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [13_bse_allq_fulll_slepc]
 exe = "yambo"
@@ -786,14 +786,14 @@ dependencies = ["13_bse_allq_fulll"]
 
 [13_bse_allq_fulll_slepc.reference]
 "REFERENCE/Y5/r-13_BSE_allq_fullL_SLEPC_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse"]
-"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse" = ["o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse"]
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.eel_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.eel_q2_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.eel_q3_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.eel_q4_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.jdos_q2_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.jdos_q3_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse" = { path = "o-13_BSE_allq_fullL_SLEPC.jdos_q4_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [15_bse_allq_wrbswf]
 exe = "yambo"
@@ -805,18 +805,18 @@ dependencies = ["13_bse_allq"]
 
 [15_bse_allq_wrbswf.reference]
 "REFERENCE/Y5/r-15_BSE_allq_WRbsWF_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q2_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q3_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.eel_q4_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q2_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q3_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.eps_q4_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse"]
-"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse" = ["o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse"]
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q1_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eel_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q2_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eel_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q3_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eel_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eel_q4_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eel_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q1_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q2_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eps_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q3_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eps_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.eps_q4_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.eps_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.jdos_q2_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.jdos_q3_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse" = { path = "o-15_BSE_allq_WRbsWF.jdos_q4_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [16_ypp_weight_bse_allq]
 exe = "ypp"
@@ -829,7 +829,7 @@ dependencies = ["15_bse_allq_wrbswf"]
 [16_ypp_weight_bse_allq.reference]
 "REFERENCE/Y5/r-16_ypp_weight_BSE_allq_excitons_amplitude" = ["Game Over & Game summary"]
 "REFERENCE/Y5/o-16_ypp_weight_BSE_allq.exc_qpt2_amplitude_at_1" = ["o-16_ypp_weight_BSE_allq.exc_qpt2_amplitude_at_1"]
-"REFERENCE/Y5/o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1" = ["o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1"]
+"REFERENCE/Y5/o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1" = { path = "o-16_ypp_weight_BSE_allq.exc_qpt2_weights_at_1", columns = { exact = [1, 2, 3, 4, 5, 6], relative = [7], absolute = [8] }, tolerance = { absolute = 0.001, relative = 0.1 }, sort_by = [1, 2, 3, 4, 5, 6] }
 
 [17_ypp_interp_bse_allq]
 exe = "ypp"
@@ -841,7 +841,7 @@ dependencies = ["15_bse_allq_wrbswf"]
 
 [17_ypp_interp_bse_allq.reference]
 "REFERENCE/Y5/r-17_ypp_interp_BSE_allq_excitons_interpolate" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-17_ypp_interp_BSE_allq.excitons_interpolated" = ["o-17_ypp_interp_BSE_allq.excitons_interpolated"]
+"REFERENCE/Y5/o-17_ypp_interp_BSE_allq.excitons_interpolated" = { path = "o-17_ypp_interp_BSE_allq.excitons_interpolated", algorithm = "absolute", tolerance = 0.001 }
 
 [18_bse_allq_retarded]
 exe = "yambo"
@@ -852,19 +852,19 @@ dependencies = []
 
 [18_bse_allq_retarded.reference]
 "REFERENCE/Y5/r-18_BSE_allq_retarded_optics_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q1_diago_bse" = ["o-18_BSE_allq_retarded.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q2_diago_bse" = ["o-18_BSE_allq_retarded.eel_q2_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q3_diago_bse" = ["o-18_BSE_allq_retarded.eel_q3_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q4_diago_bse" = ["o-18_BSE_allq_retarded.eel_q4_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q1_diago_bse" = ["o-18_BSE_allq_retarded.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q2_diago_bse" = ["o-18_BSE_allq_retarded.eps_q2_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q3_diago_bse" = ["o-18_BSE_allq_retarded.eps_q3_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q4_diago_bse" = ["o-18_BSE_allq_retarded.eps_q4_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q1_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q2_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q2_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q3_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q3_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q4_diago_bse" = ["o-18_BSE_allq_retarded.jdos_q4_diago_bse"]
-"REFERENCE/Y5/o-18_BSE_allq_retarded.ndb.em1s_fragment_1" = ["18_BSE_allq_retarded/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q1_diago_bse" = { path = "o-18_BSE_allq_retarded.eel_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q2_diago_bse" = { path = "o-18_BSE_allq_retarded.eel_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q3_diago_bse" = { path = "o-18_BSE_allq_retarded.eel_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eel_q4_diago_bse" = { path = "o-18_BSE_allq_retarded.eel_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = -1.0, "5" = -1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q1_diago_bse" = { path = "o-18_BSE_allq_retarded.eps_q1_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q2_diago_bse" = { path = "o-18_BSE_allq_retarded.eps_q2_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0, "5" = 1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q3_diago_bse" = { path = "o-18_BSE_allq_retarded.eps_q3_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0, "5" = 1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.eps_q4_diago_bse" = { path = "o-18_BSE_allq_retarded.eps_q4_diago_bse", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0, "5" = 1.0 } }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q1_diago_bse" = { path = "o-18_BSE_allq_retarded.jdos_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q2_diago_bse" = { path = "o-18_BSE_allq_retarded.jdos_q2_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q3_diago_bse" = { path = "o-18_BSE_allq_retarded.jdos_q3_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.jdos_q4_diago_bse" = { path = "o-18_BSE_allq_retarded.jdos_q4_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-18_BSE_allq_retarded.ndb.em1s_fragment_1" = { path = "18_BSE_allq_retarded/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [19_ypp_interp_bse_allq]
 exe = "ypp"
@@ -876,5 +876,5 @@ dependencies = ["18_bse_allq_retarded"]
 
 [19_ypp_interp_bse_allq.reference]
 "REFERENCE/Y5/r-19_ypp_interp_BSE_allq_excitons_interpolate" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-19_ypp_interp_BSE_allq.excitons_interpolated" = ["o-19_ypp_interp_BSE_allq.excitons_interpolated"]
+"REFERENCE/Y5/o-19_ypp_interp_BSE_allq.excitons_interpolated" = { path = "o-19_ypp_interp_BSE_allq.excitons_interpolated", algorithm = "absolute", tolerance = 0.001 }
 

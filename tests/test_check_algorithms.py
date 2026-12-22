@@ -129,6 +129,15 @@ def test_complex_offset_uncovers_a_small_response():
     assert not passes(out, ref, {**CURVE, "offset": {"3": 1.0}})
 
 
+def test_a_part_of_a_complex_number_can_also_be_checked_by_itself():
+    ref = {1: ENERGY, 2: np.full(1001, 0.01), 3: np.full(1001, 4.0)}
+    out = {**ref, 2: ref[2] * 1.5}  # invisible on the scale of the modulus
+    both = {**CURVE, "columns": {"complex": [[2, 3]], "relative": [2]}}
+
+    assert passes(out, ref, CURVE)
+    assert not passes(out, ref, both)
+
+
 # --- signal
 
 TIME = np.linspace(0.0, 20.0, 201)
@@ -186,29 +195,30 @@ TABLE = {
 CASCADE = {
     "columns": {"exact": [1, 2], "absolute": [3, 4]},
     "tolerance": {"absolute": 0.001},
-    "cascade": {"group_mean": {"by": [1, 3]}},
+    "cascade": {"group_sum": {"by": [1, 3]}},
 }
 
 
-def test_group_mean_accepts_values_mixed_inside_a_group_and_reports_them():
+def test_group_sum_accepts_values_mixed_inside_a_group_and_reports_them():
     out = {**TABLE, 4: np.array([0.13, 0.17, 0.30, 0.40])}
 
     assert not passes(out, TABLE, {key: CASCADE[key] for key in ("columns", "tolerance")})
     messages = compare_tables(out, TABLE, parse_check_spec(CASCADE), "ref")
     assert len(messages) == 1
-    assert "2 value(s) accepted by group_mean" in messages[0]
+    assert "2 value(s) accepted by group_sum" in messages[0]
 
 
 @pytest.mark.parametrize("values", [
-    [0.13, 0.20, 0.30, 0.40],  # the mean changes
+    [0.13, 0.20, 0.30, 0.40],  # the sum changes
+    [0.1015, 0.20, 0.30, 0.40],  # by less than twice the tolerance: not diluted in the mean
     [0.10, 0.20, 0.35, 0.40],  # a group of one row
     [0.10, 0.20, 0.35, 0.35],  # same sum, but in different groups
 ])
-def test_group_mean_rejects_everything_else(values):
+def test_group_sum_rejects_everything_else(values):
     assert not passes({**TABLE, 4: np.array(values)}, TABLE, CASCADE)
 
 
-def test_group_mean_needs_matching_keys():
+def test_group_sum_needs_matching_keys():
     out = {**TABLE, 3: np.array([-1.0, -1.1, 2.0, -1.0]), 4: np.array([0.13, 0.17, 0.30, 0.40])}
 
     results = run_checks(out, TABLE, parse_check_spec(CASCADE))
@@ -236,7 +246,7 @@ def test_sort_by_compares_tables_whose_row_order_has_no_meaning():
     ({"columns": [1]}, "columns must be a table"),
     ({"tolerance": {"best": 1}}, "unknown algorithm in tolerance"),
     ({"cascade": {"retry": {}}}, "unknown cascade"),
-    ({"cascade": {"group_mean": {}}}, "needs the key columns"),
+    ({"cascade": {"group_sum": {}}}, "needs the key columns"),
     ({"columns": {"exact": [9]}}, "does not exist"),
     ({"columns": {"exact": [2], "relative": [2]}}, "assigned twice"),
     ({"columns": {"relative": [2, 2]}}, "assigned twice"),

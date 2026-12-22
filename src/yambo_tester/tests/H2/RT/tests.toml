@@ -59,12 +59,12 @@ dependencies = ["01_init"]
 
 [01_ip.reference]
 "REFERENCE/Y5/r-01_ip_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_ip.carriers" = ["o-01_ip.carriers"]
-"REFERENCE/Y5/o-01_ip.current" = ["o-01_ip.current"]
-"REFERENCE/Y5/o-01_ip.energy" = ["o-01_ip.energy"]
-"REFERENCE/Y5/o-01_ip.external_field" = ["o-01_ip.external_field"]
-"REFERENCE/Y5/o-01_ip.polarization" = ["o-01_ip.polarization"]
-"REFERENCE/Y5/o-01_ip.thermodynamics" = ["o-01_ip.thermodynamics"]
+"REFERENCE/Y5/o-01_ip.carriers" = { path = "o-01_ip.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.current" = { path = "o-01_ip.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.energy" = { path = "o-01_ip.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.external_field" = { path = "o-01_ip.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.polarization" = { path = "o-01_ip.polarization", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.thermodynamics" = { path = "o-01_ip.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 
 [01_ip_vel]
 exe = "rt"
@@ -75,10 +75,10 @@ dependencies = ["01_init"]
 
 [01_ip_vel.reference]
 "REFERENCE/Y5/r-01_ip_vel_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_ip_vel.carriers" = ["o-01_ip_vel.carriers"]
-"REFERENCE/Y5/o-01_ip_vel.current" = ["o-01_ip_vel.current"]
-"REFERENCE/Y5/o-01_ip_vel.external_field" = ["o-01_ip_vel.external_field"]
-"REFERENCE/Y5/o-01_ip_vel.polarization" = ["o-01_ip_vel.polarization"]
+"REFERENCE/Y5/o-01_ip_vel.carriers" = { path = "o-01_ip_vel.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip_vel.current" = { path = "o-01_ip_vel.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip_vel.external_field" = { path = "o-01_ip_vel.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip_vel.polarization" = { path = "o-01_ip_vel.polarization", algorithm = "signal", tolerance = 0.01 }
 
 [01_td_ip_qssin]
 exe = "rt"
@@ -89,10 +89,10 @@ dependencies = ["01_init"]
 
 [01_td_ip_qssin.reference]
 "REFERENCE/Y5/r-01_td_ip_qssin_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_td_ip_qssin.carriers" = ["o-01_td_ip_qssin.carriers"]
-"REFERENCE/Y5/o-01_td_ip_qssin.current" = ["o-01_td_ip_qssin.current"]
-"REFERENCE/Y5/o-01_td_ip_qssin.external_field" = ["o-01_td_ip_qssin.external_field"]
-"REFERENCE/Y5/o-01_td_ip_qssin.polarization" = ["o-01_td_ip_qssin.polarization"]
+"REFERENCE/Y5/o-01_td_ip_qssin.carriers" = { path = "o-01_td_ip_qssin.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin.current" = { path = "o-01_td_ip_qssin.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin.external_field" = { path = "o-01_td_ip_qssin.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin.polarization" = { path = "o-01_td_ip_qssin.polarization", algorithm = "signal", tolerance = 0.01 }
 
 [01_td_ip_qssin_vel]
 exe = "rt"
@@ -103,10 +103,10 @@ dependencies = ["01_init"]
 
 [01_td_ip_qssin_vel.reference]
 "REFERENCE/Y5/r-01_td_ip_qssin_vel_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_td_ip_qssin_vel.carriers" = ["o-01_td_ip_qssin_vel.carriers"]
-"REFERENCE/Y5/o-01_td_ip_qssin_vel.current" = ["o-01_td_ip_qssin_vel.current"]
-"REFERENCE/Y5/o-01_td_ip_qssin_vel.external_field" = ["o-01_td_ip_qssin_vel.external_field"]
-"REFERENCE/Y5/o-01_td_ip_qssin_vel.polarization" = ["o-01_td_ip_qssin_vel.polarization"]
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.carriers" = { path = "o-01_td_ip_qssin_vel.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.current" = { path = "o-01_td_ip_qssin_vel.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.external_field" = { path = "o-01_td_ip_qssin_vel.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_td_ip_qssin_vel.polarization" = { path = "o-01_td_ip_qssin_vel.polarization", algorithm = "signal", tolerance = 0.01 }
 
 [01_ypp]
 exe = "rt_pp"
@@ -118,9 +118,9 @@ dependencies = ["01_init", "01_ip"]
 
 [01_ypp.reference]
 "REFERENCE/Y5/r-01_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_ypp.YPP-E_frequency" = ["o-01_ypp.YPP-E_frequency"]
-"REFERENCE/Y5/o-01_ypp.YPP-eels_along_E" = ["o-01_ypp.YPP-eels_along_E"]
-"REFERENCE/Y5/o-01_ypp.YPP-eps_along_E" = ["o-01_ypp.YPP-eps_along_E"]
+"REFERENCE/Y5/o-01_ypp.YPP-E_frequency" = { path = "o-01_ypp.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-01_ypp.YPP-eels_along_E" = { path = "o-01_ypp.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-01_ypp.YPP-eps_along_E" = { path = "o-01_ypp.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [01_ypp_vel]
 exe = "rt_pp"
@@ -132,9 +132,9 @@ dependencies = ["01_init", "01_ip_vel"]
 
 [01_ypp_vel.reference]
 "REFERENCE/Y5/r-01_ypp_vel_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_ypp_vel.YPP-E_frequency" = ["o-01_ypp_vel.YPP-E_frequency"]
-"REFERENCE/Y5/o-01_ypp_vel.YPP-eels_along_E" = ["o-01_ypp_vel.YPP-eels_along_E"]
-"REFERENCE/Y5/o-01_ypp_vel.YPP-eps_along_E" = ["o-01_ypp_vel.YPP-eps_along_E"]
+"REFERENCE/Y5/o-01_ypp_vel.YPP-E_frequency" = { path = "o-01_ypp_vel.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-01_ypp_vel.YPP-eels_along_E" = { path = "o-01_ypp_vel.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-01_ypp_vel.YPP-eps_along_E" = { path = "o-01_ypp_vel.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [02_coll_fock]
 exe = "rt"
@@ -145,7 +145,7 @@ dependencies = ["01_init"]
 
 [02_coll_fock.reference]
 "REFERENCE/Y5/r-02_coll_FOCK_collisions" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_coll_FOCK.ndb.COLLISIONS_HXC" = ["02_coll_FOCK/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+"REFERENCE/Y5/o-02_coll_FOCK.ndb.COLLISIONS_HXC" = { path = "02_coll_FOCK/ndb.COLLISIONS_HXC", variables = ["COLLISIONS_v"], algorithm = "complex", tolerance = 0.05 }
 
 [02_coll_hartree]
 exe = "rt"
@@ -156,7 +156,7 @@ dependencies = ["01_init"]
 
 [02_coll_hartree.reference]
 "REFERENCE/Y5/r-02_coll_HARTREE_collisions" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_coll_HARTREE.ndb.COLLISIONS_HXC" = ["02_coll_HARTREE/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+"REFERENCE/Y5/o-02_coll_HARTREE.ndb.COLLISIONS_HXC" = { path = "02_coll_HARTREE/ndb.COLLISIONS_HXC", variables = ["COLLISIONS_v"], algorithm = "complex", tolerance = 0.05 }
 
 [02_tdh]
 exe = "rt"
@@ -167,12 +167,12 @@ dependencies = ["01_init"]
 
 [02_tdh.reference]
 "REFERENCE/Y5/r-02_tdh_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_tdh.carriers" = ["o-02_tdh.carriers"]
-"REFERENCE/Y5/o-02_tdh.current" = ["o-02_tdh.current"]
-"REFERENCE/Y5/o-02_tdh.energy" = ["o-02_tdh.energy"]
-"REFERENCE/Y5/o-02_tdh.external_field" = ["o-02_tdh.external_field"]
-"REFERENCE/Y5/o-02_tdh.polarization" = ["o-02_tdh.polarization"]
-"REFERENCE/Y5/o-02_tdh.thermodynamics" = ["o-02_tdh.thermodynamics"]
+"REFERENCE/Y5/o-02_tdh.carriers" = { path = "o-02_tdh.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.current" = { path = "o-02_tdh.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.energy" = { path = "o-02_tdh.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.external_field" = { path = "o-02_tdh.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.polarization" = { path = "o-02_tdh.polarization", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.thermodynamics" = { path = "o-02_tdh.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 
 [02_tdh_coll]
 exe = "rt"
@@ -184,12 +184,12 @@ dependencies = ["01_init", "02_coll_hartree"]
 
 [02_tdh_coll.reference]
 "REFERENCE/Y5/r-02_tdh_coll_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_tdh_coll.carriers" = ["o-02_tdh_coll.carriers"]
-"REFERENCE/Y5/o-02_tdh_coll.current" = ["o-02_tdh_coll.current"]
-"REFERENCE/Y5/o-02_tdh_coll.energy" = ["o-02_tdh_coll.energy"]
-"REFERENCE/Y5/o-02_tdh_coll.external_field" = ["o-02_tdh_coll.external_field"]
-"REFERENCE/Y5/o-02_tdh_coll.polarization" = ["o-02_tdh_coll.polarization"]
-"REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = ["o-02_tdh_coll.thermodynamics"]
+"REFERENCE/Y5/o-02_tdh_coll.carriers" = { path = "o-02_tdh_coll.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.current" = { path = "o-02_tdh_coll.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.energy" = { path = "o-02_tdh_coll.energy", columns = { signal = [[2, 3, 4], [5]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.external_field" = { path = "o-02_tdh_coll.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.polarization" = { path = "o-02_tdh_coll.polarization", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = { path = "o-02_tdh_coll.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 
 [02_ypp]
 exe = "rt_pp"
@@ -201,9 +201,9 @@ dependencies = ["01_init", "02_tdh"]
 
 [02_ypp.reference]
 "REFERENCE/Y5/r-02_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_ypp.YPP-E_frequency" = ["o-02_ypp.YPP-E_frequency"]
-"REFERENCE/Y5/o-02_ypp.YPP-eels_along_E" = ["o-02_ypp.YPP-eels_along_E"]
-"REFERENCE/Y5/o-02_ypp.YPP-eps_along_E" = ["o-02_ypp.YPP-eps_along_E"]
+"REFERENCE/Y5/o-02_ypp.YPP-E_frequency" = { path = "o-02_ypp.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_ypp.YPP-eels_along_E" = { path = "o-02_ypp.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-02_ypp.YPP-eps_along_E" = { path = "o-02_ypp.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [02_ypp_coll]
 exe = "rt_pp"
@@ -215,9 +215,9 @@ dependencies = ["01_init", "02_tdh_coll"]
 
 [02_ypp_coll.reference]
 "REFERENCE/Y5/r-02_ypp_coll_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_ypp_coll.YPP-E_frequency" = ["o-02_ypp_coll.YPP-E_frequency"]
-"REFERENCE/Y5/o-02_ypp_coll.YPP-eels_along_E" = ["o-02_ypp_coll.YPP-eels_along_E"]
-"REFERENCE/Y5/o-02_ypp_coll.YPP-eps_along_E" = ["o-02_ypp_coll.YPP-eps_along_E"]
+"REFERENCE/Y5/o-02_ypp_coll.YPP-E_frequency" = { path = "o-02_ypp_coll.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_ypp_coll.YPP-eels_along_E" = { path = "o-02_ypp_coll.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-02_ypp_coll.YPP-eps_along_E" = { path = "o-02_ypp_coll.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [03_coll_tdlda]
 exe = "rt"
@@ -228,7 +228,7 @@ dependencies = ["01_init"]
 
 [03_coll_tdlda.reference]
 "REFERENCE/Y5/r-03_coll_tdlda_collisions" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_coll_tdlda.ndb.COLLISIONS_HXC" = ["03_coll_tdlda/ndb.COLLISIONS_HXC", "COLLISIONS_v"]
+"REFERENCE/Y5/o-03_coll_tdlda.ndb.COLLISIONS_HXC" = { path = "03_coll_tdlda/ndb.COLLISIONS_HXC", variables = ["COLLISIONS_v"], algorithm = "complex", tolerance = 0.05 }
 
 [03_tdlda]
 exe = "rt"
@@ -239,12 +239,12 @@ dependencies = ["01_init"]
 
 [03_tdlda.reference]
 "REFERENCE/Y5/r-03_tdlda_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_tdlda.carriers" = ["o-03_tdlda.carriers"]
-"REFERENCE/Y5/o-03_tdlda.current" = ["o-03_tdlda.current"]
-"REFERENCE/Y5/o-03_tdlda.energy" = ["o-03_tdlda.energy"]
-"REFERENCE/Y5/o-03_tdlda.external_field" = ["o-03_tdlda.external_field"]
-"REFERENCE/Y5/o-03_tdlda.polarization" = ["o-03_tdlda.polarization"]
-"REFERENCE/Y5/o-03_tdlda.thermodynamics" = ["o-03_tdlda.thermodynamics"]
+"REFERENCE/Y5/o-03_tdlda.carriers" = { path = "o-03_tdlda.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.current" = { path = "o-03_tdlda.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.energy" = { path = "o-03_tdlda.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.external_field" = { path = "o-03_tdlda.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.polarization" = { path = "o-03_tdlda.polarization", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.thermodynamics" = { path = "o-03_tdlda.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 
 [03_tdlda_coll]
 exe = "rt"
@@ -256,12 +256,12 @@ dependencies = ["01_init", "03_coll_tdlda"]
 
 [03_tdlda_coll.reference]
 "REFERENCE/Y5/r-03_tdlda_coll_negf" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_tdlda_coll.carriers" = ["o-03_tdlda_coll.carriers"]
-"REFERENCE/Y5/o-03_tdlda_coll.current" = ["o-03_tdlda_coll.current"]
-"REFERENCE/Y5/o-03_tdlda_coll.energy" = ["o-03_tdlda_coll.energy"]
-"REFERENCE/Y5/o-03_tdlda_coll.external_field" = ["o-03_tdlda_coll.external_field"]
-"REFERENCE/Y5/o-03_tdlda_coll.polarization" = ["o-03_tdlda_coll.polarization"]
-"REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = ["o-03_tdlda_coll.thermodynamics"]
+"REFERENCE/Y5/o-03_tdlda_coll.carriers" = { path = "o-03_tdlda_coll.carriers", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.current" = { path = "o-03_tdlda_coll.current", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.energy" = { path = "o-03_tdlda_coll.energy", columns = { signal = [[2, 3, 4], [5]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.external_field" = { path = "o-03_tdlda_coll.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.polarization" = { path = "o-03_tdlda_coll.polarization", algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = { path = "o-03_tdlda_coll.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 
 [03_ypp]
 exe = "rt_pp"
@@ -273,9 +273,9 @@ dependencies = ["01_init", "03_tdlda"]
 
 [03_ypp.reference]
 "REFERENCE/Y5/r-03_ypp_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_ypp.YPP-E_frequency" = ["o-03_ypp.YPP-E_frequency"]
-"REFERENCE/Y5/o-03_ypp.YPP-eels_along_E" = ["o-03_ypp.YPP-eels_along_E"]
-"REFERENCE/Y5/o-03_ypp.YPP-eps_along_E" = ["o-03_ypp.YPP-eps_along_E"]
+"REFERENCE/Y5/o-03_ypp.YPP-E_frequency" = { path = "o-03_ypp.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_ypp.YPP-eels_along_E" = { path = "o-03_ypp.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-03_ypp.YPP-eps_along_E" = { path = "o-03_ypp.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [03_ypp_coll]
 exe = "rt_pp"
@@ -287,9 +287,9 @@ dependencies = ["01_init", "03_tdlda_coll"]
 
 [03_ypp_coll.reference]
 "REFERENCE/Y5/r-03_ypp_coll_RealTime_RT_X" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_ypp_coll.YPP-E_frequency" = ["o-03_ypp_coll.YPP-E_frequency"]
-"REFERENCE/Y5/o-03_ypp_coll.YPP-eels_along_E" = ["o-03_ypp_coll.YPP-eels_along_E"]
-"REFERENCE/Y5/o-03_ypp_coll.YPP-eps_along_E" = ["o-03_ypp_coll.YPP-eps_along_E"]
+"REFERENCE/Y5/o-03_ypp_coll.YPP-E_frequency" = { path = "o-03_ypp_coll.YPP-E_frequency", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_ypp_coll.YPP-eels_along_E" = { path = "o-03_ypp_coll.YPP-eels_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = -1.0 }, noise_floor = 0.001 }
+"REFERENCE/Y5/o-03_ypp_coll.YPP-eps_along_E" = { path = "o-03_ypp_coll.YPP-eps_along_E", columns = { complex = [[2, 5], [3, 6], [4, 7]] }, algorithm = "complex", tolerance = 0.05, offset = { "5" = 1.0 }, noise_floor = 0.001 }
 
 [04_init]
 exe = "rt"
@@ -301,8 +301,8 @@ actions = ["rm -fr SAVE_rt", "mv    SAVE SAVE_rt", "cp -r SAVE_backup SAVE"]
 
 [04_init.reference]
 "REFERENCE/Y5/r-04_init_setup" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y5/o-04_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
+"REFERENCE/Y5/o-04_init.ndb.gops" = { path = "SAVE/ndb.gops", variables = ["ng_in_shell", "E_of_shell"], columns = { exact = ["ng_in_shell"], relative = ["E_of_shell"] }, tolerance = 1e-05 }
+"REFERENCE/Y5/o-04_init.ndb.kindx" = { path = "SAVE/ndb.kindx", variables = ["Qindx", "Sindx"], algorithm = "exact" }
 
 [05_alda]
 exe = "rt"
@@ -313,9 +313,9 @@ dependencies = ["04_init"]
 
 [05_alda.reference]
 "REFERENCE/Y5/r-05_alda_optics_bss_bse_tddft" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-05_alda.eel_q1_diago_alda_bse" = ["o-05_alda.eel_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-05_alda.eps_q1_diago_alda_bse" = ["o-05_alda.eps_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-05_alda.jdos_q1_diago_alda_bse" = ["o-05_alda.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-05_alda.eel_q1_diago_alda_bse" = { path = "o-05_alda.eel_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = -1.0, "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_alda.eps_q1_diago_alda_bse" = { path = "o-05_alda.eps_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-05_alda.jdos_q1_diago_alda_bse" = { path = "o-05_alda.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 
 [06_h]
 exe = "rt"
@@ -326,6 +326,6 @@ dependencies = ["04_init"]
 
 [06_h.reference]
 "REFERENCE/Y5/r-06_h_optics_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-06_h.eel_q1_diago_bse" = ["o-06_h.eel_q1_diago_bse"]
-"REFERENCE/Y5/o-06_h.eps_q1_diago_bse" = ["o-06_h.eps_q1_diago_bse"]
-"REFERENCE/Y5/o-06_h.jdos_q1_diago_bse" = ["o-06_h.jdos_q1_diago_bse"]
+"REFERENCE/Y5/o-06_h.eel_q1_diago_bse" = { path = "o-06_h.eel_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = -1.0, "5" = -1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_h.eps_q1_diago_bse" = { path = "o-06_h.eps_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, offset = { "3" = 1.0, "5" = 1.0 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_h.jdos_q1_diago_bse" = { path = "o-06_h.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }

@@ -36,8 +36,8 @@ input = "INPUTS/Y5/02_ALDA_diago"
 skip = ""
 
 [02_alda_diago.versions."5".reference]
-"REFERENCE/Y5/o-02_ALDA_diago.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago.alpha_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-02_ALDA_diago.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago.jdos_q1_diago_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_diago.alpha_q1_diago_alda_bse" = { path = "o-02_ALDA_diago.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-02_ALDA_diago.jdos_q1_diago_alda_bse" = { path = "o-02_ALDA_diago.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 "REFERENCE/Y5/r-02_ALDA_diago_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [02_alda_diago_ws]
@@ -52,9 +52,9 @@ input = "INPUTS/Y5/02_ALDA_diago_ws"
 skip = ""
 
 [02_alda_diago_ws.versions."5".reference]
-"REFERENCE/Y5/o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse" = ["o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-02_ALDA_diago_ws.ndb.cutoff" = ["02_ALDA_diago_ws/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse" = { path = "o-02_ALDA_diago_ws.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse" = { path = "o-02_ALDA_diago_ws.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-02_ALDA_diago_ws.ndb.cutoff" = { path = "02_ALDA_diago_ws/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
 "REFERENCE/Y5/r-02_ALDA_diago_ws_rim_cut_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [02_alda_slepc_ws]
@@ -70,8 +70,8 @@ input = "INPUTS/Y5/02_ALDA_slepc_ws"
 skip = ""
 
 [02_alda_slepc_ws.versions."5".reference]
-"REFERENCE/Y5/o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse"]
-"REFERENCE/Y5/o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse" = ["o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse"]
+"REFERENCE/Y5/o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse" = { path = "o-02_ALDA_slepc_ws.alpha_q1_slepc_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse" = { path = "o-02_ALDA_slepc_ws.jdos_q1_slepc_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 "REFERENCE/Y5/r-02_ALDA_slepc_ws_rim_cut_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [03_alda_haydo]
@@ -88,7 +88,7 @@ skip = ""
 actions = ["mkdir 03_ALDA_haydo", "cp 02_ALDA_diago/ndb.dip* 03_ALDA_haydo/"]
 
 [03_alda_haydo.versions."5".reference]
-"REFERENCE/Y5/o-03_ALDA_haydo.alpha_q1_haydock_alda_bse" = ["o-03_ALDA_haydo.alpha_q1_haydock_alda_bse"]
+"REFERENCE/Y5/o-03_ALDA_haydo.alpha_q1_haydock_alda_bse" = { path = "o-03_ALDA_haydo.alpha_q1_haydock_alda_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5], [6, 7]], relative = [2, 4, 6] } }
 "REFERENCE/Y5/r-03_ALDA_haydo_optics_bss_bse_tddft" = ["Game Over & Game summary"]
 
 [04_qp]
@@ -99,19 +99,19 @@ runlevel = "qp"
 dependencies = []
 
 [04_qp.reference]
-"REFERENCE/Y6/o-04_QP.Fock-V_xc-Plasmon-Pole_qp" = ["o-04_QP.Fock-V_xc-Plasmon-Pole_qp"]
-"REFERENCE/Y6/o-04_QP.ndb.QP_Fock-V_xc-Plasmon-Pole" = ["04_QP/ndb.QP_Fock-V_xc-Plasmon-Pole", "QP energies", "Ren Factors"]
-"REFERENCE/Y6/o-04_QP.ndb.plasmon-pole_dielectric_matrix" = ["04_QP/ndb.plasmon-pole_dielectric_matrix", "PPA_X_at_Q_1"]
+"REFERENCE/Y6/o-04_QP.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_QP.Fock-V_xc-Plasmon-Pole_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8], relative = [9] }, tolerance = { absolute = 0.001, relative = 0.01 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-04_QP.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "04_QP/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], columns = { absolute = ["QP energies"], complex = ["Ren Factors"] }, tolerance = { absolute = 3.7e-05, complex = 0.01 } }
+"REFERENCE/Y6/o-04_QP.ndb.plasmon-pole_dielectric_matrix" = { path = "04_QP/ndb.plasmon-pole_dielectric_matrix", variables = ["PPA_X_at_Q_1"], algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y6/r-04_QP_HF_lXC_gw_dyson_dipoles_X_PPA" = ["Game Over & Game summary"]
 
 [04_qp.versions."5"]
 input = "INPUTS/Y5/04_QP"
 
 [04_qp.versions."5".reference]
-"REFERENCE/Y5/o-04_QP.qp" = ["o-04_QP.qp"]
-"REFERENCE/Y5/o-04_QP.ndb.QP" = ["04_QP/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-04_QP.ndb.HF_and_locXC" = ["04_QP/ndb.HF_and_locXC", "Sx", "Vxc"]
-"REFERENCE/Y5/o-04_QP.ndb.pp_fragment_1" = ["04_QP/ndb.pp_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-04_QP.qp" = { path = "o-04_QP.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-04_QP.ndb.QP" = { path = "04_QP/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-04_QP.ndb.HF_and_locXC" = { path = "04_QP/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-04_QP.ndb.pp_fragment_1" = { path = "04_QP/ndb.pp_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/r-04_QP_HF_and_locXC_gw0_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
 
 [05_qp_rim]
@@ -122,10 +122,10 @@ runlevel = "qp"
 dependencies = ["04_qp"]
 
 [05_qp_rim.reference]
-"REFERENCE/Y6/o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp" = ["o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp"]
-"REFERENCE/Y6/o-05_QP_RIM.ndb.QP_Fock-V_xc-Plasmon-Pole" = ["05_QP_RIM/ndb.QP_Fock-V_xc-Plasmon-Pole", "QP energies", "Ren Factors"]
-"REFERENCE/Y6/o-05_QP_RIM.ndb.plasmon-pole_dielectric_matrix" = ["05_QP_RIM/ndb.plasmon-pole_dielectric_matrix", "PPA_X_at_Q_1"]
-"REFERENCE/Y6/o-05_QP_RIM.ndb.RIM" = ["05_QP_RIM/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y6/o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-05_QP_RIM.Fock-V_xc-Plasmon-Pole_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8], relative = [9] }, tolerance = { absolute = 0.001, relative = 0.01 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-05_QP_RIM.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "05_QP_RIM/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], columns = { absolute = ["QP energies"], complex = ["Ren Factors"] }, tolerance = { absolute = 3.7e-05, complex = 0.01 } }
+"REFERENCE/Y6/o-05_QP_RIM.ndb.plasmon-pole_dielectric_matrix" = { path = "05_QP_RIM/ndb.plasmon-pole_dielectric_matrix", variables = ["PPA_X_at_Q_1"], algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y6/o-05_QP_RIM.ndb.RIM" = { path = "05_QP_RIM/ndb.RIM", variables = ["RIM_qpg"], tolerance = 0.01 }
 "REFERENCE/Y6/r-05_QP_RIM_rim_cut_HF_lXC_gw_dyson_dipoles_X_PPA" = ["Game Over & Game summary"]
 
 [05_qp_rim.versions."5"]
@@ -133,11 +133,11 @@ input = "INPUTS/Y5/05_QP_RIM"
 actions = ["mkdir 05_QP_RIM", "cp 04_QP/ndb.dip* 05_QP_RIM/", "cp 04_QP/ndb.pp* 05_QP_RIM/"]
 
 [05_qp_rim.versions."5".reference]
-"REFERENCE/Y5/o-05_QP_RIM.qp" = ["o-05_QP_RIM.qp"]
-"REFERENCE/Y5/o-05_QP_RIM.ndb.QP" = ["05_QP_RIM/ndb.QP", "QP_Z"]
-"REFERENCE/Y5/o-05_QP_RIM.ndb.HF_and_locXC" = ["05_QP_RIM/ndb.HF_and_locXC", "Sx", "Vxc"]
-"REFERENCE/Y5/o-05_QP_RIM.ndb.pp_fragment_1" = ["05_QP_RIM/ndb.pp_fragment_1", "X_Q_1"]
-"REFERENCE/Y5/o-05_QP_RIM.ndb.RIM" = ["05_QP_RIM/ndb.RIM", "RIM_qpg"]
+"REFERENCE/Y5/o-05_QP_RIM.qp" = { path = "o-05_QP_RIM.qp", columns = { exact = [1, 2], absolute = [3, 4, 5] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-05_QP_RIM.ndb.QP" = { path = "05_QP_RIM/ndb.QP", variables = ["QP_Z"], algorithm = "complex", tolerance = 0.01 }
+"REFERENCE/Y5/o-05_QP_RIM.ndb.HF_and_locXC" = { path = "05_QP_RIM/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-05_QP_RIM.ndb.pp_fragment_1" = { path = "05_QP_RIM/ndb.pp_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-05_QP_RIM.ndb.RIM" = { path = "05_QP_RIM/ndb.RIM", variables = ["RIM_qpg"], tolerance = 0.01 }
 "REFERENCE/Y5/r-05_QP_RIM_HF_and_locXC_gw0_rim_cut_em1d_ppa_el_el_corr" = ["Game Over & Game summary"]
 
 [06_bse]
@@ -153,9 +153,9 @@ skip = ""
 actions = ["mkdir 06_BSE", "cp 05_QP_RIM/ndb.dip* 06_BSE/"]
 
 [06_bse.versions."5".reference]
-"REFERENCE/Y5/o-06_BSE.alpha_q1_diago_bse" = ["o-06_BSE.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE.jdos_q1_diago_bse" = ["o-06_BSE.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE.ndb.em1s_fragment_1" = ["06_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-06_BSE.alpha_q1_diago_bse" = { path = "o-06_BSE.alpha_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE.jdos_q1_diago_bse" = { path = "o-06_BSE.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE.ndb.em1s_fragment_1" = { path = "06_BSE/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/r-06_BSE_optics_bss_bse_em1s" = ["Game Over & Game summary"]
 
 [06_bse_cpl]
@@ -170,9 +170,9 @@ input = "INPUTS/Y5/06_BSE_cpl"
 skip = ""
 
 [06_bse_cpl.versions."5".reference]
-"REFERENCE/Y5/o-06_BSE_cpl.alpha_q1_diago_bse" = ["o-06_BSE_cpl.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE_cpl.jdos_q1_diago_bse" = ["o-06_BSE_cpl.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE_cpl.ndb.em1s_fragment_1" = ["06_BSE_cpl/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-06_BSE_cpl.alpha_q1_diago_bse" = { path = "o-06_BSE_cpl.alpha_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE_cpl.jdos_q1_diago_bse" = { path = "o-06_BSE_cpl.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE_cpl.ndb.em1s_fragment_1" = { path = "06_BSE_cpl/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/r-06_BSE_cpl_optics_bss_bse_em1s" = ["Game Over & Game summary"]
 
 [06_bse_cpl_exx_only]
@@ -187,9 +187,9 @@ input = "INPUTS/Y5/06_BSE_cpl_Exx_only"
 skip = ""
 
 [06_bse_cpl_exx_only.versions."5".reference]
-"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse" = ["o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.ndb.em1s_fragment_1" = ["06_BSE_cpl_Exx_only/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse" = { path = "o-06_BSE_cpl_Exx_only.alpha_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse" = { path = "o-06_BSE_cpl_Exx_only.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE_cpl_Exx_only.ndb.em1s_fragment_1" = { path = "06_BSE_cpl_Exx_only/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/r-06_BSE_cpl_Exx_only_optics_bss_bse_em1s" = ["Game Over & Game summary"]
 
 [06_bse_cpl_slepc1]
@@ -205,6 +205,6 @@ input = "INPUTS/Y5/06_BSE_cpl_slepc1"
 skip = ""
 
 [06_bse_cpl_slepc1.versions."5".reference]
-"REFERENCE/Y5/o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse"]
-"REFERENCE/Y5/o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse" = ["o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse"]
+"REFERENCE/Y5/o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse" = { path = "o-06_BSE_cpl_slepc1.alpha_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
+"REFERENCE/Y5/o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse" = { path = "o-06_BSE_cpl_slepc1.jdos_q1_slepc_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2, 4] } }
 "REFERENCE/Y5/r-06_BSE_cpl_slepc1_optics_bss_bse_em1s" = ["Game Over & Game summary"]

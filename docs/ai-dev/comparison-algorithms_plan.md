@@ -61,8 +61,9 @@ NaN, infinities, too large values and different shapes always fail, before any a
 Second level (`cascade`, only where declared; the test passes with a warning in `tester.log` and in
 the pytest summary):
 
-- `group_mean`: rows with the same keys form a group; when a value fails, the mean of its group is
-  compared with the same tolerance. For degenerate states: same k point, spin and Eo. The keys must
+- `group_sum`: rows with the same keys form a group; when a value fails, the sum over its group
+  (the invariant trace) must agree within the tolerance of a single value. A mean would dilute the
+  error of one value by the size of the group. For degenerate states: same k point, spin and Eo. The keys must
   match the reference and a group of one row stays failed.
 - `axis_shift`: only if the measurements show that it is needed.
 
@@ -70,7 +71,7 @@ the pytest summary):
 
 ```toml
 "REFERENCE/Y5/o-02_BSE.eps_q1_diago_bse" = { path = "...", algorithm = "complex", tolerance = 0.05, offset = { "3" = 1.0, "5" = 1.0 } }
-"REFERENCE/Y5/o-02_hf.hf" = { path = "...", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_mean = { by = [1, 3] } } }
+"REFERENCE/Y5/o-02_hf.hf" = { path = "...", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 "REFERENCE/Y5/o-04_ppa.ndb.QP" = { path = "...", variables = ["QP_E", "QP_Z"], columns = { absolute = ["QP_E"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-5, complex = 0.001 } }
 ```
 

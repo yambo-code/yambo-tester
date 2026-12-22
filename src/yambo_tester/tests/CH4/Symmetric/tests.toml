@@ -21,10 +21,10 @@ dependencies = []
 
 [01_ip_dichroism.reference]
 "REFERENCE/Y5/r-01_IP_dichroism_rim_cut_optics_dipoles_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_IP_dichroism.CD_q1_IP" = ["o-01_IP_dichroism.CD_q1_IP"]
-"REFERENCE/Y5/o-01_IP_dichroism.alpha_q1_IP" = ["o-01_IP_dichroism.alpha_q1_IP"]
-"REFERENCE/Y5/o-01_IP_dichroism.jdos_q1_IP" = ["o-01_IP_dichroism.jdos_q1_IP"]
-"REFERENCE/Y5/o-01_IP_dichroism.ndb.cutoff" = ["01_IP_dichroism/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-01_IP_dichroism.CD_q1_IP" = { path = "o-01_IP_dichroism.CD_q1_IP", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-01_IP_dichroism.alpha_q1_IP" = { path = "o-01_IP_dichroism.alpha_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-01_IP_dichroism.jdos_q1_IP" = { path = "o-01_IP_dichroism.jdos_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
+"REFERENCE/Y5/o-01_IP_dichroism.ndb.cutoff" = { path = "01_IP_dichroism/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
 
 [02_bse]
 exe = "yambo"
@@ -35,14 +35,14 @@ dependencies = []
 
 [02_bse.reference]
 "REFERENCE/Y5/r-02_BSE_rim_cut_optics_dipoles_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_BSE.E_INDX_IP_q1" = ["o-02_BSE.E_INDX_IP_q1"]
-"REFERENCE/Y5/o-02_BSE.E_IP_q1" = ["o-02_BSE.E_IP_q1"]
-"REFERENCE/Y5/o-02_BSE.Esort_q1_diago_bse" = ["o-02_BSE.Esort_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE.alpha_q1_diago_bse" = ["o-02_BSE.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE.alpha_q1_haydock_bse" = ["o-02_BSE.alpha_q1_haydock_bse"]
-"REFERENCE/Y5/o-02_BSE.jdos_q1_diago_bse" = ["o-02_BSE.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE.ndb.cutoff" = ["02_BSE/ndb.cutoff", "CUT_BARE_QPG"]
-"REFERENCE/Y5/o-02_BSE.ndb.em1s_fragment_1" = ["02_BSE/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-02_BSE.E_INDX_IP_q1" = { path = "o-02_BSE.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-02_BSE.E_IP_q1" = { path = "o-02_BSE.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-02_BSE.Esort_q1_diago_bse" = { path = "o-02_BSE.Esort_q1_diago_bse", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-02_BSE.alpha_q1_diago_bse" = { path = "o-02_BSE.alpha_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_BSE.alpha_q1_haydock_bse" = { path = "o-02_BSE.alpha_q1_haydock_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_BSE.jdos_q1_diago_bse" = { path = "o-02_BSE.jdos_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_BSE.ndb.cutoff" = { path = "02_BSE/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
+"REFERENCE/Y5/o-02_BSE.ndb.em1s_fragment_1" = { path = "02_BSE/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [02_bse_cpl]
 exe = "yambo"
@@ -53,14 +53,14 @@ dependencies = []
 
 [02_bse_cpl.reference]
 "REFERENCE/Y5/r-02_BSE_CPL_rim_cut_optics_dipoles_bss_bse_em1s" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-02_BSE_CPL.E_INDX_IP_q1" = ["o-02_BSE_CPL.E_INDX_IP_q1"]
-"REFERENCE/Y5/o-02_BSE_CPL.E_IP_q1" = ["o-02_BSE_CPL.E_IP_q1"]
-"REFERENCE/Y5/o-02_BSE_CPL.Esort_q1_diago_bse" = ["o-02_BSE_CPL.Esort_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_diago_bse" = ["o-02_BSE_CPL.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_haydock_bse" = ["o-02_BSE_CPL.alpha_q1_haydock_bse"]
-"REFERENCE/Y5/o-02_BSE_CPL.jdos_q1_diago_bse" = ["o-02_BSE_CPL.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-02_BSE_CPL.ndb.cutoff" = ["02_BSE_CPL/ndb.cutoff", "CUT_BARE_QPG"]
-"REFERENCE/Y5/o-02_BSE_CPL.ndb.em1s_fragment_1" = ["02_BSE_CPL/ndb.em1s_fragment_1", "X_Q_1"]
+"REFERENCE/Y5/o-02_BSE_CPL.E_INDX_IP_q1" = { path = "o-02_BSE_CPL.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-02_BSE_CPL.E_IP_q1" = { path = "o-02_BSE_CPL.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-02_BSE_CPL.Esort_q1_diago_bse" = { path = "o-02_BSE_CPL.Esort_q1_diago_bse", columns = { absolute = [1, 2], exact = [3], relative = [4] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_diago_bse" = { path = "o-02_BSE_CPL.alpha_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_BSE_CPL.alpha_q1_haydock_bse" = { path = "o-02_BSE_CPL.alpha_q1_haydock_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-02_BSE_CPL.jdos_q1_diago_bse" = { path = "o-02_BSE_CPL.jdos_q1_diago_bse", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3], [4, 5]], relative = [2] } }
+"REFERENCE/Y5/o-02_BSE_CPL.ndb.cutoff" = { path = "02_BSE_CPL/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
+"REFERENCE/Y5/o-02_BSE_CPL.ndb.em1s_fragment_1" = { path = "02_BSE_CPL/ndb.em1s_fragment_1", variables = ["X_Q_1"], algorithm = "complex", tolerance = 0.05 }
 
 [03_rpa]
 exe = "yambo"
@@ -71,13 +71,13 @@ dependencies = []
 
 [03_rpa.reference]
 "REFERENCE/Y5/r-03_RPA_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_RPA.E_INDX_IP_q1" = ["o-03_RPA.E_INDX_IP_q1"]
-"REFERENCE/Y5/o-03_RPA.E_IP_q1" = ["o-03_RPA.E_IP_q1"]
-"REFERENCE/Y5/o-03_RPA.Esort_q1_diago_bse" = ["o-03_RPA.Esort_q1_diago_bse"]
-"REFERENCE/Y5/o-03_RPA.alpha_q1_diago_bse" = ["o-03_RPA.alpha_q1_diago_bse"]
-"REFERENCE/Y5/o-03_RPA.alpha_q1_haydock_bse" = ["o-03_RPA.alpha_q1_haydock_bse"]
-"REFERENCE/Y5/o-03_RPA.jdos_q1_diago_bse" = ["o-03_RPA.jdos_q1_diago_bse"]
-"REFERENCE/Y5/o-03_RPA.ndb.cutoff" = ["03_RPA/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-03_RPA.E_INDX_IP_q1" = { path = "o-03_RPA.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-03_RPA.E_IP_q1" = { path = "o-03_RPA.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-03_RPA.Esort_q1_diago_bse" = { path = "o-03_RPA.Esort_q1_diago_bse", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-03_RPA.alpha_q1_diago_bse" = { path = "o-03_RPA.alpha_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_RPA.alpha_q1_haydock_bse" = { path = "o-03_RPA.alpha_q1_haydock_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_RPA.jdos_q1_diago_bse" = { path = "o-03_RPA.jdos_q1_diago_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-03_RPA.ndb.cutoff" = { path = "03_RPA/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
 
 [04_tddft]
 exe = "yambo"
@@ -88,13 +88,13 @@ dependencies = []
 
 [04_tddft.reference]
 "REFERENCE/Y5/r-04_TDDFT_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_TDDFT.E_INDX_IP_q1" = ["o-04_TDDFT.E_INDX_IP_q1"]
-"REFERENCE/Y5/o-04_TDDFT.E_IP_q1" = ["o-04_TDDFT.E_IP_q1"]
-"REFERENCE/Y5/o-04_TDDFT.Esort_q1_diago_alda_bse" = ["o-04_TDDFT.Esort_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT.alpha_q1_diago_alda_bse" = ["o-04_TDDFT.alpha_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT.alpha_q1_haydock_alda_bse" = ["o-04_TDDFT.alpha_q1_haydock_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT.jdos_q1_diago_alda_bse" = ["o-04_TDDFT.jdos_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT.ndb.cutoff" = ["04_TDDFT/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-04_TDDFT.E_INDX_IP_q1" = { path = "o-04_TDDFT.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-04_TDDFT.E_IP_q1" = { path = "o-04_TDDFT.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-04_TDDFT.Esort_q1_diago_alda_bse" = { path = "o-04_TDDFT.Esort_q1_diago_alda_bse", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-04_TDDFT.alpha_q1_diago_alda_bse" = { path = "o-04_TDDFT.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT.alpha_q1_haydock_alda_bse" = { path = "o-04_TDDFT.alpha_q1_haydock_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT.jdos_q1_diago_alda_bse" = { path = "o-04_TDDFT.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT.ndb.cutoff" = { path = "04_TDDFT/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
 
 [04_tddft_func_der]
 exe = "yambo"
@@ -105,10 +105,10 @@ dependencies = []
 
 [04_tddft_func_der.reference]
 "REFERENCE/Y5/r-04_TDDFT_func_der_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_TDDFT_func_der.alpha_q1_diago_alda_bse" = ["o-04_TDDFT_func_der.alpha_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_func_der.alpha_q1_haydock_alda_bse" = ["o-04_TDDFT_func_der.alpha_q1_haydock_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_func_der.jdos_q1_diago_alda_bse" = ["o-04_TDDFT_func_der.jdos_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_func_der.ndb.cutoff" = ["04_TDDFT_func_der/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-04_TDDFT_func_der.alpha_q1_diago_alda_bse" = { path = "o-04_TDDFT_func_der.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_func_der.alpha_q1_haydock_alda_bse" = { path = "o-04_TDDFT_func_der.alpha_q1_haydock_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_func_der.jdos_q1_diago_alda_bse" = { path = "o-04_TDDFT_func_der.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_func_der.ndb.cutoff" = { path = "04_TDDFT_func_der/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }
 
 [04_tddft_lowcut]
 exe = "yambo"
@@ -119,10 +119,10 @@ dependencies = []
 
 [04_tddft_lowcut.reference]
 "REFERENCE/Y5/r-04_TDDFT_lowcut_rim_cut_optics_dipoles_bss_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.E_INDX_IP_q1" = ["o-04_TDDFT_lowcut.E_INDX_IP_q1"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.E_IP_q1" = ["o-04_TDDFT_lowcut.E_IP_q1"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.Esort_q1_diago_alda_bse" = ["o-04_TDDFT_lowcut.Esort_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.alpha_q1_diago_alda_bse" = ["o-04_TDDFT_lowcut.alpha_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.alpha_q1_haydock_alda_bse" = ["o-04_TDDFT_lowcut.alpha_q1_haydock_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.jdos_q1_diago_alda_bse" = ["o-04_TDDFT_lowcut.jdos_q1_diago_alda_bse"]
-"REFERENCE/Y5/o-04_TDDFT_lowcut.ndb.cutoff" = ["04_TDDFT_lowcut/ndb.cutoff", "CUT_BARE_QPG"]
+"REFERENCE/Y5/o-04_TDDFT_lowcut.E_INDX_IP_q1" = { path = "o-04_TDDFT_lowcut.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.E_IP_q1" = { path = "o-04_TDDFT_lowcut.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.Esort_q1_diago_alda_bse" = { path = "o-04_TDDFT_lowcut.Esort_q1_diago_alda_bse", columns = { absolute = [1], exact = [2], relative = [3] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.alpha_q1_diago_alda_bse" = { path = "o-04_TDDFT_lowcut.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.alpha_q1_haydock_alda_bse" = { path = "o-04_TDDFT_lowcut.alpha_q1_haydock_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.jdos_q1_diago_alda_bse" = { path = "o-04_TDDFT_lowcut.jdos_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
+"REFERENCE/Y5/o-04_TDDFT_lowcut.ndb.cutoff" = { path = "04_TDDFT_lowcut/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }

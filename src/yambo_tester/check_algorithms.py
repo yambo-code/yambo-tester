@@ -16,7 +16,7 @@ import numpy as np
 
 SIGNIFICANCE_THRESHOLD = 1e-3  # values below this fraction of the maximum are not compared one by one
 AXIS_TOLERANCE = 1e-5  # abscissa of a curve, relative to its largest value (single precision, 6 digits)
-GROUP_WIDTH = 1e-3  # group_mean: key values closer than this belong to the same group
+GROUP_WIDTH = 1e-3  # group_sum: key values closer than this belong to the same group
 INTEGER_ROUNDING = 1e-3  # exact: text files print integers as real numbers
 
 DEFAULT_ALGORITHM = "relative"
@@ -86,7 +86,7 @@ ALGORITHMS = {
     "signal": signal,
     "magnitude": relative,  # same criterion, on the moduli of complex numbers
 }
-CASCADES = {"group_mean"}
+CASCADES = {"group_sum"}
 
 
 @dataclass(frozen=True)
@@ -207,7 +207,7 @@ def plan_checks(spec, keys, text):
     after the other.
     """
     keys = list(keys)
-    checks, used = [], set()
+    checks, used, single = [], set(), set()
     for algorithm, columns in spec.columns.items():
         groups = _groups(algorithm, columns, interleaved=not text)
         listed = {key for group in groups for key in group}
@@ -215,14 +215,15 @@ def plan_checks(spec, keys, text):
         if missing:
             raise ValueError(f"column {missing[0]} of algorithm '{algorithm}' does not exist; available: {keys}")
         flat = [key for group in groups for key in group]
-        repeated = listed & used
-        if algorithm not in PAIR_ALGORITHMS:  # a part may belong to two complex numbers
-            repeated |= {key for key in flat if flat.count(key) > 1}
+        # a part of a complex number may also be checked by itself, or belong to two numbers
+        paired = text and algorithm in PAIR_ALGORITHMS
+        repeated = set() if paired else (listed & single) | {key for key in flat if flat.count(key) > 1}
         if repeated:
             raise ValueError(f"column {sorted(map(str, repeated))[0]} is assigned twice")
         if listed & spec.skip_columns:
             raise ValueError(f"column {min(listed & spec.skip_columns)} is both skipped and assigned")
         used |= listed
+        single |= set() if paired else listed
         checks.extend(Check(algorithm, group) for group in groups)
 
     for column in [*spec.offset, *spec.sort_by, *(c for o in spec.cascade.values() for c in o["by"])]:
@@ -303,8 +304,12 @@ def _row_groups(table, keys, integer_keys, width):
     return labels
 
 
-def _group_mean(outcome, labels):
-    """Accept the failed values whose group has the reference mean, within the same tolerance."""
+def _group_sum(outcome, labels):
+    """Accept the failed values whose group has the reference sum.
+
+    The error of the sum must satisfy the criterion of a single value (it is measured on the mean of
+    the reference group), so an error on one value is not diluted by the size of the group.
+    """
     accepted = np.zeros(outcome.ref.shape, dtype=bool)
     if outcome.check.algorithm not in {"relative", "absolute", "complex"} or outcome.check.axis:
         return accepted
@@ -313,8 +318,9 @@ def _group_mean(outcome, labels):
         members = labels == label
         if np.count_nonzero(members) < 2:
             continue
-        means = [np.atleast_1d(values[members].mean()) for values in (outcome.out, outcome.ref)]
-        if function(means[0], means[1], outcome.tolerance).ok.all():
+        reference = np.atleast_1d(outcome.ref[members].mean())
+        error = (outcome.out[members] - outcome.ref[members]).sum()
+        if function(reference + error, reference, outcome.tolerance).ok.all():
             accepted |= members & ~outcome.outcome.ok
     return accepted
 
@@ -336,7 +342,7 @@ def run_checks(out_table, ref_table, spec, text=True):
         outcome = ALGORITHMS[check.algorithm](out, ref, tolerance, noise_floor=spec.noise_floor)
         results.append(CheckOutcome(check, tolerance, out, ref, outcome, np.zeros(outcome.ok.shape, dtype=bool)))
 
-    options = spec.cascade.get("group_mean")
+    options = spec.cascade.get("group_sum")
     if options and text and not all(result.passed for result in results):
         keys = options["by"]
         key_checks = [result for result in results if set(result.check.keys) & set(keys)]
@@ -346,7 +352,7 @@ def run_checks(out_table, ref_table, spec, text=True):
             integers = {key for result in key_checks if result.check.algorithm == "exact" for key in result.check.keys}
             labels = _row_groups(ref_table, keys, integers, options.get("within", GROUP_WIDTH))
             results = [
-                CheckOutcome(r.check, r.tolerance, r.out, r.ref, r.outcome, _group_mean(r, labels), "group_mean")
+                CheckOutcome(r.check, r.tolerance, r.out, r.ref, r.outcome, _group_sum(r, labels), "group_sum")
                 for r in results
             ]
     return results

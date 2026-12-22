@@ -26,15 +26,15 @@ runlevel = "rim_cut"
 dependencies = []
 
 [02_hf.reference]
-"REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", tolerance = 0.001 }
-"REFERENCE/Y6/o-02_hf.ndb.QP_Fock-V_xc" = { path = "02_hf/ndb.QP_Fock-V_xc", variables = ["QP energies"], tolerance = 0.001 }
+"REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-02_hf.ndb.QP_Fock-V_xc" = { path = "02_hf/ndb.QP_Fock-V_xc", variables = ["QP energies"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y6/r-02_hf_rim_cut_self_energy" = ["Game Over & Game summary"]
 
 [02_hf.versions."5"]
 input = "INPUTS/Y5/02_hf"
 
 [02_hf.versions."5".reference]
-"REFERENCE/Y5/o-02_hf.hf" = { path = "o-02_hf.hf", tolerance = 0.001 }
+"REFERENCE/Y5/o-02_hf.hf" = { path = "o-02_hf.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 "REFERENCE/Y5/r-02_hf_REPORT5" = ["Game Over & Game summary"]
 
 [03_cohsex]
@@ -45,16 +45,16 @@ runlevel = "rim_cut"
 dependencies = []
 
 [03_cohsex.reference]
-"REFERENCE/Y6/o-03_cohsex.Fock-V_xc-CoHSeX_qp" = { path = "o-03_cohsex.Fock-V_xc-CoHSeX_qp", tolerance = 0.001 }
-"REFERENCE/Y6/o-03_cohsex.ndb.QP_Fock-V_xc-CoHSeX" = { path = "03_cohsex/ndb.QP_Fock-V_xc-CoHSeX", variables = ["QP energies"], tolerance = 0.001 }
+"REFERENCE/Y6/o-03_cohsex.Fock-V_xc-CoHSeX_qp" = { path = "o-03_cohsex.Fock-V_xc-CoHSeX_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-03_cohsex.ndb.QP_Fock-V_xc-CoHSeX" = { path = "03_cohsex/ndb.QP_Fock-V_xc-CoHSeX", variables = ["QP energies"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y6/r-03_cohsex_rim_cut_dipoles_X_static_self_energy" = ["Game Over & Game summary"]
 
 [03_cohsex.versions."5"]
 input = "INPUTS/Y5/03_cohsex"
 
 [03_cohsex.versions."5".reference]
-"REFERENCE/Y5/o-03_cohsex.qp" = { path = "o-03_cohsex.qp", tolerance = 0.001, skip_columns = [10, 11, 12] }
-"REFERENCE/Y5/o-03_cohsex.ndb.QP" = { path = "03_cohsex/ndb.QP", variables = ["QP_E"], tolerance = 0.001 }
+"REFERENCE/Y5/o-03_cohsex.qp" = { path = "o-03_cohsex.qp", skip_columns = [11, 12], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8], complex = [9, 10] }, tolerance = { absolute = 0.001, complex = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-03_cohsex.ndb.QP" = { path = "03_cohsex/ndb.QP", variables = ["QP_E"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y5/r-03_cohsex_REPORT5" = ["Game Over & Game summary"]
 
 [04_ppa]
@@ -65,16 +65,16 @@ runlevel = "rim_cut"
 dependencies = []
 
 [04_ppa.reference]
-"REFERENCE/Y6/o-04_ppa.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_ppa.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.001, skip_columns = [9, 11] }
-"REFERENCE/Y6/o-04_ppa.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "04_ppa/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], tolerance = 0.001 }
+"REFERENCE/Y6/o-04_ppa.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-04_ppa.Fock-V_xc-Plasmon-Pole_qp", skip_columns = [9], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 12], complex = [10, 11] }, tolerance = { absolute = 0.001, complex = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-04_ppa.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "04_ppa/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], columns = { absolute = ["QP energies"], complex = ["Ren Factors"] }, tolerance = { absolute = 3.7e-05, complex = 0.001 } }
 "REFERENCE/Y6/r-04_ppa_rim_cut_dipoles_X_PPA_self_energy" = ["Game Over & Game summary"]
 
 [04_ppa.versions."5"]
 input = "INPUTS/Y5/04_ppa"
 
 [04_ppa.versions."5".reference]
-"REFERENCE/Y5/o-04_ppa.qp" = { path = "o-04_ppa.qp", tolerance = 0.001, skip_columns = [10, 12, 13, 14] }
-"REFERENCE/Y5/o-04_ppa.ndb.QP" = { path = "04_ppa/ndb.QP", variables = ["QP_E", "QP_Z"], tolerance = 0.001 }
+"REFERENCE/Y5/o-04_ppa.qp" = { path = "o-04_ppa.qp", skip_columns = [10, 13, 14], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9], complex = [11, 12] }, tolerance = { absolute = 0.001, complex = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-04_ppa.ndb.QP" = { path = "04_ppa/ndb.QP", variables = ["QP_E", "QP_Z"], columns = { absolute = ["QP_E"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-05, complex = 0.001 } }
 "REFERENCE/Y5/r-04_ppa_REPORT5" = ["Game Over & Game summary"]
 
 # Full frequency: the 600-point Kramers-Kronig sum is reduced in single precision, its
@@ -87,16 +87,16 @@ runlevel = "rim_cut"
 dependencies = []
 
 [05_ff.reference]
-"REFERENCE/Y6/o-05_ff.Fock-V_xc-Real-Axis_qp" = { path = "o-05_ff.Fock-V_xc-Real-Axis_qp", tolerance = 0.005, skip_columns = [9, 11] }
-"REFERENCE/Y6/o-05_ff.ndb.QP_Fock-V_xc-Real-Axis" = { path = "05_ff/ndb.QP_Fock-V_xc-Real-Axis", variables = ["QP energies", "Ren Factors"], tolerance = 0.005 }
+"REFERENCE/Y6/o-05_ff.Fock-V_xc-Real-Axis_qp" = { path = "o-05_ff.Fock-V_xc-Real-Axis_qp", skip_columns = [9], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 12], complex = [10, 11] }, tolerance = { absolute = 0.001, complex = 0.005 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-05_ff.ndb.QP_Fock-V_xc-Real-Axis" = { path = "05_ff/ndb.QP_Fock-V_xc-Real-Axis", variables = ["QP energies", "Ren Factors"], columns = { absolute = ["QP energies"], complex = ["Ren Factors"] }, tolerance = { absolute = 3.7e-05, complex = 0.005 } }
 "REFERENCE/Y6/r-05_ff_rim_cut_dipoles_X_dynamic_self_energy" = ["Game Over & Game summary"]
 
 [05_ff.versions."5"]
 input = "INPUTS/Y5/05_ff"
 
 [05_ff.versions."5".reference]
-"REFERENCE/Y5/o-05_ff.qp" = { path = "o-05_ff.qp", tolerance = 0.02, skip_columns = [10, 12, 13, 14] }
-"REFERENCE/Y5/o-05_ff.ndb.QP" = { path = "05_ff/ndb.QP", variables = ["QP_E", "QP_Z"], tolerance = 0.005 }
+"REFERENCE/Y5/o-05_ff.qp" = { path = "o-05_ff.qp", skip_columns = [10, 13, 14], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9], complex = [11, 12] }, tolerance = { absolute = 0.001, complex = 0.02 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-05_ff.ndb.QP" = { path = "05_ff/ndb.QP", variables = ["QP_E", "QP_Z"], columns = { absolute = ["QP_E"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-05, complex = 0.005 } }
 "REFERENCE/Y5/r-05_ff_REPORT5" = ["Game Over & Game summary"]
 
 [06_ppa_ws]
@@ -107,14 +107,14 @@ runlevel = "rim_cut"
 dependencies = []
 
 [06_ppa_ws.reference]
-"REFERENCE/Y6/o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp", tolerance = 0.01, skip_columns = [9, 11] }
-"REFERENCE/Y6/o-06_ppa_ws.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "06_ppa_ws/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], tolerance = 0.01 }
+"REFERENCE/Y6/o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp" = { path = "o-06_ppa_ws.Fock-V_xc-Plasmon-Pole_qp", skip_columns = [9], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 12], complex = [10, 11] }, tolerance = { absolute = 0.001, complex = 0.01 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y6/o-06_ppa_ws.ndb.QP_Fock-V_xc-Plasmon-Pole" = { path = "06_ppa_ws/ndb.QP_Fock-V_xc-Plasmon-Pole", variables = ["QP energies", "Ren Factors"], columns = { absolute = ["QP energies"], complex = ["Ren Factors"] }, tolerance = { absolute = 3.7e-05, complex = 0.01 } }
 "REFERENCE/Y6/r-06_ppa_ws_rim_cut_dipoles_X_PPA_self_energy" = ["Game Over & Game summary"]
 
 [06_ppa_ws.versions."5"]
 input = "INPUTS/Y5/06_ppa_ws"
 
 [06_ppa_ws.versions."5".reference]
-"REFERENCE/Y5/o-06_ppa_ws.qp" = { path = "o-06_ppa_ws.qp", tolerance = 0.01, skip_columns = [10, 12, 13, 14] }
-"REFERENCE/Y5/o-06_ppa_ws.ndb.QP" = { path = "06_ppa_ws/ndb.QP", variables = ["QP_E", "QP_Z"], tolerance = 0.01 }
+"REFERENCE/Y5/o-06_ppa_ws.qp" = { path = "o-06_ppa_ws.qp", skip_columns = [10, 13, 14], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9], complex = [11, 12] }, tolerance = { absolute = 0.001, complex = 0.01 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-06_ppa_ws.ndb.QP" = { path = "06_ppa_ws/ndb.QP", variables = ["QP_E", "QP_Z"], columns = { absolute = ["QP_E"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-05, complex = 0.01 } }
 "REFERENCE/Y5/r-06_ppa_ws_REPORT5" = ["Game Over & Game summary"]
