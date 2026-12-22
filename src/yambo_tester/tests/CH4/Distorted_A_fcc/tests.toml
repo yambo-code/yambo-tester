@@ -117,7 +117,7 @@ dependencies = []
 "REFERENCE/Y5/o-04_TDDFT.CD_q1_haydock_alda_bse" = { path = "o-04_TDDFT.CD_q1_haydock_alda_bse", algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/o-04_TDDFT.E_INDX_IP_q1" = { path = "o-04_TDDFT.E_INDX_IP_q1", columns = { absolute = [1], exact = [2, 3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, sort_by = [2, 3, 4, 5, 6] }
 "REFERENCE/Y5/o-04_TDDFT.E_IP_q1" = { path = "o-04_TDDFT.E_IP_q1", columns = { absolute = [1], exact = [2], relative = [3, 4, 5] }, tolerance = { absolute = 0.001, relative = 0.1 } }
-"REFERENCE/Y5/o-04_TDDFT.Esort_q1_diago_alda_bse" = { path = "o-04_TDDFT.Esort_q1_diago_alda_bse", columns = { absolute = [1], exact = [2], relative = [3, 4, 5] }, tolerance = { absolute = 0.001, relative = 0.1 } }
+"REFERENCE/Y5/o-04_TDDFT.Esort_q1_diago_alda_bse" = { path = "o-04_TDDFT.Esort_q1_diago_alda_bse", columns = { absolute = [1], exact = [2], relative = [3, 4], zero = [5] }, tolerance = { absolute = 0.001, relative = 0.1, zero = 1e-08 } }
 "REFERENCE/Y5/o-04_TDDFT.alpha_q1_diago_alda_bse" = { path = "o-04_TDDFT.alpha_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/o-04_TDDFT.alpha_q1_haydock_alda_bse" = { path = "o-04_TDDFT.alpha_q1_haydock_alda_bse", algorithm = "complex", tolerance = 0.05 }
 "REFERENCE/Y5/o-04_TDDFT.beta_q1_diago_alda_bse" = { path = "o-04_TDDFT.beta_q1_diago_alda_bse", algorithm = "complex", tolerance = 0.05 }

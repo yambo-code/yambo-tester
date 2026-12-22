@@ -9,5 +9,9 @@ step_type = "p2y"
 input_dir = "Ni.save"
 
 
+[00_p2y.versions."5".reference]
+# about 50 values of every projector and atom, over the whole curve
+"REFERENCE/Y5/o-00_p2y.ns.kb_pp_pwscf_fragment_1" = { path = "SAVE/ns.kb_pp_pwscf_fragment_1", variables = ["PP_KB_K1[:, :, ::22]"], algorithm = "signal", tolerance = 0.0001 }
+
 [01_init]
 step_type = "init"

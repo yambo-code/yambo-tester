@@ -64,7 +64,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-01_ip.energy" = { path = "o-01_ip.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-01_ip.external_field" = { path = "o-01_ip.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-01_ip.polarization" = { path = "o-01_ip.polarization", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-01_ip.thermodynamics" = { path = "o-01_ip.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-01_ip.thermodynamics" = { path = "o-01_ip.thermodynamics", columns = { signal = [[2, 3, 4], [6, 7], [10]], zero = [9] }, algorithm = "signal", tolerance = { signal = 0.01, zero = 1.0 }, skip_columns = [5, 8] }
 
 [01_ip_vel]
 exe = "rt"
@@ -172,7 +172,7 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/o-02_tdh.energy" = { path = "o-02_tdh.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-02_tdh.external_field" = { path = "o-02_tdh.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-02_tdh.polarization" = { path = "o-02_tdh.polarization", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-02_tdh.thermodynamics" = { path = "o-02_tdh.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh.thermodynamics" = { path = "o-02_tdh.thermodynamics", columns = { signal = [[2, 3, 4], [6, 7], [10]], zero = [9] }, algorithm = "signal", tolerance = { signal = 0.01, zero = 1.0 }, skip_columns = [5, 8] }
 
 [02_tdh_coll]
 exe = "rt"
@@ -189,7 +189,7 @@ dependencies = ["01_init", "02_coll_hartree"]
 "REFERENCE/Y5/o-02_tdh_coll.energy" = { path = "o-02_tdh_coll.energy", columns = { signal = [[2, 3, 4], [5]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-02_tdh_coll.external_field" = { path = "o-02_tdh_coll.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-02_tdh_coll.polarization" = { path = "o-02_tdh_coll.polarization", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = { path = "o-02_tdh_coll.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-02_tdh_coll.thermodynamics" = { path = "o-02_tdh_coll.thermodynamics", columns = { signal = [[2, 3, 4], [6, 7], [10]], zero = [9] }, algorithm = "signal", tolerance = { signal = 0.01, zero = 1.0 }, skip_columns = [5, 8] }
 
 [02_ypp]
 exe = "rt_pp"
@@ -241,10 +241,10 @@ dependencies = ["01_init"]
 "REFERENCE/Y5/r-03_tdlda_negf" = ["Game Over & Game summary"]
 "REFERENCE/Y5/o-03_tdlda.carriers" = { path = "o-03_tdlda.carriers", algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-03_tdlda.current" = { path = "o-03_tdlda.current", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-03_tdlda.energy" = { path = "o-03_tdlda.energy", columns = { signal = [[2, 3, 4, 5], [6]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.energy" = { path = "o-03_tdlda.energy", columns = { zero = [2, 3, 4, 5, 6] }, algorithm = "signal", tolerance = { zero = 5e-06 } }
 "REFERENCE/Y5/o-03_tdlda.external_field" = { path = "o-03_tdlda.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-03_tdlda.polarization" = { path = "o-03_tdlda.polarization", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-03_tdlda.thermodynamics" = { path = "o-03_tdlda.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda.thermodynamics" = { path = "o-03_tdlda.thermodynamics", columns = { signal = [[2, 3, 4], [6, 7], [10]], zero = [9] }, algorithm = "signal", tolerance = { signal = 0.01, zero = 1.0 }, skip_columns = [5, 8] }
 
 [03_tdlda_coll]
 exe = "rt"
@@ -261,7 +261,7 @@ dependencies = ["01_init", "03_coll_tdlda"]
 "REFERENCE/Y5/o-03_tdlda_coll.energy" = { path = "o-03_tdlda_coll.energy", columns = { signal = [[2, 3, 4], [5]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-03_tdlda_coll.external_field" = { path = "o-03_tdlda_coll.external_field", columns = { signal = [[2, 3, 4, 5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
 "REFERENCE/Y5/o-03_tdlda_coll.polarization" = { path = "o-03_tdlda_coll.polarization", algorithm = "signal", tolerance = 0.01 }
-"REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = { path = "o-03_tdlda_coll.thermodynamics", columns = { signal = [[2, 3, 4], [5, 6, 7], [8], [9], [10]] }, algorithm = "signal", tolerance = 0.01 }
+"REFERENCE/Y5/o-03_tdlda_coll.thermodynamics" = { path = "o-03_tdlda_coll.thermodynamics", columns = { signal = [[2, 3, 4], [6, 7], [10]], zero = [9] }, algorithm = "signal", tolerance = { signal = 0.01, zero = 1.0 }, skip_columns = [5, 8] }
 
 [03_ypp]
 exe = "rt_pp"

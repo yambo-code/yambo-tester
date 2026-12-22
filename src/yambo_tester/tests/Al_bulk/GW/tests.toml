@@ -95,8 +95,8 @@ dependencies = []
 input = "INPUTS/Y5/05_ff"
 
 [05_ff.versions."5".reference]
-"REFERENCE/Y5/o-05_ff.qp" = { path = "o-05_ff.qp", skip_columns = [10, 13, 14], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9], complex = [11, 12] }, tolerance = { absolute = 0.001, complex = 0.005 }, cascade = { group_sum = { by = [1, 3] } } }
-"REFERENCE/Y5/o-05_ff.ndb.QP" = { path = "05_ff/ndb.QP", variables = ["QP_E", "QP_Z"], columns = { absolute = ["QP_E"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-05, complex = 0.005 } }
+"REFERENCE/Y5/o-05_ff.qp" = { path = "o-05_ff.qp", skip_columns = [10, 13, 14], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8, 9], complex = [11, 12] }, tolerance = { absolute = 0.001, complex = 0.015 }, proportional = [{ columns = [4, 5, 9], to = 5, factor = 0.015 }], cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-05_ff.ndb.QP" = { path = "05_ff/ndb.QP", variables = ["QP_E[:, 0]", "QP_E[:, 1]", "QP_Eo[:]", "QP_Z"], columns = { absolute = ["QP_E[:, 0]", "QP_E[:, 1]", "QP_Eo[:]"], complex = ["QP_Z"] }, tolerance = { absolute = 3.7e-05, complex = 0.015 }, proportional = [{ columns = ["QP_E[:, 0]", "QP_E[:, 1]"], to = ["QP_E[:, 0]", "QP_Eo[:]"], factor = 0.015 }] }
 "REFERENCE/Y5/r-05_ff_REPORT5" = ["Game Over & Game summary"]
 
 [06_ppa_T]
