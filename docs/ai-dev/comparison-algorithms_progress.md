@@ -23,14 +23,26 @@ Plan: `comparison-algorithms_plan.md`.
 - [x] Measurement runs: Yambo 5.3.0 and 6, 1 and 2 MPI tasks, `--large`, with the old checks
   (snapshot of commit e38e0a2). Run directories `<WORK>/config/algo_{y53,y6}_np{1,2}-20261222`.
 - [x] Old/new comparison on the same outputs (`recheck.py`), see below.
-- [ ] Final runs with the new code, `<WORK>/config/algo_final_*-20261222`:
-  - [x] Yambo 5.4 GPU (`5.4-6329df22b-gpu-cudaf`, small set, 2 tasks): 238 passed, 23 failed, 141 skipped.
-    14 failures are references already listed below (Al_bulk and PA_chain GW-OPTICS, He/DFT). The other
-    9 pass with 5.3.0 on CPU: the full-frequency step `05_ff` of AlAs/GW, He/GW and PA_chain/GW (`qp`
-    and `ndb.QP`, 4-12 meV), `em1s` of `04_BSE` and `04_BSE_ws` in PA_chain/GW-OPTICS (2 and 15 small
-    elements) and hBN/DFT `ndb.kindx` (`Qindx` differs).
-  - [ ] `y54cpu`, same commit on CPU, the workflows of these 9: do they come from the version or from the GPU?
-  - [ ] `y53_np2`, `y6_np2`: the first attempt stopped at the start, the machine had no free core. Queued again.
+- [x] Final runs with the new code, `<WORK>/config/algo_final_*-20261222`, 2 tasks:
+
+| Run | Passed | Failed | Skipped |
+| --- | --- | --- | --- |
+| `y53_np2`: Yambo 5.3.0, large set | 1311 | 61 | 2 |
+| `y6_np2`: Yambo 6, large set | 312 | 17 | 20 |
+| `y54gpu`: 5.4-6329df22b CUDA Fortran, small set | 238 | 23 | 141 |
+| `y54cpu`: same commit on CPU, 5 workflows and the DFT ones they need | 157 | 16 | 1 |
+
+  The failures of `y53_np2` and `y6_np2` are exactly those predicted offline (tables below).
+  The GPU run has 9 failures that 5.3.0 does not have:
+  - `05_ff.qp` and `ndb.QP`, largest E-Eo difference on 5.3.0 / 5.4 CPU / 5.4 GPU: AlAs 0.1 / 0.1 / 7.3 meV,
+    He 0.6 / 3.3 / 8.8 meV, PA_chain 0.02 / 0.5 / 4.4 meV. Sc(Eo) agrees within 0.4 meV, the
+    renormalization factor changes by 1e-3 to 4e-3: the difference is in the derivative of the
+    full-frequency self-energy. GPU only for AlAs and PA_chain, partly the version for He;
+  - PA_chain/GW-OPTICS `em1s` of `04_BSE`, `04_BSE_ws`: same values on CPU and GPU, so it is version 5.4;
+  - hBN/DFT `ndb.kindx`: 5.4 differs also on CPU, and CPU and GPU differ from each other: the order of
+    the points is not reproducible between builds.
+- The second-level check `group_sum` did not accept any value in these runs: it is covered by the unit
+  tests only.
 - [x] Sensitivity test on the references alone (one column perturbed at a time, 7816 perturbations). It
   changed the design in two points:
   - the second-level check first compared the mean of a group: an error on one value was diluted by the
