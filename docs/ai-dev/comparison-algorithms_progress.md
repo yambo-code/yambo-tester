@@ -130,3 +130,60 @@ Failures caused by the numerical dispersion:
    1 meV is smaller than their numerical dispersion.
 
 Scripts: `/scratch/nspallan/tmp/agents/yambo-tester-algorithms/{recheck,spread,sensitivity}.py`.
+
+## Single and double precision, module and tarball (2026-12-22)
+
+Yambo 5.3.0, large set, 864 `ok` references. Builds: Spack modules (single `xpd4glq`, double
+`hvznrlc`) and a new build of the same release tarball in both precisions
+(`opt/yambo/5.3.0-tarball-{single,double}-cpu`: `make all`, configure defaults, no FMA
+instructions; the modules have them). No reference was changed.
+
+| Compared runs | Within 1% of the accepted error | Beyond the accepted error |
+| --- | --- | --- |
+| single module, 1 and 2 tasks | 743 | 15 (6 are NaN) |
+| double module, 1 and 2 tasks | 861 | 3 |
+| single, module and tarball (2 tasks) | 416 | 43 (6 are NaN) |
+| double, module and tarball (2 tasks) | 836 | 23 |
+| single and double module (1 task) | 323 | 59 |
+
+Tests, passed / failed / skipped: double module 1270/101/3 (1 and 2 tasks), tarball single
+1290/81/3, tarball double 1268/103/3. No NaN in the `qp` files of the double module run with 2 tasks.
+
+### Findings
+
+1. **Static limit of the PPA with fractional occupations** (Al_bulk `04_ppa`, `06_ppa_T`; Si_bulk
+   `07_ppa_T`). The static frequency is `epsilon(1._SP)` (`X_dielectric_matrix.F:108`, same line in
+   Yambo 5.4 and 6): 1.2e-7 Ha in single and 2.2e-16 Ha in double precision. The static matrix is
+   wrong at some q: in double the head of eps^-1 - 1 goes to -1 (Al q=6, 7; Si q=3, 4, 6, 7); in Si
+   also in single at q=6, 7 (-0.99, COHSEX with the same occupations gives -0.76, -0.63). E-Eo
+   changes by up to 680 meV. Test: the double build with only this number set to 1.19e-7 changes
+   E-Eo by up to 1.1 eV (Al) and 0.4 eV (Si) and does not give back the single result, so the
+   rounding of the energies matters too. The likely mechanism (not proven) is transitions between
+   nearly degenerate partly occupied states, with an energy comparable to the frequency. The present
+   reference of `07_ppa_T` is probably wrong.
+2. **Full frequency**: Sc(Eo) of all builds agrees with double within 0.4 meV, but its numerical
+   derivative (step 0.1 eV) amplifies the rounding: E-Eo differs by 6 meV on CPU in AlAs, 1-3 meV in
+   He, 1 meV in PA_chain. The GPU run differs from double by 4, 9 and 3 meV: the same kind of error,
+   not evidence of a GPU bug.
+3. **Order of the G vectors**: it changes with the compiler and with the precision (hBN, H2, AlAs,
+   Iron, C6H3Cl3), inside shells. `kindx`, `wf_fragments`, `cutoff` and the response matrices then
+   differ element by element. Between the single and double module the singular values of these
+   matrices agree within 4e-6: it is a permutation.
+4. **Iron `04_ppa`**: Sc(Eo) differs by 4.5 meV and E-Eo by 119 meV also between the two double
+   builds, while COHSEX agrees within 0.01 meV. The G order is different there. Not explained.
+5. **PPA NaN of Si_bulk** (6 references): among these six runs only in the single module with 2 tasks;
+   the tarball build of the same source with 2 tasks does not have it. All the others agree with the reference.
+6. Al_bulk/GW-OPTICS: `02_Lifetimes` (one lifetime 1353 and 1902) and the low-energy part of
+   `05_RPA_drude` (10%) differ between single and double. Not explained.
+
+### Proposal for the references (not applied)
+
+| Group | Files | Proposal |
+| --- | --- | --- |
+| Reference passes, all builds agree (6 except for the known NaN) | 757 | keep |
+| Stale: all builds agree with each other, not with the reference | 44 | regenerate with the double module, 1 task |
+| Depend on the order of the G vectors | 20 | compare a quantity that does not depend on the order (singular values), or skip |
+| PPA of Al_bulk and Si_bulk `07_ppa_T`; Iron | 9 | do not regenerate until Yambo is understood |
+| Double reproducible, single not within the tolerance, or noise | 34 | case by case: for full frequency keep 1 meV on Sc(Eo) and give E, E-Eo and Z a tolerance from the measured error |
+
+Table of all pairs: `/scratch/nspallan/tmp/agents/yambo-tester-algorithms/pairs_all-20261222.csv`.
