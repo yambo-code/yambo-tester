@@ -15,7 +15,7 @@ import numpy as np
 
 
 SIGNIFICANCE_THRESHOLD = 1e-3  # values below this fraction of the maximum are not compared one by one
-AXIS_TOLERANCE = 1e-5  # abscissa of a curve, relative to its largest value (single precision, 6 digits)
+AXIS_TOLERANCE = 1e-5  # abscissa of a curve, relative to its largest value (single precision)
 GROUP_WIDTH = 1e-3  # group_sum: key values closer than this belong to the same group
 INTEGER_ROUNDING = 1e-3  # exact: text files print integers as real numbers
 
@@ -41,14 +41,14 @@ def _significant(ref, out, noise_floor):
     return (ref_abs >= threshold) | (out_abs >= threshold) | ~np.isfinite(ref_abs)
 
 
-def relative(out, ref, tolerance, noise_floor=0.0):
+def relative(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
     """|out - ref| <= tolerance * |ref| for every significant value."""
     compared = _significant(ref, out, noise_floor)
-    ok = np.abs(out - ref) <= tolerance * np.abs(ref)
+    ok = np.abs(out - ref) <= tolerance * np.abs(ref) + resolution
     return Outcome(ok | ~compared, compared)
 
 
-def exact(out, ref, tolerance=None, noise_floor=0.0):
+def exact(out, ref, tolerance=None, noise_floor=0.0, resolution=0.0):
     """Same integer."""
     if np.any(np.abs(ref - np.rint(ref)) > INTEGER_ROUNDING):
         raise ValueError("algorithm 'exact' needs integer reference values")
@@ -56,12 +56,12 @@ def exact(out, ref, tolerance=None, noise_floor=0.0):
     return Outcome(ok, np.ones(ref.shape, dtype=bool))
 
 
-def absolute(out, ref, tolerance, noise_floor=0.0):
+def absolute(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
     """|out - ref| <= tolerance, in the units of the file."""
-    return Outcome(np.abs(out - ref) <= tolerance, np.ones(ref.shape, dtype=bool))
+    return Outcome(np.abs(out - ref) <= tolerance + resolution, np.ones(ref.shape, dtype=bool))
 
 
-def signal(out, ref, tolerance, noise_floor=0.0):
+def signal(out, ref, tolerance, noise_floor=0.0, resolution=0.0):
     """Curves of one vector quantity, arrays of shape (rows, components).
 
     Both the norm of the error over the whole curve and the largest error must stay within
@@ -238,9 +238,13 @@ def plan_checks(spec, keys, text):
     return checks
 
 
+def _row_order(table, keys):
+    return np.lexsort([np.rint(table[key]) for key in reversed(keys)])
+
+
 def sort_rows(table, keys):
     """Order the rows of a table by the integer columns ``keys``, the first one varying slowest."""
-    order = np.lexsort([np.rint(table[key]) for key in reversed(keys)])
+    order = _row_order(table, keys)
     return {key: np.asarray(values)[order] for key, values in table.items()}
 
 
@@ -325,11 +329,19 @@ def _group_sum(outcome, labels):
     return accepted
 
 
-def run_checks(out_table, ref_table, spec, text=True):
-    """Apply a CheckSpec to an output table and return one CheckOutcome per check."""
+def run_checks(out_table, ref_table, spec, text=True, resolution=None):
+    """Apply a CheckSpec to an output table and return one CheckOutcome per check.
+
+    ``resolution`` holds, for each column, the rounding error of the printed reference values. The
+    value-by-value algorithms add it to the accepted error: the reference cannot show a smaller
+    difference. It matters for small tolerances and after an ``offset`` (1.005 - 1).
+    """
     results = []
     checks = plan_checks(spec, ref_table, text)
     if spec.sort_by:
+        if resolution:
+            order = _row_order(ref_table, spec.sort_by)
+            resolution = {key: values[order] for key, values in resolution.items()}
         out_table, ref_table = (sort_rows(table, spec.sort_by) for table in (out_table, ref_table))
     for check in checks:
         out, ref = (prepare(check, table, spec.offset) for table in (out_table, ref_table))
@@ -339,7 +351,12 @@ def run_checks(out_table, ref_table, spec, text=True):
             tolerance = AXIS_TOLERANCE * float(np.max(np.abs(ref), initial=0.0))
         else:
             tolerance = spec.tolerance_for(check.algorithm)
-        outcome = ALGORITHMS[check.algorithm](out, ref, tolerance, noise_floor=spec.noise_floor)
+        rounding = 0.0
+        if resolution:  # of a complex number: both parts are rounded
+            rounding = np.sqrt(sum(resolution[key] ** 2 for key in check.keys))
+        outcome = ALGORITHMS[check.algorithm](
+            out, ref, tolerance, noise_floor=spec.noise_floor, resolution=rounding
+        )
         results.append(CheckOutcome(check, tolerance, out, ref, outcome, np.zeros(outcome.ok.shape, dtype=bool)))
 
     options = spec.cascade.get("group_sum")

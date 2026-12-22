@@ -8,6 +8,7 @@ from yambo_tester.reference_compare import (
     compare_tables,
     compare_text_columns,
     compare_text_output,
+    printed_resolution,
 )
 
 
@@ -322,3 +323,46 @@ def test_tester_compares_a_pair_of_text_columns(tmp_path):
     compare_text_columns(tmp_path / "ref", tmp_path / "out", 2, 2, 0.01, algorithm="complex")
     with pytest.raises(AssertionError):
         compare_text_columns(tmp_path / "ref", tmp_path / "out", 3, 3, 0.01)
+
+
+# --- resolution of the printed reference
+
+
+def test_printed_resolution_is_half_a_unit_of_the_last_digit(tmp_path):
+    path = tmp_path / "o.ref"
+    path.write_text("# title\n 10.01  -.4671E-3  2  9.98797\n 1.0  0.000  3  -12.35\n")
+
+    table = printed_resolution(path)
+
+    np.testing.assert_allclose(table[1], [0.005, 5e-4])  # bounded to four significant digits
+    np.testing.assert_allclose(table[2], [0.5e-7, 0.0])
+    np.testing.assert_allclose(table[3], [0.0, 0.0])
+    np.testing.assert_allclose(table[4], [0.5e-5, 0.005])
+
+
+@pytest.mark.parametrize("printed, accepted", [("10.01", True), ("10.00700", False), ("10.02", False)])
+def test_absolute_does_not_ask_for_more_digits_than_the_reference_has(tmp_path, printed, accepted):
+    out, ref = tmp_path / "o.out", tmp_path / "o.ref"
+    out.write_text("10.00550 1.0\n10.10000 1.0\n")
+    ref.write_text(f"{printed} 1.0\n10.10000 1.0\n")
+    spec = parse_check_spec({"columns": {"absolute": [1]}, "tolerance": {"absolute": 0.001}}, 0.1)
+
+    if accepted:
+        compare_text_output(out, ref, "o.ref", spec)
+    else:
+        with pytest.raises(AssertionError):
+            compare_text_output(out, ref, "o.ref", spec)
+
+
+@pytest.mark.parametrize("value, accepted", [(1.00536, True), (1.0065, False)])
+def test_an_offset_does_not_turn_the_rounding_of_the_reference_into_an_error(tmp_path, value, accepted):
+    out, ref = tmp_path / "o.out", tmp_path / "o.ref"
+    out.write_text(f"1.0 0.1E-3 {value}\n2.0 0.1000 1.200\n")
+    ref.write_text("1.0 0.1E-3 1.005\n2.0 0.1000 1.200\n")
+    spec = parse_check_spec({"algorithm": "complex", "tolerance": 0.05, "offset": {"3": 1.0}}, 0.1)
+
+    if accepted:
+        compare_text_output(out, ref, "o.ref", spec)
+    else:
+        with pytest.raises(AssertionError):
+            compare_text_output(out, ref, "o.ref", spec)

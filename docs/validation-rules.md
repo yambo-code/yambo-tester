@@ -60,9 +60,13 @@ Implemented in `src/yambo_tester/check_algorithms.py`. Names describe the method
 - `relative`, `complex` and `magnitude` do not compare values below 1e-3 of the largest reference value,
   when both output and reference are below it. There is no fixed absolute threshold: a column of
   1e-9 is checked like any other. A column that holds only noise needs a declared `noise_floor`.
+- The rounding of the printed reference (half a unit of the last digit, at most 5e-4 of the value) is
+  added to the accepted error of `relative`, `absolute`, `complex` and `magnitude` in text files. Many
+  references have four significant digits: 10.01 stands for any value between 10.005 and 10.015.
 - `absolute` needs an explicit tolerance. The global `tollerance` is used by the other algorithms only.
 - With `complex` or `signal` as the algorithm of a text file, column 1 is the abscissa and must agree
-  within 1e-5 of its largest value.
+  within 1e-5 of its largest value. When the abscissa is a computed energy (`G_Sc`, centered on the QP
+  energy) list it in `absolute` instead.
 - `offset = { "3" = 1.0 }` subtracts a constant from column 3. The response of a molecule in a large
   cell is eps - 1: without the offset the 1 would hide it.
 - `sort_by = [1, 2]` orders the rows by these integer columns first, for tables whose row order has no

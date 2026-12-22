@@ -292,6 +292,31 @@ def load_text_output_data(path):
     return data
 
 
+def printed_resolution(path):
+    """Rounding error of the values of a Yambo text file: half a unit of the last printed digit.
+
+    Yambo prints at least four significant digits, which bounds the result to 5e-4 of the value.
+    """
+    rows = []
+    with open(path, encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            tokens = line.split("#", 1)[0].split()
+            if tokens:
+                rows.append([_half_unit(token) for token in tokens])
+    return {column + 1: np.array(values) for column, values in enumerate(zip(*rows))}
+
+
+def _half_unit(token):
+    mantissa, _, exponent = token.upper().replace("D", "E").partition("E")
+    if "." not in mantissa:
+        return 0.0
+    try:
+        half_unit = 0.5 * 10.0 ** (int(exponent or 0) - len(mantissa.split(".", 1)[1]))
+        return min(half_unit, 5e-4 * abs(float(f"{mantissa}E{exponent or 0}")))
+    except ValueError:
+        return 0.0
+
+
 def _column_label(check, text):
     if text:
         return ("column " if len(check.keys) == 1 else "columns ") + ", ".join(str(key) for key in check.keys)
@@ -330,7 +355,7 @@ def _table_mismatches(result, indices, text, shapes, row_offsets):
 
 
 def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatches=DEFAULT_MAX_MISMATCH_REPORTS,
-                   shapes=None, row_offsets=None):
+                   shapes=None, row_offsets=None, resolution=None):
     """
     Check an output table with the algorithms of ``spec``.
 
@@ -341,7 +366,7 @@ def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatch
         raise ValueError(f"maximum mismatch report count must be non-negative: {max_mismatches}")
 
     failures, accepted = [], []
-    for result in run_checks(out_table, ref_table, spec, text=text):
+    for result in run_checks(out_table, ref_table, spec, text=text, resolution=resolution):
         where = f"{label} [{_column_label(result.check, text)}, algorithm {result.check.algorithm}]"
         if np.any(result.accepted):
             indices = np.flatnonzero(result.accepted)
@@ -391,7 +416,8 @@ def compare_text_output(out_file, ref_file, ref, spec, max_mismatches=DEFAULT_MA
     for column, values in out_table.items():
         if column not in spec.skip_columns:
             assert_finite_output(values, f"{out_file} column {column}")
-    return compare_tables(out_table, text_table(ref_data), spec, ref, max_mismatches=max_mismatches)
+    return compare_tables(out_table, text_table(ref_data), spec, ref, max_mismatches=max_mismatches,
+                          resolution=printed_resolution(ref_file))
 
 
 def _validate_column_number(column, label):
