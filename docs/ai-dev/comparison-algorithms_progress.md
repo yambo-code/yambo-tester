@@ -258,7 +258,7 @@ Real runs, small set, 2 tasks: double tarball 402 passed, 0 failed; single tarba
 1 skipped (before: 384, 17, 1). The six are Al_bulk `02_Lifetimes` and `05_RPA_drude` (2), not explained,
 and H2 `wf_fragments`, H2 `05_W.em1s`, hBN `kindx`, order of the G vectors.
 
-Sensitivity: 17 changes applied to real outputs of the double build (2 meV on Eo, Vxc, Sc(Eo); 15 meV on E
+Sensitivity: 16 changes applied to real outputs of the double build (2 meV on Eo, Vxc, Sc(Eo); 15 meV on E
 and E-Eo; 4 meV on Sx; 2% on Z; one point of a projector by 0.1% of the maximum; a quantity that must
 vanish and becomes finite; ...) all make the check fail (`sens_new.py`).
 
