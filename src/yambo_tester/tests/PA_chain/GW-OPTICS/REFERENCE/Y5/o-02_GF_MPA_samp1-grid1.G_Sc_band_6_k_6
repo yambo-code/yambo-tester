@@ -1,16 +1,16 @@
 #                                                                     
+#  __  __   ________   ___ __ __    _______   ______                  
+# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
+# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
+#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
+#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
+#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
+#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
 #                                                                     
-# Y88b    /   e           e    e      888~~\    ,88~-_                
-#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
-#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
-#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
-#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
-#    /   /      Y88b /          Y888b 888__/    `88_-~                
 #                                                                     
-#                                                                     
-# Version 5.2.4 Revision 22807 Hash (prev commit) 3a0d457a24          
-#                     Branch is 5.2                                   
-#              MPI+OpenMP+HDF5_MPI_IO Build                           
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
 #                http://www.yambo-code.eu                             
 #
 # GW [Green`s function & Self-Energy]
@@ -44,33 +44,33 @@
 # QP @ state[ 1 ] b range                         :   5   6
 #
 #
-# Spectral function at this point integrates to: -0.288652572E-3
+# Spectral function at this point integrates to: -0.288622610E-3
 #
 #
 #    Energy [eV]        Re(G) [eVm1]       Im(G) [eVm1]       Re(S_tot) [eV]     Im(S_c) [eV]       Re(S_c) [eV]
 #
-        3.762041          -0.164473          -0.235768E-3        5.080004          -0.008716          -1.048514
-        3.904899          -0.168858          -0.254710E-3        5.064986          -0.008933          -1.063533
-        4.047756          -0.173491          -0.275596E-3        5.049680          -0.009156          -1.078838
-        4.190613          -0.178396          -0.298670E-3        5.034078          -0.009385          -1.094440
-        4.333470          -0.183595          -0.324214E-3        5.018172          -0.009619          -1.110346
-        4.476327          -0.189119          -0.352551E-3        5.001954          -0.009857          -1.126564
-        4.619184          -0.194997          -0.384047E-3        4.985418          -0.010100          -1.143101
-        4.762041          -0.201265          -0.419120E-3        4.968556          -0.010347          -1.159963
-        4.904899          -0.207964          -0.458242E-3        4.951365          -0.010595          -1.177154
-        5.047756          -0.215139          -0.501940E-3        4.933841          -0.010845          -1.194678
-        5.190613          -0.222844          -0.550789E-3        4.915986          -0.011091          -1.212533
-        5.333470          -0.231139          -0.605389E-3        4.897805          -0.011331          -1.230714
-        5.476327          -0.240093          -0.666319E-3        4.879310          -0.011559          -1.249209
-        5.619184          -0.249787          -0.734027E-3        4.860524          -0.011764          -1.267995
-        5.762041          -0.260313          -0.808608E-3        4.841487          -0.011933          -1.287031
+        3.762451          -0.164473          -0.235743E-3        5.079999          -0.008715          -1.048484
+        3.905308          -0.168858          -0.254683E-3        5.064981          -0.008932          -1.063502
+        4.048166          -0.173491          -0.275566E-3        5.049675          -0.009155          -1.078808
+        4.191023          -0.178396          -0.298637E-3        5.034073          -0.009384          -1.094410
+        4.333880          -0.183596          -0.324179E-3        5.018167          -0.009617          -1.110316
+        4.476737          -0.189119          -0.352512E-3        5.001949          -0.009856          -1.126533
+        4.619594          -0.194997          -0.384005E-3        4.985413          -0.010099          -1.143070
+        4.762451          -0.201265          -0.419074E-3        4.968551          -0.010346          -1.159932
+        4.905308          -0.207964          -0.458192E-3        4.951360          -0.010594          -1.177123
+        5.048166          -0.215139          -0.501886E-3        4.933836          -0.010843          -1.194647
+        5.191023          -0.222844          -0.550731E-3        4.915981          -0.011090          -1.212502
+        5.333880          -0.231139          -0.605327E-3        4.897799          -0.011330          -1.230683
+        5.476737          -0.240093          -0.666253E-3        4.879304          -0.011558          -1.249178
+        5.619594          -0.249787          -0.733958E-3        4.860519          -0.011763          -1.267964
+        5.762451          -0.260314          -0.808538E-3        4.841482          -0.011932          -1.287001
 # 
-# 06/02/2025 at 19:51 yambo @ corvina [start]
-# 06/02/2025 at 19:51                 [end]
+# 12/22/2026 at 13:35 yambo @ corvina [start]
+# 12/22/2026 at 13:35                 [end]
 #  
 # Timing   [Min/Max/Average]: 06s/06s/06s
 #
-# .-Input file  yambo.in
+# .-Input file  02_GF_MPA_samp1-grid1/02_GF_MPA_samp1-grid1
 # | HF_and_locXC                     # [R] Hartree-Fock
 # | gw0                              # [R] GW approximation
 # | rim_cut                          # [R] Coulomb potential
@@ -78,7 +78,7 @@
 # | mpa                              # [R][Xm] Multi Pole Approximation for the Screened Interaction
 # | el_el_corr                       # [R] Electron-Electron Correlation
 # | BoseTemp= 0.000000         eV    # Bosonic Temperature
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
 # | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
@@ -105,6 +105,7 @@
 # |  0.100000E-4 |  0.00000    |  0.00000    # [Xm] [cc] Electric Field
 # | %
 # | EnSampXm= "1l"                   # [Xm] Frequency sampling in the complex plane ("1l" one line, "2l" two lines)
+# | EnGridXm= "lP"                   # [Xm] Partition along the real axis ("ho" homogeneous, "lP" linear, "qP" quadratic, "cP" cubic)
 # | % EnRngeXm
 # |  0.000000 | 0.000000 |         Ha    # [Xm] Energy range
 # | %

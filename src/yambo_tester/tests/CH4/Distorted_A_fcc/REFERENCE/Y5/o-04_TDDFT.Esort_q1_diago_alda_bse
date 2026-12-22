@@ -1,17 +1,17 @@
 #                                                                     
-#  **    **    **     ****     ****  ******     *******               
-# //**  **    ****   /**/**   **/** /*////**   **/////**              
-#  //****    **//**  /**//** ** /** /*   /**  **     //**             
-#   //**    **  //** /** //***  /** /******  /**      /**             
-#    /**   **********/**  //*   /** /*//// **/**      /**             
-#    /**  /**//////**/**   /    /** /*    /**//**     **              
-#    /**  /**     /**/**        /** /*******  //*******               
-#    //   //      // //         //  ///////    ///////                
+# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
+#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
+#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
+#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
+#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
+#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
+#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
 #                                                                     
-# Version 5.2.0 Revision 23236 Hash (prev commit) fef8b788e7          
-#                Branch is phys-dichroism                             
-#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
-#                http://www.yambo-code.org                            
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                         Branch is                                   
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
 # Sorted Interacting Energies @ Q(1):   1.00000000      0.00000000      0.00000000    [q->0 direction]
 #
@@ -29,11 +29,11 @@
 # Bands ordered                                   : no
 # Direct v evaluation                             : no
 # Approach used                                   : R-space x
-# Dipoles computed                                : R V P
+# Dipoles computed                                : R V [X-space] P [G-space]  M_CD_orb
 # Wavefunctions                                   : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
 #
 #
-# [K] Identifier                                  :   6548
+# [K] Identifier                                  :   871
 # [K] Dimension                                   :   9
 # [K] Bands                                       :   2   7
 # [K] Exchange res                                : yes
@@ -51,32 +51,31 @@
 #
 #    E [eV]             N_deg              alpha              beta               CD
 #
-        6.038601           1.000000           0.66408E-12       -0.24437E-11        0.10327E-18
-        6.641023           1.000000           0.67645E-11       -0.18771E-11       -0.11541E-18
-        7.293687           1.000000           0.37645E-12        0.77557E-12        0.10014E-19
-        10.05846           1.000000           0.40178E-12       -0.18024E-13        0.78355E-21
-        10.56176           1.000000           0.26888E-10       -0.20148E-11        0.30762E-20
-        10.79364           1.000000           0.66377E-13       -0.47472E-14        0.55050E-21
-        11.68009           1.000000           0.81031E-11       -0.25995E-10       -0.13080E-19
-        11.84465           1.000000           0.17065E-11       -0.51792E-12        0.90651E-20
-        12.96226           1.000000           0.49432E-10        0.76630E-11        0.17340E-20
+        6.039025           1.000000           0.66471E-12       -0.24450E-11       -0.20353E-18
+        6.641870           1.000000           0.67641E-11       -0.18752E-11        0.12553E-18
+        7.294857           1.000000           0.37564E-12        0.77496E-12       -0.34983E-19
+        10.05906           1.000000           0.39898E-12       -0.18033E-13        0.14210E-17
+        10.56230           1.000000           0.26895E-10       -0.20170E-11        0.37106E-17
+        10.79472           1.000000           0.66981E-13       -0.51680E-14       -0.38527E-17
+        11.68076           1.000000           0.80983E-11       -0.25985E-10        0.18931E-18
+        11.84587           1.000000           0.17198E-11       -0.53788E-12       -0.36071E-17
+        12.96325           1.000000           0.49421E-10        0.76774E-11        0.22519E-17
 # 
-# 02/11/2024 at 10:30 yambo @ unimi-XPS-8930 [start]
-# 02/11/2024 at 10:30                        [end]
+# 12/22/2026 at 13:34 yambo @ corvina [start]
+# 12/22/2026 at 13:34                 [end]
 #  
-# Timing   [Min/Max/Average]: 04s/04s/04s
+# Timing   [Min/Max/Average]: 05s/05s/05s
 #
-# .-Input file  yambo.in
+# .-Input file  04_TDDFT/04_TDDFT
 # | rim_cut                          # [R] Coulomb potential
 # | optics                           # [R] Linear Response optical properties
 # | bss                              # [R] BSE solver
 # | bse                              # [R][BSE] Bethe Salpeter Equation.
 # | ElecTemp= 0.025861         eV    # Electronic Temperature
 # | BoseTemp= 0.025861         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
-# | BS_nCPU_LinAlg_INV= 1            # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | BS_nCPU_LinAlg_DIAGO= 1          # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | X_Threads=0                      # [OPENMP/X] Number of threads for response functions
 # | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
 # | RandQpts=0                       # [RIM] Number of random q-points in the BZ
 # | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
@@ -94,7 +93,7 @@
 # |   2 |  7 |                           # [DIP] Bands range for dipoles
 # | %
 # | DipApproach= "R-space x"         # [DIP] [G-space v/R-space x/Covariant/Shifted grids]
-# | DipComputed= "R V P"             # [DIP] [default R P V; extra P2 Spin Orb]
+# | DipComputed= "R V [X-space] P [G-space]  M_CD_orb" # [DIP] [default R P V; extra P2 Spin Orb]
 # | BSENGexx=  4015            RL    # [BSK] Exchange components
 # | FxcLibxc                       # [BSK] force computing Fxc via libxc
 # | % BSEQptR
@@ -113,7 +112,7 @@
 # | % BLongDir
 # |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
 # | %
-# | BSEprop= " abs jdos dich kerr esrt" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEprop= " abs jdos dich kerr esrt indx" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
 # | BSEdips= "none"                  # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
 # | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
 # | BSHayTrs= 0.100000E-2            # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)

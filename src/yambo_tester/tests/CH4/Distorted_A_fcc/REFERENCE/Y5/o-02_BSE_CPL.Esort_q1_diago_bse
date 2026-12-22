@@ -1,17 +1,17 @@
 #                                                                     
-# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
-# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
-#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
-#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
-#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
-#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
-#    ###  ###     ### ###       ### #########   ########              
+#  ____  ____     _       ____    ____  ______      ___               
+# |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.             
+#   \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \            
+#    \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |            
+#    _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /            
+#   |______||____| |____||_____||_____||_______/  `.___."             
 #                                                                     
 #                                                                     
-# Version 5.2.0 Revision 23236 Hash (prev commit) fef8b788e7          
-#                Branch is phys-dichroism                             
-#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
-#                http://www.yambo-code.org                            
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
 # Sorted Interacting Energies @ Q(1):   1.00000000      0.00000000      0.00000000    [q->0 direction]
 #
@@ -29,11 +29,11 @@
 # Bands ordered                                   : no
 # Direct v evaluation                             : no
 # Approach used                                   : G-space v
-# Dipoles computed                                : R V P
+# Dipoles computed                                : R V P [G-space]  M_CD_orb
 # Wavefunctions                                   : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
 #
 #
-# [K] Identifier                                  :   7816
+# [K] Identifier                                  :   5190
 # [K] Dimension                                   :  12
 # [K] Bands                                       :   2   8
 # [K] Exchange res                                : yes
@@ -54,8 +54,7 @@
 # [W] Poles                                       :   100.000000    [o/o]
 # [W] RL vectors in the sum                       :  2637
 # [W] [r,Vnl] included                            : yes
-# [W] Longitudinal Gauge                          : yes
-# [W] Field direction                             :  0.577350238E-5  0.577350238E-5  0.577350238E-5
+# [W] Field direction                             :  0.577350269E-5  0.577350269E-5  0.577350269E-5
 # [W] Coulomb Cutoff                              : ws xyz
 # [W] Hxc Kernel                                  : HARTREE
 # [RIM] RL components col                         : 0
@@ -66,37 +65,37 @@
 #
 #    Re(E) [eV]         Im(E)              N_deg              alpha              beta               CD
 #
-       -8.472948           0.17888E-10        1.000000          -0.42002E-10       -0.50047E-11       -0.122148E-3
-       -7.553448          -0.97385E-09        1.000000          -0.70896E-11        0.16801E-10       -0.665351E-3
-       -7.190877          -0.211149E-8        1.000000          -0.19189E-10       -0.30723E-10       -0.635590E-3
-       -6.660937           0.154593E-7        1.000000          -0.32552E-14        0.72951E-13        0.904462E-4
-       -6.494476          -0.162117E-8        1.000000          -0.16052E-12        0.13350E-11        0.576501E-3
-       -6.077161          -0.187825E-8        1.000000          -0.26249E-12       -0.17733E-11        0.149287E-3
-       -5.855318           0.79272E-09        1.000000          -0.14479E-12        0.42418E-12        0.222384E-4
-       -5.619028           0.197845E-8        1.000000          -0.57242E-10        0.76261E-11       -0.190325E-3
-       -5.182346           0.482588E-8        1.000000          -0.33431E-11       -0.14950E-11        0.143100E-3
-       -2.784574           0.22381E-10        1.000000          -0.50597E-11       -0.12409E-10        0.504201E-3
-       -1.989264           0.101597E-7        1.000000          -0.69555E-10        0.27797E-12       -0.766933E-4
-       -1.066555          -0.62553E-09        1.000000          -0.91909E-11        0.23151E-10        0.193954E-4
-        1.066555          -0.156641E-7        1.000000           0.91910E-11       -0.23151E-10       -0.193961E-4
-        1.989263          -0.32722E-09        1.000000           0.69555E-10       -0.27795E-12        0.766792E-4
-        2.784573           0.23715E-11        1.000000           0.50597E-11        0.12409E-10       -0.504200E-3
-        5.182347           0.198219E-8        1.000000           0.33430E-11        0.14950E-11       -0.143092E-3
-        5.619025           0.109969E-7        1.000000           0.57242E-10       -0.76262E-11        0.190421E-3
-        5.855322          -0.122493E-8        1.000000           0.14474E-12       -0.42409E-12       -0.222792E-4
-        6.077168           0.449640E-8        1.000000           0.26255E-12        0.17735E-11       -0.149326E-3
-        6.494480          -0.792850E-8        1.000000           0.16048E-12       -0.13349E-11       -0.576539E-3
-        6.660933           0.108733E-8        1.000000           0.32582E-14       -0.72991E-13       -0.904175E-4
-        7.190878           0.598028E-8        1.000000           0.19189E-10        0.30723E-10        0.635579E-3
-        7.553464           0.25084E-09        1.000000           0.70896E-11       -0.16801E-10        0.665361E-3
-        8.472948           0.14381E-10        1.000000           0.42002E-10        0.50046E-11        0.122148E-3
+       -8.474000          -0.11435E-19        1.000000          -0.42006E-10       -0.50190E-11       -0.122121E-3
+       -7.554135          -0.38023E-17        1.000000          -0.70768E-11        0.16797E-10       -0.665299E-3
+       -7.191291          -0.17290E-17        1.000000          -0.19185E-10       -0.30699E-10       -0.634561E-3
+       -6.661656           0.14750E-16        1.000000          -0.32742E-14        0.73013E-13        0.902655E-4
+       -6.494816           0.17392E-17        1.000000          -0.16046E-12        0.13357E-11        0.576512E-3
+       -6.077446           0.12462E-17        1.000000          -0.26236E-12       -0.17724E-11        0.149415E-3
+       -5.856175          -0.56114E-16        1.000000          -0.14294E-12        0.42095E-12        0.219965E-4
+       -5.619178           0.20020E-17        1.000000          -0.57243E-10        0.76236E-11       -0.190212E-3
+       -5.182799           0.82411E-17        1.000000          -0.33382E-11       -0.14938E-11        0.142949E-3
+       -2.785648           0.16334E-18        1.000000          -0.50509E-11       -0.12396E-10        0.504045E-3
+       -1.990043           0.37049E-17        1.000000          -0.69550E-10        0.27427E-12       -0.769137E-4
+       -1.067036          -0.15761E-18        1.000000          -0.91904E-11        0.23150E-10        0.190149E-4
+        1.067036          -0.59105E-17        1.000000           0.91904E-11       -0.23150E-10       -0.190149E-4
+        1.990043          -0.17012E-18        1.000000           0.69550E-10       -0.27427E-12        0.769137E-4
+        2.785648           0.11319E-19        1.000000           0.50509E-11        0.12396E-10       -0.504045E-3
+        5.182799          -0.63513E-17        1.000000           0.33382E-11        0.14938E-11       -0.142949E-3
+        5.619178           0.20335E-17        1.000000           0.57243E-10       -0.76236E-11        0.190212E-3
+        5.856175           0.21111E-17        1.000000           0.14294E-12       -0.42095E-12       -0.219965E-4
+        6.077446           0.12463E-16        1.000000           0.26236E-12        0.17724E-11       -0.149415E-3
+        6.494816          -0.15565E-16        1.000000           0.16046E-12       -0.13357E-11       -0.576512E-3
+        6.661656           0.37161E-17        1.000000           0.32742E-14       -0.73013E-13       -0.902655E-4
+        7.191291          -0.80762E-17        1.000000           0.19185E-10        0.30699E-10        0.634561E-3
+        7.554135          -0.14495E-18        1.000000           0.70768E-11       -0.16797E-10        0.665299E-3
+        8.474000          -0.12985E-19        1.000000           0.42006E-10        0.50190E-11        0.122121E-3
 # 
-# 02/11/2024 at 10:20 yambo @ unimi-XPS-8930 [start]
-# 02/11/2024 at 10:20                        [end]
+# 12/22/2026 at 13:34 yambo @ corvina [start]
+# 12/22/2026 at 13:34                 [end]
 #  
-# Timing   [Min/Max/Average]: 06s/06s/06s
+# Timing   [Min/Max/Average]: 07s/07s/07s
 #
-# .-Input file  yambo.in
+# .-Input file  02_BSE_CPL/02_BSE_CPL
 # | rim_cut                          # [R] Coulomb potential
 # | optics                           # [R] Linear Response optical properties
 # | dipoles                          # [R] Oscillator strenghts (or dipoles)
@@ -105,11 +104,9 @@
 # | em1s                             # [R][Xs] Statically Screened Interaction
 # | ElecTemp= 0.025869         eV    # Electronic Temperature
 # | BoseTemp= 0.025861         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
-# | BS_nCPU_LinAlg_INV= 1            # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | BS_nCPU_LinAlg_DIAGO= 1          # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
 # | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
 # | RandQpts=0                       # [RIM] Number of random q-points in the BZ
 # | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
@@ -127,7 +124,7 @@
 # | % DipBands
 # |   2 |  8 |                           # [DIP] Bands range for dipoles
 # | %
-# | DipComputed= "R V P"             # [DIP] [default R P V; extra P2 Spin Orb]
+# | DipComputed= "R V P [G-space]  M_CD_orb" # [DIP] [default R P V; extra P2 Spin Orb]
 # | BSENGexx=  4015            RL    # [BSK] Exchange components
 # | BSENGBlk= 229              RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
 # | #WehCpl                        # [BSK] eh interaction included also in coupling
@@ -151,9 +148,9 @@
 # |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
 # | %
 # | % QPropDir
-# | -0.000000 | 0.000000 |-1.000000 |        # [BSS] [cc] Propagation versor Field
+# | -0.000000 |-0.000000 |-1.000000 |        # [BSS] [cc] Propagation versor Field
 # | %
-# | BSEprop= " abs jdos dich kerr esrt" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEprop= " abs jdos dich kerr esrt indx" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
 # | BSEdips= "xy"                    # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
 # | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
 # | BSHayTrs= 0.100000E-2            # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)

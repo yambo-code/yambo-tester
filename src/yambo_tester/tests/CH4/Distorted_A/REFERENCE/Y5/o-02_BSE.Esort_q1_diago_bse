@@ -1,17 +1,17 @@
 #                                                                     
-# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
-#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
-#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
-#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
-#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
-#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
-#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
 #                                                                     
 #                                                                     
-# Version 5.2.0 Revision 23236 Hash (prev commit) fef8b788e7          
-#                 Branch is phys-dichroism                            
-#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
-#                 http://www.yambo-code.org                           
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 # Sorted Interacting Energies @ Q(1):   1.00000000      0.00000000      0.00000000    [q->0 direction]
 #
@@ -29,11 +29,11 @@
 # Bands ordered                                   : no
 # Direct v evaluation                             : no
 # Approach used                                   : G-space v
-# Dipoles computed                                : R V P
+# Dipoles computed                                : R V P [G-space]  M_CD_orb
 # Wavefunctions                                   : Perdew, Burke & Ernzerhof(X)+Perdew, Burke & Ernzerhof(C)
 #
 #
-# [K] Identifier                                  :  1659
+# [K] Identifier                                  :   9159
 # [K] Dimension                                   :   9
 # [K] Bands                                       :   2   7
 # [K] Exchange res                                : yes
@@ -54,8 +54,7 @@
 # [W] Poles                                       :   100.000000    [o/o]
 # [W] RL vectors in the sum                       :   3695
 # [W] [r,Vnl] included                            : yes
-# [W] Longitudinal Gauge                          : yes
-# [W] Field direction                             :  0.577350238E-5  0.577350238E-5  0.577350238E-5
+# [W] Field direction                             :  0.577350269E-5  0.577350269E-5  0.577350269E-5
 # [W] Coulomb Cutoff                              : ws xyz
 # [W] Hxc Kernel                                  : HARTREE
 # [RIM] RL components col                         : 0
@@ -66,22 +65,22 @@
 #
 #    E [eV]             N_deg              alpha              beta               CD
 #
-        3.120030           1.000000           0.55718E-11       -0.17979E-10       -0.246561E-3
-        3.594172           1.000000           0.52508E-10       -0.85713E-11       -0.951359E-5
-        4.203375           1.000000           0.43873E-11        0.83555E-11       -0.241447E-4
-        6.457366           1.000000           0.97570E-11        0.64391E-11       -0.614209E-3
-        6.844969           1.000000           0.78026E-12        0.32384E-11        0.334021E-3
-        7.378482           1.000000           0.13338E-10        0.12784E-10       -0.381311E-3
-        7.877800           1.000000           0.42936E-10        0.84858E-11       -0.236143E-3
-        8.462918           1.000000           0.41146E-11       -0.34193E-11        0.404122E-3
-        9.431231           1.000000           0.94950E-10       -0.49640E-10        0.620622E-3
+        3.120053           1.000000           0.55701E-11       -0.17976E-10       -0.246478E-3
+        3.594169           1.000000           0.52510E-10       -0.85730E-11       -0.971072E-5
+        4.203380           1.000000           0.43881E-11        0.83566E-11       -0.241350E-4
+        6.457386           1.000000           0.97558E-11        0.64388E-11       -0.614207E-3
+        6.844986           1.000000           0.78006E-12        0.32378E-11        0.334048E-3
+        7.378471           1.000000           0.13337E-10        0.12785E-10       -0.381185E-3
+        7.877784           1.000000           0.42941E-10        0.84871E-11       -0.236121E-3
+        8.462922           1.000000           0.41143E-11       -0.34199E-11        0.404195E-3
+        9.431335           1.000000           0.94947E-10       -0.49640E-10        0.620826E-3
 # 
-# 02/11/2024 at 10:19 yambo @ unimi-XPS-8930 [start]
-# 02/11/2024 at 10:19                        [end]
+# 12/22/2026 at 13:34 yambo @ corvina [start]
+# 12/22/2026 at 13:34                 [end]
 #  
-# Timing   [Min/Max/Average]: 04s/04s/04s
+# Timing   [Min/Max/Average]: 06s/06s/06s
 #
-# .-Input file  yambo.in
+# .-Input file  02_BSE/02_BSE
 # | rim_cut                          # [R] Coulomb potential
 # | optics                           # [R] Linear Response optical properties
 # | dipoles                          # [R] Oscillator strenghts (or dipoles)
@@ -90,11 +89,9 @@
 # | em1s                             # [R][Xs] Statically Screened Interaction
 # | ElecTemp= 0.025869         eV    # Electronic Temperature
 # | BoseTemp= 0.025861         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
-# | BS_nCPU_LinAlg_INV= 1            # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | BS_nCPU_LinAlg_DIAGO= 1          # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
 # | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
 # | RandQpts=0                       # [RIM] Number of random q-points in the BZ
 # | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
@@ -112,7 +109,7 @@
 # | % DipBands
 # |   2 |  7 |                           # [DIP] Bands range for dipoles
 # | %
-# | DipComputed= "R V P"             # [DIP] [default R P V; extra P2 Spin Orb]
+# | DipComputed= "R V P [G-space]  M_CD_orb" # [DIP] [default R P V; extra P2 Spin Orb]
 # | BSENGexx=  4067            RL    # [BSK] Exchange components
 # | BSENGBlk= 203              RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
 # | #WehCpl                        # [BSK] eh interaction included also in coupling
@@ -136,9 +133,9 @@
 # |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
 # | %
 # | % QPropDir
-# | -0.000000 | 0.000000 |-1.000000 |        # [BSS] [cc] Propagation versor Field
+# | -0.000000 |-0.000000 |-1.000000 |        # [BSS] [cc] Propagation versor Field
 # | %
-# | BSEprop= " abs jdos dich kerr esrt" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEprop= " abs jdos dich kerr esrt indx" # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
 # | BSEdips= "xy"                    # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
 # | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
 # | BSHayTrs= 0.100000E-2            # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)

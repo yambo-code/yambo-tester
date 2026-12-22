@@ -1,34 +1,34 @@
 #                                                                     
+#   __   __     _        __  __       ____      U  ___  u             
+#   \ \ / / U  /"\  U u |" \/ "| u U | __") u    \/"_ \/              
+#    \ V /   \/ _ \/   \| |\/| |/   \|  _ \/     | | | |              
+#   U_|"|_u  / ___ \    | |  | |     | |_) | .-,_| |_| |              
+#     |_|   /_/   \_\   |_|  |_|     |____/   \_)-\___/               
+# .-,//|(_   \\    >>  <<,-,,-.     _|| \\_        \\                 
+#  \_) (__) (__)  (__)  (./  \.)   (__) (__)      (__)                
 #                                                                     
-# Y88b    /   e           e    e      888~~\    ,88~-_                
-#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
-#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
-#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
-#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
-#    /   /      Y88b /          Y888b 888__/    `88_-~                
 #                                                                     
-#                                                                     
-#      Version 5.0.1 Revision 18807 Hash ce197fd1e                    
-#                   Branch is develop                                 
-#              MPI+OpenMP+SLK+HDF5_IO Build                           
-#               http://www.yambo-code.org                             
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 #
 # GW solver                                       : Newton
 # GW approximation                                : PPA
 # PPA imaginary Energy                            :   27.2113800    [ev]
-# GW SC iterations                                : 0
 # dS/dw steps                                     :  2
-# dS/dw step                                      :  0.100000001    [ev]
+# dS/dw step                                      :  0.100000000    [ev]
 # X G`s                                           :  21 [used]
 # X G`s                                           :  21 [disk]
 # X bands                                         :   1  10
 # X poles                                         :   100.000000    [o/o]
 # X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
-# X xc-Kernel                                     : none
+# X Hxc Kernel                                    : none
 # X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
 # Sc/G bands                                      :   1  20
-# Sc/G damping                                    :  0.100000001    [ev]
+# Sc/G damping                                    :  0.100000000    [ev]
 # Sc bands terminator                             : no
 # Sx RL components                                :   4999
 #                                                 
@@ -39,37 +39,40 @@
 # Xs energies kind                                : Slater exchange(X)+Perdew & Zunger(C)
 # Xs WF`s kind                                    : Slater exchange(X)+Perdew & Zunger(C)
 #
+# Vxc  =Slater exchange(X)+Perdew & Zunger(C)
+# Vnlxc=Hartree-Fock
 #
-#    K-point            Band               Eo                 E-Eo               Sc|Eo
+#    K-point            Band               Eo [eV]            E-Eo [eV]          Sc|Eo [eV]
 #
-     1.00000000         5.00000000         0.00000000       -0.866344690       -0.635135531   
-     1.00000000         6.00000000        0.737129092         1.78818250       -0.358734161   
-     2.00000000         5.00000000        -1.12016749       -0.866761029        0.269990802   
-     2.00000000         6.00000000         1.40202320         1.70600581       -0.661197245   
-     3.00000000         5.00000000        -4.34634590        -1.73876429         1.51070011   
-     3.00000000         6.00000000         2.99249506         2.79733133        -1.54319859   
-     4.00000000         5.00000000        -6.88757133        -2.50312304         2.11360765   
-     4.00000000         6.00000000         5.32716942         3.08805013        -1.66363597   
+        1                   5                 0.000000          -0.866344          -0.635098
+        1                   6                 0.737136           1.787973          -0.358787
+        2                   5                -1.119857          -0.866461           0.269899
+        2                   6                 1.401973           1.705882          -0.661170
+        3                   5                -4.345878          -1.738434           1.510532
+        3                   6                 2.992585           2.797393          -1.543150
+         4                  5                -6.887249          -2.503341           2.113514
+         4                  6                 5.327320           3.088186          -1.663584
 # 
-# 10/12/2020 at 06:49 yambo @ corvina [start]
-# 10/12/2020 at 06:49                 [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
 # Timing   [Min/Max/Average]: 04s/04s/04s
 #
-# .-Input file  yambo.in
+# .-Input file  02_QP_PPA_covariant/02_QP_PPA_covariant
 # | HF_and_locXC                     # [R] Hartree-Fock
 # | gw0                              # [R] GW approximation
 # | rim_cut                          # [R] Coulomb potential
 # | em1d                             # [R][X] Dynamically Screened Interaction
 # | ppa                              # [R][Xp] Plasmon Pole Approximation for the Screened Interaction
+# | el_el_corr                       # [R] Electron-Electron Correlation
 # | BoseTemp= 0.000000         eV    # Bosonic Temperature
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
 # | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
 # | RandQpts=0                       # [RIM] Number of random q-points in the BZ
 # | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
-# | CUTGeo= "box xy"                 # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws X/Y/Z/XY..
+# | CUTGeo= "box xy"                 # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws/slab X/Y/Z/XY..
 # | % CUTBox
 # |  19.00000 | 19.00000 |  0.00000 |        # [CUT] [au] Box sides
 # | %
@@ -87,14 +90,13 @@
 # |  0.100000E-4 |  0.00000    |  0.00000    # [Xp] [cc] Electric Field
 # | %
 # | PPAPntXp= 27.21138         eV    # [Xp] PPA imaginary energy
-# | XTermKind= "none"                # [X] X terminator ("none","BG" Bruneval-Gonze)
 # | % GbndRnge
 # |   1 | 20 |                           # [GW] G[W] bands range
 # | %
-# | GTermKind= "none"                # [GW] GW terminator ("none","BG" Bruneval-Gonze)
-# | DysSolver= "n"                   # [GW] Dyson Equation solver ("n","s","g")
-# | GWoIter=0                        # [GW] GWo self-consistent (evGWo) iterations on eigenvalues
-# | GWIter=0                         # [GW] GW  self-consistent (evGW)  iterations on eigenvalues
+# | GDamping= 0.100000         eV    # [GW] G[W] damping
+# | dScStep= 0.100000          eV    # [GW] Energy step to evaluate Z factors
+# | GTermKind= "none"                # [GW] GW terminator ("none","BG" Bruneval-Gonze,"BRS" Berger-Reining-Sottile)
+# | DysSolver= "n"                   # [GW] Dyson Equation solver ("n","s","g","q")
 # | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
 # | 1|4|5|6|
 # | %

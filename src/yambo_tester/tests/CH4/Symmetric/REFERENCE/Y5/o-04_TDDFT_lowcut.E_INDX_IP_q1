@@ -1,17 +1,17 @@
 #                                                                     
-#  __  __   ________   ___ __ __    _______   ______                  
-# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
-# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
-#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
-#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
-#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
-#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
+# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
+#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
+#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
+#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
+#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
+#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
+#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
 #                                                                     
 #                                                                     
 # Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
-#                        Branch is                                    
-#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
-#                http://www.yambo-code.eu                             
+#                         Branch is                                   
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
 # Sorted IP Energies indexes @ Q(1):   1.00000000      0.00000000      0.00000000    [q->0 direction]
 #
@@ -35,9 +35,9 @@
 #
 #     E [eV]            ikbz               ib1                ib2                isp1               isp2
 #
-        7.046443           1                   4                  5                 1                  1
-        7.046443           1                  3                   5                 1                  1
-        7.046443           1                  2                   5                 1                  1
+        7.046444           1                   4                  5                 1                  1
+        7.046444           1                  3                   5                 1                  1
+        7.046444           1                  2                   5                 1                  1
         11.45955           1                   4                  6                 1                  1
         11.45955           1                   4                  7                 1                  1
         11.45955           1                  3                   6                 1                  1
@@ -45,8 +45,10 @@
         11.45955           1                  2                   6                 1                  1
         11.45955           1                  2                   7                 1                  1
 # 
-# 12/02/2026 at 18:55 yambo @ corvina [start]
-# 12/02/2026 at 18:55                 [end]
+# 12/22/2026 at 13:34 yambo @ corvina [start]
+# 12/22/2026 at 13:34                 [end]
+#  
+# Timing   [Min/Max/Average]: 02s/02s/02s
 #
 # .-Input file  04_TDDFT_lowcut/04_TDDFT_lowcut
 # | rim_cut                          # [R] Coulomb potential
