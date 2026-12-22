@@ -1,50 +1,40 @@
 # Checks for the files that fail in single precision: proposal
 
-Status: **proposal, waiting for approval** (2026-12-22). No `tests.toml`, reference or source file has
+Status (2026-12-22): slices of variables (group 3) accepted by the user; group 1 postponed until the
+order of the G vectors is fixed in Yambo; groups 2 and 4 waiting for approval. No `tests.toml`, reference or source file has
 been changed. It follows [comparison-algorithms_progress.md](comparison-algorithms_progress.md).
 
 With the double precision references, a standard single precision build of Yambo 5.3.0 fails 55
-references of the large set (module, 1 task). This proposal covers 45 of them, in four groups. The
-other 10 have no known cause and are left failing (last section).
+references of the large set (module, 1 task). 45 of them belong to four groups with a known
+cause; this proposal acts on three groups (25 references). The other 10 have no known cause and are
+left failing.
 
 Every rule below was applied offline to the saved outputs of these builds: double tarball (2 tasks),
 double module, single module (1 and 2 tasks), single tarball, and Yambo 5.4 on GPU where available.
 "Measured" means the largest difference from the double precision reference.
 
-## 1. Order of the G vectors (20 references)
+## 1. Order of the G vectors (20 references): postponed
 
-**Cause.** Builds order the G vectors differently inside a shell of equal |G|. The data are the same,
-in another position.
+**Cause.** `a2y` orders the G vectors differently from build to build inside a shell of equal |G|
+(see the progress file). The data are the same, in another position: after sorting the G vectors
+with a fixed criterion, the affected values kept in the references agree within 6e-4 in single
+(`em1s`, `pp`), 2e-7 (`cutoff`) and exactly (`kindx`, `wf_fragments`).
 
-**Measured.** After sorting the G vectors with a fixed criterion (shell of |G|, then components):
+**Decision (user, 2026-12-22).** Wait for the fix in Yambo. The checks and the references are not
+changed, and these files keep failing with builds that order the G vectors differently from the
+reference: they are a known issue, not regressions. No whitelist is added.
 
-| Data | Element by element, now | After the fixed order |
-| --- | --- | --- |
-| `kindx`: index of the q point | equal | equal |
-| `kindx`: index of G0 | up to 69% of the entries differ | same G0 vector in every entry |
-| `wf_fragments`, moduli | up to 0.7 of the maximum | equal (6e-8 for the `p2y` systems) |
-| `cutoff` | 26% | 2e-7 |
-| `em1s`, `pp`: the 50 complex values kept in the reference | factors of 10-200 | at most 6e-4 in single (C6H3Cl3, hBN, H2) |
+- An option that sorts the G vectors (`order_by`) is dropped: it would tie the comparison to one
+  kind of data.
+- Checking only the parts that do not depend on the order (q index of `kindx`, the G=0 elements) is
+  possible with slices, but it would weaken the checks to work around a problem that can be fixed.
 
-**Proposal.** A new option `order_by`, not a new algorithm: rows and columns that run over G vectors
-are put in the fixed order, both when the reference is written (`tester-dump`) and when the output is
-read. The vectors are in the output itself: `X_RL_vecs` in `ndb.em1s` and `ndb.pp`, `G-VECTORS` in
-`ns.db1` (with `WFC_GRID` for the wave functions). For `kindx` the G0 index is replaced by its
-position in the fixed order. Algorithms and tolerances stay the same: `exact`, `magnitude` 0.001,
-`relative` 0.001, `complex`.
-
-This replaces my earlier idea of comparing singular values. Singular values do not see a change of
-sign, a transposition or an exchange of rows; the ordered comparison does.
-
-**Still detected** (tested): one G0 index changed by 1, one element with the wrong sign, one element
-changed by 2% with a 1% tolerance, the exchange of any two elements that differ by more than 1%.
-
-**Cost.** The references of these files must be written again, from the same double run. The two
-AlAs/DFT whitelist entries that exist for this reason can be removed.
+**After the fix**: write these references again with a fixed build. Yambo 5.3.0 and older versions may
+still fail. The two AlAs/DFT whitelist entries that exist for this reason can then be removed.
 
 **Limit.** Iron `em1s` and `pp` (not among the references) still differ by 40% in small elements
-between two double builds, and no cubic symmetry operation maps one onto the other. In Iron the
-order is therefore not the whole explanation.
+between two double builds after sorting, and no cubic symmetry operation maps one onto the other. In
+Iron the order is therefore not the whole explanation.
 
 ## 2. Quasiparticle energies (13 references)
 
@@ -110,16 +100,42 @@ they are a tail, 3e-4 against a maximum of 0.33, checked with a relative criteri
 absolute error is 1e-6. The same cut hides a **blind check**: for CH4/DFT-Symmetric_b3lyp all the 100
 values are zero, so the check can never fail on them.
 
-**Proposal.** A projector is a smooth curve that crosses zero, so the right algorithm is `signal`
-(error measured on the scale of the curve), one curve for each projector and atom. The reference keeps
-20 values of **every** projector, evenly spaced over the G vectors. Tolerance **1e-4**, ten times
-stricter than now.
+**Proposal.** Two generic pieces, no algorithm for this kind of data:
 
-**Measured.** At most 3.5e-5 (Nickel) and 1e-6 (all the others). The 20 values reach at least 93% of the
-maximum of every projector. Using the first 50 values of every projector instead fails in CH4: the
-first projectors are still in their tail there.
+- **slices of a variable**, with the Python syntax, in `variables` of `tests.toml` and in `tester-dump`.
+  Today the first N values are compared, where N is the length of the reference. With a slice the
+  selection is written in the test:
 
-**Cost.** `kb_pp_pwscf` references of the 12 `p2y` systems written again, up to 160 values each.
+  ```toml
+  variables = ["PP_KB_K1[:, :, ::74]"]
+  ```
+
+  A slice that does not fit the variable is an error;
+- the existing algorithm `signal`, because a projector is a curve that crosses zero. Tolerance **1e-4**,
+  ten times stricter than now, on the scale of the whole variable. The smallest projector is at
+  least 0.16 of the largest, so for it the tolerance is at most 6e-4.
+
+The step is chosen for each system so as to have about 50 values for each projector and atom. For
+CH4/DFT-Symmetric_b3lyp the first block is H, with no projector (zeros), and the second is C. A
+simulated local error of 1% of the maximum, as wide as 5% of the |G| range, is seen in 92% of the
+positions with 20 values and in all of them with 50.
+
+**Measured** with these slices, single and GPU builds against double:
+
+| System | Slice step | Values | Largest error |
+| --- | --- | --- | --- |
+| Al_bulk | 3 | 84 | 2.7e-7 |
+| CH4 Distorted_A, Distorted_B, Symmetric | 74 | 300 | 3.9e-7 |
+| CH4 Distorted_A_fcc | 53 | 300 | 3.9e-7 |
+| CH4 Symmetric_b3lyp | 74 | 100 | 2.5e-7 |
+| He | 31 | 147 | 8.5e-7 |
+| Nickel | 22 | 294 | 1.0e-5 |
+| PA_chain | 54 | 100 | 3.8e-7 |
+| SiH4 | 1809 | 200 | 3.1e-7 |
+| Si_bulk | 9 | 300 | 3.9e-7 |
+| hBN_2D | 48 | 400 | 7.1e-7 |
+
+**Cost.** The Yambo 5 `kb_pp_pwscf` references of the 12 `p2y` systems are written again.
 
 ## 4. Noise (7 references)
 
@@ -141,17 +157,18 @@ cannot represent, but I did not verify it.
 
 ## Expected result
 
-Offline, with all the rules, the files of the four groups pass for every CPU build above, except the
-known PPA NaN of Si_bulk `05_rim_ppa` (single module, 2 tasks).
+Offline, the files of groups 2, 3 and 4 pass for every CPU build above, except the known PPA NaN of
+Si_bulk `05_rim_ppa` (single module, 2 tasks).
 
-| Build | Failures now | After |
-| --- | --- | --- |
-| single module, 1 task | 55 | 10 |
-| single tarball, 2 tasks | 57 | 12 |
-| double module, 1 task | 29 | 9 |
+| Build | Failures now | After | of which order of the G vectors |
+| --- | --- | --- | --- |
+| single module, 1 task | 55 | 30 | 20 |
+| single tarball, 2 tasks | 57 | 31 | 19 |
+| double module, 1 task | 29 | 28 | 19 |
 
 ## Not covered: left failing
 
+- the references of group 1, until the fix in Yambo;
 - Iron `04_ppa` (2) and `03_cohsex.ndb.QP`;
 - Al_bulk `02_Lifetimes`, `05_RPA_drude` (2); CH4 `CD_q1` (2);
 - Si_bulk `08_cohsex_T` (2): 1.65 meV on Sc(Eo) itself, so rule 2a does not apply. It has the
@@ -161,10 +178,10 @@ known PPA NaN of Si_bulk `05_rim_ppa` (single module, 2 tasks).
 
 ## Work needed, if approved
 
-1. Engine: `order_by`, `proportional`, `zero`, sampling of the projectors in `tester-dump`; unit tests
-   with cases that must fail.
-2. `tests.toml` and templates; references of groups 1 and 3 from the run `y53tar_dp_np1`.
-   Yambo 6 references are not touched: they need a double precision build of Yambo 6.
+1. Engine: slices in `variables` and in `tester-dump`, `proportional`, `zero`; unit tests with cases
+   that must fail.
+2. `tests.toml` and templates; `kb_pp_pwscf` references from the run `y53tar_dp_np1`. Yambo 6
+   references are not touched: they need a double precision build of Yambo 6.
 3. Offline comparison and sensitivity test, then the small set with the single and double builds.
 
 Scripts: `/scratch/nspallan/tmp/agents/yambo-tester-algorithms/{canon,groups2,propag,proto,proto2}.py`.
