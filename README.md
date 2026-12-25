@@ -305,74 +305,50 @@ bind = true         # false: no binding flags (e.g. with a custom mpi_launcher w
 
 If the `scratch` and `cache` directories specified in the configuration do **not** already exist, they will be **automatically created** by `yambo-tester`.
 
-### Benchmark mode (SLURM)
+### Benchmark mode
 
-A workflow becomes a strong-scaling benchmark when its `tests.toml` has a `[benchmark]` table. Write the parallel strategy once. Names of variables are intentionally general to keep them version-neutral. The names are `dip`, `chi`, `fock` and `gw`, and each block maps roles to formulas:
-
-```toml
-[benchmark]
-nodes = [1, 2, 4, 8, 16]   # scaling points (a site can override them in [cluster])
-[benchmark.vars]           # helper values, evaluated in order
-sxp = "16 if ntasks>320 else 8 if ntasks>160 else 4 if ntasks>80 else 2 if ntasks>40 else 1"
-[benchmark.parallel]       # generic block -> role -> formula
-dip  = { k = "1", c = "ntasks", v = "1" }
-chi  = { q = "1", g = "1", k = "1", c = "ntasks", v = "1" }
-fock = { q = "sxp", b = "ntasks // sxp" }
-gw   = { q = "1", qp = "1", b = "ntasks" }
-[benchmark.names."6"]      # optional: override the packaged name map for one major version
-chi = "EM1D"
-```
-
-How the strategy is applied:
-
-- **Formulas.** A formula can use `ntasks`, `nodes`, `threads` and the earlier `vars`. Only numbers, `+ - * //`, comparisons, `if/else` and parentheses are allowed; anything else is rejected. In each block, the CPU counts must multiply to `ntasks`.
-- **Name map.** `src/yambo_tester/data/parallel_names.toml` maps the generic blocks to the `<NAME>_CPU` / `<NAME>_ROLEs` variables:
-  - Yambo 5: `DIP`, `X_and_IO`, `SX`, `SE`;
-  - Yambo 6: `DIP`, `PPA`, `HFlXC`, `GW`.
-- **Patching.** When a run gets `--nodes N`, the runner rewrites these lines in the scratch copy of every `yambo*` step input, or appends them if they are missing. The inputs in the workflow directory stay plain Yambo inputs. Steps that set their own `nprocs` are not supported in benchmark mode.
-
-Everything machine-specific is in the `[cluster]` table of their own `config.toml`; yambo-tester hard-codes none of it.
-
-- **SLURM settings:** `partition`, `account` and `qos`; an empty value drops the line.
-- **Walltime:** `time`.
-- **Environment:** `modules`, a list. `setup`, a list of raw shell lines run before the command, e.g. `source ~/env.sh` where `module` is unavailable in batch shells, or `export OMP_PROC_BIND=close`.
-- **Launcher:** `mpi`, which can be a wrapper script, e.g. one that adds `--map-by` options. Empty means `[parameters].mpi_launcher`.
-- **Node shape:** `tasks_per_node` and `threads`, required unless the workflow sets them. Optional `nodes` overrides the workflow's scaling points, e.g. fewer runs on a busy cluster.
-- **Template:** `template`, the path of your own sbatch template. The default is the neutral `src/yambo_tester/data/slurm_job.sh`, with placeholders `{nodes} {ntasks_per_node} {threads} {partition} {account} {qos} {time} {modules} {cmd}`.
-
-The workflow's `[benchmark]` holds only what belongs to the physics test: the formulas and default node counts.
-
-```toml
-[cluster]                      # example site section (values are per machine)
-partition = "batch"
-account = "my-project"
-qos = "normal"
-time = "10:00:00"
-setup = ["source ~/my_env.sh"]
-mpi = "/path/to/mpirun_wrapper.sh"
-tasks_per_node = 8
-threads = 16
-```
+A benchmark is a directory `src/yambo_tester/benchmarks/<system>/<variant>` whose `tests.toml` has `set = "benchmark"`. Benchmarks are never selected as test workflows, and one benchmark runs per launch. `yambo-tester --list-benchmarks` lists them (today `GrCo/tiny`, `GrCo/small`, `GrCo/large`).
 
 ```bash
-yambo-tester --submit --dry-run   # write <scratch>/benchmark/<name>_<type>/nodes_NNN/{config.toml,job.sh} and print the jobs
-yambo-tester --submit             # same, then sbatch each job.sh
-yambo-tester --collect scratch/benchmark/<name>_<type>   # result.dat (MaX columns) + speedup/efficiency table
+yambo-tester -i --benchmark GrCo/small   # config.toml for this benchmark (no [tests] table)
+yambo-tester                             # run it: [benchmark] in config.toml selects the benchmark mode
+yambo-tester --dry-run                   # launcher = "slurm": write and print the jobs, no sbatch
+yambo-tester --collect <run root>        # scaling table + <run root>/summary.csv
 ```
 
-Each job runs `yambo-tester --nodes N --np <ntasks> --thrs <threads> --mpi <cluster.mpi>` on a job-local `config.toml` that selects only that workflow. The usual pytest reference checks therefore run inside every job.
+The benchmark runs in three phases:
 
-**SAVE sharing.** For a workflow with `[benchmark]`, the tarball is extracted only once, into `<cache>/extracted/<tarball name>/`. Each job's run tree gets a symlink to that `SAVE` instead of a copy; any other files in the tarball are copied as usual. The shared `SAVE` is made read-only, so if a step tries to write into it, Yambo fails with an error instead of silently changing the databases for every job.
-- Steps write through `-J`/`-C` (`output = "..."`).
-- Later steps read earlier databases with `flags`. For example, `flags = "01_init"` gives `-J 02_gw,01_init`.
+1. **qe**: `pw.x` scf and nscf (`[benchmark.qe]` options, e.g. `-nk 2`);
+2. **init**: `p2y` and the Yambo initialization;
+3. **bench**: the timed Yambo step, with the parallel strategy of `[benchmark.parallel]` written in the scratch copy of its input.
 
-To refresh after the tarball changes, run `chmod -R u+w <cache>/extracted/<tarball name>`, then delete that directory.
+With `save_dir` (an initialized SAVE of this benchmark and Yambo version) the first two phases are skipped and the SAVE is linked. A local run from QE prints the path of the SAVE it built, ready to be used as `save_dir`.
 
-`--collect` reads every `r-*` report (it skips those copied from `REFERENCE/`) and writes `result.dat`, all times in seconds. The columns are `Nodes;Tasks;Threads/Task;Time-Profile;Dipoles;Xo;X;Self Energy;Other`.
+`config.toml` sections written by `-i --benchmark`:
 
-- Report labels for Yambo 5 and Yambo 6 live in `src/yambo_tester/data/benchmark_timers.toml`. For example, Y5 `HF + GW(ppa)` and Y6 `Fock + Plasmon-Pole` both feed `Self Energy`.
-- If a column finds none of its labels in a report, `--collect` prints a `WARNING`; it does not write a silent 0. Add the new label to that file when Yambo 6 renames a timer.
-- `Other` is the Time-Profile minus all the other columns.
+- `[parameters]`: `label`, `scratch_dir`, `yambo_bin`, `mpi_launcher` (local runs), `tollerance`, `yambo_version`, `yambo_variant`.
+- `[executables]`: `yambo`, `p2y`, `pw`.
+- `[benchmark]`: `name`, `launcher` (`"local"` or `"slurm"`), `save_dir`, `nodes` (slurm only), `tasks_per_node` (local: the MPI tasks of the run), `threads`, `bind` (local core binding).
+- `[benchmark.parallel]`: generic block → role → MPI tasks. Blocks: `dip`, `chi`, `fock`, `gw` (Yambo 5: `DIP`, `X_and_IO`, `SX`, `SE`; Yambo 6: `DIP`, `PPA`, `HFlXC`, `GW`; map in `data/parallel_names.toml`). At most one role per block is `"*"`, the remaining tasks, so one line works for every node count:
+
+  ```toml
+  [benchmark.parallel]
+  chi = { q = 1, g = 1, k = 1, c = "*", v = 1 }
+  gw  = { g = 1, q = 1, qp = 2, b = "*" }
+  ```
+
+  The benchmark's `tests.toml` holds `[benchmark.limits]` (maximum tasks per role, 0 = no limit: k and q points, QP states, bands). Before anything runs, every node count is checked against them; `-i` writes them as comments.
+- `[benchmark.qe]`: `nodes` (slurm), `tasks_per_node` and `threads` (0 = as `[benchmark]`), `options`, `modules`, `setup`.
+- `[benchmark.yambo]`: `modules`, `setup` of the p2y, init and benchmark steps.
+- `[slurm]`: `partition`, `account`, `qos` (empty: no line), `time` with optional `time_qe`, `time_init`, `time_nodes = { 1 = "04:00:00" }`, `gpus_per_node`, `modules` and `setup` common to every job, `sbatch` (extra `#SBATCH` options), `launcher` (`srun` or `mpirun`), `template` (own job script with the placeholders of `data/slurm_benchmark.sh`).
+
+**Phase environments.** Each step runs in a child shell: the phase `setup` lines, `module load` of its `modules`, then the command. QE and Yambo can therefore use incompatible module stacks. Nothing is purged automatically: put `"module purge"` in `setup` if needed, and `"source /etc/profile.d/lmod.sh"` where `module` is not defined in non-interactive shells. Executables and the MPI launcher are looked up in the shell of their phase before any step runs; `yambo -h` (version) runs in the Yambo phase.
+
+**Local** (`launcher = "local"`): one run with `tasks_per_node` MPI tasks and `threads` threads, ranks bound to free cores (`bind = false` to disable), in `<scratch_dir>/<date>_<label>/<system>_<variant>/`.
+
+**SLURM** (`launcher = "slurm"`): `yambo-tester` writes and submits, in `<scratch_dir>/<date>_<label>/<system>_<variant>/`, a QE job and a p2y + init job (`dft/`, `afterok` on QE), then one job per node count (`nodes_NNN/`, `afterok` on init) that links `dft/SAVE`. With `save_dir` only the benchmark jobs are submitted. Each job runs `yambo-tester --bench-job <phase>` on the frozen `config.toml` of the run root and checks its executables again on the compute node.
+
+**Validation and timings.** Reference checks are the usual pytest ones: QE `JOB DONE.` plus total energy, Fermi energy and magnetization (`o-<step>.etot`, `.efermi`, `.magn` written by the tester from the pw.x output), p2y and init, QP energies of the benchmark step. A reference file not produced yet is skipped and listed in `benchmark.toml` as `missing_references`. Every benchmark run writes `benchmark.toml` (Clock timers of the report, nodes, tasks, threads, resolved parallel strategy, Yambo build, reference status). `--collect` reads them all and prints time, Xo, X, Self Energy, speedup and efficiency; report labels for Yambo 5 and 6 are in `data/benchmark_timers.toml`.
 
 ### Documentation
 

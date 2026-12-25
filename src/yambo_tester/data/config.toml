@@ -31,20 +31,6 @@ a2y = "a2y"
 # elph = "yambo_ph"
 # elph_pp = "ypp_ph"
 
-[cluster]
-# SLURM settings used by --submit (benchmark mode)
-partition = ""
-account = ""
-qos = ""           # empty: no --qos line
-time = "01:00:00"
-modules = []
-setup = []          # raw shell lines run before the command (e.g. "source env.sh")
-mpi = ""           # launcher or wrapper script; empty: [parameters].mpi_launcher
-tasks_per_node = 0  # MPI tasks per node of this machine (0: from the workflow [benchmark])
-threads = 0         # OpenMP threads per task (0: from the workflow [benchmark])
-nodes = []          # node counts to run (empty: from the workflow [benchmark])
-template = ""       # own sbatch template (empty: packaged data/slurm_job.sh)
-
 [parallel]          # used only with --parallel (options can be overridden on the command line)
 max_cores = 0       # core budget for all running workflows; 0 = every core in `cores`
 cores = "auto"      # "auto" (free cores, one CPU per physical core) or a CPU list such as "0-7"

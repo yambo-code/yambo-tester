@@ -8,6 +8,6 @@ gw = "SE"          # correlation self-energy (q g qp b)
 
 ["6"]
 dip = "DIP"        # packages/dipoles
-chi = "PPA"        # packages/X, named after the X kind: override with EM1D/EM1S/RESP in [benchmark.names."6"]
+chi = "PPA"        # packages/X, named after the X kind: override with EM1D/EM1S/RESP per benchmark
 fock = "HFlXC"     # packages/HF_lXC
 gw = "GW"          # packages/GW

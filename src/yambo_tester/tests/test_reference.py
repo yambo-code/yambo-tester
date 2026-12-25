@@ -142,6 +142,9 @@ def assert_stdout_or_log_contains(stdout_text, run_dir, exe, expected, label):
     log_file = Path(run_dir).joinpath(f"l_{exe}")
     if log_file.exists():
         candidates.append(log_file.read_text(errors="replace"))
+    mpi_log = Path(run_dir).joinpath("LOG", f"l_{exe}_CPU_1")  # MPI runs: one log per rank in LOG/
+    if mpi_log.exists():
+        candidates.append(mpi_log.read_text(errors="replace"))
 
     if any(expected in text for text in candidates):
         return
@@ -171,6 +174,7 @@ def pytest_generate_tests(metafunc):
     yambo_version = results.pop('yambo_version', DEFAULT_YAMBO_VERSION)
     variant = results.pop('yambo_variant', "")  # development-branch dialect
     results.pop('yambo_build', None)  # traceability only, not a step
+    missing_ok = results.pop('missing_references_skip', False)  # benchmarks: references still to be produced
     with open(rundir / "tests.toml", 'rb') as f:
         workflow_config = tomllib.load(f)
     tests = workflow_steps_for_version(workflow_config, yambo_version, variant)  # same overlays as the run
@@ -214,6 +218,7 @@ def pytest_generate_tests(metafunc):
                                  'odir': val.get('output', ''),
                                  'contains': string_spec["contains"],
                                  'skip': skip,
+                                 'missing_ok': missing_ok,
                                  }))
         metafunc.parametrize(
             "ref_item",
@@ -258,6 +263,8 @@ def test_reference_ok(ref_item):
     
         # Check if reference and output files exist
         if ref != "STDOUT" and not is_report_reference(ref):
+            if info.get('missing_ok') and not ref_file.exists():  # benchmark reference not produced yet
+                pytest.skip(f"Reference not available yet: {ref}")
             assert ref_file.exists(), f"{ref} file do not exists!"
         assert out_file.exists(), f"{info['out']} file do not exists!"
 

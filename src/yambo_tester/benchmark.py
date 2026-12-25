@@ -1,52 +1,170 @@
-# Copyright (c) 2025 Nicola Spallanzani 
+# Copyright (c) 2025 Nicola Spallanzani
 # Riccardo Reho
 # Licensed under the MIT License. See LICENSE file for details.
-"""Benchmark mode: parallel strategy from tests.toml, SLURM jobs, timing collection."""
+"""Benchmark definitions, settings, parallel strategy, timers and collection.
 
-import ast  # safe formula parsing
-import operator  # arithmetic for the formula evaluator
+A benchmark is a directory ``benchmarks/<system>/<variant>`` whose ``tests.toml`` has
+``set = "benchmark"``. Running it is done by ``bench_runner``; see
+docs/ai-dev/benchmark-redesign_plan.md and the README.
+"""
+
+import csv  # summary.csv
+import json  # TOML value rendering (strings, numbers, lists)
 import re  # input patching and time parsing
-import shlex  # quoting of the job command
-import shutil  # copy of non-SAVE tarball files
-import subprocess  # sbatch calls
-import sys  # path of the running yambo-tester
-import tarfile  # shared SAVE extraction
-import tempfile  # private extraction dir
-import tomllib  # packaged data and workflow metadata
+import tomllib  # packaged data and benchmark metadata
 import importlib.resources  # packaged data files
 from pathlib import Path  # filesystem paths
-import toml  # job config.toml writer (existing dependency)
-from .versioning import normalize_yambo_version, resolve_workflow_metadata, resolve_yambo_version  # version helpers
 
-_BINOPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.FloorDiv: operator.floordiv}  # allowed arithmetic
-_CMPOPS = {ast.Lt: operator.lt, ast.LtE: operator.le, ast.Gt: operator.gt, ast.GtE: operator.ge,
-           ast.Eq: operator.eq, ast.NotEq: operator.ne}  # allowed comparisons
+from .versioning import normalize_yambo_version  # version helpers
+
 _UNITS = {"d": 86400.0, "h": 3600.0, "m": 60.0, "s": 1.0}  # seconds per Yambo time unit
-COLUMNS = ["Nodes", "Tasks", "Threads/Task", "Time-Profile", "Dipoles", "Xo", "X", "Self Energy", "Other"]  # result.dat header (MaX style)
+BENCHMARK_SET = "benchmark"  # set value that marks a benchmark tests.toml
+PHASES = ("qe", "init", "bench")  # execution phases, in order
+STAR = "*"  # parallel role taking the remaining MPI tasks
+
+# Defaults of the config.toml tables; tests.toml [benchmark] / [benchmark.qe] override them, config.toml wins.
+BENCH_DEFAULTS = {"launcher": "local", "save_dir": "", "nodes": [1], "tasks_per_node": 1, "threads": 1, "bind": True}
+QE_DEFAULTS = {"nodes": 1, "tasks_per_node": 0, "threads": 0, "options": "", "modules": [], "setup": []}
+YAMBO_ENV_DEFAULTS = {"modules": [], "setup": []}
+SLURM_DEFAULTS = {"partition": "", "account": "", "qos": "", "time": "02:00:00", "time_qe": "", "time_init": "",
+                  "time_nodes": {}, "gpus_per_node": 0, "modules": [], "setup": [], "sbatch": [],
+                  "launcher": "srun", "template": ""}
+LAUNCHERS = ("local", "slurm")
+SUMMARY_COLUMNS = ["Time-Profile", "Dipoles", "Xo", "X", "Self Energy", "Other"]  # timing columns (seconds)
 
 
-def eval_formula(expr, names):
-    """Evaluate a benchmark formula with numbers, names, + - * //, comparisons and if/else only."""
-    def ev(node):  # recursive whitelist walker
-        if isinstance(node, ast.Constant) and type(node.value) in (int, float):  # plain number (no bool/str)
-            return node.value  # literal value
-        if isinstance(node, ast.Name) and node.id in names:  # known variable
-            return names[node.id]  # its value
-        if isinstance(node, ast.BinOp) and type(node.op) in _BINOPS:  # + - * //
-            return _BINOPS[type(node.op)](ev(node.left), ev(node.right))  # apply operator
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):  # negative number
-            return -ev(node.operand)  # negate
-        if isinstance(node, ast.Compare) and all(type(o) in _CMPOPS for o in node.ops):  # chained comparison
-            values = [ev(node.left)] + [ev(c) for c in node.comparators]  # operands in order
-            return all(_CMPOPS[type(o)](a, b) for o, a, b in zip(node.ops, values, values[1:]))  # a<b<c semantics
-        if isinstance(node, ast.IfExp):  # x if cond else y
-            return ev(node.body) if ev(node.test) else ev(node.orelse)  # lazy branch
-        raise ValueError(f"Unsupported element {type(node).__name__} in benchmark formula {expr!r}")  # anything else
-    try:  # syntax errors become ValueError too
-        tree = ast.parse(str(expr).strip(), mode="eval")  # parse one expression
-    except SyntaxError as e:  # malformed formula
-        raise ValueError(f"Invalid benchmark formula {expr!r}: {e.msg}") from None  # clear message
-    return ev(tree.body)  # evaluate the expression body
+# ----------------------------------------------------------------------------- definitions
+
+def benchmarks_root():
+    """Directory of the packaged benchmarks."""
+    return Path(str(importlib.resources.files("yambo_tester") / "benchmarks"))
+
+
+def list_benchmarks(root=None):
+    """Names "<system>/<variant>" of every benchmark under root (tests.toml with set = "benchmark")."""
+    root = Path(root) if root else benchmarks_root()
+    names = []
+    for tests_toml in sorted(root.glob("*/*/tests.toml")):
+        with open(tests_toml, "rb") as f:
+            if tomllib.load(f).get("set") == BENCHMARK_SET:
+                names.append(f"{tests_toml.parent.parent.name}/{tests_toml.parent.name}")
+    return names
+
+
+def load_benchmark(name, root=None):
+    """Return (directory, tests.toml content) of benchmark `name`; clear error if unknown."""
+    root = Path(root) if root else benchmarks_root()
+    path = root / str(name)
+    tests_toml = path / "tests.toml"
+    known = ", ".join(list_benchmarks(root)) or "none"
+    if not str(name).count("/") == 1 or not tests_toml.is_file():
+        raise ValueError(f"Unknown benchmark '{name}'. Available benchmarks: {known}.")
+    with open(tests_toml, "rb") as f:
+        definition = tomllib.load(f)
+    if definition.get("set") != BENCHMARK_SET:
+        raise ValueError(f"{tests_toml} is not a benchmark (set = \"{BENCHMARK_SET}\" missing). Available: {known}.")
+    return path, definition
+
+
+def _positive_int(value, label):
+    if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+        raise ValueError(f"{label} must be a positive integer, not {value!r}.")
+    return value
+
+
+def benchmark_settings(config, definition):
+    """Merge defaults, tests.toml and config.toml into the settings of one benchmark run.
+
+    Returns {"bench": ..., "parallel": ..., "limits": ..., "qe": ..., "yambo": ..., "slurm": ...}.
+    """
+    user = dict(config.get("benchmark", {}))
+    meta = dict(definition.get("benchmark", {}))
+    bench = dict(BENCH_DEFAULTS)
+    bench.update({k: meta[k] for k in ("nodes", "tasks_per_node", "threads") if k in meta})
+    bench.update({k: v for k, v in user.items() if not isinstance(v, dict)})
+    parallel = user.get("parallel", meta.get("parallel", {}))
+    qe = {**QE_DEFAULTS, **meta.get("qe", {}), **user.get("qe", {})}
+    yambo = {**YAMBO_ENV_DEFAULTS, **user.get("yambo", {})}
+    slurm = {**SLURM_DEFAULTS, **config.get("slurm", {})}
+
+    if bench["launcher"] not in LAUNCHERS:
+        raise ValueError(f"[benchmark] launcher must be one of {', '.join(LAUNCHERS)}, not {bench['launcher']!r}.")
+    nodes = bench["nodes"] if isinstance(bench["nodes"], list) else [bench["nodes"]]
+    bench["nodes"] = [_positive_int(n, "[benchmark] nodes") for n in nodes] or [1]
+    for key in ("tasks_per_node", "threads"):
+        _positive_int(bench[key], f"[benchmark] {key}")
+    _positive_int(qe["nodes"], "[benchmark.qe] nodes")
+    for key in ("tasks_per_node", "threads"):  # 0 = as [benchmark]
+        qe[key] = qe[key] or bench[key]
+        _positive_int(qe[key], f"[benchmark.qe] {key}")
+    for table in (qe, yambo, slurm):
+        for key in ("modules", "setup", "sbatch"):
+            if key in table and isinstance(table[key], str):
+                table[key] = [table[key]] if table[key] else []
+    return {"bench": bench, "parallel": parallel, "limits": meta.get("limits", {}),
+            "names": meta.get("names", {}), "qe": qe, "yambo": yambo, "slurm": slurm}
+
+
+def scaling_points(settings):
+    """Node counts of this run: the [benchmark] nodes list with slurm, a single point (1) locally."""
+    bench = settings["bench"]
+    return list(bench["nodes"]) if bench["launcher"] == "slurm" else [1]
+
+
+# ----------------------------------------------------------------------------- parallel strategy
+
+def resolve_parallel(parallel, ntasks):
+    """Return {block: {role: tasks}} with "*" replaced by the remaining tasks; ValueError if impossible."""
+    resolved = {}
+    for block, roles in parallel.items():
+        stars = [role for role, value in roles.items() if value == STAR]
+        if len(stars) > 1:
+            raise ValueError(f"[benchmark.parallel] {block}: at most one \"*\" role, found {', '.join(stars)}.")
+        product = 1
+        for role, value in roles.items():
+            if value != STAR:
+                _positive_int(value, f"[benchmark.parallel] {block}.{role}")
+                product *= value
+        if stars:
+            if ntasks % product:
+                raise ValueError(f"[benchmark.parallel] {block}: {ntasks} MPI tasks are not a multiple of "
+                                 f"the fixed roles ({product}).")
+            values = {role: (ntasks // product if value == STAR else value) for role, value in roles.items()}
+        else:
+            if product != ntasks:
+                raise ValueError(f"[benchmark.parallel] {block}: roles multiply to {product}, not to the "
+                                 f"{ntasks} MPI tasks (use \"*\" for one role).")
+            values = dict(roles)
+        resolved[block] = values
+    return resolved
+
+
+def limit_violations(resolved, limits, label=""):
+    """Messages for every role above its [benchmark.limits] value (0 = no limit)."""
+    messages = []
+    for block, roles in resolved.items():
+        for role, value in roles.items():
+            limit = limits.get(block, {}).get(role, 0)
+            if limit and value > limit:
+                messages.append(f"{block}.{role} = {value} > {limit}{f' (limit of {label})' if label else ''}")
+    return messages
+
+
+def check_parallel(settings, label=""):
+    """Resolve the strategy for every scaling point; ValueError listing every problem."""
+    bench, problems, plans = settings["bench"], [], {}
+    for nodes in scaling_points(settings):
+        ntasks = nodes * bench["tasks_per_node"]
+        try:
+            plans[nodes] = resolve_parallel(settings["parallel"], ntasks)
+        except ValueError as e:
+            problems.append(f"{nodes} node(s), {ntasks} tasks: {e}")
+            continue
+        problems += [f"{nodes} node(s), {ntasks} tasks: {m}" for m in
+                     limit_violations(plans[nodes], settings["limits"], label)]
+    if problems:
+        raise ValueError("Parallel strategy not valid:\n  " + "\n  ".join(problems))
+    return plans
 
 
 def load_parallel_names(major, overrides=None):
@@ -57,28 +175,16 @@ def load_parallel_names(major, overrides=None):
     return names  # e.g. {"chi": "PPA", ...}
 
 
-def parallel_lines(bench, ntasks, major, nodes=None):
-    """Return {"<NAME>_CPU": "1 1 8", "<NAME>_ROLEs": "q g b", ...} for this ntasks and Yambo version."""
-    names = load_parallel_names(major, bench.get("names"))  # generic -> versioned names
-    nodes = nodes if nodes is not None else ntasks // bench.get("tasks_per_node", ntasks)  # default node count
-    scope = {"ntasks": ntasks, "nodes": int(nodes), "threads": bench.get("threads", 1)}  # formula variables
-    for var, formula in bench.get("vars", {}).items():  # helper vars, in order
-        scope[var] = eval_formula(formula, scope)  # may use earlier vars
-    lines = {}  # output variables
-    for block, roles in bench.get("parallel", {}).items():  # generic block -> {role: formula}
-        if block not in names:  # unknown generic name
-            raise ValueError(f"Unknown benchmark parallel block '{block}' (known: {', '.join(names)})")  # clear error
-        counts = [eval_formula(f, scope) for f in roles.values()]  # CPUs per role
-        if any(not isinstance(c, int) or c < 1 for c in counts):  # must be positive integers
-            raise ValueError(f"Benchmark block '{block}' gives non positive-integer CPUs {counts}")  # clear error
-        product = 1  # product of counts
-        for c in counts:  # multiply
-            product *= c  # running product
-        if product != ntasks:  # Yambo needs product == MPI tasks
-            raise ValueError(f"Benchmark block '{block}': CPUs {counts} multiply to {product}, not ntasks={ntasks}")  # clear error
-        lines[f"{names[block]}_CPU"] = " ".join(str(c) for c in counts)  # e.g. "1 1 8"
-        lines[f"{names[block]}_ROLEs"] = " ".join(roles)  # same order as counts
-    return lines  # var -> string value
+def parallel_lines(resolved, major, overrides=None):
+    """{"<NAME>_CPU": "1 1 8", "<NAME>_ROLEs": "q g b", ...} for a resolved strategy."""
+    names = load_parallel_names(major, overrides)
+    lines = {}
+    for block, roles in resolved.items():
+        if block not in names:
+            raise ValueError(f"Unknown [benchmark.parallel] block '{block}' (known: {', '.join(names)}).")
+        lines[f"{names[block]}_CPU"] = " ".join(str(v) for v in roles.values())
+        lines[f"{names[block]}_ROLEs"] = " ".join(roles)
+    return lines
 
 
 def patch_input(path, lines):
@@ -95,84 +201,116 @@ def patch_input(path, lines):
     Path(path).write_text("\n".join(text) + "\n")  # save
 
 
-def write_job(job_dir, cluster, nodes, ntasks_per_node, threads, cmd):
-    """Write job.sh from the packaged SLURM template and return its path."""
-    default = importlib.resources.files("yambo_tester.data") / "slurm_job.sh"  # packaged neutral template
-    template = Path(cluster["template"]).expanduser().read_text() if cluster.get("template") else default.read_text()  # site template wins
-    modules = cluster.get("modules", [])  # modules to load
-    modules = [modules] if isinstance(modules, str) and modules else list(modules or [])  # accept str or list
-    script = template.format(nodes=nodes, ntasks_per_node=ntasks_per_node, threads=threads,  # resources
-                             partition=cluster.get("partition", ""), account=cluster.get("account", ""), qos=cluster.get("qos", ""),  # site
-                             time=cluster.get("time", "01:00:00"),  # walltime
-                             modules="\n".join([f"module load {m}" for m in modules] + list(cluster.get("setup", []))),  # modules, then raw setup lines
-                             cmd=cmd)  # command
-    script = "\n".join(l for l in script.splitlines() if not (l.startswith("#SBATCH") and l.endswith("="))) + "\n"  # drop empty #SBATCH options
-    job = Path(job_dir) / "job.sh"  # job file
-    job.write_text(script)  # save
-    return job  # path to job.sh
+# ----------------------------------------------------------------------------- config.toml writer (-i --benchmark)
+
+def _toml_value(value):
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, dict):
+        return "{ " + ", ".join(f"{k} = {_toml_value(v)}" for k, v in value.items()) + " }" if value else "{}"
+    if isinstance(value, list):
+        return "[" + ", ".join(_toml_value(v) for v in value) + "]"
+    return json.dumps(value)
 
 
-def submit(jobs, dry_run=False):
-    """Submit job.sh files with sbatch from their own directory; dry_run only prints them."""
-    for job in jobs:  # each job file
-        if dry_run:  # no SLURM
-            print(f"### {job}\n{job.read_text()}")  # show path and script
-        else:  # real submission
-            subprocess.run(["sbatch", job.name], cwd=job.parent, check=True)  # sbatch in the job dir
+def benchmark_config_text(name, root=None):
+    """Text of the config.toml written by `yambo-tester -i --benchmark <name>`."""
+    _, definition = load_benchmark(name, root)
+    settings = benchmark_settings({}, definition)
+    bench, qe = settings["bench"], settings["qe"]
+    nodes = definition.get("benchmark", {}).get("nodes", bench["nodes"])
+    out = [f"# yambo-tester benchmark configuration, written by `yambo-tester -i --benchmark {name}`.",
+           "# Run it with `yambo-tester` from this directory; edit the values first if needed.",
+           "",
+           "[parameters]",
+           'label = "bench"',
+           'scratch_dir = "scratch"',
+           'yambo_bin = ""          # directory of yambo and p2y (empty: from PATH of the Yambo phase)',
+           'mpi_launcher = "mpirun" # launcher of the local runs',
+           "tollerance = 0.1        # default relative tolerance of the reference checks",
+           'yambo_version = ""      # empty: detected from yambo -h',
+           'yambo_variant = ""      # development-branch input dialect, e.g. "develop"',
+           "",
+           "[executables]",
+           'yambo = "yambo"',
+           'p2y = "p2y"',
+           'pw = "pw.x"',
+           "",
+           "[benchmark]",
+           f"name = {_toml_value(name)}",
+           'launcher = "local"      # "local": one run on this machine; "slurm": one job per node count',
+           'save_dir = ""           # initialized SAVE (p2y + init) of this benchmark: QE and init are skipped',
+           f"{'nodes = ' + _toml_value(nodes):<24} # slurm only",
+           f"{'tasks_per_node = ' + str(bench['tasks_per_node']):<24} # MPI tasks per node (local: MPI tasks of the run)",
+           f"{'threads = ' + str(bench['threads']):<24} # OpenMP threads per MPI task",
+           "bind = true              # local: bind MPI tasks to distinct cores",
+           "",
+           '[benchmark.parallel]     # block -> role -> MPI tasks; "*" = the remaining tasks (at most one per block)']
+    limits = definition.get("benchmark", {}).get("limits", {})
+    for block, roles in limits.items():
+        text = ", ".join(f"{role} <= {value}" for role, value in roles.items() if value)
+        if text:
+            out.append(f"# limits of {name}: {block}: {text}")
+    for block, roles in settings["parallel"].items():
+        out.append(f"{block} = {_toml_value(roles)}")
+    out += ["",
+            "[benchmark.qe]           # QE phase (scf, nscf), skipped with save_dir",
+            f"{'nodes = ' + str(qe['nodes']):<24} # slurm only",
+            "tasks_per_node = 0       # 0 = as [benchmark]",
+            "threads = 0              # 0 = as [benchmark]",
+            f"{'options = ' + _toml_value(qe['options']):<24} # appended to pw.x (scf and nscf)",
+            "modules = []             # loaded before each QE step (local and slurm)",
+            "setup = []               # shell lines before the modules, e.g. \"source /etc/profile.d/lmod.sh\", \"module purge\"",
+            "",
+            "[benchmark.yambo]        # Yambo phases (p2y, init, benchmark)",
+            "modules = []",
+            "setup = []",
+            "",
+            "[slurm]                  # used with launcher = \"slurm\"",
+            'partition = ""',
+            'account = ""',
+            'qos = ""                 # empty: no #SBATCH line',
+            'time = "02:00:00"',
+            '# time_qe = "10:00:00"   # QE job',
+            '# time_init = "01:00:00" # p2y + init job',
+            '# time_nodes = { 1 = "04:00:00" }',
+            "gpus_per_node = 0        # 0: no --gres",
+            "modules = []             # loaded in every job (e.g. the Python environment of yambo-tester)",
+            "setup = []",
+            "sbatch = []              # extra #SBATCH options, e.g. [\"--exclusive\", \"--mem=0\"]",
+            'launcher = "srun"        # MPI launcher inside the jobs',
+            'template = ""            # own job script (placeholders: see README)',
+            ""]
+    return "\n".join(out)
 
 
-def prepare_jobs(config):
-    """Write one job dir (config.toml + job.sh) per workflow with [benchmark] and node count."""
-    par, cluster, jobs = config["parameters"], config.get("cluster", {}), []  # inputs and output list
-    major = resolve_yambo_version(par.get("yambo_version"))  # overlay version (default 6)
-    exe = shlex.quote(str(Path(sys.argv[0]).resolve()))  # this yambo-tester
-    for name, types in config["tests"].items():  # selected workflows
-        for wtype in types:  # workflow types
-            with open(Path(str(par["tests_dir"])) / name / wtype / "tests.toml", "rb") as f:  # source tests.toml
-                bench = resolve_workflow_metadata(tomllib.load(f), major, par.get("yambo_variant", "")).get("benchmark")  # [benchmark] table
-            if not bench:  # not a benchmark workflow
-                continue  # skip
-            shape = {k: cluster.get(k) or bench.get(k) for k in ("nodes", "tasks_per_node", "threads")}  # node shape: [cluster] (machine) over [benchmark]
-            missing = [k for k, v in shape.items() if not v]  # shape keys nobody set
-            if missing:  # cannot build jobs
-                raise ValueError(f"{name}/{wtype}: set {', '.join(missing)} in [cluster] of config.toml")  # clear error
-            for nodes in shape["nodes"]:  # strong-scaling points
-                job_dir = Path(par["scratch_dir"]).resolve() / "benchmark" / f"{name}_{wtype}" / f"nodes_{nodes:03d}"  # job dir
-                job_dir.mkdir(parents=True, exist_ok=True)  # create
-                keep = {k: par[k] for k in ("yambo_version", "yambo_variant", "tollerance", "runlevels") if par.get(k)}  # passthrough options
-                keep.update({k: str(Path(str(par[k])).resolve()) for k in ("tests_dir", "cache_dir", "yambo_bin") if par.get(k)})  # absolute dirs
-                keep["scratch_dir"] = str(job_dir)  # runs land in the job dir
-                (job_dir / "config.toml").write_text(toml.dumps(  # job-local config
-                    {"parameters": keep, "executables": config.get("executables", {}), "tests": {name: [wtype]}}))  # one workflow
-                ntasks = nodes * shape["tasks_per_node"]  # total MPI tasks
-                cmd = (f"cd {shlex.quote(str(job_dir))}\n{exe} --nodes {nodes} --np {ntasks} --thrs {shape['threads']}"  # re-invoke tester
-                       f" --mpi {cluster.get('mpi') or par.get('mpi_launcher') or 'mpirun'} -l bench_n{nodes}")  # site launcher, else the usual mpi_launcher
-                jobs.append(write_job(job_dir, cluster, nodes, shape["tasks_per_node"], shape["threads"], cmd))  # job.sh
-    return jobs  # job files
+# ----------------------------------------------------------------------------- QE output
+
+def pw_quantities(text):
+    """Last total energy (Ry), Fermi energy (eV) and total magnetization (Bohr mag/cell) of a pw.x output."""
+    found = {}
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("!") and "total energy" in stripped:
+            found["etot"] = float(stripped.split("=")[1].split()[0])
+        elif "the Fermi energy is" in stripped:
+            found["efermi"] = float(stripped.split("is")[1].split()[0])
+        elif stripped.startswith("total magnetization") and "=" in stripped:
+            found["magn"] = float(stripped.split("=")[1].split()[0])
+    return found
 
 
-def link_save(tar_file, cache_dir, dest):
-    """Extract tar_file once under cache_dir/extracted, symlink its SAVE dirs into dest, copy the rest."""
-    shared = Path(cache_dir).resolve() / "extracted" / Path(tar_file).name.split(".tar")[0]  # shared copy, one per tarball
-    if not shared.exists():  # first job using this tarball
-        shared.parent.mkdir(parents=True, exist_ok=True)  # cache/extracted
-        tmp = Path(tempfile.mkdtemp(dir=shared.parent))  # private dir: concurrent jobs do not collide
-        with tarfile.open(tar_file) as tar:  # open tarball
-            tar.extractall(path=tmp, filter="data")  # extract privately, safe members only
-        try:  # publish atomically
-            tmp.rename(shared)  # becomes the shared copy
-        except OSError:  # another job published first
-            shutil.rmtree(tmp)  # drop our copy
-        else:  # we published it
-            for p in sorted(shared.rglob("SAVE/**/*"), reverse=True) + list(shared.rglob("SAVE")):  # SAVE content, then SAVE dirs
-                p.chmod(0o555 if p.is_dir() else 0o444)  # read-only: a write into shared SAVE fails loudly (use -J/-C)
-    for save in shared.rglob("SAVE"):  # every SAVE dir in the tarball
-        link = Path(dest) / save.relative_to(shared)  # same place in the run tree
-        link.parent.mkdir(parents=True, exist_ok=True)  # parent dir
-        if save.is_dir() and not link.exists():  # not linked yet
-            link.symlink_to(save, target_is_directory=True)  # symlink, no copy
-    shutil.copytree(shared, dest, ignore=shutil.ignore_patterns("SAVE"), dirs_exist_ok=True)  # small extra files are copied
+def write_pw_outputs(text, run_dir, step):
+    """Write o-<step>.etot / .efermi / .magn (one row "1 value") for the quantities found."""
+    written = []
+    for key, value in pw_quantities(text).items():
+        path = Path(run_dir) / f"o-{step}.{key}"
+        path.write_text(f"# {key} of {step}\n1 {value!r}\n")
+        written.append(path)
+    return written
 
+
+# ----------------------------------------------------------------------------- timers
 
 def time_in_seconds(value):
     """Convert Yambo times such as '0.0004s', '22m-10s', '01h-41m' to seconds."""
@@ -183,13 +321,13 @@ def time_in_seconds(value):
 
 
 def load_timer_labels():
-    """Return the packaged report-label table (resources and result.dat columns, Y5+Y6)."""
+    """Return the packaged report-label table (resources and timing columns, Y5+Y6)."""
     with (importlib.resources.files("yambo_tester.data") / "benchmark_timers.toml").open("rb") as f:  # packaged table
         return tomllib.load(f)  # {"resources": {...}, "columns": {...}}
 
 
 def parse_report(r_file):
-    """Return resources and Clock timers (seconds) from a Yambo r- report, plus MaX summary keys."""
+    """Return resources and Clock timers (seconds) from a Yambo r- report, plus summary columns."""
     table = load_timer_labels()  # labels for Y5 and Y6
     labels = {label: key for key, names in table["resources"].items() for label in names}  # header label -> key
     res, timing, in_clock = {}, {}, False  # outputs and section flag
@@ -207,40 +345,55 @@ def parse_report(r_file):
             for label, key in labels.items():  # known labels
                 if line.strip().startswith(label) and ":" in line:  # e.g. " MPI Cores :  16"
                     res[key] = int(line.split(":", 1)[1])  # integer value
-    summary, missing = {"Time-Profile": timing.get("Time-Profile", 0.0)}, []  # MaX columns, columns without timers
-    for column, names in table["columns"].items():  # result.dat column -> timer labels
+    summary, missing = {"Time-Profile": timing.get("Time-Profile", 0.0)}, []  # summary columns, columns without timers
+    for column, names in table["columns"].items():  # timing column -> timer labels
         found = [timing[n] for n in names if n in timing]  # timers present in this report
         summary[column] = sum(found)  # summed MAX times
         if not found:  # no known label in this report
-            missing.append(column)  # reported by collect
+            missing.append(column)  # reported as a warning
     summary["Other"] = summary["Time-Profile"] - sum(v for k, v in summary.items() if k != "Time-Profile")  # remainder
     return {"resources": res, "timing": timing, "summary": summary, "missing": missing}  # parsed report
 
 
-def collect(root):
-    """Parse every r- report under root, write root/result.dat and print the scaling table."""
-    rows = []  # (report name, nodes, tasks, threads, summary)
-    for r_file in sorted(Path(root).rglob("r-*")):  # all reports
-        if "REFERENCE" in r_file.parts:  # copied reference reports, not this run
-            continue  # skip
-        rep = parse_report(r_file)  # parse
-        if "Time-Profile" not in rep["timing"]:  # incomplete run
-            continue  # skip
-        if rep["missing"]:  # label renamed/new in this Yambo version
-            print(f"WARNING {r_file}: no timer for {', '.join(rep['missing'])}; add its label to data/benchmark_timers.toml")  # never silent 0
-        m = re.search(r"nodes_(\d+)", str(r_file))  # node count from job dir
-        nodes = int(m.group(1)) if m else rep["resources"].get("nodes", 0)  # fallback to report
-        rows.append((r_file.name, nodes, rep["resources"].get("tasks", 0), rep["resources"].get("threads", 0), rep["summary"]))  # row
-    rows.sort(key=lambda r: (r[0], r[1]))  # by report then nodes
-    with open(Path(root) / "result.dat", "w") as f:  # MaX-style table
-        f.write(";".join(COLUMNS) + "\n")  # header
-        for _, n, t, th, s in rows:  # rows
-            f.write(";".join([str(n), str(t), str(th)] + [f"{s[c]:.2f}" for c in COLUMNS[3:]]) + "\n")  # values
-    base = {}  # report name -> (nodes, time) of smallest run
-    print(f"{'report':<45} {'nodes':>5} {'time[s]':>10} {'speedup':>8} {'eff':>6}")  # table header
-    for name, n, _, _, s in rows:  # rows
-        b_nodes, b_time = base.setdefault(name, (n, s["Time-Profile"]))  # baseline per report
-        speedup = b_time / s["Time-Profile"] if s["Time-Profile"] else 0.0  # strong-scaling speedup
-        eff = speedup * b_nodes / n if n else 0.0  # parallel efficiency
-        print(f"{name:<45} {n:>5} {s['Time-Profile']:>10.1f} {speedup:>8.2f} {eff:>6.2f}")  # table row
-    return rows  # for tests
+# ----------------------------------------------------------------------------- collection
+
+def collect(root, out=print):
+    """Read every benchmark.toml under root, print the scaling table, write root/summary.csv."""
+    rows = []
+    for path in sorted(Path(root).rglob("benchmark.toml")):
+        with open(path, "rb") as f:
+            data = tomllib.load(f)
+        if "timing" not in data:
+            continue
+        rows.append(data)
+    if not rows:
+        out(f"No benchmark.toml with timings under {root}.")
+        return []
+    rows.sort(key=lambda r: (r.get("name", ""), r["tasks"] * r["threads"], r["nodes"]))  # tasks = MPI tasks of the run
+    base = {}
+    table = []
+    for r in rows:
+        cores = r["tasks"] * r["threads"]
+        time = r["timing"].get("Time-Profile", 0.0)
+        b_cores, b_time = base.setdefault(r.get("name", ""), (cores, time))
+        speedup = b_time / time if time else 0.0
+        efficiency = speedup * b_cores / cores if cores else 0.0
+        table.append({"name": r.get("name", ""), "nodes": r["nodes"], "tasks": r["tasks"], "threads": r["threads"],
+                      **{c: r["timing"].get(c, 0.0) for c in SUMMARY_COLUMNS},
+                      "speedup": speedup, "efficiency": efficiency, "status": r.get("status", ""),
+                      "yambo": r.get("yambo_build", ""), "run_dir": r.get("run_dir", str(path.parent))})
+    fields = list(table[0])
+    with open(Path(root) / "summary.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for row in table:
+            writer.writerow({k: (f"{v:.3f}" if isinstance(v, float) else v) for k, v in row.items()})
+    head = f"{'benchmark':<16} {'nodes':>5} {'tasks':>6} {'thr':>4} {'time[s]':>10} {'Xo':>9} {'X':>8} " \
+           f"{'SE':>9} {'speedup':>8} {'eff':>6}  status"
+    out(head)
+    for row in table:
+        out(f"{row['name']:<16} {row['nodes']:>5} {row['tasks']:>6} {row['threads']:>4} {row['Time-Profile']:>10.1f} "
+            f"{row['Xo']:>9.1f} {row['X']:>8.1f} {row['Self Energy']:>9.1f} {row['speedup']:>8.2f} "
+            f"{row['efficiency']:>6.2f}  {row['status']}")
+    out(f"Written {Path(root) / 'summary.csv'}")
+    return table

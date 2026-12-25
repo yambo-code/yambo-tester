@@ -1,4 +1,4 @@
-# Report labels read by `yambo-tester --collect`, for Yambo 5 and Yambo 6 together.
+# Report labels read by benchmark.parse_report, for Yambo 5 and Yambo 6 together.
 # Labels differ between versions and change while Y6 is developed: add new names here.
 # A column whose labels are all missing in a report triggers a warning (never a silent 0).
 
@@ -7,7 +7,7 @@ tasks = ["MPI Cores", "MPI cpu"]                  # Y5, Y6
 threads = ["Threads per core", "OPENMP threads"]  # Y5 | Y6
 nodes = ["Nodes Computing", "Computing nodes"]    # Y5, Y6
 
-[columns]                       # result.dat column -> Clock timers summed (MAX values)
+[columns]                       # timing column -> Clock timers summed (MAX values)
 Dipoles = ["Dipoles"]                             # Y5 and Y6
 Xo = ["Xo (procedure)"]                           # Y5 and Y6
 X = ["X (procedure)",                             # Y5
