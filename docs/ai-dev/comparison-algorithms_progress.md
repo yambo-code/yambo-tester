@@ -263,3 +263,27 @@ and E-Eo; 4 meV on Sx; 2% on Z; one point of a projector by 0.1% of the maximum;
 vanish and becomes finite; ...) all make the check fail (`sens_new.py`).
 
 Still open: the 10 failures without a known cause, the 6 PPA references, the Yambo 6 references.
+
+## Checks that were wrong for their data (2026-12-26)
+
+Found by comparing the failures of the large set (Yambo 5.4.0, several builds) with the size of each quantity.
+Approved by the user:
+
+- COHSEX `ndb.QP` (8 files, Yambo 5): only the real part, `QP_E[:, 0]`. The old real parts are unchanged; Iron
+  now holds all the 84 states instead of 50. Iron `03_cohsex` failed only for the imaginary part (1.6 meV; real part 0.012 meV).
+- CH4/Distorted_A_fcc `04_TDDFT.E_IP_q1`: `zero` for the CD column, as in `04_TDDFT.Esort`. The reference is 0, so
+  `relative` accepted no error (1e-18 on GPU and with oneAPI).
+- CH4/Symmetric and Symmetric_b3lyp `CD_q1`: not compared, see [validation-rules.md](../validation-rules.md). The
+  reference files are kept.
+
+Offline, on the saved outputs of the large set:
+
+| Build | Failures before | Now |
+| --- | --- | --- |
+| 5.3.0 double, 4 tasks | 8 | 8 |
+| 5.4.0 double, 4 tasks | 15 | 14 |
+| 5.4.0 single, 4 tasks | 34 | 31 |
+| 5.4.0 GPU double / single, 2 tasks | 46 / 58 | 44 / 54 |
+| 5.4.0 oneAPI single, 4 tasks | 46 | 42 |
+
+No check that passed fails now.

@@ -21,7 +21,8 @@ dependencies = []
 
 [01_ip_dichroism.reference]
 "REFERENCE/Y5/r-01_IP_dichroism_rim_cut_optics_dipoles_bse" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_IP_dichroism.CD_q1_IP" = { path = "o-01_IP_dichroism.CD_q1_IP", algorithm = "complex", tolerance = 0.05 }
+# o-01_IP_dichroism.CD_q1_IP is not compared: the dichroism of this achiral molecule must vanish, but Yambo
+# gives numerical noise amplified by the dipoles between degenerate states. See docs/validation-rules.md.
 "REFERENCE/Y5/o-01_IP_dichroism.alpha_q1_IP" = { path = "o-01_IP_dichroism.alpha_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
 "REFERENCE/Y5/o-01_IP_dichroism.jdos_q1_IP" = { path = "o-01_IP_dichroism.jdos_q1_IP", algorithm = "complex", tolerance = { complex = 0.05, relative = 0.1 }, columns = { complex = [[2, 3]], relative = [2] } }
 "REFERENCE/Y5/o-01_IP_dichroism.ndb.cutoff" = { path = "01_IP_dichroism/ndb.cutoff", variables = ["CUT_BARE_QPG"], tolerance = 0.001 }

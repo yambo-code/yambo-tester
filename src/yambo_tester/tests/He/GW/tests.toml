@@ -46,7 +46,7 @@ input = "INPUTS/Y5/03_cohsex"
 
 [03_cohsex.versions."5".reference]
 "REFERENCE/Y5/o-03_cohsex.qp" = { path = "o-03_cohsex.qp", skip_columns = [11, 12], columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7, 8], complex = [9, 10] }, tolerance = { absolute = 0.001, complex = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
-"REFERENCE/Y5/o-03_cohsex.ndb.QP" = { path = "03_cohsex/ndb.QP", variables = ["QP_E"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-03_cohsex.ndb.QP" = { path = "03_cohsex/ndb.QP", variables = ["QP_E[:, 0]"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y5/r-03_cohsex_REPORT5" = ["Game Over & Game summary"]
 
 [04_ppa]

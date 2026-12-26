@@ -91,6 +91,16 @@ failures of `relative` there. An imaginary part with one sign has no such proble
 smaller than the real part `complex` cannot see it, so it is checked by itself too:
 `columns = { complex = [[2, 3]], relative = [2] }`.
 
+Two quantities are deliberately not compared:
+
+- the imaginary part of the energies in the `ndb.QP` of COHSEX steps (Yambo 5): it is the linewidth, which a
+  static self-energy does not describe and which is already skipped in the `qp` files. The checks read
+  `QP_E[:, 0]`;
+- the dichroism `CD_q1` of the symmetric CH4 (`CH4/Symmetric`, `CH4/Symmetric_b3lyp`). The molecule is not chiral, so it
+  must vanish. Yambo gives up to 0.17 (3.6e-4 in the distorted molecule), about 2% different between single
+  and double precision: the magnetic dipole includes the dipoles between degenerate states, divided by
+  splittings of about 0.01 meV. The distorted molecules still check it. Compare it again, with `zero`, if Yambo is corrected.
+
 ### Second-Level Checks
 
 `cascade` declares what to do with a value that failed. When it is accepted the test passes, with a
