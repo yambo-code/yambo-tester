@@ -1,16 +1,16 @@
 #                                                                     
-#  __  __   ________   ___ __ __    _______   ______                  
-# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
-# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
-#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
-#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
-#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
-#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
+#                                                                     
+# Y88b    /   e           e    e      888~~\    ,88~-_                
+#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
+#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
+#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
+#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
+#    /   /      Y88b /          Y888b 888__/    `88_-~                
 #                                                                     
 #                                                                     
-# Version 5.2.4 Revision 22807 Hash (prev commit) 3a0d457a24          
-#                      Branch is 5.2                                  
-#              MPI+OpenMP+HDF5_MPI_IO Build                           
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                       Branch is                                     
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
 #                http://www.yambo-code.eu                             
 #
 #
@@ -46,21 +46,21 @@
 #
 #    K-point            Band               Eo [eV]            E-Eo [eV]          Sc|Eo [eV]
 #
-        1                   5                 0.000000          -0.853434          -0.621911
-        1                   6                 0.737129           1.789362          -0.355822
-        2                   5                -1.120167          -0.856248           0.281526
-        2                   6                 1.402023           1.705483          -0.659893
-        3                   5                -4.346346          -1.836180           1.522887
-        3                   6                 2.992495           2.794650          -1.549614
-         4                  5                -6.887571          -2.468740           2.115160
-         4                  6                 5.327169           3.070129          -1.666373
+        1                   5                 0.000000          -0.853488          -0.621870
+        1                   6                 0.737136           1.789156          -0.355875
+        2                   5                -1.119857          -0.856244           0.281438
+        2                   6                 1.401973           1.705386          -0.659865
+        3                   5                -4.345878          -1.842141           1.522404
+        3                   6                 2.992585           2.793349          -1.549515
+         4                  5                -6.887249          -2.468969           2.115088
+         4                  6                 5.327320           3.070199          -1.666334
 # 
-# 06/02/2025 at 19:51 yambo @ corvina [start]
-# 06/02/2025 at 19:51                 [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
 # Timing   [Min/Max/Average]: 03s/03s/03s
 #
-# .-Input file  yambo.in
+# .-Input file  02_QP_MPA_samp1/02_QP_MPA_samp1
 # | HF_and_locXC                     # [R] Hartree-Fock
 # | gw0                              # [R] GW approximation
 # | rim_cut                          # [R] Coulomb potential
@@ -68,7 +68,7 @@
 # | mpa                              # [R][Xm] Multi Pole Approximation for the Screened Interaction
 # | el_el_corr                       # [R] Electron-Electron Correlation
 # | BoseTemp= 0.000000         eV    # Bosonic Temperature
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
 # | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
@@ -95,6 +95,7 @@
 # |  0.100000E-4 |  0.00000    |  0.00000    # [Xm] [cc] Electric Field
 # | %
 # | EnSampXm= "1l"                   # [Xm] Frequency sampling in the complex plane ("1l" one line, "2l" two lines)
+# | EnGridXm= "lP"                   # [Xm] Partition along the real axis ("ho" homogeneous, "lP" linear, "qP" quadratic, "cP" cubic)
 # | % EnRngeXm
 # |  0.000000 | 0.000000 |         Ha    # [Xm] Energy range
 # | %

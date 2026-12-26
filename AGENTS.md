@@ -29,7 +29,8 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - `src/yambo_tester/bench_runner.py`: benchmark runs: phase shells (QE, init, bench), per-phase executable checks, local run, SLURM job chain and `--bench-job`.
 - `src/yambo_tester/benchmarks/<system>/<variant>/`: benchmark data (never selected as test workflows); `<system>/PSEUDO` is shared by the variants.
 - `src/yambo_tester/data/config.toml`: packaged default/template config.
-- `src/yambo_tester/reference_compare.py`: shared numeric reference-comparison helpers.
+- `src/yambo_tester/check_algorithms.py`: check algorithms, per-column selection and second-level checks.
+- `src/yambo_tester/reference_compare.py`: file reading, table comparison and diagnostics.
 - `src/yambo_tester/tests/test_reference.py`: main pytest validation logic.
 - `src/scripts/test_reference.py`: `tester` helper for quick numeric text-column comparisons; keep it aligned with `reference_compare.py`.
 - `src/scripts/tester_dump.py`: `tester-dump` helper for creating numeric text references from selected NetCDF variables.
@@ -45,13 +46,14 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - Be careful with MPI/OpenMP/GPU assumptions. Missing project executables should skip only the affected tests, while missing core executables should fail early as described in the README.
 - Treat `tests.toml` as the owner of workflow-specific behavior. Keep validation and runner code generic, and encode per-workflow metadata there with explicit keys such as `runlevel`, `dependencies`, `nprocs`, `skip` (step skipped for a version), `skip_columns`, `variables`, `tolerance`, `whitelist`, `set` (test set), and version overlays.
 - Every new stable top-level workflow joins a test set (`set = "small" | "medium" | "large"` in its `tests.toml`); without `set` it is not stable and runs only when listed in `[tests]`. The packaged `[tests]` table equals the small set.
+- Choose the check `algorithm` of a reference from the type of its data, never to make a test pass; algorithm names describe the method, not the data (`docs/validation-rules.md`).
 - Put reusable step behavior in `src/yambo_tester/data/workflow_templates.toml` and keep per-workflow differences as local `tests.toml` overrides.
 - Keep Yambo 5/Yambo 6 behavior version-aware. `--yambo-version`/`-y` overrides detection; otherwise the runner detects the major version from `yambo -h` and falls back to Yambo 5 compatibility.
 - Workflow tarball sources come from CLI `--download_link`, then config `[parameters].download_link`, then resolved `tests.toml` metadata (`tarball_url` after `[versions."<major>"]` overlay). Do not reintroduce a global automatic download-link default that bypasses workflow metadata.
 - A workflow with `requires = "<type>"` (e.g. GW workflows with `requires = "DFT"`) has no tarball: it starts from a copy of the SAVE of `<system>/<type>`, which the CLI runs first (adding it when not selected). Keep conversion steps (`p2y`/`a2y`) in the required workflow. When the required workflow has an `init` step, the dependent one does not repeat it and starts from the init databases in the copied SAVE.
 - Required executables are `yambo`, `p2y`, and `a2y`. Optional tools such as `ypp` and project executables are checked only when registered under `[executables]` or with `--exe KEY=VALUE`; missing optional tools should skip affected steps.
 - Conversion-tool steps such as `p2y` may omit `input` and `output`, may use `input_dir` for `-I`, and may validate `STDOUT` strings against captured stdout plus `l_<exe>` logs.
-- Use `tester-dump` when preparing committed text references from NetCDF outputs. It writes selected variables in requested order, flattening each variable and limiting it to the first 100 values.
+- Use `tester-dump` when preparing committed text references from NetCDF outputs. It writes selected variables in requested order, flattening each variable and limiting it to the first 100 values; a slice (`NAME[:, ::10]`) is written in full. Check that the values of a reference are significant.
 - Keep `tester` (`src/scripts/test_reference.py`) as a lightweight text-column comparator that reuses `src/yambo_tester/reference_compare.py`; do not let it drift from the main pytest reference-checking rules.
 - Use isolated named loggers. `setup_logging()` is for the main run logger, `setup_test_logger()` is for per-workflow `tester.log` files, and propagation should stay disabled so logs do not leak between scopes.
 

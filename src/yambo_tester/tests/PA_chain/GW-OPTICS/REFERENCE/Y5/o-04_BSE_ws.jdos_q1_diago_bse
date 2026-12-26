@@ -1,208 +1,234 @@
-#                                                           
-#  ____  ____     _       ____    ____  ______      ___     
-# |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.   
-#   \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \  
-#    \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |  
-#    _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /  
-#   |______||____| |____||_____||_____||_______/  `.___."   
-#                                                           
-#                                                           
-#                                                           
-#       Version 4.4.0 Revision 16392 Hash b15dff1b5         
-#                   MPI+SLK+OpenMP Build                    
-#                http://www.yambo-code.org                  
+#                                                                     
+#  ____  ____     _       ____    ____  ______      ___               
+# |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.             
+#   \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \            
+#    \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |            
+#    _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /            
+#   |______||____| |____||_____||_____||_______/  `.___."             
+#                                                                     
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
-# Joint density of states @ Q(1) [q->0 direction] :0.1000E-4  0.000     0.000   
+# Joint Density of states @ Q(1):   1.00000000      0.00000000      0.00000000    [q->0 direction]
 #
-# - Energies      are  E < 02_QP_PPA_ws/ndb.QP + E Fit
-# - The Green`s function is Retarded -
+# [GEN] GF Energies                               : Slater exchange(X)+Perdew & Zunger(C)
+# [GEN] Green`s Function                          : Retarded
 #
-#   BSK|Identifier              :7123
-#      |Dimension               :30
-#      |Bands                   :5 - 8
-#      |Exchange           [res]: yes
-#      |Correlation        [res]: yes
-#      |Kernel`s coupling       : no
-#      |Exchange           [cpl]: no
-#      |Correlation        [cpl]: no
-#      |W interaction is bare   : no
-#      |ALDA kernel in R-space  : no
-#      |RL vectors    [exchange]:4337
-#      |RL vectors [correlation]:21
-#      |E/h energy range    [ev]:-1.000000 - -1.000000
-#      |Coupling range     [o/o]: 100.0000 -  100.0000
-#    W |Interaction is diagonal : no
-#      |Matrix size             :21
-#      |Bands                   :1 - 25
-#      |e/h energy range    [ev]:-1.000000 - -1.000000
-#      |Poles              [o/o]: 100.0000
-#      |RL vectors in the sum   :3813
-#      |[r,Vnl] included        : yes
-#      |Field direction         :0.5774E-5 0.5774E-5 0.5774E-5
-#      |Coulomb Cutoff          :ws xy
-#      |xc-Kernel               :none
-#   RIM|RL components      [col]:0
-#      |Random points      [col]:0
+# [GEN] Gauge                                     : Length
+# [GEN] [r,Vnl] included                          : yes
 #
-#    E/ev[1]      jdos-Im[2]   jdos-Re[3]   jdoso-Im[4]  jdoso-Re[5]  jdos`-Im[6]  jdos`-Re[7]
+# DIP band range                                  :   5   8
+# DIP band range limits                           :   5   6
+# DIP e/h energy range                            :  -1.00000000     -1.00000000    [eV]
+# RL vectors in the sum                           :   3813
+# [r,Vnl] included                                : yes
+# Bands ordered                                   : yes
+# Direct v evaluation                             : no
+# Approach used                                   : G-space v
+# Dipoles computed                                : R V P [G-space]
+# Wavefunctions                                   : Slater exchange(X)+Perdew & Zunger(C)
 #
-    0.000000     0.000000     0.801605     0.000000     0.344462
-   0.1010       0.1808E-1    0.8094       0.2086E-3    0.3446   
-   0.2020       0.4331E-1    0.8348       0.4186E-3    0.3449   
-   0.3030       0.9192E-1    0.8841       0.6314E-3    0.3454   
-   0.4040       0.2205       0.9554       0.8484E-3    0.3462   
-      0.5051       0.5335       0.8356       0.0011       0.3471
-      0.6061       0.3826       0.4608       0.0013       0.3483
-      0.7071       0.1862       0.5247       0.0015       0.3498
-      0.8081       0.1599       0.6419       0.0018       0.3514
-      0.9091       0.2533       0.7591       0.0021       0.3534
-      1.0101       0.5478       0.6874       0.0023       0.3556
-      1.1111       0.4081       0.3183       0.0026       0.3581
-      1.2121       0.1884       0.3837       0.0030       0.3609
-      1.3131       0.1289       0.4981       0.0033       0.3640
-      1.4141       0.1295       0.6081       0.0037       0.3676
-      1.5152       0.1824       0.7312       0.0041       0.3715
-      1.6162       0.3626       0.8563       0.0046       0.3759
-      1.7172       0.6562       0.6486       0.0051       0.3807
-      1.8182       0.4290       0.5088       0.0057       0.3861
-      1.9192       0.4193       0.7324       0.0064       0.3922
-      2.0202       0.7940       0.9201       0.0072       0.3990
-      2.1212       1.3375       0.5095       0.0081       0.4066
-      2.2222       1.1420      -0.3765       0.0092       0.4152
-     2.32323      0.47336     -0.39036      0.01047      0.42503
-     2.42424      0.23956     -0.17720      0.01208      0.43628
-     2.52525      0.15975     -0.01445      0.01412      0.44930
-     2.62626      0.13806      0.11675      0.01675      0.46459
-     2.72727      0.16161      0.24213      0.02027      0.48283
-     2.82828      0.27934      0.36908      0.02517      0.50504
-     2.92929      0.58215      0.27180      0.03236      0.53283
-     3.03030      0.39977     -0.05318      0.04371      0.56883
-     3.13131      0.20477      0.04493      0.06343      0.61765
-    3.232323     0.169046     0.184550     0.102889     0.687495
-    3.333333     0.222755     0.333179     0.199896     0.788501
-    3.434343     0.447310     0.479759     0.479767     0.847514
-    3.535353     0.872123     0.240017     0.662547     0.494286
-    3.636364     0.816912    -0.291407     0.645728     0.393776
-     3.73737      0.36656     -0.43298      0.53203      0.03359
-     3.83838      0.16692     -0.30247      0.22967      0.07298
-     3.93939      0.09469     -0.20145      0.12715      0.19108
-     4.04040      0.06203     -0.13244      0.09242      0.28469
-     4.14141      0.04456     -0.08284      0.08386      0.36535
-     4.24242      0.03407     -0.04521      0.09350      0.44629
-     4.34343      0.02725     -0.01539      0.13092      0.54025
-      4.4444       0.0226       0.0091       0.2457       0.6517
-     4.54545      0.01918      0.02972      0.55114      0.59898
-     4.64646      0.01667      0.04753      0.43909      0.23873
-     4.74747      0.01475      0.06319      0.22752      0.32556
-     4.84848      0.01327      0.07719      0.19053      0.48167
-     4.94949      0.01210      0.08988      0.24538      0.65672
-     5.05051      0.01117      0.10155      0.45507      0.86812
-     5.15152      0.01043      0.11239      1.05966      0.83063
-      5.2525       0.0098       0.1226       1.0055       0.0827
-      5.3535       0.0094       0.1322       0.7302       0.2304
-      5.4545       0.0090       0.1415       1.1656       0.1689
-      5.5556       0.0088       0.1505       0.8476      -0.5497
-      5.6566       0.0086       0.1592       0.3643      -0.4288
-      5.7576       0.0085       0.1678       0.2083      -0.2309
-      5.8586       0.0085       0.1763       0.1590      -0.0743
-      5.9596       0.0085       0.1849       0.1603       0.0666
-      6.0606       0.0086       0.1934       0.2202       0.2199
-      6.1616       0.0087       0.2022       0.4326       0.3948
-      6.2626       0.0090       0.2111       1.0224       0.2309
-      6.3636       0.0093       0.2203       0.7783      -0.5792
-      6.4646       0.0097       0.2298       0.3072      -0.5263
-     6.56566      0.01020      0.23985      0.15151     -0.38224
-     6.66667      0.01081      0.25041      0.09091     -0.28284
-     6.76768      0.01156      0.26165      0.06175     -0.21403
-     6.86869      0.01248      0.27371      0.04547     -0.16356
-     6.96970      0.01359      0.28678      0.03540     -0.12460
-     7.07071      0.01495      0.30108      0.02870     -0.09329
-     7.17172      0.01664      0.31688      0.02398     -0.06733
-     7.27273      0.01875      0.33455      0.02053     -0.04528
-     7.37374      0.02143      0.35457      0.01792     -0.02615
-      7.4747       0.0249       0.3776       0.0159      -0.0093
-    7.576       0.2950E-1    0.4045       0.1429E-1    0.5805E-2
-     7.67677      0.03579      0.43659      0.01300      0.01948
-     7.77778      0.04471      0.47584      0.01196      0.03200
-     7.87879      0.05805      0.52529      0.01111      0.04358
-     7.97980      0.07940      0.59000      0.01041      0.05439
-      8.0808       0.1171       0.6788       0.0098       0.0646
-      8.1818       0.1942       0.8070       0.0094       0.0742
-      8.2828       0.3889       0.9875       0.0090       0.0835
-      8.3838       0.8876       1.0180       0.0087       0.0924
-    8.485        1.206       0.5769       0.8438E-2    0.1010   
-    8.586        1.206       0.1639       0.8259E-2    0.1094   
-    8.687        1.050       -.1870       0.8137E-2    0.1176   
-    8.788       0.6506       -.4425       0.8067E-2    0.1258   
-    8.889       0.3290       -.2588       0.8047E-2    0.1339   
-    8.990       0.2518       -.4343E-1    0.8077E-2    0.1420   
-    9.091       0.3192       0.1558       0.8157E-2    0.1502   
-    9.192       0.6252       0.2221       0.8289E-2    0.1585   
-    9.293       0.7058       -.1034       0.8475E-2    0.1669   
-    9.394       0.7368       -.2938       0.8720E-2    0.1756   
-    9.495       0.4002       -.5250       0.9029E-2    0.1845   
-    9.596       0.1807       -.4070       0.9410E-2    0.1938   
-      9.6970       0.1028      -0.2997       0.0099       0.2035
-     9.79798      0.06827     -0.22432      0.01043      0.21374
-     9.89899      0.04993     -0.16909      0.01110      0.22456
-    10.00000      0.03893     -0.12639      0.01190      0.23612
+#
+# [K] Identifier                                  :   6065
+# [K] Dimension                                   :  30
+# [K] Bands                                       :   5   8
+# [K] Exchange res                                : yes
+# [K] Correlation res                             : yes
+# [K] Kernel`s coupling                           : no
+# [K] Exchange cpl                                : no
+# [K] Correlation cpl                             : no
+# [K] W interaction is bare                       : no
+# [K] ALDA kernel in R-space                      : no
+# [K] RL vectors exchange                         :   4999
+# [K] RL vectors correlation                      :  21
+# [K] E/h energy range                            :  -1.00000000     -1.00000000    [eV]
+# [K] Coupling range                              :   100.000000      100.000000    [o/o]
+# [W] Interaction is diagonal                     : no
+# [W] Matrix size                                 :  21
+# [W] Bands                                       :   1  25
+# [W] e/h energy range                            :  -1.00000000     -1.00000000    [eV]
+# [W] Poles                                       :   100.000000    [o/o]
+# [W] RL vectors in the sum                       :   3813
+# [W] [r,Vnl] included                            : yes
+# [W] Field direction                             :  0.577350269E-5  0.577350269E-5  0.577350269E-5
+# [W] Coulomb Cutoff                              : ws xy
+# [W] Hxc Kernel                                  : HARTREE
+# [RIM] RL components col                         : 0
+# [RIM] Random points col                         : 0
+# [SOC] Perturbative SOC                          : no
+# [X] Response Kind                               : BAR
+#
+#
+#    E[1] [eV]          Im(jdos)           Re(jdos)           Im(jdos_o)         Re(jdos_o)
+#
+        0.000000           0.000000           0.801658           0.000000           0.344481
+        0.101010           0.018077           0.809452           0.208657E-3        0.344586
+        0.202020           0.043307           0.834856           0.418687E-3        0.344902
+        0.303030           0.091915           0.884159           0.631493E-3        0.345431
+        0.404040           0.220447           0.955502           0.848533E-3        0.346176
+        0.505051           0.533430           0.835792           0.001071           0.347143
+        0.606061           0.382739           0.460912           0.001302           0.348338
+        0.707071           0.186270           0.524772           0.001541           0.349770
+        0.808081           0.160007           0.642108           0.001792           0.351448
+        0.909091           0.253695           0.759295           0.002056           0.353385
+        1.010101           0.548364           0.686610           0.002337           0.355597
+        1.111111           0.407410           0.318151           0.002637           0.358100
+        1.212121           0.188173           0.383916           0.002960           0.360917
+        1.313131           0.128882           0.498361           0.003310           0.364071
+        1.414141           0.129505           0.608273           0.003692           0.367593
+        1.515152           0.182519           0.731421           0.004113           0.371518
+        1.616162           0.363048           0.856474           0.004581           0.375887
+        1.717172           0.656209           0.647986           0.005104           0.380753
+        1.818182           0.428776           0.509048           0.005696           0.386177
+        1.919192           0.419748           0.732752           0.006373           0.392233
+        2.020202           0.795213           0.918917           0.007155           0.399017
+        2.121212           1.334222           0.509486           0.008071           0.406644
+        2.222222           1.142724          -0.375390           0.009158           0.415264
+        2.323232           0.473603          -0.390112           0.010471           0.425070
+        2.424242           0.239696          -0.176903           0.012088           0.436316
+        2.525253           0.159928          -0.014041           0.014122           0.449347
+        2.626263           0.138416           0.117338           0.016754           0.464641
+        2.727273           0.162491           0.243002           0.020273           0.482885
+        2.828283           0.282100           0.369743           0.025175           0.505104
+        2.929293           0.584884           0.265832           0.032378           0.532900
+        3.030303           0.395634          -0.053972           0.043733           0.568915
+        3.131313           0.203411           0.045984           0.063469           0.617760
+        3.232323           0.168536           0.185388           0.102974           0.687641
+        3.333333           0.222262           0.333955           0.200135           0.788685
+        3.434343           0.445961           0.482177           0.480399           0.847304
+        3.535354           0.881543           0.246618           0.662067           0.493762
+        3.636364           0.816994          -0.306277           0.645563           0.393848
+        3.737374           0.360856          -0.432954           0.531811           0.033670
+        3.838384           0.165185          -0.301165           0.229588           0.073158
+        3.939394           0.094051          -0.200578           0.127125           0.191243
+        4.040404           0.061741          -0.131865           0.092423           0.284845
+        4.141414           0.044401          -0.082441           0.083875           0.365514
+        4.242424           0.033979          -0.044918           0.093528           0.446477
+        4.343434           0.027196          -0.015161           0.130967           0.540462
+        4.444444           0.022519           0.009263           0.245776           0.651978
+        4.545455           0.019151           0.029870           0.551256           0.599234
+        4.646465           0.016647           0.047654           0.439163           0.239104
+        4.747475           0.014738           0.063297           0.227717           0.326103
+        4.848485           0.013256           0.077283           0.190944           0.482451
+        4.949495           0.012089           0.089970           0.246347           0.657879
+        5.050505           0.011165           0.101626           0.457929           0.869455
+        5.151515           0.010429           0.112462           1.065147           0.825885
+        5.252525           0.009845           0.122644           1.000740           0.080616
+        5.353535           0.009387           0.132310           0.730531           0.232237
+        5.454545           0.009034           0.141573           1.168492           0.164603
+        5.555556           0.008773           0.150531           0.842966          -0.550656
+        5.656566           0.008593           0.159269           0.362633          -0.427378
+        5.757576           0.008487           0.167866           0.207769          -0.229760
+        5.858586           0.008450           0.176391           0.158832          -0.073402
+        5.959596           0.008481           0.184915           0.160423           0.067468
+        6.060606           0.008579           0.193503           0.220883           0.220919
+        6.161616           0.008745           0.202223           0.434989           0.395793
+        6.262626           0.008983           0.211145           1.026149           0.225962
+        6.363636           0.009299           0.220345           0.773765          -0.580778
+        6.464646           0.009702           0.229903           0.305591          -0.525287
+        6.565657           0.010203           0.239913           0.150937          -0.381476
+        6.666667           0.010819           0.250479           0.090652          -0.282324
+        6.767677           0.011569           0.261724           0.061612          -0.213669
+        6.868687           0.012482           0.273797           0.045391          -0.163286
+        6.969697           0.013596           0.286874           0.035351          -0.124380
+        7.070707           0.014962           0.301180           0.028662          -0.093112
+        7.171717           0.016652           0.316993           0.023958          -0.067187
+        7.272727           0.018766           0.334678           0.020510          -0.045152
+        7.373737           0.021452           0.354712           0.017901          -0.026042
+        7.474747           0.024928           0.377746           0.015879          -0.009188
+        7.575758           0.029538           0.404683           0.014280           0.005893
+        7.676768           0.035836           0.436828           0.012997           0.019554
+        7.777778           0.044784           0.476135           0.011957           0.032069
+        7.878788           0.058158           0.525670           0.011106           0.043646
+        7.979798           0.079584           0.590508           0.010408           0.054455
+        8.080808           0.117456           0.679504           0.009834           0.064631
+        8.181818           0.194956           0.808085           0.009363           0.074287
+        8.282828           0.390854           0.988805           0.008981           0.083518
+        8.383838           0.891091           1.016243           0.008675           0.092406
+        8.484848           1.206063           0.574618           0.008437           0.101022
+        8.585859           1.207040           0.164901           0.008259           0.109430
+        8.686869           1.055252          -0.193913           0.008136           0.117688
+        8.787879           0.643348          -0.444530           0.008067           0.125850
+        8.888889           0.326573          -0.256673           0.008047           0.133968
+        8.989899           0.251417          -0.041579           0.008078           0.142091
+        9.090909           0.320404           0.157327           0.008158           0.150270
+        9.191919           0.628388           0.219894           0.008291           0.158556
+        9.292929           0.703147          -0.104810           0.008477           0.167001
+        9.393939           0.735797          -0.294711           0.008722           0.175663
+        9.494949           0.398642          -0.524325           0.009032           0.184602
+        9.595960           0.180125          -0.406297           0.009414           0.193886
+        9.696970           0.102503          -0.299177           0.009877           0.203592
+        9.797980           0.068134          -0.223945           0.010436           0.213808
+        9.898990           0.049850          -0.168811           0.011106           0.224637
+        10.00000           0.038871          -0.126175           0.011910           0.236200
 # 
-# 01/16/2019 at 12:34 YAMBO @ narro [start]
-# 01/16/2019 at 12:34               [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
 # Timing   [Min/Max/Average]: 04s/04s/04s
 #
-# .-Input file : yambo.in
-# | optics                         # [R OPT] Optics
-# | bse                            # [R BSE] Bethe Salpeter Equation.
-# | bsk                            # [R BSK] Bethe Salpeter Equation kernel
-# | bss                            # [R BSS] Bethe Salpeter Equation solver
-# | em1s                           # [R Xs] Static Inverse Dielectric Matrix
-# | rim_cut                        # [R RIM CUT] Coulomb potential
-# | X_Threads= 1                   # [OPENMP/X] Number of threads for response functions
-# | DIP_Threads= 1                 # [OPENMP/X] Number of threads for dipoles
-# | K_Threads= 1                   # [OPENMP/BSK] Number of threads for response functions
-# | RandQpts=0                     # [RIM] Number of random q-points in the BZ
-# | RandGvec= 1            RL      # [RIM] Coulomb interaction RS components
-# | CUTGeo= "ws xy"                # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws X/Y/Z/XY..
+# .-Input file  04_BSE_ws/04_BSE_ws
+# | rim_cut                          # [R] Coulomb potential
+# | optics                           # [R] Linear Response optical properties
+# | bss                              # [R] BSE solver
+# | bse                              # [R][BSE] Bethe Salpeter Equation.
+# | em1s                             # [R][Xs] Statically Screened Interaction
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
+# | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
+# | RandQpts=0                       # [RIM] Number of random q-points in the BZ
+# | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
+# | CUTGeo= "ws xy"                  # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws/slab X/Y/Z/XY..
 # | % CUTBox
-# |  0.00     | 0.00     | 0.00     |        # [CUT] [au] Box sides
+# |  0.000000 | 0.000000 | 0.000000 |        # [CUT] [au] Box sides
 # | %
-# | CUTRadius= 0.000000            # [CUT] [au] Sphere/Cylinder radius
-# | CUTCylLen= 0.000000            # [CUT] [au] Cylinder length
-# | CUTwsGvec= 0.700000            # [CUT] WS cutoff: number of G to be modified
-# | Chimod= "HARTREE"              # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
-# | BSEmod= "retarded"             # [BSE] resonant/retarded/coupling
-# | BSKmod= "SEX"                  # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
-# | BSSmod= "hdi"                  # [BSS] (h)aydock/(d)iagonalization/(i)nversion/(t)ddft`
-# | BSENGexx=  4337        RL      # [BSK] Exchange components
-# | BSENGBlk= 21           RL      # [BSK] Screened interaction block size
+# | CUTRadius= 0.000000              # [CUT] [au] Sphere/Cylinder radius
+# | CUTCylLen= 0.000000              # [CUT] [au] Cylinder length
+# | CUTwsGvec= 0.700000              # [CUT] WS cutoff: number of G to be modified
+# | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+# | BSKmod= "SEX"                    # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+# | BSEmod= "retarded"               # [BSE] resonant/retarded/coupling
+# | BSSmod= "hdi"                    # [BSS] (h)aydock/(d)iagonalization/(s)lepc/(i)nversion/(t)ddft`
+# | BSENGexx=  4999            RL    # [BSK] Exchange components
+# | BSENGBlk= 21               RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
 # | #WehCpl                        # [BSK] eh interaction included also in coupling
-# | KfnQPdb= "E < 02_QP_PPA_ws/ndb.QP" # [EXTQP BSK BSS] Database
-# | % BEnRange
-# |   0.00000 | 10.00000 | eV      # [BSS] Energy range
-# | %
-# | % BDmRange
-# |   0.10000 |  0.10000 | eV      # [BSS] Damping range
-# | %
-# | BEnSteps= 100                  # [BSS] Energy steps
-# | % BLongDir
-# | 0.1000E-4 | 0.000    | 0.000    |        # [BSS] [cc] Electric Field
+# | KfnQPdb= "E < 02_QP_PPA_ws/ndb.QP" # [EXTQP BSK BSS] Database action
+# | % BSEQptR
+# |  1 | 1 |                             # [BSK] Transferred momenta range
 # | %
 # | % BSEBands
-# |   5 |  8 |                     # [BSK] Bands range
+# |   5 |  8 |                           # [BSK] Bands range
 # | %
-# | BSSInvMode= "pf"               # [BSS] Inversion solver modality `(f)ull/(p)erturbative`
-# | BSEPSInvTrs=   0.0100          # [BSS EPS] Inversion treshold. Relative[o/o](>0)/Absolute(<0)
-# | BSSInvPFratio= 1.000000        # [BSS] Inversion solver. Ratio between the number of frequencies solved pert/full
-# | BSHayTrs=  0.02000             # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)
+# | % BEnRange
+# |   0.00000 | 10.00000 |         eV    # [BSS] Energy range
+# | %
+# | % BDmRange
+# |  0.100000 | 0.100000 |         eV    # [BSS] Damping range
+# | %
+# | BEnSteps= 100                    # [BSS] Energy steps
+# | % BLongDir
+# |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
+# | %
+# | BSEprop= " abs jdos"             # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEdips= "none"                  # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
+# | BSSInvMode= "pf"                 # [BSS] Inversion solver modality `(f)ull/(p)erturbative`
+# | BSEPSInvTrs= 0.010000            # [BSS EPS] Inversion treshold. Relative[o/o](>0)/Absolute(<0)
+# | BSSInvPFratio= 1.000000          # [BSS] Inversion solver. Ratio between the number of frequencies solved pert/full
+# | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
+# | BSHayTrs= 0.020000               # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)
+# | BSPLInvTrs= 0.500000             # [BSS PL] Inversion treshold
 # | % BndsRnXs
-# |   1 | 25 |                     # [Xs] Polarization function bands
+# |   1 | 25 |                           # [Xs] Polarization function bands
 # | %
-# | NGsBlkXs= 21           RL      # [Xs] Response block size
+# | NGsBlkXs= 21               RL    # [Xs] Response block size
 # | % DmRngeXs
-# | 0.1000E-2 |0.1000E-2 | eV      # [Xs] Damping range
+# |  0.100000E-2 | 0.100000E-2 |   eV    # [Xs] Damping range
 # | %
 # | % LongDrXs
-# | 0.5774E-5 |0.5774E-5 |0.5774E-5 |        # [Xs] [cc] Electric Field
+# |  0.577350E-5 | 0.577350E-5 | 0.577350E-5 # [Xs] [cc] Electric Field
 # | %

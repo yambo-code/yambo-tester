@@ -44,8 +44,8 @@ actions = ["rm -fr SAVE", "mv FixSymm/SAVE ./", "rmdir FixSymm"]
 
 [01_init.reference]
 "REFERENCE/Y5/r-01_init_setup" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-01_init.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y5/o-01_init.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
+"REFERENCE/Y5/o-01_init.ndb.gops" = { path = "SAVE/ndb.gops", variables = ["ng_in_shell", "E_of_shell"], columns = { exact = ["ng_in_shell"], relative = ["E_of_shell"] }, tolerance = 1e-05 }
+"REFERENCE/Y5/o-01_init.ndb.kindx" = { path = "SAVE/ndb.kindx", variables = ["Qindx", "Sindx"], algorithm = "exact" }
 
 [02_hpdft_coll]
 exe = "sc"
@@ -76,8 +76,8 @@ dependencies = ["01_init"]
 
 [03_qp_hf.reference]
 "REFERENCE/Y5/r-03_QP-HF_HF_and_locXC" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-03_QP-HF.hf" = ["o-03_QP-HF.hf"]
-"REFERENCE/Y5/o-03_QP-HF.ndb.HF_and_locXC" = ["03_QP-HF/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-03_QP-HF.hf" = { path = "o-03_QP-HF.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-03_QP-HF.ndb.HF_and_locXC" = { path = "03_QP-HF/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
 
 [04_sc_hf]
 exe = "sc"
@@ -88,7 +88,7 @@ dependencies = ["01_init"]
 
 [04_sc_hf.reference]
 "REFERENCE/Y5/r-04_SC-HF_scrun" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_SC-HF.SC_E_History" = ["o-04_SC-HF.SC_E_History"]
+"REFERENCE/Y5/o-04_SC-HF.SC_E_History" = { path = "o-04_SC-HF.SC_E_History", columns = { exact = [1], absolute = [2, 3, 4] }, tolerance = { absolute = 0.001 } }
 
 [04_sc_hf_coll]
 exe = "sc"
@@ -100,4 +100,4 @@ dependencies = ["01_init", "02_hf_coll"]
 
 [04_sc_hf_coll.reference]
 "REFERENCE/Y5/r-04_SC-HF_coll_scrun" = ["Game Over & Game summary"]
-"REFERENCE/Y5/o-04_SC-HF_coll.SC_E_History" = ["o-04_SC-HF_coll.SC_E_History"]
+"REFERENCE/Y5/o-04_SC-HF_coll.SC_E_History" = { path = "o-04_SC-HF_coll.SC_E_History", columns = { exact = [1], absolute = [2, 3, 4] }, tolerance = { absolute = 0.001 } }

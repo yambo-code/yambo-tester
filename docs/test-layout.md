@@ -76,6 +76,7 @@ Reference entries support two forms:
 
 - Legacy list form: `["path/to/output", "optional_variable"]`.
 - Metadata table form: `{ path = "output", variables = ["var"], skip_columns = [5], tolerance = 0.11, whitelist = true }`.
+- The algorithm of each check is selected with `algorithm` and `columns` (`docs/validation-rules.md`).
 
 Bare output filenames resolve relative to the step `output` directory. `skip_columns` values are 1-based, matching Yambo text headers.
 

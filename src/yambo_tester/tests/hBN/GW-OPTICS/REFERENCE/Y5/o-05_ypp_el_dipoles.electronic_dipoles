@@ -1,46 +1,46 @@
 #                                                                     
-# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
-#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
-#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
-#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
-#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
-#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
-#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
+#   __   __     _        __  __       ____      U  ___  u             
+#   \ \ / / U  /"\  U u |" \/ "| u U | __") u    \/"_ \/              
+#    \ V /   \/ _ \/   \| |\/| |/   \|  _ \/     | | | |              
+#   U_|"|_u  / ___ \    | |  | |     | |_) | .-,_| |_| |              
+#     |_|   /_/   \_\   |_|  |_|     |____/   \_)-\___/               
+# .-,//|(_   \\    >>  <<,-,,-.     _|| \\_        \\                 
+#  \_) (__) (__)  (__)  (./  \.)   (__) (__)      (__)                
 #                                                                     
 #                                                                     
-#        Version 5.0.1 Revision 19712 Hash 2697a63c3                  
-#                    Branch is bug-fixes                              
-#                     MPI+HDF5_IO Build                               
-#                 http://www.yambo-code.org                           
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 #
 # DIP band range                                  :    1   60
 # DIP band range limits                           :   8   9
 # DIP e/h energy range                            :  -1.00000000     -1.00000000    [eV]
-# RL vectors in the sum                           :   3473
+# RL vectors in the sum                           :   3703
 # [r,Vnl] included                                : yes
 # Bands ordered                                   : yes
 # Direct v evaluation                             : no
 # Approach used                                   : G-space v
-# Dipoles computed                                : R V P
+# Dipoles computed                                : R V P [G-space]
 # Wavefunctions                                   : Teter 93(XC)
 #
 #
-#    k_x (rlu)          k_y (rlu)          k_z (rlu)          |<v|R|c>.DIP_dir|^2
+#    k_x (rlu)              k_y (rlu)              k_z (rlu)              |<v|R|c>.DIP_dir|^2
 #
-        0.000000           0.000000           0.000000           0.704159
-        0.500000          -0.149012E-7        0.000000           0.859758
-        0.149012E-7       -0.500000           0.000000           0.859758
-       -0.500000           0.500000           0.000000           0.859758
-        0.000000           0.000000           0.500000           0.695390
-        0.500000          -0.149012E-7        0.500000           1.000000
-        0.149012E-7       -0.500000          -0.500000           1.000000
-       -0.500000           0.500000           0.500000           1.000000
+        0.000000               0.000000               0.000000               0.704154
+        0.500000               0.000000               0.000000               0.859755
+       -0.25626E-11           -0.500000               0.000000               0.859755
+       -0.500000               0.500000               0.000000               0.859755
+        0.000000               0.000000               0.500000               0.695386
+        0.500000               0.000000               0.500000               1.000000
+       -0.25626E-11           -0.500000              -0.500000               1.000000
+       -0.500000               0.500000               0.500000               1.000000
 # 
-# 04/06/2021 at 13:59 ypp @ baym [start]
-# 04/06/2021 at 13:59            [end]
+# 12/22/2026 at 13:37 ypp @ corvina [start]
+# 12/22/2026 at 13:37               [end]
 #
-# .-Input file  yambo.in
+# .-Input file  05_ypp_el_dipoles/05_ypp_el_dipoles
 # | dipoles                          # [R] Dipole properties
 # | PROJECT_mode= "none"             # Instruct ypp how to project the DOS. ATOM, LINE, PLANE.
 # | PROJECT_path= "none"             # Project path. PLANE mode: 3 points in the plane. LINE mode: any series of points.

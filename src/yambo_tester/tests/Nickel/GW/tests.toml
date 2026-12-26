@@ -17,13 +17,13 @@ runlevel = "hf"
 dependencies = []
 
 [02_hf.reference]
-"REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", tolerance = 0.001 }
-"REFERENCE/Y6/o-02_hf.ndb.QP_Fock-V_xc" = { path = "02_hf/ndb.QP_Fock-V_xc", variables = ["QP energies"], tolerance = 0.001 }
+"REFERENCE/Y6/o-02_hf.Fock-V_xc_qp" = { path = "o-02_hf.Fock-V_xc_qp", columns = { exact = [1, 2, 3], absolute = [4, 5, 6, 7, 8] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3, 4] } } }
+"REFERENCE/Y6/o-02_hf.ndb.QP_Fock-V_xc" = { path = "02_hf/ndb.QP_Fock-V_xc", variables = ["QP energies"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y6/r-02_hf_self_energy" = ["Game Over & Game summary"]
 
 [02_hf.versions."5"]
 input = "INPUTS/Y5/02_hf"
 
 [02_hf.versions."5".reference]
-"REFERENCE/Y5/o-02_hf.hf" = { path = "o-02_hf.hf", tolerance = 0.001 }
+"REFERENCE/Y5/o-02_hf.hf" = { path = "o-02_hf.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 "REFERENCE/Y5/r-02_hf_REPORT5" = ["Game Over & Game summary"]

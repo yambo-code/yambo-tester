@@ -1,53 +1,56 @@
-#                                                           
-# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.   
-#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb  
-#   `88. .8" .8"88.    888b     d"88  88     888 88      88 
-#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88 
-#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88 
-#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8" 
-#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"  
-#                                                           
-#                Version 4.0.0 Revision 4224                
-#                         MPI Build                         
-#                 http://www.yambo-code.org                 
+#                                                                     
+#  ____  ____     _       ____    ____  ______      ___               
+# |_  _||_  _|   / \     |_   \  /   _||_   _ \   ."   `.             
+#   \ \  / /    / _ \      |   \/   |    | |_) | /  .-.  \            
+#    \ \/ /    / ___ \     | |\  /| |    |  __". | |   | |            
+#    _|  |_  _/ /   \ \_  _| |_\/_| |_  _| |__) |\  `-"  /            
+#   |______||____| |____||_____||_____||_______/  `.___."             
+#                                                                     
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
-# Hartree-Fock Components and Corrections
+# Vxc  =Teter 93(XC)
+# Vnlxc=Hartree-Fock
 #
-#  K-point    Band       Eo         Ehf        DFT        HF
+#    K-point            Band               Eo [eV]            Ehf [eV]           Vxc [eV]           Vnlxc [eV]
 #
-   1.00000    7.00000   -0.88247   -8.64774  -18.27276  -26.03804
-   1.00000    8.00000   -0.88247   -8.64776  -18.27275  -26.03805
-  1.000000   9.000000   5.277161   9.742785  -9.441040  -4.975417
-   1.00000   10.00000   10.77381   17.56243  -14.37693   -7.58831
-   2.00000    7.00000   -1.31333   -7.91480  -14.52350  -21.12497
-   2.00000    8.00000    0.00000   -6.19502  -16.26822  -22.46324
-   2.00000    9.00000    4.09473    9.82952  -10.48708   -4.75229
-   2.00000   10.00000    5.83887   11.96408  -12.88613   -6.76092
-   3.00000    7.00000   -0.90869   -8.68552  -18.24446  -26.02129
-   3.00000    8.00000   -0.90869   -8.68552  -18.24444  -26.02127
-   3.00000    9.00000    7.96161   13.31643  -11.51314   -6.15831
-   3.00000   10.00000    7.96161   13.31643  -11.51313   -6.15831
-   4.00000    7.00000   -0.62521   -7.01122  -15.41001  -21.79603
-   4.00000    8.00000   -0.62521   -7.01122  -15.41002  -21.79603
-   4.00000    9.00000    4.65636   10.36324  -11.22573   -5.51885
-   4.00000   10.00000    4.65636   10.36324  -11.22573   -5.51885
+        1                   7                -0.882467          -8.648537          -18.27202          -26.03809
+        1                   8                -0.882467          -8.648532          -18.27202          -26.03809
+        1                   9                 5.277161           9.743091          -9.441359          -4.975429
+        1                  10                 10.77381           17.56153          -14.37603          -7.588317
+        2                   7                -1.313334          -7.915323          -14.52301          -21.12500
+        2                   8                 0.000000          -6.195747          -16.26752          -22.46327
+        2                   9                 4.094734           9.829568          -10.48714          -4.752303
+        2                  10                 5.838869           11.96387          -12.88592          -6.760926
+        3                   7                -0.908688          -8.686253          -18.24378          -26.02134
+        3                   8                -0.908688          -8.686243          -18.24377          -26.02133
+        3                   9                 7.961605           13.31645          -11.51316          -6.158323
+        3                  10                 7.961606           13.31644          -11.51316          -6.158323
+         4                  7                -0.625211          -7.011833          -15.40944          -21.79606
+         4                  8                -0.625208          -7.011822          -15.40945          -21.79606
+         4                  9                 4.656361           10.36319          -11.22570          -5.518864
+         4                 10                 4.656362           10.36319          -11.22570          -5.518866
 # 
-# 03/25/2015 at 15:09 YAMBO @ anomaly [start]
-# 03/25/2015 at 15:09                 [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
-# Timing   [Min/Max/Average]: 01s/01s/01s
+# Timing   [Min/Max/Average]: 02s/02s/02s
 #
-# .-Input file : yambo.in
-# | HF_and_locXC                 # [R XX] Hartree-Fock Self-energy and Vxc
-# | BoseTemp= 0.000000     eV    # Bosonic Temperature
-# | DBsIOoff= "DIP"              # [IO] Space-separated list of DB with NO I/O. DB=(DIP,X,HF,COLLs,J,GF,CARRIERs,WF,W,SC,BS)
-# | FFTGvecs=  3473        RL    # [FFT] Plane-waves
-# | SE_CPU= ""                   # [PARALLEL] CPUs for each role
-# | SE_ROLEs= ""                 # [PARALLEL] CPUs roles (q,qp,b)
-# | EXXRLvcs= 3149         RL    # [XX] Exchange RL components
-# | %QPkrange                    # [GW] QP generalized Kpoint/Band indices
-# |   1|  4|  7| 10|
+# .-Input file  02_HF/02_HF
+# | HF_and_locXC                     # [R] Hartree-Fock
+# | BoseTemp= 0.000000         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs=  3703            RL    # [FFT] Plane-waves
+# | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
+# | EXXRLvcs= 3151             RL    # [XX] Exchange    RL components
+# | VXCRLvcs= 22647            RL    # [XC] XCpotential RL components
+# | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
+# | 1|4|7|10|
 # | %
-# | %QPerange                    # [GW] QP generalized Kpoint/Energy indices
-# |   1|  4| 0.0|-1.0|
+# | %QPerange                        # [GW] QP generalized Kpoint/Energy indices
+# | 1|4| 0.000000|-1.000000|
 # | %

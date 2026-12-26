@@ -4,6 +4,7 @@
 import argparse
 import sys
 
+from yambo_tester.check_algorithms import ALGORITHMS, DEFAULT_ALGORITHM, parse_check_spec
 from yambo_tester.reference_compare import (
     DEFAULT_MAX_MISMATCH_REPORTS,
     compare_reference_column_to_netcdf_variables,
@@ -50,14 +51,25 @@ def build_parser():
         "--variables",
         action="append",
         dest="variables",
-        help="NetCDF variable to compare. Repeat for multiple variables; comma-separated names are also accepted.",
+        help="NetCDF variable to compare, or a slice of it in Python syntax: NAME[0, :, ::10]. Repeat for "
+        "multiple variables; comma-separated names are also accepted.",
     )
     parser.add_argument(
         "-t",
         "--tolerance",
         type=float,
         default=0.1,
-        help="Relative tolerance for significant values. Default: 0.1.",
+        help="Tolerance: relative, or in the units of the file with --algorithm absolute and zero. Default: 0.1.",
+    )
+    parser.add_argument(
+        "-a",
+        "--algorithm",
+        choices=sorted(ALGORITHMS),
+        default=DEFAULT_ALGORITHM,
+        help=(
+            "Check algorithm. With complex and magnitude the pair of text columns starting at "
+            f"the selected one is compared. Default: {DEFAULT_ALGORITHM}."
+        ),
     )
     parser.add_argument(
         "--tollerance",
@@ -97,6 +109,7 @@ def main(argv=None):
                 args.reference_column,
                 args.tolerance,
                 max_mismatches=args.max_mismatches,
+                spec=parse_check_spec({"algorithm": args.algorithm, "tolerance": args.tolerance}),
             )
             return 0
 
@@ -110,6 +123,7 @@ def main(argv=None):
             args.output_column,
             args.tolerance,
             max_mismatches=args.max_mismatches,
+            algorithm=args.algorithm,
         )
         return 0
     except (AssertionError, FileNotFoundError, IndexError, OSError, TypeError, ValueError) as exc:

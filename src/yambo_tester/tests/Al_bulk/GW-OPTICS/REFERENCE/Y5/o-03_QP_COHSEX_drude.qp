@@ -1,77 +1,97 @@
-#                                                           
-#                                                           
-# Y88b    /   e           e    e      888~~\    ,88~-_      
-#  Y88b  /   d8b         d8b  d8b     888   |  d888   \     
-#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |    
-#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |    
-#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /     
-#    /   /      Y88b /          Y888b 888__/    `88_-~      
-#                                                           
-#                                                           
-#       Version 4.3.0 Revision 15169 Hash 3ae439d           
-#                     MPI+SLK Build                         
-#               http://www.yambo-code.org                   
+#                                                                     
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
-# GW [Newton Solver]
 #
-#  == COHSEX GW ==
-#  GW SC iterations       :0
-#  X G`s            [used]: 27
-#  X G`s            [disk]: 27
-#  X bands                :  1  20
-#  X poles           [o/o]: 100.0000
-#  X e/h E range      [ev]:-1.000000 -1.000000
-#  X xc-Kernel            : none
-#  X BZ energy Double Grid: no
-#  X BZ Double Grid points:0
-#  Sc bands terminator    : no
-#  Sx RL components       : 229
-#  QP @ K 001 - 008 : b 002 - 003
+# GW solver                                       : Newton
+# GW approximation                                : COHSEX
+# X G`s                                           :  27 [used]
+# X G`s                                           :  27 [disk]
+# X bands                                         :   1  20
+# X poles                                         :   100.000000    [o/o]
+# X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
+# X Hxc Kernel                                    : HARTREE
+# X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
+# Sc Empty Bands                                  : no
+# Sc bands terminator                             : no
+# Sx RL components                                :  229
+#                                                 
+# QP @ state[ 1 ] K range                         :   1   8
+# QP @ state[ 1 ] b range                         :  2  3
+# GF WF`s kind                                    : Slater exchange(X)+Perdew & Zunger(C)
+# Xs energies kind                                : Slater exchange(X)+Perdew & Zunger(C)
+# Xs WF`s kind                                    : Slater exchange(X)+Perdew & Zunger(C)
 #
-#    K-point      Band         Eo           E-Eo         Sc|Eo
+# Vxc  =Slater exchange(X)+Perdew & Zunger(C)
+# Vnlxc=Hartree-Fock
 #
-     1.00000      2.00000     13.66062     -1.69509     -8.67904
-     1.00000      3.00000     13.66062     -1.70755     -8.69149
-    2.000000     2.000000     4.266360    -2.029498    -6.697824
-     2.00000      3.00000     11.87399     -1.77788     -8.45754
-    3.000000     2.000000    -3.701095    -2.252254    -0.222536
-     3.00000      3.00000     12.37751     -1.76242     -8.50515
-    4.000000     2.000000     8.266138    -1.937912    -7.591772
-    4.000000     3.000000     8.449463    -1.850415    -7.782762
-    5.000        2.000       -.4671E-3    -2.149       -2.595   
-    5.000000     3.000000     4.508605    -2.008893    -6.778622
-    6.000000     2.000000     1.997152    -2.083326    -5.522512
-    6.000000     3.000000     3.638760    -2.005907    -6.641008
-    7.000000     2.000000    -0.882903    -2.117053    -2.257303
-    7.000000     3.000000     5.954773    -1.990073    -6.736866
-    8.000000     2.000000    -0.102398    -2.151866    -1.554652
-    8.000000     3.000000     0.845618    -2.066992    -5.644874
+#    K-point            Band               Eo [eV]            E-Eo [eV]          Sc|Eo [eV]
+#
+        1                  2                  13.66094          -1.699854          -8.683790
+        1                  3                  13.66094          -1.703821          -8.687758
+        2                  2                  4.266681          -2.029457          -6.697661
+        2                  3                  11.87431          -1.776983          -8.456616
+        3                  2                 -3.700773          -2.252274          -0.222323
+        3                  3                  12.37783          -1.750312          -8.493027
+         4                 2                  8.266461          -1.937807          -7.591578
+         4                 3                  8.449785          -1.853068          -7.785351
+         5                 2                 -0.145097E-3       -2.148824          -2.594177
+         5                 3                  4.508926          -2.008836          -6.778517
+         6                 2                  1.997474          -2.083254          -5.522310
+         6                 3                  3.639081          -2.005801          -6.640832
+         7                 2                 -0.882581          -2.116957          -2.257191
+         7                 3                  5.955095          -1.989973          -6.736631
+         8                 2                 -0.102076          -2.157723          -1.560342
+         8                 3                  0.845939          -2.066951          -5.644725
 # 
-# 07/24/2018 at 07:02 YAMBO @ NewLaptop [start]
-# 07/24/2018 at 07:02                   [end]
+# 12/22/2026 at 13:34 yambo @ corvina [start]
+# 12/22/2026 at 13:34                 [end]
+#  
+# Timing   [Min/Max/Average]: 02s/02s/02s
 #
-# .-Input file : yambo.in
-# | em1s                           # [R Xs] Static Inverse Dielectric Matrix
-# | HF_and_locXC                   # [R XX] Hartree-Fock Self-energy and Vxc
-# | gw0                            # [R GW] GoWo Quasiparticle energy levels
-# | cohsex                         # [R Xp] COlumb Hole Screened EXchange
-# | ElecTemp=0.3499E-3     eV      # Electronic Temperature
-# | BoseTemp=0.1000E-3     eV      # Bosonic Temperature
-# | FFTGvecs= 229          RL      # [FFT] Plane-waves
-# | EXXRLvcs= 229          RL      # [XX] Exchange RL components
-# | Chimod= "hartree"              # [X] IP/Hartree/ALDA/LRC/BSfxc
+# .-Input file  03_QP_COHSEX_drude/03_QP_COHSEX_drude
+# | HF_and_locXC                     # [R] Hartree-Fock
+# | gw0                              # [R] GW approximation
+# | cohsex                           # [R][Xp] COlumb Hole Screened EXchange
+# | em1s                             # [R][Xs] Statically Screened Interaction
+# | el_el_corr                       # [R] Electron-Electron Correlation
+# | ElecTemp= 0.108617E-3      eV    # Electronic Temperature
+# | BoseTemp= 0.100000E-3      eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs= 181              RL    # [FFT] Plane-waves
+# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
+# | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
+# | EXXRLvcs= 229              RL    # [XX] Exchange    RL components
+# | VXCRLvcs= 229              RL    # [XC] XCpotential RL components
+# | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
 # | % BndsRnXs
-# |   1 | 20 |                     # [Xs] Polarization function bands
+# |   1 | 20 |                           # [Xs] Polarization function bands
 # | %
-# | NGsBlkXs= 27           RL      # [Xs] Response block size
-# | GrFnTpXs= "R"                  # [Xs] Green`s function (T)ordered,(R)etarded,(r)senant,(a)ntiresonant [T, R, r, Ta, Ra]
+# | NGsBlkXs= 27               RL    # [Xs] Response block size
+# | GrFnTpXs= "R"                    # [Xs] Green`s function (T)ordered,(R)etarded,(r)senant,(a)ntiresonant [T, R, r, Ta, Ra]
 # | % DmRngeXs
-# | 0.1000E-2 |0.1000E-2 | eV      # [Xs] Damping range
+# |  0.100000E-2 | 0.100000E-2 |   eV    # [Xs] Damping range
 # | %
 # | % LongDrXs
-# | 0.1000E-4 | 0.000    | 0.000    |        # [Xs] [cc] Electric Field
+# |  0.100000E-4 |  0.00000    |  0.00000    # [Xs] [cc] Electric Field
 # | %
-# | DrudeWXs= (  0.10000 ,  0.10000 )  eV  # [Xs] Drude plasmon
-# | %QPkrange                    # [GW] QP generalized Kpoint/Band indices
-# |   1|  8|  2|  3|
+# | DrudeWXs= ( 0.100000 , 0.100000 )  eV    # [Xs] Drude plasmon
+# | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
+# | 1|8|2|3|
+# | %
+# | %QPerange                        # [GW] QP generalized Kpoint/Energy indices
+# | 1|8| 0.000000|-1.000000|
 # | %

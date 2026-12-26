@@ -1,47 +1,76 @@
-#                                                           
-#  **    **    **     ****     ****  ******     *******     
-# //**  **    ****   /**/**   **/** /*////**   **/////**    
-#  //****    **//**  /**//** ** /** /*   /**  **     //**   
-#   //**    **  //** /** //***  /** /******  /**      /**   
-#    /**   **********/**  //*   /** /*//// **/**      /**   
-#    /**  /**//////**/**   /    /** /*    /**//**     **    
-#    /**  /**     /**/**        /** /*******  //*******     
-#    //   //      // //         //  ///////    ///////      
-#                                                           
-#        Version 4.3.0 Revision 15795 Hash d78ffe7          
-#                  MPI+SLK+OpenMP Build                     
-#                http://www.yambo-code.org                  
+#                                                                     
+#                                                                     
+# Y88b    /   e           e    e      888~~\    ,88~-_                
+#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
+#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
+#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
+#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
+#    /   /      Y88b /          Y888b 888__/    `88_-~                
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                       Branch is                                     
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 #
-# Electron-Hole pairs that contributes to Excitonic State 4 for iq=1 more than  5.000000%
+# [K] Identifier                                  :  1240
+# [K] Dimension                                   :   32
+# [K] Bands                                       :   7  10
+# [K] Exchange res                                : yes
+# [K] Correlation res                             : yes
+# [K] Kernel`s coupling                           : no
+# [K] Exchange cpl                                : no
+# [K] Correlation cpl                             : no
+# [K] W interaction is bare                       : no
+# [K] ALDA kernel in R-space                      : no
+# [K] RL vectors exchange                         :   51
+# [K] RL vectors correlation                      :   51
+# [K] E/h energy range                            :  -1.00000000     -1.00000000    [eV]
+# [K] Coupling range                              :   100.000000      100.000000    [o/o]
+# [W] Interaction is diagonal                     : no
+# [W] Matrix size                                 :   51
+# [W] Bands                                       :    1   60
+# [W] e/h energy range                            :  -1.00000000     -1.00000000    [eV]
+# [W] Poles                                       :   100.000000    [o/o]
+# [W] RL vectors in the sum                       :   3703
+# [W] [r,Vnl] included                            : yes
+# [W] Field direction                             :  0.100000000E-4   0.00000000      0.00000000   
+# [W] Coulomb Cutoff                              : none
+# [W] Hxc Kernel                                  : HARTREE
+# [RIM] RL components col                         : 0
+# [RIM] Random points col                         : 0
+# [SOC] Perturbative SOC                          : no
+# [X] Response Kind                               : BAR
 #
-#                 K-point [iku]             Weight
-#     0.500000     0.250000     0.000000     0.835789
-#     0.500000     0.250000     0.500000     1.000000
+#
+# Electron-Hole pairs that contribute to Excitonic State 4 for iq=1 more than  5.000000%
+#                       K-point [iku]                         Weight
+# :   0.500000000        0.250000000         0.00000000        0.835789441   
+# :   0.500000000        0.250000000        0.500000000         1.00000000   
 #    
-#    Band_V       Band_C       K  ibz       Symm.        Kp ibz       Symmp        Weight       Energy
-#    
-    7.000000     9.000000     4.000000     2.000000     4.000000     2.000000     0.182441     5.281571
-    7.000000     9.000000     4.000000     4.000000     4.000000     4.000000     0.182421     5.281571
-    7.000000     9.000000     4.000000     1.000000     4.000000     1.000000     0.182418     5.281571
-    7.000000     9.000000     2.000000     2.000000     2.000000     2.000000     0.180803     5.408069
-    7.000000     9.000000     2.000000     1.000000     2.000000     1.000000     0.180781     5.408069
-    7.000000     9.000000     2.000000     4.000000     2.000000     4.000000     0.180780     5.408069
-     8.00000     10.00000      4.00000      2.00000      4.00000      2.00000      0.18016      5.28157
-     8.00000     10.00000      4.00000      4.00000      4.00000      4.00000      0.18014      5.28157
-     8.00000     10.00000      4.00000      1.00000      4.00000      1.00000      0.18013      5.28157
-     8.00000     10.00000      2.00000      2.00000      2.00000      2.00000      0.12224      5.83887
-     8.00000     10.00000      2.00000      4.00000      2.00000      4.00000      0.12223      5.83887
-     8.00000     10.00000      2.00000      1.00000      2.00000      1.00000      0.12223      5.83887
+#
+#    Band_V             Band_C             Kv-q ibz           Symm_kv            Kc q ibz           Symm_kc            Weight             Energy [eV]
+#
+         7                  9                  4                 2                   4                 2                  0.182442           5.281571
+         7                  9                  4                  4                  4                  4                 0.182423           5.281571
+         7                  9                  4                 1                   4                 1                  0.182420           5.281571
+         7                  9                 2                  2                  2                  2                  0.180803           5.408069
+         7                  9                 2                  1                  2                  1                  0.180781           5.408069
+         7                  9                 2                   4                 2                   4                 0.180779           5.408069
+         8                 10                  4                 2                   4                 2                  0.180160           5.281570
+         8                 10                  4                  4                  4                  4                 0.180134           5.281570
+         8                 10                  4                 1                   4                 1                  0.180132           5.281570
+         8                 10                 2                  2                  2                  2                  0.122242           5.838869
+         8                 10                 2                   4                 2                   4                 0.122232           5.838869
+         8                 10                 2                  1                  2                  1                  0.122230           5.838869
 # 
-# 08/12/2018 at 01:20 YPP @ narro [start]
-# 08/12/2018 at 01:20             [end]
+# 12/22/2026 at 13:37 ypp @ corvina [start]
+# 12/22/2026 at 13:37               [end]
 #
-# .-Input file : yambo.in
-# | excitons                       # [R] Excitons
-# | amplitude                      # [R] Amplitude
-# | BoseTemp= 0.000000     eV      # Bosonic Temperature
-# | States= "1 - 4"                # Index of the BS state(s)
-# | #DipWeight                     #  Weight the contribution to the exciton WFs with the dipoles
-# | Qpts= 1                        # Index q of the BS state(s)
-# | Degen_Step=   0.0100   eV      # Maximum energy separation of two degenerate states
+# .-Input file  06_ypp_exc_wfs_pp/06_ypp_exc_wfs_pp
+# | excitons                         # [R] Excitonic properties
+# | amplitude                        # [R] Amplitude
+# | States= "1 - 4"                  # Index of the BS state(s)
+# | BSQindex= 1                      # Q-Index of the BS state(s)
+# | Degen_Step= 0.010000       eV    # Maximum energy separation of two degenerate states

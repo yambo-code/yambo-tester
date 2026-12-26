@@ -1,33 +1,33 @@
 #                                                                     
-#  __  __   ________   ___ __ __    _______   ______                  
-# /_/\/_/\ /_______/\ /__//_//_/\ /_______/\ /_____/\                 
-# \ \ \ \ \\::: _  \ \\::\| \| \ \\::: _  \ \\:::_ \ \                
-#  \:\_\ \ \\::(_)  \ \\:.      \ \\::(_)  \/_\:\ \ \ \               
-#   \::::_\/ \:: __  \ \\:.\-/\  \ \\::  _  \ \\:\ \ \ \              
-#     \::\ \  \:.\ \  \ \\. \  \  \ \\::(_)  \ \\:\_\ \ \             
-#      \__\/   \__\/\__\/ \__\/ \__\/ \_______\/ \_____\/             
+#   __   __     _        __  __       ____      U  ___  u             
+#   \ \ / / U  /"\  U u |" \/ "| u U | __") u    \/"_ \/              
+#    \ V /   \/ _ \/   \| |\/| |/   \|  _ \/     | | | |              
+#   U_|"|_u  / ___ \    | |  | |     | |_) | .-,_| |_| |              
+#     |_|   /_/   \_\   |_|  |_|     |____/   \_)-\___/               
+# .-,//|(_   \\    >>  <<,-,,-.     _|| \\_        \\                 
+#  \_) (__) (__)  (__)  (./  \.)   (__) (__)      (__)                
 #                                                                     
 #                                                                     
-# Version 5.1.0 Revision 21128 Hash (prev commit) c8bb0e2bd           
-#                   Branch is (detached                               
-#              MPI+OpenMP+SLK+HDF5_IO Build                           
-#                http://www.yambo-code.org                            
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 # GW [Green`s function & Self-Energy]
 #
 # GW solver                                       : Full Green`s function
 # GW approximation                                : PPA
-# PPA imaginary Energy                            :   27.2113838    [ev]
+# PPA imaginary Energy                            :   27.2113834    [ev]
 # RIM G`s                                         :  1
 # RIM random pts                                  :  3000000
-# GW SC iterations                                : 0
 # X G`s                                           :  21 [used]
 # X G`s                                           :  21 [disk]
 # X bands                                         :   1  10
 # X poles                                         :   100.000000    [o/o]
 # X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
-# X xc-Kernel                                     : none
+# X Hxc Kernel                                    : HARTREE
 # X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
 # Sc/G bands                                      :   1  20
 # Sc/G damping                                    :  0.100000001    [ev]
 # Sc bands terminator                             : no
@@ -42,40 +42,41 @@
 # QP @ state[ 1 ] b range                         :   5   6
 #
 #
-# Spectral function at this point integrates to:  0.204273616E-2
+# Spectral function at this point integrates to:  0.204303499E-2
 #
 #
 #    Energy [eV]        Re(G) [eVm1]       Im(G) [eVm1]       Re(S_tot) [eV]     Im(S_c) [eV]       Re(S_c) [eV]
 #
-       -6.551847           0.867302           0.010235          -2.152841           0.013605           1.703068
-       -6.408990           0.759403           0.007765          -2.173830           0.013463           1.682079
-       -6.266133           0.675482           0.006057          -2.194591           0.013275           1.661318
-       -6.123276           0.608363           0.004833          -2.215080           0.013057           1.640828
-       -5.980419           0.553471           0.003928          -2.235261           0.012823           1.620648
-       -5.837562           0.507748           0.003243          -2.255116           0.012577           1.600793
-       -5.694704           0.469076           0.002712          -2.274636           0.012326           1.581273
-       -5.551847           0.435943           0.002295          -2.293815           0.012074           1.562094
-       -5.408990           0.407238           0.001960          -2.312652           0.011821           1.543257
-       -5.266133           0.382129           0.001690          -2.331154           0.011571           1.524755
-       -5.123275           0.359980           0.001467          -2.349318           0.011323           1.506591
-       -4.980418           0.340295           0.001283          -2.367154           0.011079           1.488755
-       -4.837561           0.322686           0.001129          -2.384667           0.010840           1.471242
-       -4.694704           0.306839           0.998560E-3       -2.401863           0.010606           1.454046
-       -4.551847           0.292502           0.887799E-3       -2.418752           0.010377           1.437157
+       -6.551284           0.867398           0.010238          -2.152713           0.013605           1.703034
+       -6.408427           0.759477           0.007766          -2.173701           0.013463           1.682046
+       -6.265570           0.675540           0.006058          -2.194464           0.013274           1.661283
+       -6.122713           0.608411           0.004834          -2.214952           0.013057           1.640795
+       -5.979856           0.553510           0.003929          -2.235133           0.012822           1.620614
+       -5.836999           0.507781           0.003243          -2.254988           0.012577           1.600759
+       -5.694141           0.469104           0.002713          -2.274508           0.012326           1.581239
+       -5.551284           0.435967           0.002295          -2.293687           0.012074           1.562060
+       -5.408427           0.407259           0.001961          -2.312525           0.011821           1.543222
+       -5.265570           0.382148           0.001690          -2.331024           0.011570           1.524723
+       -5.122713           0.359996           0.001467          -2.349189           0.011323           1.506558
+       -4.979856           0.340310           0.001283          -2.367025           0.011079           1.488722
+       -4.836999           0.322699           0.001129          -2.384537           0.010840           1.471209
+       -4.694141           0.306851           0.998638E-3       -2.401735           0.010606           1.454012
+       -4.551284           0.292513           0.887866E-3       -2.418624           0.010377           1.437123
 # 
-# 01/27/2022 at 20:48 yambo @ corvina [start]
-# 01/27/2022 at 20:48                 [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
-# Timing   [Min/Max/Average]: 06s/06s/06s
+# Timing   [Min/Max/Average]: 07s/07s/07s
 #
-# .-Input file  yambo.in
+# .-Input file  03_GF_PPA_grid1/03_GF_PPA_grid1
 # | HF_and_locXC                     # [R] Hartree-Fock
 # | gw0                              # [R] GW approximation
 # | rim_cut                          # [R] Coulomb potential
 # | em1d                             # [R][X] Dynamically Screened Interaction
 # | ppa                              # [R][Xp] Plasmon Pole Approximation for the Screened Interaction
+# | el_el_corr                       # [R] Electron-Electron Correlation
 # | BoseTemp= 0.000000         eV    # Bosonic Temperature
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
 # | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
 # | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
@@ -103,7 +104,7 @@
 # |   1 | 20 |                           # [GW] G[W] bands range
 # | %
 # | GTermKind= "none"                # [GW] GW terminator ("none","BG" Bruneval-Gonze,"BRS" Berger-Reining-Sottile)
-# | DysSolver= "g"                   # [GW] Dyson Equation solver ("n","s","g")
+# | DysSolver= "g"                   # [GW] Dyson Equation solver ("n","s","g","q")
 # | GEnSteps= 15                     # [GW] Green`s Function (GF) energy steps
 # | % GEnRnge
 # | -1.000000 | 1.000000 |         eV    # [GW] GF energy range

@@ -1,37 +1,37 @@
 #                                                                     
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
 #                                                                     
-# Y88b    /   e           e    e      888~~\    ,88~-_                
-#  Y88b  /   d8b         d8b  d8b     888   |  d888   \               
-#   Y88b/   /Y88b       d888bdY88b    888 _/  88888    |              
-#    Y8Y   /  Y88b     / Y88Y Y888b   888  \  88888    |              
-#     Y   /____Y88b   /   YY   Y888b  888   |  Y888   /               
-#    /   /      Y88b /          Y888b 888__/    `88_-~                
 #                                                                     
-#                                                                     
-#      Version 5.0.0 Revision 18590 Hash 59b90e960                    
-#                  Branch is bug-fixes                                
-#            MPI+OpenMP+SLK+HDF5_MPI_IO Build                         
-#               http://www.yambo-code.org                             
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 #
 #
 # GW solver                                       : Newton
 # GW approximation                                : PPA
 # PPA imaginary Energy                            :   27.2113800    [ev]
-# GW SC iterations                                : 0
 # dS/dw steps                                     :  2
-# dS/dw step                                      :  0.100000001    [ev]
+# dS/dw step                                      :  0.100000000    [ev]
 # X G`s                                           :  151 [used]
 # X G`s                                           :  151 [disk]
 # X bands                                         :    1   60
 # X poles                                         :   100.000000    [o/o]
 # X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
-# X xc-Kernel                                     : none
+# X Hxc Kernel                                    : none
 # X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
 # Sc/G bands                                      :    1   60
-# Sc/G damping                                    :  0.100000001    [ev]
+# Sc/G damping                                    :  0.100000000    [ev]
 # Sc bands terminator                             : no
-# Sx RL components                                :  3149
+# Sx RL components                                :  3151
 #                                                 
 # QP @ state[ 1 ] K range                         :   1   4
 # QP @ state[ 1 ] b range                         :   8   9
@@ -43,34 +43,32 @@
 #
 #    Eo [eV]            DeltaE [eV]
 #
-   -0.908688247        -2.00580692   
-   -0.882467031        -2.00133967   
-   -0.625208259        -1.72489190   
-     0.00000000        -1.59932494   
-     4.09473419        0.270016849   
-     4.65636063        0.357874870   
-     5.27716112       -0.249177128   
-     7.96160603        0.133940175   
+   -0.908688400        -2.00572287   
+   -0.882467077        -2.00138428   
+   -0.625208434        -1.72550137   
+     0.00000000        -1.60011456   
+     4.09473440        0.270025829   
+     4.65636058        0.357775739   
+     5.27716137       -0.249041459   
+     7.96160544        0.133762517   
 # 
-# 08/26/2020 at 12:30 yambo @ unimi-XPS-8930 [start]
-# 08/26/2020 at 12:30                        [end]
+# 12/22/2026 at 13:37 yambo @ corvina [start]
+# 12/22/2026 at 13:37                 [end]
 #
-# .-Input file  yambo.in
+# .-Input file  05_BSE+QP_vel/05_BSE+QP_vel
 # | optics                           # [R] Linear Response optical properties
 # | bss                              # [R] BSE solver
 # | bse                              # [R][BSE] Bethe Salpeter Equation.
 # | em1s                             # [R][Xs] Statically Screened Interaction
-# | FFTGvecs=  3473            RL    # [FFT] Plane-waves
-# | X_and_IO_nCPU_LinAlg_INV= 1      # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs=  3703            RL    # [FFT] Plane-waves
+# | X_Threads=0                      # [OPENMP/X] Number of threads for response functions
 # | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
-# | BS_nCPU_LinAlg_INV= 1            # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
-# | BS_nCPU_LinAlg_DIAGO= 1          # [PARALLEL] CPUs for Linear Algebra (if -1 it is automatically set)
 # | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
 # | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
-# | BSEmod= "retarded"               # [BSE] resonant/retarded/coupling
 # | BSKmod= "SEX"                    # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
-# | BSSmod= "d"                      # [BSS] (h)aydock/(d)iagonalization/(i)nversion/(t)ddft`
+# | BSEmod= "retarded"               # [BSE] resonant/retarded/coupling
+# | BSSmod= "d"                      # [BSS] (h)aydock/(d)iagonalization/(s)lepc/(i)nversion/(t)ddft`
 # | Gauge= "velocity"                # [BSE/X] Gauge (length|velocity)
 # | BSENGexx=  51              RL    # [BSK] Exchange components
 # | BSENGBlk=  51              RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
@@ -90,8 +88,10 @@
 # | %
 # | BEnSteps=  400                   # [BSS] Energy steps
 # | % BLongDir
-# |  0.577350E-5 | 0.577350E-5 | 0.577350E-5 # [BSS] [cc] Electric Field
+# |  0.577350 | 0.577350 | 0.577350 |        # [BSS] [cc] Electric Field versor
 # | %
+# | BSEprop= " abs jdos"             # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEdips= "none"                  # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
 # | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
 # | % BndsRnXs
 # |    1 |  60 |                         # [Xs] Polarization function bands
@@ -100,4 +100,3 @@
 # | % LongDrXs
 # |  0.100000E-4 |  0.00000    |  0.00000    # [Xs] [cc] Electric Field
 # | %
-# | XTermKind= "none"                # [X] X terminator ("none","BG" Bruneval-Gonze)

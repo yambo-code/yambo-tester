@@ -3,12 +3,12 @@
 
 import pytest
 import tomllib
+import warnings
 from glob import glob
 from pathlib import Path
+from yambo_tester.check_algorithms import parse_check_spec
 from yambo_tester.reference_compare import (
-    ZERO_DFL,
     TOO_LARGE,
-    SIGNIFICANCE_THRESHOLD,
     assert_close_significant,
     assert_finite_output,
     compare_reference_column_to_netcdf_variables,
@@ -19,7 +19,6 @@ from yambo_tester.reference_compare import (
     load_text_output_data,
     reference_basename,
     resolve_reference_path,
-    significant_mask,
 )
 from yambo_tester.log import get_test_logger
 from yambo_tester.selection import (
@@ -76,8 +75,17 @@ def normalize_reference(reference):
     }
 
 
-def compare_database(out_file, ref_file, variables, ref, tol):
-    compare_reference_column_to_netcdf_variables(ref_file, out_file, variables, 1, tol, label=ref)
+def compare_database(out_file, ref_file, variables, ref, spec):
+    return compare_reference_column_to_netcdf_variables(ref_file, out_file, variables, 1, None, label=ref, spec=spec)
+
+
+def report_accepted_values(run_dir, messages):
+    """Values accepted by a cascade: the test passes, but they stay visible in tester.log and in pytest."""
+    logger = get_test_logger(run_dir)
+    for message in messages:
+        if logger.handlers:
+            logger.warning(message)
+        warnings.warn(message)
 
 
 def log_reference_failure(run_dir, message):
@@ -208,13 +216,13 @@ def pytest_generate_tests(metafunc):
                 items.append((r,{'out': o,
                                  'path': string_spec["path"],
                                  'variables': ref_spec["variables"],
-                                 'skip_columns': ref_spec["skip_columns"],
+                                 'check': o if isinstance(o, dict) else {},
                                  'whitelist': ref_spec["whitelist"],
                                  'exe': val["exe"],
                                  'dir': str(rundir),
                                  'run_dir': results[key]["run_dir"],
                                  'stdout': results[key].get("stdout", ""),
-                                 'tol': ref_spec["tolerance"] or tollerance,
+                                 'tol': tollerance,
                                  'odir': val.get('output', ''),
                                  'contains': string_spec["contains"],
                                  'skip': skip,
@@ -257,7 +265,7 @@ def test_reference_ok(ref_item):
         pytest.skip("Test skipped before reference validation")
     else:
         rundir = Path(info['dir'])
-        tol = float(info['tol'])
+        spec = parse_check_spec(info.get('check', {}), info['tol'])
         ref_file = resolve_reference_path(rundir, ref)
         out_file = resolve_output_file(rundir, info['odir'], ref, info['path'])
     
@@ -280,7 +288,8 @@ def test_reference_ok(ref_item):
         # Check text output files
         if is_text_output_reference(ref):
             try:
-                compare_text_output(out_file, ref_file, ref, tol, info['skip_columns'])
+                accepted = compare_text_output(out_file, ref_file, ref, spec)
+                report_accepted_values(info['run_dir'], accepted)
             except AssertionError as e:
                 log_reference_failure(info['run_dir'], str(e))
                 if info['whitelist']:
@@ -290,7 +299,8 @@ def test_reference_ok(ref_item):
         # Check output DBs
         if is_database_reference(ref):
             try:
-                compare_database(out_file, ref_file, info['variables'], ref, tol)
+                accepted = compare_database(out_file, ref_file, info['variables'], ref, spec)
+                report_accepted_values(info['run_dir'], accepted)
             except AssertionError as e:
                 log_reference_failure(info['run_dir'], str(e))
                 if info['whitelist']:

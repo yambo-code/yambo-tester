@@ -1,107 +1,120 @@
-#                                                           
-#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$     
-# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$    
-#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$    
-#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$    
-#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$    
-#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$    
-#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/    
-#     |__/   |__/  |__/|__/     |__/|_______/  \______/     
-#                                                           
-#      Version 4.4.0 Revision 16392 Hash b15dff1b5          
-#                  MPI+SLK+OpenMP Build                     
-#               http://www.yambo-code.org                   
+#                                                                     
+# :   :::   :::     ::::    ::::  :::::::::   ::::::::                
+# :+:   :+: :+: :+:   +:+:+: :+:+:+ :+:    :+: :+:    :+              
+#  +:+ +:+ +:+   +:+  +:+ +:+:+ +:+ +:+    +:+ +:+    +:+             
+#   +#++: +#++:++#++: +#+  +:+  +#+ +#++:++#+  +#+    +:+             
+#    +#+  +#+     +#+ +#+       +#+ +#+    +#+ +#+    +#+             
+#    #+#  #+#     #+# #+#       #+# #+#    #+# #+#    #+#             
+#    ###  ###     ### ###       ### #########   ########              
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                        Branch is                                    
+#         MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                      
+#                http://www.yambo-code.eu                             
 #
 #
-# GW solver              : Newton
-# == PPA-GN GW ==
 #
-# PPA imaginary pt   [ev]: 27.21138
-# GW SC iterations       :0
-# dS/dw steps            : 2
-# dS/dw step         [ev]:  0.10000
-# X G`s            [used]: 21
-# X G`s            [disk]: 21
-# X bands                :  1  10
-# X poles           [o/o]: 100.0000
-# X e/h E range      [ev]:-1.000000 -1.000000
-# X xc-Kernel            : none
-# X BZ energy Double Grid: no
-# X BZ Double Grid points:0
-# Sc/G bands             :  1  20
-# Sc/G damping       [ev]:  0.10000
-# Sc bands terminator    : no
-# Sx RL components       :  4999
+# GW solver                                       : Newton
+# GW approximation                                : PPA
+# PPA imaginary Energy                            :   27.2113800    [ev]
+# dS/dw steps                                     :  2
+# dS/dw step                                      :  0.100000000    [ev]
+# X G`s                                           :  21 [used]
+# X G`s                                           :  21 [disk]
+# X bands                                         :   1  10
+# X poles                                         :   100.000000    [o/o]
+# X e/h E range                                   :  -1.00000000     -1.00000000    [ev]
+# X Hxc Kernel                                    : none
+# X BZ energy Double Grid                         : no
+# X Optical Averaged directions                   : none
+# Sc/G bands                                      :   1  20
+# Sc/G damping                                    :  0.100000000    [ev]
+# Sc bands terminator                             : no
+# Sx RL components                                :   4999
+#                                                 
+# QP @ state[ 1 ] K range                         :   1   4
+# QP @ state[ 1 ] b range                         :   5   6
+# GF energies kind                                : Slater exchange(X)+Perdew & Zunger(C)
+# GF WF`s kind                                    : Slater exchange(X)+Perdew & Zunger(C)
+# Xs energies kind                                : Slater exchange(X)+Perdew & Zunger(C)
+# Xs WF`s kind                                    : Slater exchange(X)+Perdew & Zunger(C)
 #
-# QP @ K 1 - 4 : b 5 - 6
 #
-#    Eo [eV]      DeltaE [eV]
+#    Eo [eV]            DeltaE [eV]
 #
-   -6.887571    -2.503065
-   -4.346346    -1.738730
-   -1.120167    -0.866770
-    0.000000    -0.866341
-    0.737129     1.788191
-    1.402023     1.706012
-    2.992495     2.797297
-    5.327169     3.088044
+    -6.88724875        -2.50334099   
+    -4.34587803        -1.73843353   
+    -1.11985659       -0.866460919   
+     0.00000000       -0.866343536   
+    0.737136472         1.78797309   
+     1.40197296         1.70588240   
+     2.99258469         2.79739325   
+     5.32731972         3.08818617   
 # 
-# 01/16/2019 at 12:33 YAMBO @ narro [start]
-# 01/16/2019 at 12:34               [end]
+# 12/22/2026 at 13:36 yambo @ corvina [start]
+# 12/22/2026 at 13:36                 [end]
 #  
-# Timing   [Min/Max/Average]: 05s/05s/05s
+# Timing   [Min/Max/Average]: 04s/04s/04s
 #
-# .-Input file : yambo.in
-# | optics                         # [R OPT] Optics
-# | bse                            # [R BSE] Bethe Salpeter Equation.
-# | bsk                            # [R BSK] Bethe Salpeter Equation kernel
-# | bss                            # [R BSS] Bethe Salpeter Equation solver
-# | em1s                           # [R Xs] Static Inverse Dielectric Matrix
-# | rim_cut                        # [R RIM CUT] Coulomb potential
-# | X_Threads= 1                   # [OPENMP/X] Number of threads for response functions
-# | DIP_Threads= 1                 # [OPENMP/X] Number of threads for dipoles
-# | K_Threads= 1                   # [OPENMP/BSK] Number of threads for response functions
-# | RandQpts=0                     # [RIM] Number of random q-points in the BZ
-# | RandGvec= 1            RL      # [RIM] Coulomb interaction RS components
-# | CUTGeo= "box xy"               # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws X/Y/Z/XY..
+# .-Input file  04_BSE/04_BSE
+# | rim_cut                          # [R] Coulomb potential
+# | optics                           # [R] Linear Response optical properties
+# | bss                              # [R] BSE solver
+# | bse                              # [R][BSE] Bethe Salpeter Equation.
+# | em1s                             # [R][Xs] Statically Screened Interaction
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | X_Threads= 1                     # [OPENMP/X] Number of threads for response functions
+# | DIP_Threads= 1                   # [OPENMP/X] Number of threads for dipoles
+# | K_Threads= 1                     # [OPENMP/BSK] Number of threads for response functions
+# | RandQpts=0                       # [RIM] Number of random q-points in the BZ
+# | RandGvec= 1                RL    # [RIM] Coulomb interaction RS components
+# | CUTGeo= "box xy"                 # [CUT] Coulomb Cutoff geometry: box/cylinder/sphere/ws/slab X/Y/Z/XY..
 # | % CUTBox
 # |  19.00000 | 19.00000 |  0.00000 |        # [CUT] [au] Box sides
 # | %
-# | CUTRadius= 0.000000            # [CUT] [au] Sphere/Cylinder radius
-# | CUTCylLen= 0.000000            # [CUT] [au] Cylinder length
-# | CUTwsGvec= 0.700000            # [CUT] WS cutoff: number of G to be modified
-# | Chimod= "HARTREE"              # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
-# | BSEmod= "retarded"             # [BSE] resonant/retarded/coupling
-# | BSKmod= "SEX"                  # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
-# | BSSmod= "hdi"                  # [BSS] (h)aydock/(d)iagonalization/(i)nversion/(t)ddft`
-# | BSENGexx=  4999        RL      # [BSK] Exchange components
-# | BSENGBlk= 21           RL      # [BSK] Screened interaction block size
+# | CUTRadius= 0.000000              # [CUT] [au] Sphere/Cylinder radius
+# | CUTCylLen= 0.000000              # [CUT] [au] Cylinder length
+# | CUTwsGvec= 0.700000              # [CUT] WS cutoff: number of G to be modified
+# | Chimod= "HARTREE"                # [X] IP/Hartree/ALDA/LRC/PF/BSfxc
+# | BSKmod= "SEX"                    # [BSE] IP/Hartree/HF/ALDA/SEX/BSfxc
+# | BSEmod= "retarded"               # [BSE] resonant/retarded/coupling
+# | BSSmod= "hdi"                    # [BSS] (h)aydock/(d)iagonalization/(s)lepc/(i)nversion/(t)ddft`
+# | BSENGexx=  4999            RL    # [BSK] Exchange components
+# | BSENGBlk= 21               RL    # [BSK] Screened interaction block size [if -1 uses all the G-vectors of W(q,G,Gp)]
 # | #WehCpl                        # [BSK] eh interaction included also in coupling
-# | KfnQPdb= "E < 02_QP_PPA/ndb.QP" # [EXTQP BSK BSS] Database
-# | % BEnRange
-# |   0.00000 | 10.00000 | eV      # [BSS] Energy range
-# | %
-# | % BDmRange
-# |   0.10000 |  0.10000 | eV      # [BSS] Damping range
-# | %
-# | BEnSteps= 100                  # [BSS] Energy steps
-# | % BLongDir
-# | 0.1000E-4 | 0.000    | 0.000    |        # [BSS] [cc] Electric Field
+# | KfnQPdb= "E < 02_QP_PPA/ndb.QP"  # [EXTQP BSK BSS] Database action
+# | % BSEQptR
+# |  1 | 1 |                             # [BSK] Transferred momenta range
 # | %
 # | % BSEBands
-# |   5 |  8 |                     # [BSK] Bands range
+# |   5 |  8 |                           # [BSK] Bands range
 # | %
-# | BSSInvMode= "pf"               # [BSS] Inversion solver modality `(f)ull/(p)erturbative`
-# | BSEPSInvTrs=   0.0100          # [BSS EPS] Inversion treshold. Relative[o/o](>0)/Absolute(<0)
-# | BSSInvPFratio= 1.000000        # [BSS] Inversion solver. Ratio between the number of frequencies solved pert/full
-# | BSHayTrs=  0.02000             # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)
+# | % BEnRange
+# |   0.00000 | 10.00000 |         eV    # [BSS] Energy range
+# | %
+# | % BDmRange
+# |  0.100000 | 0.100000 |         eV    # [BSS] Damping range
+# | %
+# | BEnSteps= 100                    # [BSS] Energy steps
+# | % BLongDir
+# |  1.000000 | 0.000000 | 0.000000 |        # [BSS] [cc] Electric Field versor
+# | %
+# | BSEprop= " abs jdos"             # [BSS] Can be any among abs/jdos/kerr/asymm/anHAll/magn/dich/photolum/esrt
+# | BSEdips= "none"                  # [BSS] Can be "trace/none" or "xy/xz/yz" to define off-diagonal rotation plane
+# | BSSInvMode= "pf"                 # [BSS] Inversion solver modality `(f)ull/(p)erturbative`
+# | BSEPSInvTrs= 0.010000            # [BSS EPS] Inversion treshold. Relative[o/o](>0)/Absolute(<0)
+# | BSSInvPFratio= 1.000000          # [BSS] Inversion solver. Ratio between the number of frequencies solved pert/full
+# | #WRbsWF                        # [BSS] Write to disk excitonic the WFs
+# | BSHayTrs= 0.020000               # [BSS] Relative [o/o] Haydock threshold. Strict(>0)/Average(<0)
+# | BSPLInvTrs= 0.500000             # [BSS PL] Inversion treshold
 # | % BndsRnXs
-# |   1 | 25 |                     # [Xs] Polarization function bands
+# |   1 | 25 |                           # [Xs] Polarization function bands
 # | %
-# | NGsBlkXs= 21           RL      # [Xs] Response block size
+# | NGsBlkXs= 21               RL    # [Xs] Response block size
 # | % DmRngeXs
-# | 0.1000E-2 |0.1000E-2 | eV      # [Xs] Damping range
+# |  0.100000E-2 | 0.100000E-2 |   eV    # [Xs] Damping range
 # | %
 # | % LongDrXs
-# | 0.5774E-5 |0.5774E-5 |0.5774E-5 |        # [Xs] [cc] Electric Field
+# |  0.577350E-5 | 0.577350E-5 | 0.577350E-5 # [Xs] [cc] Electric Field
 # | %

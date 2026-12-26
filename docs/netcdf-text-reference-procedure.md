@@ -106,7 +106,7 @@ run. Repeat `-v` in the same order listed by `tests.toml` or the template:
 `tester-dump` writes only numeric values, one per line. It flattens each
 variable in `netCDF4` order and writes at most the first 100 values per
 variable by default. Use `--max-values` to choose a different per-variable
-limit.
+limit, or a slice (`-v "PP_KB_K1[:, :, ::74]"`), which is written in full.
 
 ## Handle Y5/Y6 Naming Differences
 

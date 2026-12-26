@@ -6,15 +6,15 @@ dependencies = []
 
 [p2y.reference]
 STDOUT = ["Game Over"]
-"REFERENCE/Y6/o-{step}.ns.electrons" = ["SAVE/ns.electrons", "EIGENVALUES"]
-"REFERENCE/Y6/o-{step}.ns.kb_pp_pwscf_fragment_1" = ["SAVE/ns.kb_pp_pwscf_fragment_1", "PP_KB_K1"]
-"REFERENCE/Y6/o-{step}.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+"REFERENCE/Y6/o-{step}.ns.electrons" = { path = "SAVE/ns.electrons", variables = ["EIGENVALUES"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y6/o-{step}.ns.kb_pp_pwscf_fragment_1" = { path = "SAVE/ns.kb_pp_pwscf_fragment_1", variables = ["PP_KB_K1"], tolerance = 0.001 }
+"REFERENCE/Y6/o-{step}.ns.wf_fragments_1_1" = { path = "SAVE/ns.wf_fragments_1_1", variables = ["WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"], algorithm = "magnitude", tolerance = 0.001 }
 
 [p2y.versions."5".reference]
 STDOUT = ["== P2Y completed =="]
-"REFERENCE/Y5/o-{step}.ns.db1" = ["SAVE/ns.db1", "EIGENVALUES"]
-"REFERENCE/Y5/o-{step}.ns.kb_pp_pwscf_fragment_1" = ["SAVE/ns.kb_pp_pwscf_fragment_1", "PP_KB_K1"]
-"REFERENCE/Y5/o-{step}.ns.wf_fragments_1_1" = ["SAVE/ns.wf_fragments_1_1", "WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"]
+"REFERENCE/Y5/o-{step}.ns.db1" = { path = "SAVE/ns.db1", variables = ["EIGENVALUES"], algorithm = "absolute", tolerance = 3.7e-05 }
+"REFERENCE/Y5/o-{step}.ns.kb_pp_pwscf_fragment_1" = { path = "SAVE/ns.kb_pp_pwscf_fragment_1", variables = ["PP_KB_K1"], tolerance = 0.001 }
+"REFERENCE/Y5/o-{step}.ns.wf_fragments_1_1" = { path = "SAVE/ns.wf_fragments_1_1", variables = ["WF_COMPONENTS_@_SP_POL1_K1_BAND_GRP_1"], algorithm = "magnitude", tolerance = 0.001 }
 
 [a2y]
 exe = "a2y"
@@ -35,14 +35,14 @@ runlevel = "init"
 dependencies = ["{previous_step}"]
 
 [init.reference]
-"REFERENCE/Y6/o-{step}.ndb.RL_shells" = ["SAVE/ndb.RL_shells", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y6/o-{step}.ndb.KPT_indexes_fragment_1" = ["SAVE/ndb.KPT_indexes_fragment_1", "Qindx"]
-"REFERENCE/Y6/o-{step}.ndb.KPT_indexes_fragment_2" = ["SAVE/ndb.KPT_indexes_fragment_2", "Sindx"]
+"REFERENCE/Y6/o-{step}.ndb.RL_shells" = { path = "SAVE/ndb.RL_shells", variables = ["ng_in_shell", "E_of_shell"], columns = { exact = ["ng_in_shell"], relative = ["E_of_shell"] }, tolerance = 1e-05 }
+"REFERENCE/Y6/o-{step}.ndb.KPT_indexes_fragment_1" = { path = "SAVE/ndb.KPT_indexes_fragment_1", variables = ["Qindx"], algorithm = "exact" }
+"REFERENCE/Y6/o-{step}.ndb.KPT_indexes_fragment_2" = { path = "SAVE/ndb.KPT_indexes_fragment_2", variables = ["Sindx"], algorithm = "exact" }
 "REFERENCE/Y6/r-{step}_setup" = ["Game Over & Game summary"]
 
 [init.versions."5".reference]
-"REFERENCE/Y5/o-{step}.ndb.gops" = ["SAVE/ndb.gops", "ng_in_shell", "E_of_shell"]
-"REFERENCE/Y5/o-{step}.ndb.kindx" = ["SAVE/ndb.kindx", "Qindx", "Sindx"]
+"REFERENCE/Y5/o-{step}.ndb.gops" = { path = "SAVE/ndb.gops", variables = ["ng_in_shell", "E_of_shell"], columns = { exact = ["ng_in_shell"], relative = ["E_of_shell"] }, tolerance = 1e-05 }
+"REFERENCE/Y5/o-{step}.ndb.kindx" = { path = "SAVE/ndb.kindx", variables = ["Qindx", "Sindx"], algorithm = "exact" }
 "REFERENCE/Y5/r-{step}_setup" = ["Game Over & Game summary"]
 
 [HF]
@@ -54,7 +54,7 @@ nprocs = 1
 dependencies = ["{previous_step}"]
 
 [HF.reference]
-"REFERENCE/Y6/o-{step}.Fock-V_xc_qp" = ["o-{step}.Fock-V_xc_qp"]
+"REFERENCE/Y6/o-{step}.Fock-V_xc_qp" = { path = "o-{step}.Fock-V_xc_qp", columns = { exact = [1, 2], absolute = [3, 4, 5, 6, 7] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
 "REFERENCE/Y6/o-{step}.ndb.SE_Fock" = ["{step}/ndb.SE_Fock", "SPECTRAL_FUNCTION"]
 "REFERENCE/Y6/o-{step}.ndb.SE_Kohn_Sham" = ["{step}/ndb.SE_Kohn_Sham", "SPECTRAL_FUNCTION"]
 "REFERENCE/Y6/r-{step}_HF_and_locXC" = ["Game Over & Game summary"]
@@ -63,6 +63,6 @@ dependencies = ["{previous_step}"]
 input = "INPUTS/Y5/{step}"
 
 [HF.versions."5".reference]
-"REFERENCE/Y5/o-{step}.hf" = ["o-{step}.hf"]
-"REFERENCE/Y5/o-{step}.ndb.HF_and_locXC" = ["{step}/ndb.HF_and_locXC", "Sx", "Vxc"]
+"REFERENCE/Y5/o-{step}.hf" = { path = "o-{step}.hf", columns = { exact = [1, 2], absolute = [3, 4, 5, 6] }, tolerance = { absolute = 0.001 }, cascade = { group_sum = { by = [1, 3] } } }
+"REFERENCE/Y5/o-{step}.ndb.HF_and_locXC" = { path = "{step}/ndb.HF_and_locXC", variables = ["Sx", "Vxc"], algorithm = "absolute", tolerance = 3.7e-05 }
 "REFERENCE/Y5/r-{step}_HF_and_locXC" = ["Game Over & Game summary"]

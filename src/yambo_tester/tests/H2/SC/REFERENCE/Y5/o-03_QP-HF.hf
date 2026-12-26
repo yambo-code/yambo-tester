@@ -1,35 +1,43 @@
-#                                                           
-#  /$$     /$$ /$$$$$$  /$$      /$$ /$$$$$$$   /$$$$$$     
-# |  $$   /$$//$$__  $$| $$$    /$$$| $$__  $$ /$$__  $$    
-#  \  $$ /$$/| $$  \ $$| $$$$  /$$$$| $$  \ $$| $$  \ $$    
-#   \  $$$$/ | $$$$$$$$| $$ $$/$$ $$| $$$$$$$ | $$  | $$    
-#    \  $$/  | $$__  $$| $$  $$$| $$| $$__  $$| $$  | $$    
-#     | $$   | $$  | $$| $$\  $ | $$| $$  \ $$| $$  | $$    
-#     | $$   | $$  | $$| $$ \/  | $$| $$$$$$$/|  $$$$$$/    
-#     |__/   |__/  |__/|__/     |__/|_______/  \______/     
-#                                                           
-#       Version 4.3.0 Revision 15624 Hash 7ed12fb           
-#                     MPI+SLK Build                         
-#               http://www.yambo-code.org                   
+#                                                                     
+# ooooo   oooo ..     ooo        ooo ooooooooo.    .oooo.             
+#  `88.   .8" .88.    `88.       .88 `88"   `Y8b  dP"  `Yb            
+#   `88. .8" .8"88.    888b     d"88  88     888 88      88           
+#    `88.8" .8" `88.   8 Y88. .P  88  88oooo888" 88      88           
+#     `88" .88ooo888.  8  `888"   88  88    `88b 88      88           
+#      88 .8"     `88. 8    Y     88  88    .88P `8b    d8"           
+#     o88o88o      888o8          88 o88bood8P"   `Ybod8P"            
+#                                                                     
+#                                                                     
+# Version 5.3.0 Revision 23927 Hash (prev commit) 1730222ea           
+#                         Branch is                                   
+#          MPI+OpenMP+SLK+SLEPC+HDF5_MPI_IO Build                     
+#                 http://www.yambo-code.eu                            
 #
-# Hartree-Fock Components and Corrections
+# Vxc  =Teter 93(XC)
+# Vnlxc=Hartree-Fock
 #
-#    K-point      Band         Eo           Ehf          LDA          HF
+#    K-point            Band               Eo [eV]            Ehf [eV]           Vxc [eV]           Vnlxc [eV]
 #
-     1.00000      1.00000      0.00000     -6.21518    -12.85627    -19.07145
-     1.00000      2.00000     11.31762     11.82815     -0.68072     -0.17019
-     1.00000      3.00000     12.86685     14.49723     -2.05836     -0.42799
-     1.00000      4.00000     13.13538     14.29850     -1.35401     -0.19090
-     1.00000      5.00000     13.13538     14.29850     -1.35401     -0.19090
+        1                  1                  0.000000          -6.215022          -12.85634          -19.07136
+        1                  2                  11.31762           11.82815          -0.680720          -0.170187
+        1                  3                  12.86685           14.49724          -2.058371          -0.427986
+        1                   4                 13.13538           14.29850          -1.354011          -0.190900
+        1                   5                 13.13538           14.29850          -1.354012          -0.190900
 # 
-# 07/24/2018 at 09:35 YAMBO_SC @ NewLaptop [start]
-# 07/24/2018 at 09:35                      [end]
+# 12/22/2026 at 13:34 yambo_sc @ corvina [start]
+# 12/22/2026 at 13:34                    [end]
 #
-# .-Input file : yambo.in
-# | HF_and_locXC                   # [R XX] Hartree-Fock Self-energy and Vxc
-# | BoseTemp= 0.000000     eV      # Bosonic Temperature
-# | FFTGvecs=  4945        RL      # [FFT] Plane-waves
-# | EXXRLvcs=  4945        RL      # [XX] Exchange    RL components
-# | %QPkrange                      # [GW] QP generalized Kpoint/Band indices
-# |   1|  1|  1|  5|
+# .-Input file  03_QP-HF/03_QP-HF
+# | HF_and_locXC                     # [R] Hartree-Fock
+# | BoseTemp= 0.000000         eV    # Bosonic Temperature
+# | #DegFix                        # Force the code to impose the energy levels to respect their degeneracy
+# | FFTGvecs=  4945            RL    # [FFT] Plane-waves
+# | SE_Threads= 1                    # [OPENMP/GW] Number of threads for self-energy
+# | EXXRLvcs=  4945            RL    # [XX] Exchange    RL components
+# | VXCRLvcs=  4945            RL    # [XC] XCpotential RL components
+# | %QPkrange                        # [GW] QP generalized Kpoint/Band indices
+# | 1|1|1|5|
+# | %
+# | %QPerange                        # [GW] QP generalized Kpoint/Energy indices
+# | 1|1| 0.000000|-1.000000|
 # | %
