@@ -219,6 +219,8 @@ def pytest_generate_tests(metafunc):
                                  'check': o if isinstance(o, dict) else {},
                                  'whitelist': ref_spec["whitelist"],
                                  'exe': val["exe"],
+                                 'step': key,  # for the failure report
+                                 'cmd': results[key].get("cmd", ""),
                                  'dir': str(rundir),
                                  'run_dir': results[key]["run_dir"],
                                  'stdout': results[key].get("stdout", ""),
@@ -268,13 +270,14 @@ def test_reference_ok(ref_item):
         spec = parse_check_spec(info.get('check', {}), info['tol'])
         ref_file = resolve_reference_path(rundir, ref)
         out_file = resolve_output_file(rundir, info['odir'], ref, info['path'])
+        info['output_file'] = str(out_file)  # read by report.ResultCollector
     
         # Check if reference and output files exist
         if ref != "STDOUT" and not is_report_reference(ref):
             if info.get('missing_ok') and not ref_file.exists():  # benchmark reference not produced yet
                 pytest.skip(f"Reference not available yet: {ref}")
-            assert ref_file.exists(), f"{ref} file do not exists!"
-        assert out_file.exists(), f"{info['out']} file do not exists!"
+            assert ref_file.exists(), f"reference file not found: {ref}"
+        assert out_file.exists(), f"output file not found: {out_file}"
 
         if ref == "STDOUT":
             assert_stdout_or_log_contains(

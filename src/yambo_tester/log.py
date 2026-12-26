@@ -30,19 +30,22 @@ def _reset_handlers(logger: logging.Logger) -> None:
         handler.close()
 
 
-def setup_logging(logfile: Path = None, level=logging.INFO, console=True, name=MAIN_LOGGER_NAME):
+def setup_logging(logfile: Path = None, level=logging.DEBUG, console=True, name=MAIN_LOGGER_NAME,
+                  console_level=logging.INFO):
     """
     Configure logging for a named logger.
 
     :param logfile: Path to the log file. If ``None``, a default file named
         ``yambo_tester.log`` will be created in the current working directory.
     :type logfile: Path, optional
-    :param level: Logging level (e.g., ``logging.INFO``, ``logging.DEBUG``). Default is ``INFO``.
+    :param level: Logging level of the log file. Default is ``DEBUG``: the file has every detail.
     :type level: int, optional
     :param console: Whether to attach a console handler.
     :type console: bool, optional
     :param name: Logger name to configure.
     :type name: str, optional
+    :param console_level: Logging level of the console (``DEBUG`` with ``--verbose``).
+    :type console_level: int, optional
 
     :return: The configured logger instance.
     :rtype: logging.Logger
@@ -59,7 +62,7 @@ def setup_logging(logfile: Path = None, level=logging.INFO, console=True, name=M
 
     if console:
         console_handler = logging.StreamHandler(sys.stdout)
-        console_handler.setLevel(level)
+        console_handler.setLevel(console_level)
         console_handler.setFormatter(logging.Formatter(fmt="%(levelname)-8s | %(message)s"))
         logger.addHandler(console_handler)
 
@@ -78,12 +81,12 @@ def setup_logging(logfile: Path = None, level=logging.INFO, console=True, name=M
     return logger
 
 
-def setup_stream_logger(stream, level=logging.INFO, name=MAIN_LOGGER_NAME):
+def setup_stream_logger(stream, level=logging.DEBUG, name=MAIN_LOGGER_NAME):
     """
     Configure a named logger that writes only to ``stream``, with the console format.
 
     Used by the child process of a parallel workflow: its main-logger messages go to the
-    workflow console file, which the parent prints when the workflow ends.
+    workflow console file, which the parent copies in the main log when the workflow ends.
     """
     logger = logging.getLogger(name)
     logger.setLevel(level)

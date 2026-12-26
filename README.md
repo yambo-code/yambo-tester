@@ -295,11 +295,65 @@ bind = true         # false: no binding flags (e.g. with a custom mpi_launcher w
   (also with `--download_only --parallel`). A failed download is removed from
   the cache.
 - **Output.** Each workflow runs in its own process and writes its output to
-  `<scratch>/<label>/<system>_<workflow>.console.log`. The console shows one
-  line when a workflow starts and one when it ends (time, status, pytest
-  counts); the whole output of a workflow is printed as one block when it ends,
-  so workflows never interleave. A summary table closes the run, also after
-  Ctrl-C.
+  `<scratch>/<label>/<system>_<workflow>.console.log`. The screen shows one
+  line when a workflow starts, and its failures, skipped steps and result when
+  it ends, so workflows never interleave; the single steps are not shown. With
+  `-v` the whole output of a workflow is printed as one block when it ends. The
+  rest is as in a serial run (see [Screen Output and Failure Files](#screen-output-and-failure-files)),
+  with the cores of each workflow in the summary table.
+
+### Screen Output and Failure Files
+
+The screen tells what is running, what failed and where the details are:
+
+```text
+INFO     | [3/47] AlAs/GW started
+INFO     | [AlAs/GW] Launching 05_ff
+INFO     | [AlAs/GW] Launching 06_ppa
+ERROR    | [AlAs/GW] FAILED 06_ppa: exit code 139
+ERROR    | [AlAs/GW] FAILED 05_ff, o-05_ff.qp: column 4 (absolute): 12 of 28 values beyond 0.001
+INFO     | [3/47] AlAs/GW finished in 1.2 min: FAILED, 19 passed, 4 failed
+```
+
+- A step that ends with an error is reported at once; the reference checks run
+  after the last step of the workflow, and each failed one takes one line.
+- Failed checks that follow from a step that ended with an error (e.g. missing
+  output files) have no line of their own, but they are counted.
+- An error that stops a workflow, such as a failed download, gives it the status
+  `ERROR`; the run goes on with the next workflow.
+
+At the end come the paths of the failure files, if any, and a summary with the
+number of tests of each workflow. Known failures (`whitelist`) count as skipped.
+A workflow with no test executed has the status `SKIPPED`.
+
+```text
+ERROR    | Failure details:
+  AlAs/GW  4 failed  <scratch>/<label>/AlAs/GW/failures.log
+INFO     | Summary
+Workflow   Time      Tests  Passed  Failed  Skipped  Status
+---------  --------  -----  ------  ------  -------  ------------
+Al111/DFT  0.3 min   9      9       0       0        OK
+AlAs/GW    1.2 min   23     19      4       0        FAILED
+...
+---------  --------  -----  ------  ------  -------  ------------
+Total      51.0 min  1372   1301    4       67       46 OK, 1 FAILED
+```
+
+The summary is printed also after Ctrl-C. `yambo-tester` exits with code 1 when
+at least one workflow is `FAILED` or `ERROR`, and with 0 otherwise.
+
+The details are in files. In the run directory of each workflow:
+
+| File | Content |
+| --- | --- |
+| `failures.log` | only with failures, one section per step: command, exit code, stderr, and the values that differ in each failed check |
+| `pytest.log` | full pytest output, with tracebacks and warnings |
+| `tester.log` | commands, stderr and diagnostics of every step, known failures included |
+| `results.toml`, `pytest-report.xml` | the same results for other programs |
+
+`yambo_tester.log`, in the directory of the run, has all the messages of the
+screen and the details left out of it (paths, tarballs). `-v` shows these details
+and the full pytest output on screen too: with many failures it is very long.
 
 ### Scratch and Cache Directories
 

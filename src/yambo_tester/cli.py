@@ -2,12 +2,15 @@
 # Licensed under the MIT License. See LICENSE file for details.
 
 import argparse
+import logging
+import time
 from pathlib import Path
 import importlib.resources
 import tomllib
 from .log import setup_logging
 from .config import load_config, check_parameters
-from .runner import download_workflow_tarball, setup_rundir, run_test, run_pytest, workflow_requires
+from .runner import download_workflow_tarball, run_workflow, workflow_requires
+from .report import any_failure, final_report, format_counts, log_result, outcome  # screen output
 from .selection import TEST_SETS, expand_workflow_requirements, workflow_sets, workflow_set_tests
 from .parallel import download_tarballs, run_parallel  # --parallel
 from .benchmark import benchmark_config_text, collect, list_benchmarks  # benchmark mode
@@ -67,7 +70,7 @@ def set_cl_args(config):
     parser.add_argument('-i', '--init',
                         help='Create a config.toml file to be used as template', dest='init', action='store_true')
     parser.add_argument('-v', '--verbose',
-                        help='Verbose mode', dest='verbose', action='store_true')
+                        help='Show every detail on screen, including the full pytest output', dest='verbose', action='store_true')
     parser.add_argument('-l', '--label',
                         help='Label of the submisison', type=str, dest='label')
     parser.add_argument('-d', '--download_link',
@@ -80,7 +83,7 @@ def set_cl_args(config):
     parser.add_argument('--download_only',
                         help="Download only the tests' tarballs", dest='donly', action='store_true')
     parser.add_argument('--nochecksum',
-                        help='Disable checksum on tarballs', dest='nochecksum', action='store_false')
+                        help='Disable checksum on tarballs', dest='nochecksum', action='store_true')
     parser.add_argument('-t', '--tollerance',
                         help='Tollerance (between 0 - 100%%)', type=float, dest='tollerance')
     parser.add_argument('-s', '--scratch',
@@ -170,6 +173,26 @@ def set_cl_args(config):
     return config
 
 
+def run_serial(workflows, workflow_parameters, logger):
+    """Run the workflows one after the other; return {workflow: result}."""
+    results, elapsed = {}, {}
+    start = time.monotonic()
+    try:
+        for i, workflow in enumerate(workflows, start=1):
+            name = f"{workflow[0]}/{workflow[1]}"
+            label = f"[{i}/{len(workflows)}] {name}"
+            workflow_start = time.monotonic()
+            logger.info(f"{label} started")
+            result = run_workflow(workflow, workflow_parameters[workflow], logger)
+            elapsed[workflow] = time.monotonic() - workflow_start
+            results[workflow] = result
+            log_result(logger, name, result, runs=False)  # run_test has reported the exit codes
+            logger.info(f"{label} finished in {elapsed[workflow] / 60:.1f} min: {outcome(result)}, {format_counts(result)}")
+    finally:  # also after Ctrl-C: what ran and what did not
+        final_report(logger, workflows, results, elapsed, total_time=time.monotonic() - start)
+    return results
+
+
 def main():
     """
     Main function for the command line executable.
@@ -201,7 +224,8 @@ def main():
         Path('config.toml').write_text(benchmark_config_text(config['parameters']['benchmark_name']))
         print(f"Written config.toml for benchmark {config['parameters']['benchmark_name']}.")
         return
-    logger = setup_logging(Path(config['parameters']['logger']))
+    logger = setup_logging(Path(config['parameters']['logger']),
+                           console_level=logging.DEBUG if config['parameters'].get('verbose') else logging.INFO)
     if 'benchmark' in config:  # benchmark mode
         logger.info(f"Using {config['config']} (benchmark mode)")
         try:
@@ -234,9 +258,11 @@ def main():
     workflows = expand_workflow_requirements(config['tests'], requires_of)
     selected = {(name, wtype) for name, wtypes in config['tests'].items() for wtype in wtypes}
     required = {(name, req) for (name, _), req in requires.items() if req}
-    for test_name, test_type in workflows:
-        if (test_name, test_type) not in selected:
-            logger.info(f"[{test_name}/{test_type}] Added: required by another selected workflow")
+    added = [workflow for workflow in workflows if workflow not in selected]
+    for test_name, test_type in added:
+        logger.debug(f"[{test_name}/{test_type}] Added: required by another selected workflow")
+    if added:
+        logger.info(f"Added {len(added)} workflow{'s' if len(added) > 1 else ''} required by the selected ones")
 
     if parameters['donly'] and parameters.get('parallel'):  # concurrent downloads
         download_tarballs(workflows, {workflow: parameters for workflow in workflows}, logger)
@@ -257,17 +283,11 @@ def main():
                 workflow_parameters[(test_name, test_type)] = dict(parameters, runlevels=[])
                 logger.info(f"[{test_name}/{test_type}] Runlevel selection ignored: required by another workflow")
         if parameters.get('parallel'):  # concurrent workflows on disjoint cores
-            run_parallel(workflows, requires_of, workflow_parameters, config['parallel'], parameters, logger)
-            return
-        # Running the tests
-        for test_name, test_type in workflows:
-            test = {'name': test_name, 'type': test_type}
-            test_parameters = workflow_parameters[(test_name, test_type)]
-            logger.info(f"[{test_name}/{test_type}] Starting test")
-            test['test_dir'], test['run_dir']  = setup_rundir(test, test_parameters, logger)
-            local_logger = run_test(test, test_parameters, logger, verbose=parameters['verbose'])
-            run_pytest(test, local_logger, verbose=parameters['verbose'])
-            logger.info(f"[{test_name}/{test_type}] Finished test")
+            results = run_parallel(workflows, requires_of, workflow_parameters, config['parallel'], parameters, logger)
+        else:
+            results = run_serial(workflows, workflow_parameters, logger)
+        if any_failure(results):
+            raise SystemExit(1)
 
 
 if __name__ == '__main__':

@@ -62,7 +62,7 @@ def download_test(name, run_type, parameters, logger):
 
     tar_file = parameters['cache_dir'].joinpath(tar_name)
     if tar_file.exists():
-        logger.info(f"File {tar_name} already available")
+        logger.debug(f"File {tar_name} already available")
     else:
         try:
             logger.info(f"Downloading file {tar_name}")

@@ -110,7 +110,7 @@ def bench_env(tmp_path, monkeypatch):
         (bindir / name).chmod(0o755)
     monkeypatch.setenv("PATH", f"{bindir}:{Path('/usr/bin')}:{Path('/bin')}")
     monkeypatch.setattr(benchmark, "benchmarks_root", lambda: root)
-    monkeypatch.setattr(bench_runner, "validate", lambda ctx, run_dir, local_logger, verbose=False: "PASSED")
+    monkeypatch.setattr(bench_runner, "validate", lambda ctx, run_dir, logger, local_logger, verbose=False: "PASSED")
     config = {"parameters": {"label": "t", "scratch_dir": str(tmp_path / "scratch"), "mpi_launcher": "mpirun",
                              "tollerance": 0.1, "yambo_version": "", "yambo_variant": ""},
               "executables": {"yambo": "yambo", "p2y": "p2y", "pw": "pw.x"},

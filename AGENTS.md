@@ -19,9 +19,10 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - `src/yambo_tester/config.py`: defaults plus parameter, executable, and working-directory checks.
 - `src/yambo_tester/download.py`: SAVE tarball download and extraction support.
 - `src/yambo_tester/log.py`: logging setup.
-- `src/yambo_tester/runner.py`: run-directory setup, Yambo command execution, and pytest launch.
+- `src/yambo_tester/runner.py`: run-directory setup, Yambo command execution, and pytest launch; `run_workflow()` is the path shared by serial and parallel runs.
 - `src/yambo_tester/selection.py`: runlevel filtering, dependency expansion, intentional skip markers, and test sets (`--small`/`--medium`/`--large`).
 - `src/yambo_tester/parallel.py`: `--parallel` mode: workflow scheduler on disjoint core slots, child process per workflow, concurrent downloads, summary.
+- `src/yambo_tester/report.py`: results of a workflow collected from pytest, short lines on screen, `failures.log`, final summary, exit status.
 - `src/yambo_tester/resources.py`: CPU core pool (`auto` detection of free cores, one CPU per physical core).
 - `src/yambo_tester/launcher.py`: MPI flavour detection and per-step core-binding flags.
 - `src/yambo_tester/versioning.py`: Yambo major-version normalization plus workflow and step metadata overlays.
@@ -55,6 +56,7 @@ Use the legacy `yambo-tests` repository only as a behavioral reference, not as c
 - Conversion-tool steps such as `p2y` may omit `input` and `output`, may use `input_dir` for `-I`, and may validate `STDOUT` strings against captured stdout plus `l_<exe>` logs.
 - Use `tester-dump` when preparing committed text references from NetCDF outputs. It writes selected variables in requested order, flattening each variable and limiting it to the first 100 values; a slice (`NAME[:, ::10]`) is written in full. Check that the values of a reference are significant.
 - Keep `tester` (`src/scripts/test_reference.py`) as a lightweight text-column comparator that reuses `src/yambo_tester/reference_compare.py`; do not let it drift from the main pytest reference-checking rules.
+- Keep the screen short: details go to the log files (DEBUG for the main logger), one line per failure on screen. Serial and `--parallel` runs use the same functions of `report.py`.
 - Use isolated named loggers. `setup_logging()` is for the main run logger, `setup_test_logger()` is for per-workflow `tester.log` files, and propagation should stay disabled so logs do not leak between scopes.
 
 ## Current Priority
@@ -100,7 +102,7 @@ Standard procedure for full imported-test runs:
 <VENV>/bin/yambo-tester
 ```
 
-5. Inspect `pytest-report.xml`, `tester.log`, and `results.toml` in the generated scratch workflow directory.
+5. Read the summary at the end of the output, then inspect `failures.log` (first), `tester.log`, `pytest.log`, `pytest-report.xml`, and `results.toml` in the generated scratch workflow directory. The exit code is 1 when a workflow failed. Do not use `-v` unless the full pytest output is needed on screen.
 
 ## Machine-Specific Paths
 

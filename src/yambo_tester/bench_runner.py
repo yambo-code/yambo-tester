@@ -25,6 +25,7 @@ from .config import parse_yambo_info  # yambo -h banner
 from .launcher import NO_BINDING_FLAVOURS, binding_args, flavour_from_version, is_script, LAUNCHER_NAMES, SRUN, WRAPPER
 from .log import setup_test_logger  # tester.log of the run directory
 from .resources import build_core_list  # free cores for binding
+from .report import ResultCollector, log_result, write_failures  # failures of the reference checks
 from .runner import order_steps, run_pytest, step_arguments, stdout_filename
 from .selection import STEP_SKIP_REASON, STEP_SKIP_RETURNCODE
 from .variants import load_variant, rewrite_input  # development-branch input dialects
@@ -304,10 +305,17 @@ def write_benchmark_toml(ctx, run_dir, steps, nodes, status, missing):
     return data
 
 
-def validate(ctx, run_dir, local_logger, verbose=False):
+def validate(ctx, run_dir, logger, local_logger, verbose=False):
     """Reference checks with pytest (missing reference files are skipped); "PASSED" or "FAILED"."""
+    collector = ResultCollector(run_dir)
     code = run_pytest({"name": ctx["system"], "type": ctx["variant_name"], "run_dir": Path(run_dir)},
-                      local_logger, verbose=verbose)
+                      local_logger, verbose=verbose, collector=collector)
+    result = collector.result(code)
+    result["skips"] = {}  # the phases not run here: already known
+    log_result(logger, ctx["name"], result, runs=False)  # run_steps has reported the failed steps
+    failures = write_failures(ctx["name"], result, run_dir)
+    if failures:
+        logger.error(f"[{ctx['name']}] Failure details: {failures}")
     return "PASSED" if int(code) == 0 else "FAILED"
 
 
@@ -423,7 +431,7 @@ def run_local(config, logger, verbose=False):
                 f"{' (' + ctx['variant'] + ')' if ctx['variant'] else ''}")
     local_logger = setup_test_logger(run_dir)
     results = run_steps(ctx, run_dir, ctx["steps"], phases, logger, local_logger)
-    status = validate(ctx, run_dir, local_logger, verbose)
+    status = validate(ctx, run_dir, logger, local_logger, verbose)
     missing = missing_references(run_dir, ctx["steps"], phases)
     data = write_benchmark_toml(ctx, run_dir, ctx["steps"], 1, status, missing)
     report_run(ctx, data, run_dir, logger)
@@ -580,7 +588,7 @@ def run_job(job_arg, logger, verbose=False):
             ctx["skip_messages"][other] = f"SAVE from {save}"
     local_logger = setup_test_logger(run_dir)
     results = run_steps(ctx, run_dir, ctx["steps"], [phase], logger, local_logger)
-    status = validate(ctx, run_dir, local_logger, verbose)
+    status = validate(ctx, run_dir, logger, local_logger, verbose)
     if phase == "bench":
         data = write_benchmark_toml(ctx, run_dir, ctx["steps"], nodes, status,
                                     missing_references(run_dir, ctx["steps"], [phase]))

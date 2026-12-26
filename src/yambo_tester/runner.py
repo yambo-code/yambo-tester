@@ -7,10 +7,13 @@ import shutil
 import pytest
 import tomllib
 import tarfile
+import traceback
+import contextlib
 import subprocess
 from pathlib import Path
 import importlib.resources
 from .log import setup_test_logger
+from .report import PYTEST_LOG, ResultCollector, exit_text, write_failures  # result of a workflow
 from .config import get_executable
 from .download import download_test, sha256sum
 from .variants import load_variant, rewrite_input  # development-branch input dialects
@@ -157,11 +160,11 @@ def parameters_with_workflow_download_link(test, parameters, logger):
     workflow_config = source_workflow_config(test, parameters)
     yambo_version = parameters.get('yambo_version') or DEFAULT_YAMBO_VERSION
     if not workflow_supports_version(workflow_config, yambo_version):
-        logger.info(f"[{test['name']}/{test['type']}] skipped download for unsupported Yambo version {yambo_version}")
+        logger.debug(f"[{test['name']}/{test['type']}] skipped download for unsupported Yambo version {yambo_version}")
         return None
     requires = resolve_workflow_metadata(workflow_config, yambo_version).get('requires')
     if requires:  # starts from the SAVE of the required workflow: no tarball
-        logger.info(f"[{test['name']}/{test['type']}] no tarball: requires {test['name']}/{requires}")
+        logger.debug(f"[{test['name']}/{test['type']}] no tarball: requires {test['name']}/{requires}")
         return None
 
     download_link = resolve_workflow_tarball_url(workflow_config, yambo_version, parameters)
@@ -172,7 +175,7 @@ def parameters_with_workflow_download_link(test, parameters, logger):
 
     resolved = dict(parameters)
     resolved['download_link'] = download_link
-    logger.info(f"[{test['name']}/{test['type']}] download_link: {download_link}")
+    logger.debug(f"[{test['name']}/{test['type']}] download_link: {download_link}")
     return resolved
 
 
@@ -221,7 +224,7 @@ def copy_required_save(test, test_dir, run_dir, requires, logger):
         test['required_workflow_failed'] = required
         return
     shutil.copytree(required_dir.joinpath("SAVE"), run_dir.joinpath("SAVE"), symlinks=True)
-    logger.info(f"{this_test} Copied SAVE from {required}")
+    logger.debug(f"{this_test} Copied SAVE from {required}")
 
 
 def setup_rundir(test, parameters, logger):
@@ -244,7 +247,7 @@ def setup_rundir(test, parameters, logger):
             parameters['scratch_test'].mkdir(exist_ok=True)
         test_dir = parameters['scratch_test'].joinpath(test['name'])
         test_dir.mkdir(exist_ok=True)
-        logger.info(f"Working in {test_dir}")
+        logger.debug(f"Working in {test_dir}")
     except:
         logger.error(f"Not able to create runtest folder into {parameters['scratch_test']}")
         raise
@@ -252,21 +255,21 @@ def setup_rundir(test, parameters, logger):
     try:
         src_dir = parameters['tests_dir'].joinpath(test['name'], test['type'])
         run_dir = shutil.copytree(src_dir, test_dir.joinpath(test['type']))
-        logger.info(f"Copied input and reference files from {src_dir} to {run_dir}")
+        logger.debug(f"Copied input and reference files from {src_dir} to {run_dir}")
     except:
         logger.error(f"Copying input and reference files from {src_dir} to {run_dir}")
         raise
 
     local_config = run_dir.joinpath("tests.toml")
     if local_config.exists():
-        logger.info(f"{this_test} Using local tests.toml")
+        logger.debug(f"{this_test} Using local tests.toml")
         with open(local_config, "rb") as f:
             config = tomllib.load(f)
         if workflow_uses_templates(config):
             config = expand_workflow_templates(config, workflow_file=local_config)
             with open(local_config, "w") as f:
                 toml.dump(config, f)
-            logger.info(f"{this_test} Expanded workflow step templates in scratch tests.toml")
+            logger.debug(f"{this_test} Expanded workflow step templates in scratch tests.toml")
     else:
         logger.error(f"{local_config} not available")
         raise FileNotFoundError(f"{local_config} not available") 
@@ -288,7 +291,7 @@ def setup_rundir(test, parameters, logger):
                     raise ValueError(f"SHA-256 mismatch for file '{tar_file.name}'.")
             with tarfile.open(tar_file) as tar:
                 tar.extractall(path=test_dir)
-            logger.info(f"Extracted tarball")
+            logger.debug(f"Extracted tarball")
         except RuntimeError as e:
             logger.error(e)
             raise e
@@ -296,7 +299,7 @@ def setup_rundir(test, parameters, logger):
             logger.error(f"Unable to extract the tarball into {test_dir}")
             raise e
     else:
-        logger.info(f"{this_test} skipped tarball extraction for unsupported Yambo version {yambo_version}")
+        logger.debug(f"{this_test} skipped tarball extraction for unsupported Yambo version {yambo_version}")
 
     return test_dir, run_dir
 
@@ -460,6 +463,8 @@ def run_test(test, parameters, logger, verbose=False, cpus=None):
             stdout_file.write_text(command_reference_output(std_out, run, test['run_dir']))
             if verbose: local_logger.info(std_out.strip())
             if std_err: local_logger.error(std_err)
+            if process.returncode != 0:  # reported at once: the next steps may be long
+                logger.error(f"{this_test} FAILED {name}: {exit_text(process.returncode)}")
     
             # Run info
             results[name] = {
@@ -490,7 +495,12 @@ def run_test(test, parameters, logger, verbose=False, cpus=None):
     return local_logger
 
 
-def run_pytest(test, local_logger, verbose=False):
+def run_pytest(test, local_logger, verbose=False, collector=None):
+    """Validate a workflow with pytest and return the exit code.
+
+    The pytest output goes to pytest.log in the run directory, and also to the screen with
+    ``verbose``. ``collector`` (report.ResultCollector) receives the results.
+    """
     args = []
 
     if verbose:
@@ -512,7 +522,37 @@ def run_pytest(test, local_logger, verbose=False):
 
     args.append(f"--rundir={test['run_dir']}")
     # Run pytest in the tests folder of the package
-    return pytest.main(args + [str(validation_tests_dir)])
+    pytest_log = Path(test['run_dir']) / PYTEST_LOG
+    with open(pytest_log, "w") as out, contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        code = pytest.main(args + [str(validation_tests_dir)], plugins=[collector] if collector else [])
+    if verbose:
+        print(pytest_log.read_text(errors="replace"), flush=True)
+    return code
+
+
+def run_workflow(workflow, parameters, logger, cpus=None):
+    """Run and validate a workflow; return its result (see report.py). Used by serial and parallel runs.
+
+    An error (e.g. a failed download) ends only this workflow: it is part of the result.
+    """
+    name, workflow_type = workflow
+    label = f"{name}/{workflow_type}"
+    verbose = parameters.get('verbose', False)
+    test = {'name': name, 'type': workflow_type}
+    try:
+        test['test_dir'], test['run_dir'] = setup_rundir(test, parameters, logger)
+        local_logger = run_test(test, parameters, logger, verbose=verbose, cpus=cpus)
+        collector = ResultCollector(test['run_dir'])
+        result = collector.result(run_pytest(test, local_logger, verbose=verbose, collector=collector))
+    except Exception:
+        run_dir = test.get('run_dir') or Path(parameters['scratch_test']) / name / workflow_type
+        result = {"run_dir": str(run_dir), "error": traceback.format_exc()}
+    try:
+        result["failures_file"] = write_failures(label, result, result["run_dir"])
+    except OSError as e:  # e.g. disk full: the other workflows must not stop
+        logger.error(f"[{label}] failures file not written: {e}")
+        result["failures_file"] = None
+    return result
 
 
 if __name__ == '__main__':
