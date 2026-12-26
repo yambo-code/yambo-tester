@@ -283,6 +283,24 @@ def _format_diff(value):
     return f"{value:.6g}"
 
 
+class ComparisonFailure(AssertionError):
+    """Failed comparison: the message has the full diagnostics, ``summary`` is one line."""
+
+    def __init__(self, message, summary):
+        super().__init__(message)
+        self.summary = summary
+
+
+def _check_summary(result, count, text):
+    """One line about a failed check, e.g. "column 4 (absolute): 12 of 28 values beyond 0.001"."""
+    where = f"{_column_label(result.check, text)} ({result.check.algorithm})"
+    if not count and result.outcome.message:  # failure of the data as a whole
+        return f"{where}: {result.outcome.message}"
+    if result.check.algorithm == "exact":  # no tolerance
+        return f"{where}: {count} of {result.ref.size} values differ"
+    return f"{where}: {count} of {result.ref.size} values beyond {result.tolerance_label}"
+
+
 def format_comparison_diagnostics(label, result, tolerance):
     lines = [
         f"{label}: Difference larger than {tolerance}!",
@@ -405,13 +423,13 @@ def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatch
     """
     Check an output table with the algorithms of ``spec``.
 
-    Raise AssertionError with the diagnostics of every failed check. Return the messages about the
+    Raise ComparisonFailure (an AssertionError) with the diagnostics of every failed check. Return the messages about the
     values that failed their check but were accepted by a cascade.
     """
     if max_mismatches < 0:
         raise ValueError(f"maximum mismatch report count must be non-negative: {max_mismatches}")
 
-    failures, accepted = [], []
+    failures, summaries, accepted = [], [], []
     for result in run_checks(out_table, ref_table, spec, text=text, resolution=resolution):
         where = f"{label} [{_column_label(result.check, text)}, algorithm {result.check.algorithm}]"
         if np.any(result.accepted):
@@ -438,8 +456,10 @@ def compare_tables(out_table, ref_table, spec, label, *, text=True, max_mismatch
         if result.outcome.message:
             report += f"\n{result.outcome.message}"
         failures.append(report)
+        summaries.append(_check_summary(result, len(indices), text))
     if failures:
-        raise AssertionError("\n\n".join(failures))
+        more = f"; and {len(summaries) - 3} more" if len(summaries) > 3 else ""
+        raise ComparisonFailure("\n\n".join(failures), "; ".join(summaries[:3]) + more)
     return accepted
 
 

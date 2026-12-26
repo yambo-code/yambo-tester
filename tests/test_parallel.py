@@ -186,40 +186,6 @@ def test_build_pool_limits_cores_and_checks_the_slot(monkeypatch):
         build_pool({"max_cores": 3}, dict(parameters, nprocs=4), logging.getLogger("test-pool"))
 
 
-# ---- step 6: counts, outcome, summary ----
-
-from yambo_tester.parallel import format_counts, junit_counts, outcome, summary_table
-
-
-def test_junit_counts(tmp_path):
-    report = tmp_path / "pytest-report.xml"
-    report.write_text('<?xml version="1.0"?><testsuites><testsuite name="pytest" errors="1" failures="2" '
-                      'skipped="3" tests="20"></testsuite></testsuites>')
-    assert junit_counts(report) == {"passed": 14, "failed": 3, "skipped": 3}
-    assert junit_counts(tmp_path / "missing.xml") == {}
-
-
-def test_outcome_and_counts_text():
-    ok = {"pytest": 0, "passed": 9, "failed": 0, "skipped": 1}
-    bad = {"pytest": 1, "passed": 43, "failed": 5, "skipped": 0}
-    assert (outcome(ok), format_counts(ok)) == ("OK", "9 passed, 1 skipped")
-    assert (outcome(bad), format_counts(bad)) == ("FAILED", "43 passed, 5 failed")
-    assert outcome(RuntimeError("boom")) == "ERROR"
-    assert format_counts({"pytest": 4}) == "pytest exit code 4"  # no report
-
-
-def test_summary_table_lists_every_workflow_in_run_order():
-    workflows = [("Si", "DFT"), ("Si", "GW"), ("He", "DFT")]
-    results = {("Si", "DFT"): {"pytest": 0, "passed": 9, "failed": 0, "skipped": 0},
-               ("He", "DFT"): RuntimeError("crash")}
-    table = summary_table(workflows, results, {("Si", "DFT"): [0, 1], ("He", "DFT"): [2, 3]},
-                          {("Si", "DFT"): 30.0, ("He", "DFT"): 6.0}).splitlines()
-    assert table[0].split() == ["Workflow", "Cores", "Time", "Passed", "Failed", "Skipped", "Status"]
-    assert table[2].split() == ["Si/DFT", "0-1", "0.5", "min", "9", "0", "0", "OK"]
-    assert table[3].split() == ["Si/GW", "-", "-", "-", "-", "-", "NOT", "RUN"]
-    assert table[4].split() == ["He/DFT", "2-3", "0.1", "min", "-", "-", "-", "ERROR"]
-
-
 # ---- step 7: concurrent downloads ----
 
 from types import SimpleNamespace

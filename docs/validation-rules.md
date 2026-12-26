@@ -104,7 +104,7 @@ Two quantities are deliberately not compared:
 ### Second-Level Checks
 
 `cascade` declares what to do with a value that failed. When it is accepted the test passes, with a
-warning in `tester.log` and in the pytest summary.
+warning in `tester.log` and in `pytest.log`.
 
 - `group_sum = { by = [1, 3] }`: rows with the same keys (equal integers, other columns within 1e-3, or
   `within`) form a group. The failed values are accepted when the sum over the group agrees within the

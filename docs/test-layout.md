@@ -24,8 +24,9 @@ Examples currently include `Al_bulk/GW-OPTICS`, `Al_bulk/ELPH`, and `PA_chain/GW
 1. `cli.py` loads configuration, applies CLI overrides, validates parameters, orders the selected tests with `selection.expand_workflow_requirements()` (required workflows first, added when missing), then loops over them.
 2. `runner.setup_rundir()` copies the imported fixture tree to scratch, then either downloads or reuses the test tarball and extracts SAVE data, or, for a workflow with `requires`, copies the SAVE of the required workflow; it returns the run directory.
 3. `runner.run_test()` sorts workflow steps by their `input` field when present, runs each Yambo-related executable, and writes `results.toml`.
-4. `runner.run_pytest()` invokes pytest with `--rundir=<run_dir>`.
+4. `runner.run_pytest()` invokes pytest with `--rundir=<run_dir>`; its output goes to `pytest.log`.
 5. `src/yambo_tester/tests/test_reference.py` reads `results.toml` plus `tests.toml` and validates runs and references.
+6. `report.py` collects the results: `failures.log` in the run directory, one line per failure and the final summary on screen.
 
 ## `tests.toml`
 

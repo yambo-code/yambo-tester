@@ -13,12 +13,12 @@ import sys  # stdout/stderr of the child
 import time  # elapsed time per workflow
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait  # children, downloads
 from pathlib import Path  # console files
-from xml.etree import ElementTree  # pytest JUnit report
 
 from .launcher import NO_BINDING_FLAVOURS, detect_mpi_flavour  # warning when binding is not possible
 from .log import setup_stream_logger  # child main logger -> console file
+from .report import final_report, format_counts, log_result, outcome  # screen output
 from .resources import CorePool, build_core_list, format_cpu_list, read_cpu_topology  # core pool
-from .runner import download_workflow_tarball, run_pytest, run_test, setup_rundir, step_cores  # the serial path, reused
+from .runner import download_workflow_tarball, run_workflow, step_cores  # the serial path, reused
 
 MAX_DOWNLOADS = 4  # tarballs fetched at the same time
 
@@ -97,8 +97,8 @@ def console_path(parameters, workflow):
 def run_workflow_child(workflow, cpus, parameters, console_file):
     """Run one workflow in a child process on `cpus`, writing its console output to `console_file`.
 
-    Same path as the serial loop (setup_rundir, run_test, run_pytest); stdout, stderr and the
-    main logger go to `console_file`. Returns the pytest exit code and the run directory.
+    Same path as the serial loop (run_workflow); stdout, stderr and the main logger go to
+    `console_file`. Returns the result of the workflow.
     """
     name, workflow_type = workflow
     Path(console_file).parent.mkdir(parents=True, exist_ok=True)
@@ -108,60 +108,9 @@ def run_workflow_child(workflow, cpus, parameters, console_file):
         sys.stdout = sys.stderr = console
         logger = setup_stream_logger(console)
         logger.info(f"[{name}/{workflow_type}] Starting test on cores {format_cpu_list(cpus)}")
-        test = {'name': name, 'type': workflow_type}
-        test['test_dir'], test['run_dir'] = setup_rundir(test, parameters, logger)
-        local_logger = run_test(test, parameters, logger, verbose=parameters['verbose'], cpus=list(cpus))
-        code = run_pytest(test, local_logger, verbose=parameters['verbose'])
+        result = run_workflow(workflow, parameters, logger, cpus=list(cpus))
         logger.info(f"[{name}/{workflow_type}] Finished test")
-    counts = junit_counts(Path(test['run_dir']) / "pytest-report.xml")
-    return {"pytest": int(code), "run_dir": str(test['run_dir']), **counts}
-
-
-def junit_counts(report):
-    """passed/failed/skipped counts from a pytest JUnit XML report (xfail counts as skipped)."""
-    try:
-        suite = ElementTree.parse(report).getroot()
-    except (OSError, ElementTree.ParseError):
-        return {}
-    suites = [suite] if suite.tag == "testsuite" else suite.findall("testsuite")
-    total = {key: sum(int(s.get(key, 0)) for s in suites) for key in ("tests", "failures", "errors", "skipped")}
-    failed = total["failures"] + total["errors"]
-    return {"passed": total["tests"] - failed - total["skipped"], "failed": failed, "skipped": total["skipped"]}
-
-
-def outcome(result):
-    """One-word status of a finished workflow."""
-    if isinstance(result, Exception):
-        return "ERROR"
-    if result.get("failed") or result.get("pytest"):
-        return "FAILED"
-    return "OK"
-
-
-def format_counts(result):
-    """"9 passed, 1 skipped" style text, or the error of a crashed workflow."""
-    if isinstance(result, Exception):
-        return f"error: {result!r}"
-    parts = [f"{result[key]} {key}" for key in ("passed", "failed", "skipped") if result.get(key)]
-    return ", ".join(parts) or f"pytest exit code {result.get('pytest')}"
-
-
-def summary_table(workflows, results, cores, elapsed):
-    """Final table: one row per workflow, in run order."""
-    rows = [("Workflow", "Cores", "Time", "Passed", "Failed", "Skipped", "Status")]
-    for workflow in workflows:
-        result = results.get(workflow)
-        if result is None:  # never started (interrupted)
-            rows.append((f"{workflow[0]}/{workflow[1]}", "-", "-", "-", "-", "-", "NOT RUN"))
-            continue
-        counts = {} if isinstance(result, Exception) else result
-        rows.append((f"{workflow[0]}/{workflow[1]}", format_cpu_list(cores[workflow]),
-                     f"{elapsed[workflow] / 60:.1f} min",
-                     *(str(counts.get(key, "-")) for key in ("passed", "failed", "skipped")), outcome(result)))
-    widths = [max(len(row[i]) for row in rows) for i in range(len(rows[0]))]
-    lines = ["  ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip() for row in rows]
-    lines.insert(1, "  ".join("-" * width for width in widths))
-    return "\n".join(lines)
+    return result
 
 
 def build_pool(settings, parameters, logger):
@@ -219,7 +168,8 @@ def run_workflow_in_slot(workflow, cpus, workflow_parameters):
 
 def run_parallel(workflows, requires_of, workflow_parameters, settings, parameters, logger):
     """--parallel: run `workflows` concurrently; `workflow_parameters[workflow]` are the parameters
-    of each one (runlevels already adjusted). Logs each workflow's console when it ends."""
+    of each one (runlevels already adjusted). Returns {workflow: result}."""
+    start = time.monotonic()
     bind = bool(settings.get('bind', True))
     parameters = dict(parameters, bind=bind)
     pool, slot = build_pool(settings, parameters, logger)
@@ -233,13 +183,15 @@ def run_parallel(workflows, requires_of, workflow_parameters, settings, paramete
     def on_event(kind, workflow, cpus, result=None, elapsed=None):
         label = f"[{index[workflow]}/{total}] {workflow[0]}/{workflow[1]}"
         if kind == "started":
-            cores[workflow] = cpus
-            logger.info(f"{label} started on cores {format_cpu_list(cpus)}")
+            cores[workflow] = format_cpu_list(cpus)
+            logger.info(f"{label} started on cores {cores[workflow]}")
             return
         elapsed_time[workflow] = elapsed
         console = console_path(parameters, workflow)
-        if console.exists():  # the whole workflow output as one block
-            logger.info(f"===== {label} =====\n{console.read_text().rstrip()}\n===== end of {label} =====")
+        if console.exists():  # the whole workflow output as one block: in the log file, on screen with -v
+            show = logger.info if parameters.get('verbose') else logger.debug
+            show(f"===== {label} =====\n{console.read_text().rstrip()}\n===== end of {label} =====")
+        log_result(logger, f"{workflow[0]}/{workflow[1]}", result)
         logger.info(f"{label} finished in {elapsed / 60:.1f} min: {outcome(result)}, {format_counts(result)}")
 
     run_one = functools.partial(run_workflow_in_slot, workflow_parameters=per_workflow)
@@ -249,5 +201,5 @@ def run_parallel(workflows, requires_of, workflow_parameters, settings, paramete
             run_workflows_in_parallel(workflows, dependencies, pool, slot, executor, run_one,
                                       on_event=on_event, results=results)
     finally:  # also after Ctrl-C: what ran and what did not
-        logger.info("Summary\n" + summary_table(workflows, results, cores, elapsed_time))
+        final_report(logger, workflows, results, elapsed_time, cores, time.monotonic() - start)
     return results
